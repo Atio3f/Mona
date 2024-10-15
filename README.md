@@ -1,15 +1,17 @@
-### Équipe `<nom-équipe>`
+### Équipe `14`
 
 <dl>
 <dt>Chef·fe projet</dt>
-<dd>NOM Prénom</dd>
+<dd>KRAINIK--SAUL Vladimir</dd>
 <dt>Membres</dt>
 <dd>
 
-- NOM Prénom
-- NOM Prénom
-- NOM Prénom
-- …
+- Joshua ROGER
+- Mathias FERNANDES
+- Nils HUBERT
+- Loan NICOLAS-DEMBA
+- Yani DJOUDAD
+- Raphaël BRES
 
 </dd>
 

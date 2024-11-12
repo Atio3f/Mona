@@ -1,4 +1,4 @@
-### Équipe `14`
+### Équipe `14` - MonaDev
 
 <dl>
 <dt>Chef·fe projet</dt>
@@ -22,10 +22,11 @@
 Ce dépôt est le dépôt de référence de votre équipe pour la SAÉ 3·01.
 Vos rendus se feront en déposant tous les fichiers pertinents pour chaque itération ici.
 
-Ce dépôt est initialement organisé comme suit :
+Ce dépôt est organisé comme suit :
 ```console
 rendus
 ├── docs/
+│   ├── Gestion_de_projet-Manodev-Groupe14.pdf
 │   └── README.md
 ├── .gitattributes
 ├── .gitignore

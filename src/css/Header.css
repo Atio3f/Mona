@@ -1,0 +1,94 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1c1c1c;
+  padding: 10px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 1200px; /* Pour centrer le contenu */
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 50%; /* Réduisez pour laisser plus d’espace aux autres éléments */
+  background-color: #2a2a2a;
+  padding: 10px;
+  border-radius: 20px;
+}
+
+  
+  .search-icon,
+  .filter-icon {
+    color: #aaa;
+    margin-right: 10px;
+  }
+  
+  .header-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+
+.icon:hover {
+  color: #ff6f61;
+}
+
+.icon {
+  color: #fff;
+  font-size: 25px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.icon:hover {
+  color: #ff6f61;
+}
+
+  
+  .notification-wrapper {
+    position: relative;
+  }
+  
+  .notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: #ff6f61;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+  }
+  
+  .header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacement entre les éléments */
+    background-color: #2a2a2a;
+    padding: 10px 20px; /* Augmentez les marges internes */
+    border-radius: 20px;
+    font-size: 16px; /* Augmentez la taille de la police */
+    flex-shrink: 0; /* Empêche de réduire l'élément utilisateur */
+  }
+  
+  .header-user span {
+    color: white;
+    font-weight: bold;
+  }
+  
+  .user-icon {
+    font-size: 24px; /* Agrandit l'icône utilisateur */
+    color: white;
+  }
+  
+  .settings-icon {
+    font-size: 20px; /* Taille légèrement plus petite pour l'icône de paramètres */
+    color: white;
+  }
+  

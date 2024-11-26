@@ -1,0 +1,88 @@
+/* Fond de la page */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: #fff6c8; /* Couleur jaune pâle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #3a3a3a; /* Couleur gris foncé */
+}
+
+/* Conteneur principal */
+.login-container {
+    background: #e5eeef; /* Gris clair */
+    border: 2px solid #760500; /* Rouge foncé */
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 350px;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+/* Titre */
+.login-container h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #440200; /* Couleur rouge brun */
+    font-weight: bold;
+}
+
+/* Champ de formulaire */
+.login-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #cf9b39; /* Doré */
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background: #ffffff; /* Blanc */
+}
+
+/* Champ en focus */
+.login-container input:focus {
+    outline: none;
+    border: 2px solid #760500; /* Rouge foncé */
+    box-shadow: 0 0 5px rgba(118, 5, 0, 0.5);
+}
+
+/* Bouton de connexion */
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #760500; /* Rouge foncé */
+    color: #fff6c8; /* Jaune pâle */
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover sur le bouton */
+.login-container button:hover {
+    background: #440200; /* Rouge brun */
+    transform: scale(1.05);
+}
+
+/* Message (succès ou erreur) */
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Couleur de succès */
+.message.success {
+    color: #cf9b39; /* Doré */
+}
+
+/* Couleur d'erreur */
+.message.error {
+    color: #760500; /* Rouge foncé */
+}

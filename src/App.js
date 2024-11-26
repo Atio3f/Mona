@@ -1,0 +1,32 @@
+import React from "react";
+import './App.css';
+import HomePage from './pages/HomePage'; // Importation de HomePage
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Login from "./components/Login";
+import MonumentGrid from "./components/MonumentGrid";
+import Header from "./components/Header";
+
+function App() {
+  return (
+    <Router>
+      <div className="App">
+        <Routes>
+          {/* Page Login sans Header */}
+          <Route path="/" element={<Login />} />
+
+          {/* Page MonumentGrid avec Header */}
+          <Route
+            path="/home"
+            element={
+              <>
+                <MonumentGrid />
+              </>
+            }
+          />
+        </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;

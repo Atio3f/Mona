@@ -1,18 +1,19 @@
-
-
 .search-bar-container {
   width: 100%;
   max-width: 1200px;
   margin-bottom: 20px;
+
 }
 
 .monument-grid-page {
   background-color: #1c1c1c;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 20px 20px; /* Ajout d'espace latéral */
+  min-height: 100vh;
+  min-width: 100vw;
+  border-radius: 20px;
 }
 
 .header {
@@ -34,3 +35,22 @@
   text-align: center;
   margin-top: 20px;
 }
+
+.logo-container {
+  position: absolute; /* Fixe le logo en haut à gauche */
+  top: 0px;
+  left: 20px;
+  z-index: 100; /* Assurez-vous que le logo est au-dessus des autres éléments */
+}
+
+.project-logo {
+  width: 80px; /* Ajustez la taille du logo */
+  height: auto;
+  cursor: pointer; /* Change le curseur au survol */
+  transition: transform 0.2s ease;
+}
+
+.project-logo:hover {
+  transform: scale(1.1); /* Légère mise en évidence au survol */
+}
+

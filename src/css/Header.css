@@ -1,5 +1,6 @@
 .header {
   display: flex;
+  left : 0;
   justify-content: space-between;
   align-items: center;
   background-color: #1c1c1c;
@@ -8,6 +9,7 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   width: 100%;
   max-width: 1200px; /* Pour centrer le contenu */
+  z-index: 1000;
 }
 
 .header-search {

@@ -1,10 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
 body {
+  font-family: 'Poppins', sans-serif;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
+  background-color: #1c1c1c; /* Conserve le fond sombre */
+  color: white; /* Assure un bon contraste */
+  line-height: 1.6; /* Optionnel : Améliore la lisibilité */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Optionnel : Ajoutez une règle globale */
+* {
+  font-family: 'Poppins', sans-serif; /* Applique à tous les éléments */
+  box-sizing: border-box; /* Prévient les débordements */
 }
 
 code {

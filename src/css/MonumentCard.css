@@ -3,24 +3,36 @@
   border-radius: 15px;
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
   width: 100%;
-  max-width: 300px;
+  max-width: 250px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 15px;
+  cursor: pointer; /* Indique que l'élément est cliquable */
+  transition: transform 0.2s ease;
+}
+
+.monument-card:hover {
+  transform: scale(1.05); /* Effet visuel au survol */
 }
 
 .monument-image-container {
   position: relative;
   width: 100%;
   height: 200px;
+  border-radius: 10px;
+  background: #e6e6e6; /* Placeholder background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .monument-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 10px 10px 0 0;
+  border-radius: 10px;
 }
 
 .event-tag {
@@ -37,5 +49,53 @@
 .monument-details {
   color: white;
   text-align: center;
-  padding: 15px;
+  margin-top: 15px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.star {
+  color: gold;
+  margin-right: 5px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: white;
+  transition: transform 0.2s ease;
+}
+
+.icon-button:hover {
+  transform: scale(1.2);
+}
+
+.navigation-arrows {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.arrow {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #ff6f61;
 }

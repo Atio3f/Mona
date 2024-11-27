@@ -1,51 +1,71 @@
 import React, { useState, useEffect } from "react";
-import MonumentCard from "./MonumentCard"; // Assurez-vous que ce composant est bien créé
-import SearchBar from "./SearchBar"; // Assurez-vous que ce composant est bien créé
-import "../css/MonumentGrid.css"; // Importation du CSS
+import MonumentCard from "./MonumentCard";
+import MonumentDetails from "./MonumentDetails"; // Nouveau composant
+import "../css/MonumentGrid.css";
 import Header from "./Header";
 import monuments from "../data/monuments.json";
-
+import {Link} from "react-router-dom";
+import logo from "../data/logo.png";
 
 const MonumentGrid = () => {
   const [filteredMonuments, setFilteredMonuments] = useState([]);
   const [monumentList, setMonumentList] = useState([]);
-  const [searchTerm, setSearchTerm] = useState(""); // État pour le texte de recherche
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedMonument, setSelectedMonument] = useState(null); // Nouveau état
 
   useEffect(() => {
-    // Initialisez les données avec les monuments importés
     setMonumentList(monuments);
     setFilteredMonuments(monuments);
   }, []);
 
-  // Fonction appelée par le Header pour mettre à jour la recherche
   const handleSearch = (term) => {
-    setSearchTerm(term); // Mettez à jour l'état de recherche
+    setSearchTerm(term);
     if (!term.trim()) {
-      setFilteredMonuments(monumentList); // Si la recherche est vide, afficher tous les monuments
+      setFilteredMonuments(monumentList);
     } else {
       const filtered = monumentList.filter((monument) =>
-        monument.name.toLowerCase().includes(term.toLowerCase())
+          monument.name.toLowerCase().includes(term.toLowerCase())
       );
       setFilteredMonuments(filtered);
     }
   };
 
+  const handleMonumentClick = (monument) => {
+    setSelectedMonument(monument); // Définit le monument cliqué
+  };
+
+  const handleBack = () => {
+    setSelectedMonument(null); // Revient à la liste
+  };
+
   return (
-    <div className="monument-grid-page">
-      {/* Passez handleSearch comme prop à Header */}
-      <Header username="James" onSearch={handleSearch} />
-      <div className="monument-grid">
-        {filteredMonuments.length > 0 ? (
-          filteredMonuments.map((monument) => (
-            <MonumentCard key={monument.id} monument={monument} />
-          ))
+      <div className="monument-grid-page">
+        <Header username="James" onSearch={handleSearch} />
+        <Link to="/home" className="logo-container">
+          <img src={logo} alt="Logo du projet" className="project-logo" />
+        </Link>
+        {selectedMonument ? (
+            <MonumentDetails
+                monument={selectedMonument}
+                onBack={handleBack} // Bouton retour
+            />
         ) : (
-          <p className="no-monuments-message">Aucun monument trouvé.</p>
+            <div className="monument-grid">
+              {filteredMonuments.length > 0 ? (
+                  filteredMonuments.map((monument) => (
+                      <MonumentCard
+                          key={monument.id}
+                          monument={monument}
+                          onClick={() => handleMonumentClick(monument)} // Ajoute un événement clic
+                      />
+                  ))
+              ) : (
+                  <p className="no-monuments-message">Aucun monument trouvé.</p>
+              )}
+            </div>
         )}
       </div>
-    </div>
   );
 };
 
 export default MonumentGrid;
-

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "../css/Timeline.css";
+import { Link } from "react-router-dom"; // Importer Link pour la navigation
 import monuments from "../data/monuments.json";
 import TimelineMonumentDetail from "./TimelineMonumentDetail";
 
@@ -25,6 +26,9 @@ const Timeline = () => {
 
   return (
     <div className="timeline-container">
+      {/* Ligne gauche */}
+      {leftMonument && <div className="timeline-line timeline-line-left" />}
+
       {/* Monument précédent */}
       <div className="timeline-side timeline-left">
         {leftMonument && (
@@ -37,7 +41,7 @@ const Timeline = () => {
         )}
       </div>
 
-      {/* Monument courant (fixe) */}
+      {/* Monument courant */}
       <div className="timeline-center">
         <TimelineMonumentDetail monument={currentMonument} />
       </div>
@@ -52,6 +56,16 @@ const Timeline = () => {
             className="side-monument-image"
           />
         )}
+      </div>
+
+      {/* Ligne droite */}
+      {rightMonument && <div className="timeline-line timeline-line-right" />}
+
+      {/* Bouton "Afficher la liste" */}
+      <div className="timeline-button-container">
+        <Link to="/home" className="timeline-button">
+          Afficher la liste
+        </Link>
       </div>
     </div>
   );

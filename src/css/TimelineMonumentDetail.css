@@ -1,113 +1,115 @@
-/* Carte principale */
 .timeline-monument-card {
-    background-color: #1e1e2f; /* Fond gris foncé */
-    color: white;
-    border-radius: 20px;
+    display: flex; /* Dispose l'image et les informations en ligne */
+    align-items: flex-start; /* Aligne les éléments en haut */
+    justify-content: flex-start; /* Aligne les éléments à gauche */
+    width: 900px; /* Largeur fixe */
+    height: 300px; /* Hauteur fixe */
     padding: 20px;
-    width: 500px; /* Largeur fixe */
-    height: 600px; /* Hauteur fixe */
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-align: left;
-  }
-  
-  /* Titre */
-  .monument-title {
-    font-size: 24px;
-    font-weight: bold;
-    text-align: center;
-    color: #b22222; /* Rouge foncé */
-    margin-bottom: 20px;
-  }
-  
-  /* Conteneur de l'image */
-  .image-container {
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
+    background-color: #292929; /* Couleur de fond */
     border-radius: 15px;
-    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Ombre */
+    color: white;
+    margin: 0 auto; /* Centre horizontalement */
+    box-sizing: border-box; /* Inclut le padding */
+  }
+  
+  .image-container {
+    flex: 0 0 250px; /* Taille fixe pour l'image */
+    height: auto;
+    text-align: center; /* Centre l'image horizontalement */
+    margin-right: 20px; /* Espace entre l'image et les informations */
   }
   
   .monument-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width: 100%; /* Adapte l'image à son conteneur */
+    max-width: 250px; /* Limite la largeur maximale */
+    height: auto; /* Maintient le ratio d'aspect */
+    border-radius: 10px;
   }
   
-  /* Informations */
+  .details-container {
+    flex: 1; /* Prend tout l'espace restant */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Aligne les informations à gauche */
+    justify-content: flex-start; /* Aligne les informations en haut */
+    height: 100%;
+  }
+  
+  .monument-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff6f61;
+    margin-bottom: 10px;
+    text-align: left; /* Aligne le titre à gauche */
+  }
+  
   .address {
-    font-size: 14px;
-    color: #ff6b6b;
-    margin-bottom: 12px;
+    font-size: 16px;
+    margin-bottom: 10px;
+    text-align: left; /* Aligne l'adresse à gauche */
   }
   
   .tags {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    text-align: left; /* Aligne les tags à gauche */
   }
   
   .tag {
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 10px;
+    display: inline-block;
     background-color: #444;
     color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-right: 5px;
   }
   
   .upcoming {
-    background-color: #ff6b6b;
+    background-color: #ff6f61;
   }
   
   .hours {
     font-size: 14px;
-    margin-bottom: 12px;
-    color: #d0d0d0;
+    margin-bottom: 10px;
+    text-align: left; /* Aligne les heures à gauche */
   }
   
-  /* Notes */
   .rating {
     font-size: 16px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    text-align: left; /* Aligne la notation à gauche */
   }
   
-  .rating span {
-    color: #fbb034; /* Jaune étoilé */
+  .rating-text {
+    margin-left: 5px;
+    color: #d3d3d3;
   }
   
-  /* Description */
   .description {
     font-size: 14px;
-    color: #d0d0d0;
-    line-height: 1.5;
+    color: #d3d3d3;
+    margin-bottom: 20px;
+    text-align: left; /* Aligne la description à gauche */
   }
   
   .see-more {
-    color: #4a90e2;
+    color: #ff6f61;
     cursor: pointer;
   }
   
-  /* Bouton */
   .reserve-button {
-    display: block;
-    margin: 0 auto;
-    padding: 12px 20px;
-    background-color: #b22222;
+    background-color: #ff6f61;
     color: white;
-    font-size: 16px;
-    font-weight: bold;
     border: none;
     border-radius: 10px;
+    padding: 10px 20px;
     cursor: pointer;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    transition: background-color 0.3s ease;
+    font-size: 16px;
+    align-self: flex-start; /* Place le bouton à gauche */
   }
   
   .reserve-button:hover {
-    background-color: #a02020;
+    background-color: #e65a50;
   }
   

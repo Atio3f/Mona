@@ -4,11 +4,19 @@ import "../css/TimelineMonumentDetail.css";
 const TimelineMonumentDetail = ({ monument }) => {
   return (
     <div className="timeline-monument-card">
-      <h2 className="monument-title">{monument.name}</h2>
       <div className="image-container">
-        <img src={monument.image_url} alt={monument.name} className="monument-image" />
+        <img
+          src={monument.image_url}
+          alt={monument.name}
+          className="monument-image"
+        />
+        <div className="controls">
+          <button className="control-button">◀</button>
+          <button className="control-button">▶</button>
+        </div>
       </div>
       <div className="details-container">
+        <h2 className="monument-title">{monument.name}</h2>
         <div className="address">📍 {monument.address}</div>
         <div className="tags">
           <span className="tag upcoming">À venir</span>

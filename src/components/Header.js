@@ -8,7 +8,6 @@ const Header = ({ username, onSearch }) => {
     <div className="header">
       {/* Barre de recherche */}
       <div className="header-search">
-        <FaSearch className="icon search-icon" />
         <SearchBar onSearch={onSearch} /> {/* Passez la prop onSearch */}
         <FaSearch className="icon filter-icon" />
       </div>

@@ -1,6 +1,8 @@
 .header {
   display: flex;
-  left : 0;
+  position: fixed;
+  left : 20%;
+  margin: 0px 15px;
   justify-content: space-between;
   align-items: center;
   background-color: #1c1c1c;

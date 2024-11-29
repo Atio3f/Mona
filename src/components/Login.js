@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import "../css/Login.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import User from "../models/User";
+import Role from "../models/Role";
 
 const Login = () => {
   const [username, setUsername] = useState("");
@@ -8,33 +10,35 @@ const Login = () => {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
 
-  const handleLogin = async (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
 
-    const data = { username, password };
+    // Simuler des données utilisateur et rôle
+    const simulatedRole = new Role(
+      1,
+      "gestionnaire",
+      "Gestionnaire des monuments"
+    );
 
-    try {
-      const response = await fetch("http://192.168.14.120/login.php", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
+    const simulatedUser = new User(
+      1,
+      username, // Nom d'utilisateur saisi
+      "user@example.com", // Email fictif
+      "hashed_password", // Mot de passe haché fictif
+      simulatedRole.id,
+      new Date(), // Date de création fictive
+      new Date() // Dernière connexion fictive
+    );
 
-      const result = await response.json();
+    // Associer le rôle simulé à l'utilisateur
+    simulatedUser.setRole(simulatedRole);
 
-      if (response.ok) {
-        setMessage(`Bienvenue, ${result.username}`);
-        setMessageType("success");
-      } else {
-        setMessage(result.error);
-        setMessageType("error");
-      }
-    } catch (error) {
-      setMessage("Erreur réseau. Veuillez réessayer.");
-      setMessageType("error");
-    }
+    console.log("Utilisateur connecté :", simulatedUser);
+    console.log("Rôle de l'utilisateur :", simulatedRole);
+
+    // Simuler un message de bienvenue
+    setMessage(`Bienvenue, ${simulatedUser.username}`);
+    setMessageType("success");
   };
 
   return (

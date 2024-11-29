@@ -1,0 +1,43 @@
+/* Conteneur principal */
+.timeline-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: #fdf5e6; /* Fond beige clair */
+  height: 100vh;
+  position: relative;
+}
+
+/* Section latérale */
+.timeline-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  text-align: center;
+}
+
+.side-monument-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #444;
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.side-monument-image:hover {
+  transform: scale(1.1);
+}
+
+/* Section centrale */
+.timeline-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -6,6 +6,7 @@
 }
 
 .monument-grid-page {
+  padding-top: 80px;
   background-color: #1c1c1c;
   display: flex;
   flex-direction: column;
@@ -13,7 +14,6 @@
   padding: 20px 20px; /* Ajout d'espace latéral */
   min-height: 100vh;
   min-width: 100vw;
-  border-radius: 20px;
 }
 
 .header {
@@ -22,6 +22,7 @@
 
 .monument-grid {
   display: grid;
+  margin-top: 20px;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Grille responsive */
   gap: 20px;
   width: 100%;
@@ -54,3 +55,23 @@
   transform: scale(1.1); /* Légère mise en évidence au survol */
 }
 
+.timeline-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.timeline-button {
+  background-color: #ff6f61;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.timeline-button:hover {
+  background-color: #e65a50;
+}

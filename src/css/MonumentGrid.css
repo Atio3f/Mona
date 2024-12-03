@@ -22,7 +22,6 @@
 
 .monument-grid {
   display: grid;
-  margin-top: 20px;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Grille responsive */
   gap: 20px;
   width: 100%;

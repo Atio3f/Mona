@@ -2,20 +2,16 @@ import React from "react";
 import "../css/MonumentCard.css";
 import { useNavigate } from "react-router-dom";
 
-const MonumentCard = ({ monument }) => {
+const MonumentCard = ({ monument, onClick }) => {
     const navigate = useNavigate();
     const userRating = monument.user_rating || 0;
 
-    const handleCardClick = () => {
-        navigate(`/monuments/${monument.id}`); // Redirige vers les détails du monument
-    };
-
     return (
-        <div className="monument-card" onClick={handleCardClick}>
+        <div className="monument-card" onClick={onClick}>
             {/* Image Section */}
             <div className="monument-image-container">
                 <img
-                    src="../images/Chateau-de-Versailles.jpg"
+                    src="/images/Chateau-de-Versailles.jpg"
                     alt={monument.name}
                     className="monument-image"
                 />
@@ -27,7 +23,7 @@ const MonumentCard = ({ monument }) => {
                 <button
                     className="icon-button"
                     onClick={(e) => {
-                        e.stopPropagation(); // Empêche le clic d'activer handleCardClick
+                        e.stopPropagation(); // Empêche le clic d'activer onClick
                         console.log("Partager l'événement");
                     }}
                 >

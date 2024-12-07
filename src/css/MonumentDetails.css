@@ -1,230 +1,161 @@
 .monument-details {
-    width: 100%;
+    padding: 20px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
     max-width: 1200px;
-    margin: 0 auto;
-    color: white;
-    padding: 20px 0;
-    border-radius: 10px;
-    position: relative; /* Nécessaire pour positionner le bouton de retour */
+    margin: 80px auto 0; /* Assure un espacement sous le header */
+    color: #5a5a5a;
+}
+
+.details-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
 .back-button {
-    position: absolute; /* Place le bouton à l'extrême gauche */
-    top: 20px; /* Ajuste la distance par rapport au haut */
-    left: 20px; /* Ajuste la distance par rapport au bord gauche */
     background: none;
     border: none;
-    color: #ff6f61;
-    font-size: 24px; /* Taille de la flèche */
-    font-weight: bold;
+    color: #5a5a5a;
     cursor: pointer;
+    padding: 10px;
+    align-self: flex-start; /* Positionne la flèche au début */
+    font-size: 32px; /* Augmente la taille pour plus d'épaisseur */
+    font-weight: bold; /* Rend la flèche plus épaisse */
+    color: #ff0000; /* Rouge vif par défaut */
+    transition: color 0.3s ease;
 }
 
 .back-button:hover {
-    transform: scale(1.1); /* Mise en évidence au survol */
+    color: #5a5a5a; /* Gris au survol */
 }
 
-.details-content {
+.images-section {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+}
+
+.main-image {
+    width: 80%; /* Taille fixe pour l'image principale */
+    height: 400px; /* Hauteur fixe */
+    border-radius: 10px;
+    border: 2px solid #87ceeb; /* Bordure bleu clair */
+    object-fit: cover; /* Coupe l'image pour s'adapter sans déformer */
+}
+
+.thumbnail {
+    width: 55%; /* Taille fixe pour les miniatures */
+    height: 100px; /* Hauteur fixe */
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    object-fit: cover; /* Coupe l'image pour s'adapter sans déformer */
+}
+
+
+
+.divider {
+    border: 0;
+    height: 2px;
+    background: #ccc;
+    margin: 20px 0;
+}
+
+.details-description {
     display: flex;
     gap: 20px;
-    margin-top: 60px; /* Assurez un espace suffisant pour le bouton de retour */
 }
 
 .left-column {
     flex: 1;
     display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.main-image {
-    width: 100%;
-    max-width: 400px;
-    border-radius: 10px;
-}
-
-.right-column {
-    flex: 2;
-    display: flex;
     flex-direction: column;
-    justify-content: center;
+    gap: 10px;
+    text-align: left; /* Assure que tout le texte est aligné à gauche */
+    align-items: flex-start; /* Aligne les éléments à gauche */
 }
+
 
 .monument-title {
     font-size: 24px;
+    color: #8b0000; /* Rouge foncé */
     margin-bottom: 10px;
-    color: #ff6f61;
 }
 
-
-.monument-address {
-    color: #aaa;
+.monument-address,
+.ratings,
+.schedule {
     font-size: 16px;
+    color: #5a5a5a;
+}
+
+.right-column {
+    flex: 1;
+    background-color: #f6e9d8; /* Fond clair pour contraster */
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.right-column h2 {
+    font-size: 20px;
+    color: #8b0000; /* Rouge foncé */
     margin-bottom: 10px;
+}
+
+.right-column p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #5a5a5a;
 }
 
 .event-section {
-    display: flex; /* Aligne les éléments en ligne */
-    align-items: center; /* Aligne verticalement le label et les tags */
-    margin-bottom: 15px;
-    gap: 10px; /* Ajoute un espace entre le label et les tags */
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
 }
 
 .event-label {
     font-size: 14px;
-    color: #ccc;
+    font-weight: bold;
+    margin-right: 10px;
+    color: #5a5a5a;
 }
 
 .event-tags-container {
-    display: flex; /* Aligne les tags sur une seule ligne */
-    flex-wrap: wrap; /* Permet aux tags de passer à la ligne suivante si nécessaire */
-    gap: 10px; /* Ajoute de l'espace entre les tags */
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-.event-tag2 {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: rgba(68, 68, 68, 0.4); /* Transparence encore plus forte */
-    color: white; /* Le texte reste opaque */
+.event-tag {
+    display: inline-block;
     padding: 5px 10px;
     border-radius: 20px;
     font-size: 12px;
-    white-space: nowrap; /* Empêche les mots de se couper */
-    transition: all 0.3s ease; /* Animation fluide */
-}
-
-.event-tag2:hover {
-    background-color: rgba(68, 68, 68, 1); /* Fond totalement opaque au survol */
-    transform: scale(1.05); /* Mise en avant subtile */
-}
-
-/* Exemple de couleurs personnalisées pour les tags */
-.event-tag2:nth-child(1) {
-    background-color: rgba(183, 28, 28, 0.4); /* Rouge avec transparence */
-}
-
-.event-tag2:nth-child(2) {
-    background-color: rgba(28, 93, 183, 0.4); /* Bleu avec transparence */
-}
-
-.event-tag2:nth-child(3) {
-    background-color: rgba(183, 149, 28, 0.4); /* Doré avec transparence */
-}
-
-.event-tag2:nth-child(1):hover {
-    background-color: rgba(183, 28, 28, 1); /* Rouge opaque au survol */
-}
-
-.event-tag2:nth-child(2):hover {
-    background-color: rgba(28, 93, 183, 1); /* Bleu opaque au survol */
-}
-
-.event-tag2:nth-child(3):hover {
-    background-color: rgba(183, 149, 28, 1); /* Doré opaque au survol */
-}
-
-.schedule-section {
-    display: flex;
-    align-items: center;
-    margin-bottom: 15px;
-    gap: 10px; /* Ajoute un espace entre les éléments */
-}
-
-.schedule-label {
-    font-size: 14px;
-    color: #ccc;
-}
-
-.schedule-content {
-    display: flex;
-    align-items: center;
-    gap: 10px; /* Espace entre le point, le texte et "Ouvert aujourd'hui" */
-}
-
-.status-indicator {
-    width: 8px;
-    height: 8px;
-    background-color: green; /* Point vert indiquant l'ouverture */
-    border-radius: 50%;
-}
-
-.open-text {
-    font-size: 14px;
-    color: white; /* Texte principal des horaires */
-}
-
-.open-today {
-    font-size: 12px;
-    color: #aaa; /* Texte supplémentaire, légèrement plus clair */
-    font-style: italic; /* Style italique pour indiquer une note */
-}
-
-
-
-.ratings-and-schedule {
-    display: flex;
-    gap: 20px;
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-.action-buttons {
-    display: flex;
-    gap: 20px;
-    margin-top: 20px;
-}
-
-.event-button,
-.visit-button {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.event-button {
-    background-color: #ff6f61;
+    font-weight: bold;
     color: white;
+    text-align: center;
 }
 
-.visit-button {
-    background-color: #444;
-    color: white;
+.event-tag-0 {
+    background-color: #9b59b6; /* Violet */
 }
 
-.description-section {
-    text-align: left;
-    margin-top: 20px;
+.event-tag-1 {
+    background-color: #34495e; /* Gris foncé */
 }
 
-.description-section h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
+.event-tag-2 {
+    background-color: #d4af37; /* Doré */
 }
 
-.description-section p {
-    font-size: 14px;
-    color: #ccc;
-    line-height: 1.5;
+.event-tag-3 {
+    background-color: #e67e22; /* Orange */
 }
 
-.timeline-button {
-    display: block;
-    margin: 20px auto;
-    background-color: #ff6f61;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 20px;
-    cursor: pointer;
-    font-size: 14px;
+.event-tag-4 {
+    background-color: #1abc9c; /* Vert clair */
 }
 
-.divider {
-    width: 100%; /* Barre pleine largeur relative à son conteneur */
-    border: none;
-    border-top: 1px solid #444; /* Couleur et épaisseur de la ligne */
-    margin: 20px 0; /* Espace au-dessus et en dessous de la barre */
-}

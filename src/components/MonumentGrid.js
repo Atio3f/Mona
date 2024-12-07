@@ -25,7 +25,7 @@ const MonumentGrid = () => {
       setFilteredMonuments(monumentList);
     } else {
       const filtered = monumentList.filter((monument) =>
-        monument.name.toLowerCase().includes(term.toLowerCase())
+          monument.name.toLowerCase().includes(term.toLowerCase())
       );
       setFilteredMonuments(filtered);
     }
@@ -42,43 +42,39 @@ const MonumentGrid = () => {
   const handleTimelineClick = () => {
     navigate("/timeline"); // Redirige vers la page de la frise chronologique
   };
-  
+
   return (
-    <div className="monument-grid-page">
-      <Header username="James" onSearch={handleSearch} />
-      <Link to="/home" className="logo-container">
-        <img src={logo} alt="Logo du projet" className="project-logo" />
-      </Link>
-      {selectedMonument ? (
-        <MonumentDetails
-          monument={selectedMonument}
-          onBack={handleBack}
-        />
-      ) : (
-        <div>
-          <div className="monument-grid">
-            {filteredMonuments.length > 0 ? (
-              filteredMonuments.map((monument) => (
-                <MonumentCard
-                  key={monument.id}
-                  monument={monument}
-                  onClick={() => handleMonumentClick(monument)}
-                />
-              ))
-            ) : (
-              <p className="no-monuments-message">Aucun monument trouvé.</p>
-            )}
-          </div>
-          <div className="timeline-button-container">
-            <button className="timeline-button" onClick={handleTimelineClick}>
-              Afficher la frise
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+      <div className="monument-grid-page">
+        <Header username="James" onSearch={handleSearch} />
+        <Link to="/home" className="logo-container">
+          <img src={logo} alt="Logo du projet" className="project-logo" />
+        </Link>
+        {selectedMonument ? (
+            <MonumentDetails monument={selectedMonument} onBack={handleBack} />
+        ) : (
+            <div>
+              <div className="monument-grid">
+                {filteredMonuments.length > 0 ? (
+                    filteredMonuments.map((monument) => (
+                        <MonumentCard
+                            key={monument.id}
+                            monument={monument}
+                            onClick={() => handleMonumentClick(monument)}
+                        />
+                    ))
+                ) : (
+                    <p className="no-monuments-message">Aucun monument trouvé.</p>
+                )}
+              </div>
+              <div className="timeline-button-container">
+                <button className="timeline-button" onClick={handleTimelineClick}>
+                  Afficher la frise
+                </button>
+              </div>
+            </div>
+        )}
+      </div>
   );
-  
 };
 
 export default MonumentGrid;

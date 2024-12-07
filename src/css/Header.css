@@ -1,11 +1,11 @@
 .header {
   display: flex;
   position: fixed;
-  left : 20%;
+  left: 20%;
   margin: 0px 15px;
   justify-content: space-between;
   align-items: center;
-  background-color: #1c1c1c;
+  background-color: #f8e4c3; /* Beige clair */
   padding: 10px 20px;
   border-radius: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -19,80 +19,86 @@
   align-items: center;
   flex: 1;
   max-width: 50%; /* Réduisez pour laisser plus d’espace aux autres éléments */
-  background-color: #2a2a2a;
+  background-color: #f6e9d8; /* Beige légèrement plus foncé */
   padding: 10px;
   border-radius: 20px;
 }
 
-  
-  .search-icon,
-  .filter-icon {
-    color: #aaa;
-    margin-right: 10px;
-  }
-  
-  .header-icons {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-  
+.search-icon,
+.filter-icon {
+  color: #5a5a5a; /* Gris foncé */
+  margin-right: 10px;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
 
 .icon:hover {
-  color: #ff6f61;
+  color: #e67e22; /* Orange clair */
 }
 
 .icon {
-  color: #fff;
+  color: #5a5a5a; /* Gris foncé */
   font-size: 25px;
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
-.icon:hover {
-  color: #ff6f61;
+.notification-wrapper {
+  position: relative;
 }
 
-  
-  .notification-wrapper {
-    position: relative;
-  }
-  
-  .notification-badge {
-    position: absolute;
-    top: -5px;
-    right: -10px;
-    background-color: #ff6f61;
-    color: white;
-    font-size: 10px;
-    font-weight: bold;
-    border-radius: 50%;
-    padding: 2px 6px;
-  }
-  
-  .header-user {
-    display: flex;
-    align-items: center;
-    gap: 10px; /* Espacement entre les éléments */
-    background-color: #2a2a2a;
-    padding: 10px 20px; /* Augmentez les marges internes */
-    border-radius: 20px;
-    font-size: 16px; /* Augmentez la taille de la police */
-    flex-shrink: 0; /* Empêche de réduire l'élément utilisateur */
-  }
-  
-  .header-user span {
-    color: white;
-    font-weight: bold;
-  }
-  
-  .user-icon {
-    font-size: 24px; /* Agrandit l'icône utilisateur */
-    color: white;
-  }
-  
-  .settings-icon {
-    font-size: 20px; /* Taille légèrement plus petite pour l'icône de paramètres */
-    color: white;
-  }
-  
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background-color: #e74c3c; /* Rouge vif */
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espacement entre les éléments */
+  background-color: #f6e9d8; /* Beige légèrement plus foncé */
+  padding: 10px 20px; /* Augmentez les marges internes */
+  border-radius: 20px;
+  font-size: 16px; /* Augmentez la taille de la police */
+  flex-shrink: 0; /* Empêche de réduire l'élément utilisateur */
+}
+
+.header-user span {
+  color: #5a5a5a; /* Gris foncé */
+  font-weight: bold;
+}
+
+.user-icon {
+  font-size: 24px; /* Agrandit l'icône utilisateur */
+  color: #5a5a5a; /* Gris foncé */
+}
+
+.settings-icon {
+  font-size: 20px; /* Taille légèrement plus petite pour l'icône de paramètres */
+  color: #5a5a5a; /* Gris foncé */
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #000; /* Texte noir */
+  font-size: 16px;
+  margin: 0 10px;
+}
+
+.search-input::placeholder {
+  color: #7a7a7a; /* Placeholder en gris clair */
+}

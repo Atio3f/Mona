@@ -12,6 +12,7 @@
   width: 100%;
   max-width: 1200px; /* Pour centrer le contenu */
   z-index: 1000;
+  margin-left: -20px;
 }
 
 .header-search {

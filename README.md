@@ -26,7 +26,8 @@ Ce dépôt est organisé comme suit :
 ```console
 rendus
 ├── docs/
-│   ├── Gestion_de_projet-Manodev-Groupe14.pdf
+│   ├── PHASE1_Gestion_de_projet-Manodev-Groupe14.pdf
+│   ├── PHASE2_Gestion_de_projet-Manodev-Groupe14.pdf
 │   └── README.md
 ├── .gitattributes
 ├── .gitignore

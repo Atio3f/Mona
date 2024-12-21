@@ -6,8 +6,6 @@
 }
 
 .monument-grid-page {
-  padding-top: 80px;
-  background-image: url("../assets/fond.png"); /* Chemin vers l'image dans le dossier public */
   background-size: cover; /* L'image couvre tout l'arrière-plan */
   background-repeat: no-repeat; /* Empêche la répétition */
   background-position: center; /* Centre l'image */
@@ -17,7 +15,9 @@
   padding: 20px 20px; /* Ajout d'espace latéral */
   min-height: 100vh;
   min-width: 100vw;
+  margin-top: 140px; /* Correspond à la hauteur du Header + un petit espace */
 }
+
 
 
 .header {

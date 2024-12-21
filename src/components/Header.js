@@ -1,12 +1,19 @@
-import React, { useContext } from "react";
+import React, { useState, useContext } from "react";
 import "../css/Header.css";
 import { FaSearch, FaFilter, FaBell, FaShoppingBag, FaUserCircle, FaCog, FaSignOutAlt } from "react-icons/fa";
 import { AuthContext } from "../components/AuthContext"; // Assurez-vous d'avoir le bon chemin pour AuthContext
 import { useNavigate } from "react-router-dom";
+import ParcheminPopup from "./ParcheminPopup"; // Importer le composant de la popup
 
 const Header = ({ onSearch }) => {
     const { user, logout } = useContext(AuthContext);
     const navigate = useNavigate(); // Hook pour la navigation
+    const [showLogoutPopup, setShowLogoutPopup] = useState(false); // Gère l'affichage de la popup
+
+    const confirmLogout = () => {
+        logout(); // Déconnexion
+        setShowLogoutPopup(false); // Ferme la popup
+    };
 
     return (
         <div className="header">
@@ -39,15 +46,33 @@ const Header = ({ onSearch }) => {
                 />
                 <span className="username">{user?.name || "Invité"}</span>
                 <FaCog className="icon settings-icon" />
-                <FaSignOutAlt
-                    className="icon logout-icon"
-                    onClick={() => {
-                        if (window.confirm("Voulez-vous vraiment vous déconnecter ?")) {
-                            logout();
-                        }
-                    }}
-                />
+                {user && ( // Affiche l'icône de déconnexion uniquement si un utilisateur est connecté
+                    <FaSignOutAlt
+                        className="icon logout-icon"
+                        onClick={() => setShowLogoutPopup(true)} // Affiche la popup de confirmation
+                    />
+                )}
             </div>
+
+            {/* Utilisation de ParcheminPopup */}
+            <ParcheminPopup
+                isOpen={showLogoutPopup}
+                title="Confirmation de déconnexion"
+                content={
+                    <div>
+                        <p>Voulez-vous vraiment vous déconnecter ?</p>
+                        <div className="popup-buttons">
+                            <button className="confirm-button" onClick={confirmLogout}>
+                                Oui
+                            </button>
+                            <button className="cancel-button" onClick={() => setShowLogoutPopup(false)}>
+                                Non
+                            </button>
+                        </div>
+                    </div>
+                }
+                onClose={() => setShowLogoutPopup(false)}
+            />
         </div>
     );
 };

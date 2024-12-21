@@ -3,16 +3,23 @@ import events from "../data/events.json"; // Importer le JSON des événements
 import "../css/Calendar.css";
 import Header from "./Header";
 import { useNavigate, Link } from "react-router-dom";
-import logo from "../data/logo.png"; // Importer Link et useNavigate
-
+import logo from "../data/logo.png";
 
 const Calendar = () => {
     const [weeklyEvents, setWeeklyEvents] = useState([]);
     const [currentWeek, setCurrentWeek] = useState([]);
     const [selectedDate, setSelectedDate] = useState(new Date()); // Date actuelle
+    const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
     const navigate = useNavigate(); // Hook pour la navigation
 
     useEffect(() => {
+        // Charger les données de l'utilisateur depuis la session
+        const storedUser = sessionStorage.getItem("user");
+        if (storedUser) {
+            setCurrentUser(JSON.parse(storedUser));
+        }
+
+        // Générer les jours de la semaine
         const days = [];
         for (let i = 0; i < 7; i++) {
             const day = new Date(selectedDate);
@@ -21,6 +28,7 @@ const Calendar = () => {
         }
         setCurrentWeek(days);
 
+        // Filtrer les événements pour la semaine actuelle
         const filteredEvents = events.filter((event) => {
             const eventDate = new Date(event.date);
             return eventDate >= days[0] && eventDate <= days[6];
@@ -57,6 +65,18 @@ const Calendar = () => {
         navigate("/home"); // Redirige vers la page /home
     };
 
+    const changeMonth = (direction) => {
+        const newDate = new Date(selectedDate);
+        newDate.setMonth(selectedDate.getMonth() + direction);
+        setSelectedDate(newDate);
+    };
+
+    const handleYearChange = (e) => {
+        const newDate = new Date(selectedDate);
+        newDate.setFullYear(parseInt(e.target.value));
+        setSelectedDate(newDate);
+    };
+
     const renderCalendar = () => {
         const startOfMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
         const daysInMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1, 0).getDate();
@@ -82,7 +102,8 @@ const Calendar = () => {
 
     return (
         <div className="body-with-header">
-            <Header username="Louis" onSearch={() => {}} />
+            {/* Vérifie si un utilisateur est connecté pour afficher son nom dans le Header */}
+            <Header username={currentUser ? currentUser.name : ""} onSearch={() => {}} />
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />
             </Link>
@@ -91,9 +112,29 @@ const Calendar = () => {
                     {/* Menu latéral gauche */}
                     <div className="sidebar">
                         <div className="month-view">
-                            <h3>
-                                {selectedDate.toLocaleDateString("fr-FR", {month: "long", year: "numeric"})}
-                            </h3>
+                            <div className="date-navigation">
+                                <button onClick={() => changeMonth(-1)} className="date-nav-button">{"<"}</button>
+                                <h3 className="month-display">
+                                    {selectedDate.toLocaleDateString("fr-FR", {
+                                        month: "long",
+                                    })}
+                                </h3>
+                                <button onClick={() => changeMonth(1)} className="date-nav-button">{">"}</button>
+                                <select
+                                    value={selectedDate.getFullYear()}
+                                    onChange={handleYearChange}
+                                    className="year-selector"
+                                >
+                                    {Array.from({ length: 10 }, (_, i) => {
+                                        const year = new Date().getFullYear() - 5 + i;
+                                        return (
+                                            <option key={year} value={year}>
+                                                {year}
+                                            </option>
+                                        );
+                                    })}
+                                </select>
+                            </div>
                             <div className="calendar-grid">{renderCalendar()}</div>
                         </div>
                         <div className="links">

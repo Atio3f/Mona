@@ -2,12 +2,13 @@ import React, { useState, useEffect } from "react";
 import events from "../data/events.json"; // Importer le JSON des événements
 import "../css/Calendar.css";
 import Header from "./Header";
-
+import { useNavigate, Link } from "react-router-dom"; // Importer Link et useNavigate
 
 const Calendar = () => {
     const [weeklyEvents, setWeeklyEvents] = useState([]);
     const [currentWeek, setCurrentWeek] = useState([]);
     const [selectedDate, setSelectedDate] = useState(new Date()); // Date actuelle
+    const navigate = useNavigate(); // Hook pour la navigation
 
     useEffect(() => {
         const days = [];
@@ -50,6 +51,10 @@ const Calendar = () => {
         ));
     };
 
+    const handleListClick = () => {
+        navigate("/home"); // Redirige vers la page /home
+    };
+
     const renderCalendar = () => {
         const startOfMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
         const daysInMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1, 0).getDate();
@@ -76,6 +81,9 @@ const Calendar = () => {
     return (
         <div className="body-with-header">
             <Header username="Louis" onSearch={() => {}} />
+            <Link to="/home" className="logo-container">
+                <img src="/logo.png" alt="Logo du projet" className="project-logo" />
+            </Link>
             <div className="calendar-container">
                 <div className="calendar-layout">
                     {/* Menu latéral gauche */}
@@ -96,7 +104,12 @@ const Calendar = () => {
                     {/* Vue hebdomadaire */}
                     <div className="week-view">
                         {currentWeek.map((day, index) => (
-                            <div key={index} className={`day-column ${day.toDateString() === new Date().toDateString() ? "today-column" : ""}`}>
+                            <div
+                                key={index}
+                                className={`day-column ${
+                                    day.toDateString() === new Date().toDateString() ? "today-column" : ""
+                                }`}
+                            >
                                 <h4>
                                     {day.toLocaleDateString("fr-FR", { weekday: "long" })}{" "}
                                     {day.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}
@@ -105,6 +118,11 @@ const Calendar = () => {
                             </div>
                         ))}
                     </div>
+                </div>
+                <div className="timeline-button-container">
+                    <button className="timeline-button" onClick={handleListClick}>
+                        Afficher la liste
+                    </button>
                 </div>
             </div>
         </div>

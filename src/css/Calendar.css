@@ -162,30 +162,36 @@
     border: 1px solid #e67e22; /* Bordure orange vif */
 }
 
-
-/* Conteneur des liens */
-.links {
-    margin-top: 20px;
-    padding-top: 10px;
-    border-top: 1px solid #ccc; /* Ligne de séparation */
+/* Contrôles pour basculer entre les vues */
+.calendar-controls {
     display: flex;
-    flex-direction: column;
-    gap: 10px; /* Espacement entre les liens */
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
 }
 
-/* Style des liens */
-.links a {
-    text-decoration: none;
+.toggle-button {
+    padding: 10px 20px;
+    border: 2px solid #ddd;
+    background-color: #f5f5f5;
+    color: #333;
     font-size: 14px;
-    font-weight: bold;
-    color: #555; /* Couleur du texte */
-    padding: 10px;
-    border-radius: 5px; /* Coins arrondis */
-    transition: background-color 0.3s, color 0.3s;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    text-align: center;
 }
 
-/* Effet au survol */
-.links a:hover {
-    background-color: #ffd700; /* Jaune clair au survol */
-    color: #fff; /* Texte blanc au survol */
+.toggle-button:hover {
+    background-color: #ffd700;
+    color: #fff;
 }
+
+.toggle-button.active {
+    background-color: #ffd700;
+    color: #fff;
+    border-color: #ffd700;
+}
+
+

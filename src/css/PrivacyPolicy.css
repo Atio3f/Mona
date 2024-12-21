@@ -1,0 +1,71 @@
+html, body {
+    margin: 0; /* Supprime les marges par défaut */
+    padding: 0; /* Supprime les padding par défaut */
+    overflow: hidden; /* Désactive le défilement global */
+    height: 100%; /* S'assure que tout s'adapte à l'écran */
+}
+
+.privacy-policy-container {
+    padding: 0.5vw; /* Réduit encore le padding global */
+    font-family: Arial, sans-serif;
+    line-height: 1.3; /* Espacement réduit entre les lignes */
+    text-align: left;
+    color: #333;
+    height: 100vh; /* Prend toute la hauteur de l'écran */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centre le contenu verticalement */
+    align-items: center; /* Centre le contenu horizontalement */
+    box-sizing: border-box; /* Inclut les bordures et padding dans la taille */
+}
+
+.privacy-policy-content {
+    max-width: 85vw; /* Limite la largeur à 85% de l'écran */
+    height: auto; /* Ajuste la hauteur automatiquement */
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1vw;
+    border-radius: 8px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+    overflow-y: auto; /* Ajoute un défilement interne si nécessaire */
+}
+
+h1 {
+    font-size: 1.5vw;
+    margin-bottom: 0.5vw;
+    color: #760500; /* Couleur des titres */
+}
+
+h2 {
+    font-size: 1.2vw;
+    margin-bottom: 0.5vw;
+    color: #760500; /* Couleur des sous-titres */
+}
+
+p, ul {
+    font-size: 0.8vw;
+    margin-bottom: 0.6vw;
+    text-align: left;
+}
+
+ul {
+    padding-left: 1.5vw;
+    list-style-type: disc;
+}
+
+.disclaimer {
+    font-size: 0.7vw;
+    color: #8b4513;
+    margin-top: 1vw;
+    text-align: left;
+}
+
+.logo-container {
+    position: absolute;
+    top: 1vh;
+    left: 1vw;
+}
+
+.project-logo {
+    width: 4vw;
+    height: auto;
+}

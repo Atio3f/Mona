@@ -8,13 +8,13 @@ import MonumentDetails from "./components/MonumentDetails";
 import Header from "./components/Header";
 import Calendar from "./components/Calendar";
 import UserProfile from "./components/UserProfile";
+import PrivacyPolicy from "./components/PrivacyPolicy";
 
 function App() {
-    const [isLoggedIn, setIsLoggedIn] = useState(false); // Gestion de l'état connecté/non connecté
-    const [user, setUser] = useState(null); // Données de l'utilisateur connecté
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [user, setUser] = useState(null);
 
     useEffect(() => {
-        // Vérifie si un utilisateur est enregistré dans la session au chargement
         const storedUser = sessionStorage.getItem("user");
         if (storedUser) {
             setUser(JSON.parse(storedUser));
@@ -33,7 +33,7 @@ function App() {
         };
 
         if (username === mockUser.username && password === mockUser.password) {
-            sessionStorage.setItem("user", JSON.stringify(mockUser)); // Enregistre l'utilisateur dans la session
+            sessionStorage.setItem("user", JSON.stringify(mockUser));
             setUser(mockUser);
             setIsLoggedIn(true);
         } else {
@@ -42,7 +42,6 @@ function App() {
     };
 
     const handleLogout = () => {
-        // Déconnexion : supprime les données utilisateur de la session
         sessionStorage.removeItem("user");
         setUser(null);
         setIsLoggedIn(false);
@@ -51,23 +50,26 @@ function App() {
     return (
         <div className="App">
             {isLoggedIn && <Header username={user?.name} />}
-            <Routes>
-                <Route
-                    path="/"
-                    element={
-                        isLoggedIn ? (
-                            <Navigate to="/profile" />
-                        ) : (
-                            <Login onLogin={handleLogin} />
-                        )
-                    }
-                />
-                <Route path="/home" element={<MonumentGrid />} />
-                <Route path="/timeline" element={<Timeline />} />
-                <Route path="/calendar" element={<Calendar />} />
-                <Route path="/monuments/:id" element={<MonumentDetails />} />
-                <Route path="/profile" element={<UserProfile user={user} onLogout={handleLogout} />} />
-            </Routes>
+            <div className="app-content">
+                <Routes>
+                    <Route
+                        path="/"
+                        element={
+                            isLoggedIn ? (
+                                <Navigate to="/profile" />
+                            ) : (
+                                <Login onLogin={handleLogin} />
+                            )
+                        }
+                    />
+                    <Route path="/home" element={<MonumentGrid />} />
+                    <Route path="/timeline" element={<Timeline />} />
+                    <Route path="/calendar" element={<Calendar />} />
+                    <Route path="/monuments/:id" element={<MonumentDetails />} />
+                    <Route path="/profile" element={<UserProfile onLogout={handleLogout} />} />
+                    <Route path="/politique" element={<PrivacyPolicy />} />
+                </Routes>
+            </div>
         </div>
     );
 }

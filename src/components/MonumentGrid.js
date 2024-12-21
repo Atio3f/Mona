@@ -68,7 +68,7 @@ const MonumentGrid = () => {
               </div>
               <div className="timeline-button-container">
                 <button className="timeline-button" onClick={handleTimelineClick}>
-                  Afficher le calendrier
+                  Afficher le Calendrier
                 </button>
               </div>
             </div>

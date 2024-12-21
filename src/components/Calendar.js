@@ -2,7 +2,9 @@ import React, { useState, useEffect } from "react";
 import events from "../data/events.json"; // Importer le JSON des événements
 import "../css/Calendar.css";
 import Header from "./Header";
-import { useNavigate, Link } from "react-router-dom"; // Importer Link et useNavigate
+import { useNavigate, Link } from "react-router-dom";
+import logo from "../data/logo.png"; // Importer Link et useNavigate
+
 
 const Calendar = () => {
     const [weeklyEvents, setWeeklyEvents] = useState([]);
@@ -82,7 +84,7 @@ const Calendar = () => {
         <div className="body-with-header">
             <Header username="Louis" onSearch={() => {}} />
             <Link to="/home" className="logo-container">
-                <img src="/logo.png" alt="Logo du projet" className="project-logo" />
+                <img src={logo} alt="Logo du projet" className="project-logo" />
             </Link>
             <div className="calendar-container">
                 <div className="calendar-layout">
@@ -90,7 +92,7 @@ const Calendar = () => {
                     <div className="sidebar">
                         <div className="month-view">
                             <h3>
-                                {selectedDate.toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}
+                                {selectedDate.toLocaleDateString("fr-FR", {month: "long", year: "numeric"})}
                             </h3>
                             <div className="calendar-grid">{renderCalendar()}</div>
                         </div>
@@ -121,7 +123,7 @@ const Calendar = () => {
                 </div>
                 <div className="timeline-button-container">
                     <button className="timeline-button" onClick={handleListClick}>
-                        Afficher la liste
+                        Afficher la Liste
                     </button>
                 </div>
             </div>

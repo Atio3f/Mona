@@ -66,16 +66,7 @@ function App() {
                 <Route path="/timeline" element={<Timeline />} />
                 <Route path="/calendar" element={<Calendar />} />
                 <Route path="/monuments/:id" element={<MonumentDetails />} />
-                <Route
-                    path="/profile"
-                    element={
-                        isLoggedIn ? (
-                            <UserProfile user={user} onLogout={handleLogout} />
-                        ) : (
-                            <Navigate to="/" />
-                        )
-                    }
-                />
+                <Route path="/profile" element={<UserProfile user={user} onLogout={handleLogout} />} />
             </Routes>
         </div>
     );

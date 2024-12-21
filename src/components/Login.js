@@ -1,15 +1,17 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/Login.css";
+import { AuthContext } from "../components/AuthContext"; // Importer le contexte d'authentification
 
-const Login = ({ onLogin }) => {
+const Login = () => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-    const navigate = useNavigate(); // Hook pour la navigation
+    const { login } = useContext(AuthContext); // Récupérer la fonction login depuis le contexte
+    const navigate = useNavigate();
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        onLogin(username, password);
+        login(username, password); // Appeler la fonction login depuis le contexte
         const storedUser = sessionStorage.getItem("user");
         if (storedUser) {
             navigate("/home"); // Redirige vers la page d'accueil après connexion réussie

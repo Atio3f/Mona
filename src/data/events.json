@@ -88,5 +88,14 @@
     "end_time": "12:00",
     "location": "Cité de Carcassonne",
     "description": "Parcourez les remparts et découvrez leur riche histoire avec un guide passionné."
+  },
+  {
+    "id": 11,
+    "title": "Randonnée historique sur les remparts",
+    "date": "2025-12-30",
+    "start_time": "08:00",
+    "end_time": "12:00",
+    "location": "Cité de Carcassonne",
+    "description": "Parcourez les remparts et découvrez leur riche histoire avec un guide passionné."
   }
 ]

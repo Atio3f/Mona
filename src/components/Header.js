@@ -1,30 +1,12 @@
-import React, { useState } from "react";
+import React, { useContext } from "react";
 import "../css/Header.css";
 import { FaSearch, FaFilter, FaBell, FaShoppingBag, FaUserCircle, FaCog, FaSignOutAlt } from "react-icons/fa";
+import { AuthContext } from "../components/AuthContext"; // Assurez-vous d'avoir le bon chemin pour AuthContext
 import { useNavigate } from "react-router-dom";
 
-const Header = ({ username, onSearch }) => {
-    const [showLogoutPopup, setShowLogoutPopup] = useState(false); // État pour afficher la popup
-    const navigate = useNavigate(); // Utilisé pour la navigation
-
-    const handleProfileClick = () => {
-        // Vérifie si un utilisateur est connecté
-        const user = JSON.parse(sessionStorage.getItem("user"));
-
-        if (user) {
-            // Redirige vers le profil utilisateur si connecté
-            navigate("/profile");
-        } else {
-            // Redirige vers le composant Login si non connecté
-            navigate("/");
-        }
-    };
-
-    const handleLogout = () => {
-        // Déconnecte l'utilisateur
-        sessionStorage.removeItem("user");
-        navigate("/home"); // Redirige vers la page de connexion
-    };
+const Header = ({ onSearch }) => {
+    const { user, logout } = useContext(AuthContext);
+    const navigate = useNavigate(); // Hook pour la navigation
 
     return (
         <div className="header">
@@ -51,31 +33,21 @@ const Header = ({ username, onSearch }) => {
 
             {/* Profil utilisateur */}
             <div className="header-user">
-                <FaUserCircle className="icon user-icon" onClick={handleProfileClick} />
-                <span className="username">{username}</span>
+                <FaUserCircle
+                    className="icon user-icon"
+                    onClick={() => navigate("/profile")} // Redirige vers /profile
+                />
+                <span className="username">{user?.name || "Invité"}</span>
                 <FaCog className="icon settings-icon" />
                 <FaSignOutAlt
                     className="icon logout-icon"
-                    onClick={() => setShowLogoutPopup(true)} // Affiche la popup de déconnexion
+                    onClick={() => {
+                        if (window.confirm("Voulez-vous vraiment vous déconnecter ?")) {
+                            logout();
+                        }
+                    }}
                 />
             </div>
-
-            {/* Popup de confirmation de déconnexion */}
-            {showLogoutPopup && (
-                <div className="logout-popup">
-                    <div className="popup-content">
-                        <h3>Voulez-vous vraiment vous déconnecter ?</h3>
-                        <div className="popup-buttons">
-                            <button className="confirm-button" onClick={handleLogout}>
-                                Oui
-                            </button>
-                            <button className="cancel-button" onClick={() => setShowLogoutPopup(false)}>
-                                Non
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
         </div>
     );
 };

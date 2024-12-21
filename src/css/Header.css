@@ -1,8 +1,8 @@
 .header {
   display: flex;
   position: fixed;
+  top: 0;
   left: 20%;
-  margin: 0px 15px;
   justify-content: space-between;
   align-items: center;
   background-color: #f8e4c3; /* Beige clair */
@@ -12,7 +12,11 @@
   width: 100%;
   max-width: 1200px; /* Pour centrer le contenu */
   z-index: 1000;
-  margin-left: -20px;
+}
+
+/* Ajustement pour éviter que le contenu soit masqué */
+.body-with-header {
+  margin-top: 70px; /* Correspond à la hauteur totale du Header */
 }
 
 .header-search {

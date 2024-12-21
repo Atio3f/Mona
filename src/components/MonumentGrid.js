@@ -40,7 +40,7 @@ const MonumentGrid = () => {
   };
 
   const handleTimelineClick = () => {
-    navigate("/timeline"); // Redirige vers la page de la frise chronologique
+    navigate("/calendar"); // Redirige vers la page de la frise chronologique
   };
 
   return (
@@ -68,7 +68,7 @@ const MonumentGrid = () => {
               </div>
               <div className="timeline-button-container">
                 <button className="timeline-button" onClick={handleTimelineClick}>
-                  Afficher la frise
+                  Afficher le calendrier
                 </button>
               </div>
             </div>

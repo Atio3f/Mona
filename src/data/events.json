@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "title": "Visite guidée au Château de Chambord",
+    "date": "2024-12-23",
+    "start_time": "10:00",
+    "end_time": "12:00",
+    "location": "Château de Chambord",
+    "description": "Explorez l'histoire et l'architecture du Château de Chambord lors d'une visite guidée immersive."
+  },
+  {
+    "id": 2,
+    "title": "Concert classique au Mont-Saint-Michel",
+    "date": "2024-12-23",
+    "start_time": "18:00",
+    "end_time": "20:00",
+    "location": "Mont-Saint-Michel",
+    "description": "Un concert exceptionnel dans un cadre historique."
+  },
+  {
+    "id": 3,
+    "title": "Atelier de peinture à la Cathédrale de Reims",
+    "date": "2024-12-26",
+    "start_time": "14:00",
+    "end_time": "16:00",
+    "location": "Cathédrale de Reims",
+    "description": "Exprimez votre créativité dans cet atelier inspiré par l'architecture gothique."
+  },
+  {
+    "id": 4,
+    "title": "Dégustation de vins au Château Margaux",
+    "date": "2024-12-24",
+    "start_time": "16:00",
+    "end_time": "18:00",
+    "location": "Château Margaux",
+    "description": "Découvrez les subtilités des grands crus dans un cadre prestigieux."
+  },
+  {
+    "id": 5,
+    "title": "Projection du film historique 'Les Misérables'",
+    "date": "2024-12-25",
+    "start_time": "20:00",
+    "end_time": "22:30",
+    "location": "Cinéma de Paris",
+    "description": "Revivez l'histoire émouvante des Misérables avec une projection en plein air."
+  },
+  {
+    "id": 6,
+    "title": "Conférence sur l'art gothique",
+    "date": "2024-12-23",
+    "start_time": "14:00",
+    "end_time": "15:30",
+    "location": "Cathédrale de Chartres",
+    "description": "Plongez dans l'histoire fascinante de l'architecture gothique avec des experts."
+  },
+  {
+    "id": 7,
+    "title": "Exposition photographique des Alpes",
+    "date": "2024-12-27",
+    "start_time": "09:00",
+    "end_time": "17:00",
+    "location": "Musée des Alpes",
+    "description": "Admirez les paysages époustouflants capturés par des photographes professionnels."
+  },
+  {
+    "id": 8,
+    "title": "Atelier culinaire : Cuisine médiévale",
+    "date": "2024-12-28",
+    "start_time": "10:00",
+    "end_time": "13:00",
+    "location": "Château de Villandry",
+    "description": "Découvrez les recettes ancestrales dans une ambiance conviviale."
+  },
+  {
+    "id": 9,
+    "title": "Concert de jazz dans les jardins de Versailles",
+    "date": "2024-12-29",
+    "start_time": "19:00",
+    "end_time": "21:00",
+    "location": "Jardins de Versailles",
+    "description": "Une soirée magique avec des artistes de renommée internationale."
+  },
+  {
+    "id": 10,
+    "title": "Randonnée historique sur les remparts",
+    "date": "2024-12-30",
+    "start_time": "08:00",
+    "end_time": "12:00",
+    "location": "Cité de Carcassonne",
+    "description": "Parcourez les remparts et découvrez leur riche histoire avec un guide passionné."
+  }
+]

@@ -1,5 +1,6 @@
 .App {
   text-align: center;
+
 }
 
 .App-logo {
@@ -33,6 +34,15 @@ body {
   padding: 0;
   overflow-x: hidden; /* Désactive le défilement horizontal */
 }
+
+/* Appliquer un curseur noir sur toute l'application */
+body, html, #root {
+  /* cursor: url("assets/cursor.png"), auto; /* Remplacez par le chemin de votre curseur noir */
+  background-image: url("assets/fond.png");
+}
+
+
+
 
 @keyframes App-logo-spin {
   from {

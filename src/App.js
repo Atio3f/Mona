@@ -7,6 +7,7 @@ import MonumentGrid from "./components/MonumentGrid";
 import Timeline from "./components/Timeline";
 import MonumentDetails from "./components/MonumentDetails";
 import Header from "./components/Header";
+import Calendar from "./components/Calendar";
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
             }
           />
           <Route path="/timeline" element={<Timeline />} />
+          <Route path="/calendar" element={<Calendar />} />
             <Route
                 path="/monuments/:id"
                 element={<MonumentDetails />}

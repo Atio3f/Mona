@@ -1,0 +1,191 @@
+/* Conteneur principal pour centrer Calendar */
+.calendar-container {
+    margin: 70px auto; /* Centre le calendrier horizontalement */
+    height: calc(100vh - 170px); /* Hauteur totale moins celle du Header */
+    max-width: 100%; /* Aligné à la largeur maximale du Header */
+    display: flex;
+    flex-direction: column;
+    font-family: "Arial", sans-serif;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Ombre pour effet visuel */
+    background-color: rgba(255, 255, 255, 0.9); /* Fond blanc légèrement translucide */
+    border-radius: 10px; /* Coins arrondis */
+    overflow: hidden;
+    top: 70px;
+}
+
+/* Disposition globale */
+.calendar-layout {
+    display: flex;
+    height: 100%; /* Prend toute la hauteur disponible dans .calendar-container */
+    width: 100%; /* Prend toute la largeur définie par .calendar-container */
+}
+
+/* Sidebar (menu latéral gauche) */
+.sidebar {
+    width: 350px; /* Largeur fixe pour le menu */
+    padding: 20px;
+    background-color: #ffecd1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar .month-view {
+    margin-bottom: 20px;
+}
+
+.sidebar .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 colonnes pour chaque jour de la semaine */
+    gap: 5px;
+}
+
+.sidebar .calendar-day {
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.sidebar .calendar-day:hover {
+    background-color: #f0f0f0;
+}
+
+.sidebar .selected-day {
+    background-color: #ffd700; /* Jaune pour la date sélectionnée */
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Week View (calendrier principal) */
+.week-view {
+    flex-grow: 1; /* Prend toute la largeur restante */
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 colonnes pour chaque jour */
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    box-sizing: border-box; /* Inclure les bordures et le padding dans la largeur totale */
+}
+
+/* Colonne des jours */
+.day-column {
+    border-left: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+    min-height: 200px; /* Définit une hauteur minimale même si aucun événement n'est affiché */
+    position: relative; /* Nécessaire pour les éléments enfants positionnés */
+    overflow-y: auto; /* Ajoute un défilement si le contenu dépasse */
+}
+
+/* Colonne du jour courant */
+.today-column {
+    background-color: #fdf4a4; /* Couleur jaune clair */
+    border: 2px solid #f5d442; /* Bordure jaune foncé */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre pour effet visuel */
+}
+
+/* Cartes des événements */
+.event-card {
+    margin: 10px 0;
+    padding: 10px;
+    background-color: #ffecd1;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Message pour absence d'événements */
+.no-events {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 20px;
+}
+
+
+
+/* Titre des colonnes */
+.day-column h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #333;
+    text-transform: capitalize;
+}
+
+/* Cartes des événements */
+.event-card {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #ffecd1;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.event-time {
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.event-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Colonne du jour courant */
+.today-column {
+    background-color: #fdf4a4; /* Couleur jaune clair */
+    border: 2px solid #f5d442; /* Bordure jaune foncé */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre pour effet visuel */
+    z-index: 1; /* S'assure que la colonne est au-dessus */
+}
+
+.today-column .event-card {
+    background-color: #ffe599; /* Fond légèrement plus foncé que la colonne */
+    color: #333; /* Couleur du texte pour contraste */
+    border: 1px solid #d4aa00; /* Bordure dorée pour distinguer les événements */
+    z-index: 2; /* S'assure que les événements sont au-dessus */
+}
+
+/* Style des événements du jour */
+.event-today {
+    background-color: #ffebb2; /* Fond orange clair */
+    color: #000; /* Texte noir pour contraste */
+    font-weight: bold; /* Texte en gras */
+    border: 1px solid #e67e22; /* Bordure orange vif */
+}
+
+
+/* Conteneur des liens */
+.links {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #ccc; /* Ligne de séparation */
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Espacement entre les liens */
+}
+
+/* Style des liens */
+.links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    color: #555; /* Couleur du texte */
+    padding: 10px;
+    border-radius: 5px; /* Coins arrondis */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Effet au survol */
+.links a:hover {
+    background-color: #ffd700; /* Jaune clair au survol */
+    color: #fff; /* Texte blanc au survol */
+}

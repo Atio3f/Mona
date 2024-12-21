@@ -7,7 +7,7 @@
 
 .monument-grid-page {
   padding-top: 80px;
-  background-image: url("../assets/fond.jpg"); /* Chemin vers l'image dans le dossier public */
+  background-image: url("../assets/fond.png"); /* Chemin vers l'image dans le dossier public */
   background-size: cover; /* L'image couvre tout l'arrière-plan */
   background-repeat: no-repeat; /* Empêche la répétition */
   background-position: center; /* Centre l'image */

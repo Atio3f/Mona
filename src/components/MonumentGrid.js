@@ -15,11 +15,34 @@ const MonumentGrid = () => {
   const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
   const navigate = useNavigate(); // Hook pour gérer la navigation
 
+  const monumentsA = async (monumentsA) => {
+   
+    try {
+        const response = await fetch('http://82.165.56.139/Mona/monuments.php');
+        
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        console.log(response);
+        const data = await response.json();
+        console.log(data.data);
+        if (data.success) {
+            // Suppose the server sends back user details upon successful login
+            setMonumentList(data.data);
+            setFilteredMonuments(data.data);
+            return data.data;
+        } else {
+            alert("Aucun monument trouvé.");
+        }
+    } catch (error) {
+        console.error('There was an error with the login request:', error);
+        alert("Une erreur est survenue. Veuillez réessayer.");
+    }
+};
   useEffect(() => {
+    monumentsA();
     // Charger les monuments au démarrage
-    setMonumentList(monuments);
-    setFilteredMonuments(monuments);
-
+    
     // Vérifier si un utilisateur est connecté
     const user = JSON.parse(sessionStorage.getItem("user"));
     if (user) {

@@ -54,7 +54,7 @@ const MonumentCard = ({ monument, onClick }) => {
                 <span className="monument-name">{monument.name || "Fort de la Bastille"}</span>
                 <div className="rating">
                     <span className="star">⭐</span>
-                    <span>{userRating.toFixed(1)}</span>
+                    <span>{userRating}</span>
                 </div>
             </div>
         </div>

@@ -19,37 +19,38 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (login, password) => {
         try {
-            const response = await fetch('http://82.165.56.139/Mona/loginUser.php', {
-                method: 'POST',
+            const response = await fetch("http://82.165.56.139/Mona/user.php", {
+                method: "POST",
                 headers: {
-                    'Content-Type': 'application/json'
+                    "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ login, password })
+                body: JSON.stringify({
+                    action: "login",
+                    login,
+                    password,
+                }),
             });
 
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Nom d'utilisateur ou mot de passe incorrect.");
             }
 
-            console.log(response);
-            const data = await response.json();
-            console.log(data);
-            if (data.success) {
-                // Suppose the server sends back user details upon successful login
-                sessionStorage.setItem("user", JSON.stringify(data.user));
-                setUser(data.user);
-                console.log(data.user);
-                navigate("/home");
-            } else {
-                alert("Nom d'utilisateur ou mot de passe incorrect.");
-            }
+            // Enregistre l'utilisateur dans sessionStorage et met à jour le state
+            sessionStorage.setItem("user", JSON.stringify(data.user));
+            setUser(data.user);
+
+            // Redirige vers la page d'accueil ou une autre route
+            navigate("/home");
         } catch (error) {
-            console.error('There was an error with the login request:', error);
-            alert("Une erreur est survenue. Veuillez réessayer.");
+            console.error("Erreur lors de la connexion :", error);
+            alert(error.message || "Une erreur est survenue. Veuillez réessayer.");
         }
     };
 
     const logout = () => {
+        // Supprime l'utilisateur de sessionStorage
         sessionStorage.removeItem("user");
         setUser(null);
         navigate("/home");

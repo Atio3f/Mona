@@ -1,0 +1,38 @@
+import React, { useState, useEffect } from "react";
+import MonumentsManagerCRUD from "./MonumentsManagerCRUD"; // Import du CRUD
+import Header from "./Header"; // Composant pour le header
+import "../css/MonumentsManagerView.css"; // Fichier CSS spécifique
+import { Link } from "react-router-dom";
+import logo from "../data/logo.png";
+
+const MonumentsManagerView = () => {
+    const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
+
+    useEffect(() => {
+        // Vérifier si un utilisateur est connecté
+        const user = JSON.parse(sessionStorage.getItem("user"));
+        if (user && user.role === "MonumentManager") {
+            setCurrentUser(user);
+        } else {
+            alert("Vous n'avez pas l'autorisation d'accéder à cette page.");
+        }
+    }, []);
+
+    return (
+        <div className="monuments-manager-view">
+            {/* Header avec logo et gestion utilisateur */}
+            <Header username={currentUser ? currentUser.name : ""} />
+
+            <Link to="/home" className="logo-container">
+                <img src={logo} alt="Logo du projet" className="project-logo" />
+            </Link>
+
+            <h2 className="page-title">Gestion des Monuments</h2>
+
+            {/* Intégration du composant CRUD */}
+            {currentUser && <MonumentsManagerCRUD />}
+        </div>
+    );
+};
+
+export default MonumentsManagerView;

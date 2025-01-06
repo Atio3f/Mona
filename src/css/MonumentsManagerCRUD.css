@@ -1,0 +1,186 @@
+.monuments-manager-crud {
+    padding: 20px;
+    background-size: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-width: 1200px;
+    margin: 30px auto;
+    font-family: 'Cinzel', serif; /* Style vintage comme un parchemin */
+    color: #4c3d24; /* Couleur brune pour le texte */
+}
+
+.crud-title {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    color: #6d4c41; /* Brun foncé */
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+.add-button {
+    display: block;
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #a63d40; /* Rouge parchemin */
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 20px auto;
+    text-align: center;
+    text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.2);
+}
+
+.add-button:hover {
+    background-color: #7d2c30; /* Rouge plus sombre */
+}
+
+.monuments-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: rgba(255, 255, 255, 0.9); /* Fond semi-transparent */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.monuments-table th {
+    background-color: #6d4c41; /* Brun foncé */
+    color: #fff;
+    text-align: left;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.2);
+}
+
+.monuments-table td {
+    padding: 12px;
+    font-size: 16px;
+    color: #4c3d24;
+    border-bottom: 1px solid #ddd;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.edit-button,
+.delete-button {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.edit-button {
+    background-color: #6ca965; /* Vert parchemin */
+    color: #fff;
+}
+
+.edit-button:hover {
+    background-color: #518548;
+    transform: translateY(-2px);
+}
+
+.delete-button {
+    background-color: #d64550; /* Rouge sombre */
+    color: #fff;
+}
+
+.delete-button:hover {
+    background-color: #a4353c;
+    transform: translateY(-2px);
+}
+
+.no-monuments-message {
+    text-align: center;
+    color: #6d4c41;
+    font-style: italic;
+    font-size: 18px;
+    padding: 20px 0;
+}
+
+.monument-form {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.95); /* Fond semi-transparent */
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.monument-form h3 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #6d4c41;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.monument-form label {
+    display: block;
+    font-size: 16px;
+    color: #4c3d24;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.monument-form input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    transition: border-color 0.3s ease;
+    font-family: 'Cinzel', serif;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.monument-form input:focus {
+    border-color: #a63d40; /* Rouge parchemin */
+    outline: none;
+    box-shadow: 0 0 5px rgba(166, 61, 64, 0.5);
+}
+
+.save-button,
+.cancel-button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.2);
+}
+
+.save-button {
+    background-color: #6ca965; /* Vert parchemin */
+    color: #fff;
+}
+
+.save-button:hover {
+    background-color: #518548;
+    transform: translateY(-2px);
+}
+
+.cancel-button {
+    background-color: #d64550; /* Rouge sombre */
+    color: #fff;
+}
+
+.cancel-button:hover {
+    background-color: #a4353c;
+    transform: translateY(-2px);
+}

@@ -9,6 +9,7 @@ import Header from "./components/Header";
 import Calendar from "./components/Calendar";
 import UserProfile from "./components/UserProfile";
 import PrivacyPolicy from "./components/PrivacyPolicy";
+import MonumentsManagerView from "./components/MonumentsManagerView";
 
 function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -68,6 +69,7 @@ function App() {
                     <Route path="/monuments/:id" element={<MonumentDetails />} />
                     <Route path="/profile" element={<UserProfile onLogout={handleLogout} />} />
                     <Route path="/politique" element={<PrivacyPolicy />} />
+                    <Route path="/myMonument" element={<MonumentsManagerView />} />
                 </Routes>
             </div>
         </div>

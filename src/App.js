@@ -69,7 +69,7 @@ function App() {
                     <Route path="/monuments/:id" element={<MonumentDetails />} />
                     <Route path="/profile" element={<UserProfile onLogout={handleLogout} />} />
                     <Route path="/politique" element={<PrivacyPolicy />} />
-                    <Route path="/myMonument" element={<MonumentsManagerView />} />
+                    <Route path="/myMonuments" element={<MonumentsManagerView />} />
                 </Routes>
             </div>
         </div>

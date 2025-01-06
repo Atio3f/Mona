@@ -27,7 +27,6 @@ const MonumentsManagerView = () => {
                 <img src={logo} alt="Logo du projet" className="project-logo" />
             </Link>
 
-            <h2 className="page-title">Gestion des Monuments</h2>
 
             {/* Intégration du composant CRUD */}
             {currentUser && <MonumentsManagerCRUD />}

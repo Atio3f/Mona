@@ -1,6 +1,14 @@
 import React, { useContext, useEffect } from "react";
 import "../css/UserProfile.css";
-import { FaUserCircle, FaMapMarkerAlt, FaBirthdayCake, FaEnvelope, FaKey, FaEdit } from "react-icons/fa";
+import {
+    FaUserCircle,
+    FaMapMarkerAlt,
+    FaEnvelope,
+    FaKey,
+    FaEdit,
+    FaUserTag,
+    FaMonument,
+} from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../components/AuthContext";
 import logo from "../data/logo.png";
@@ -17,6 +25,33 @@ const UserProfile = () => {
 
     if (!user) return null;
 
+    const renderRole = (role) => {
+        const roleStyles = {
+            Admin: "role-admin",
+            Manager: "role-manager",
+            MonumentManager: "role-monument-manager",
+            EventManager: "role-event-manager",
+            User: "role-user",
+            Guest: "role-guest",
+        };
+
+        const roleLabels = {
+            Admin: "Administrateur",
+            Manager: "Manager",
+            MonumentManager: "Gestionnaire de Monuments",
+            EventManager: "Gestionnaire d'Événements",
+            User: "Utilisateur",
+            Guest: "Invité",
+        };
+
+        return (
+            <div className={`user-role ${roleStyles[role] || "role-default"}`}>
+                <FaUserTag className="role-icon" />
+                <span>{roleLabels[role] || "Rôle Inconnu"}</span>
+            </div>
+        );
+    };
+
     return (
         <div className="user-profile-container">
             {/* Logo */}
@@ -30,25 +65,16 @@ const UserProfile = () => {
                     <div className="user-avatar">
                         <FaUserCircle className="profile-icon" />
                     </div>
-                    <h2>{user.name}</h2>
+                    <h2>
+                        {user.nom} {user.prenom}
+                    </h2>
+                    {renderRole(user.role)}
                     <button className="edit-profile-button">
                         Modifier votre profil
                         <FaEdit className="edit-icon" />
                     </button>
                 </div>
                 <div className="profile-details">
-                    <div className="profile-detail">
-                        <FaMapMarkerAlt className="detail-icon" />
-                        <span className="label">Adresse :</span>
-                        {user.address}
-                        <FaEdit className="edit-icon-inline" />
-                    </div>
-                    <div className="profile-detail">
-                        <FaBirthdayCake className="detail-icon" />
-                        <span className="label">Date de naissance :</span>
-                        {user.birthDate}
-                        <FaEdit className="edit-icon-inline" />
-                    </div>
                     <div className="profile-detail">
                         <FaEnvelope className="detail-icon" />
                         <span className="label">E-mail :</span>
@@ -64,15 +90,15 @@ const UserProfile = () => {
                 </div>
             </div>
 
-            {/* Statut */}
-            <div className="profile-status">
-                <h3 className="status-title">Statut</h3>
-                <p>Vous n'avez actuellement aucun rôle.</p>
-                <div className="status-buttons">
-                    <button className="status-button">Devenir prestataire</button>
-                    <button className="status-button">Ajouter votre site</button>
+            {/* Lien pour les Gestionnaires de Monuments */}
+            {user.role === "MonumentManager" && (
+                <div className="profile-link">
+                    <Link to="/myMonuments" className="monument-manager-link">
+                        <FaMonument className="link-icon" />
+                        Gérer mes monuments
+                    </Link>
                 </div>
-            </div>
+            )}
 
             {/* Lien vers la politique de confidentialité */}
             <div className="privacy-policy-link">

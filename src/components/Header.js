@@ -44,9 +44,9 @@ const Header = ({ onSearch }) => {
                     className="icon user-icon"
                     onClick={() => navigate("/profile")} // Redirige vers /profile
                 />
-                <span className="username">{user?.name || "Invité"}</span>
+                <span className="username">{user?.prenom || "Invité"}</span>
                 <FaCog className="icon settings-icon" />
-                {user && ( // Affiche l'icône de déconnexion uniquement si un utilisateur est connecté
+                {user && ( // Affiche l'icône de déconnexion unfiquement si un utilisateur est connecté
                     <FaSignOutAlt
                         className="icon logout-icon"
                         onClick={() => setShowLogoutPopup(true)} // Affiche la popup de confirmation

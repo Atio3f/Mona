@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import events from "../data/events.json"; // Importer le JSON des événements
+import Event from "../models/Event"; // Importation de la classe modèle Event
 import "../css/Calendar.css";
 import Header from "./Header";
 import { useNavigate, Link } from "react-router-dom";
@@ -8,33 +8,39 @@ import logo from "../data/logo.png";
 const Calendar = () => {
     const [weeklyEvents, setWeeklyEvents] = useState([]);
     const [currentWeek, setCurrentWeek] = useState([]);
-    const [selectedDate, setSelectedDate] = useState(new Date()); // Date actuelle
-    const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
-    const navigate = useNavigate(); // Hook pour la navigation
+    const [selectedDate, setSelectedDate] = useState(new Date());
+    const [currentUser, setCurrentUser] = useState(null);
+    const navigate = useNavigate();
 
     useEffect(() => {
-        // Charger les données de l'utilisateur depuis la session
         const storedUser = sessionStorage.getItem("user");
         if (storedUser) {
             setCurrentUser(JSON.parse(storedUser));
         }
 
-        // Générer les jours de la semaine
-        const days = [];
-        for (let i = 0; i < 7; i++) {
-            const day = new Date(selectedDate);
-            day.setDate(selectedDate.getDate() + i);
-            days.push(day);
-        }
-        setCurrentWeek(days);
+        const fetchWeeklyEvents = async () => {
+            try {
+                // Générer les jours de la semaine actuelle
+                const days = [];
+                for (let i = 0; i < 7; i++) {
+                    const day = new Date(selectedDate);
+                    day.setDate(selectedDate.getDate() + i);
+                    days.push(day);
+                }
+                setCurrentWeek(days);
 
-        // Filtrer les événements pour la semaine actuelle
-        const filteredEvents = events.filter((event) => {
-            const eventDate = new Date(event.date);
-            return eventDate >= days[0] && eventDate <= days[6];
-        });
+                // Récupérer les événements via le modèle Event
+                const startDate = days[0].toISOString().split("T")[0];
+                const endDate = days[6].toISOString().split("T")[0];
+                const events = await Event.fetchByDateRange(startDate, endDate);
 
-        setWeeklyEvents(filteredEvents);
+                setWeeklyEvents(events);
+            } catch (error) {
+                console.error("Erreur lors de la récupération des événements :", error);
+            }
+        };
+
+        fetchWeeklyEvents();
     }, [selectedDate]);
 
     const renderEventsForDay = (date) => {
@@ -54,15 +60,18 @@ const Calendar = () => {
         return eventsForDay.map((event) => (
             <div key={event.id} className="event-card">
                 <div className="event-time">
-                    {event.start_time} - {event.end_time}
+                    {event.startTime} - {event.endTime}
                 </div>
                 <div className="event-title">{event.title}</div>
+                <div className="event-responsible">
+                    Responsable ID : {event.responsibleUserId}
+                </div>
             </div>
         ));
     };
 
     const handleListClick = () => {
-        navigate("/home"); // Redirige vers la page /home
+        navigate("/home");
     };
 
     const changeMonth = (direction) => {
@@ -90,7 +99,7 @@ const Calendar = () => {
                     className={`calendar-day ${
                         day.toDateString() === selectedDate.toDateString() ? "selected-day" : ""
                     }`}
-                    onClick={() => setSelectedDate(day)} // Met à jour la date sélectionnée
+                    onClick={() => setSelectedDate(day)}
                 >
                     {i}
                 </div>
@@ -102,14 +111,12 @@ const Calendar = () => {
 
     return (
         <div className="body-with-header">
-            {/* Vérifie si un utilisateur est connecté pour afficher son nom dans le Header */}
             <Header username={currentUser ? currentUser.name : ""} onSearch={() => {}} />
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />
             </Link>
             <div className="calendar-container">
                 <div className="calendar-layout">
-                    {/* Menu latéral gauche */}
                     <div className="sidebar">
                         <div className="month-view">
                             <div className="date-navigation">
@@ -143,8 +150,6 @@ const Calendar = () => {
                             <a href="#">Mes abonnements</a>
                         </div>
                     </div>
-
-                    {/* Vue hebdomadaire */}
                     <div className="week-view">
                         {currentWeek.map((day, index) => (
                             <div

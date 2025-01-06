@@ -19,10 +19,12 @@ const UserProfile = () => {
 
     return (
         <div className="user-profile-container">
+            {/* Logo */}
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />
             </Link>
 
+            {/* Informations du profil utilisateur */}
             <div className="profile-info">
                 <div className="profile-header">
                     <div className="user-avatar">
@@ -62,6 +64,7 @@ const UserProfile = () => {
                 </div>
             </div>
 
+            {/* Statut */}
             <div className="profile-status">
                 <h3 className="status-title">Statut</h3>
                 <p>Vous n'avez actuellement aucun rôle.</p>
@@ -71,6 +74,14 @@ const UserProfile = () => {
                 </div>
             </div>
 
+            {/* Lien vers la politique de confidentialité */}
+            <div className="privacy-policy-link">
+                <p>
+                    Consultez notre <Link to="/politique">Politique de Confidentialité</Link>.
+                </p>
+            </div>
+
+            {/* Bouton de déconnexion */}
             <div className="logout-container">
                 <button className="logout-button" onClick={logout}>
                     Se déconnecter

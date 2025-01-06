@@ -69,3 +69,13 @@ ul {
     width: 4vw;
     height: auto;
 }
+
+.page-title {
+    font-size: 2vw; /* Taille adaptée à l'écran */
+    text-align: center; /* Centre le titre horizontalement */
+    margin-top: 0; /* Supprime complètement l'espace au-dessus */
+    margin-bottom: 2vh; /* Espace avec le contenu suivant */
+    color: #760500; /* Couleur rouge harmonisée avec les autres titres */
+    font-weight: bold;
+}
+

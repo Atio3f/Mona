@@ -1,24 +1,61 @@
 class User {
-    constructor(id, username, email, passwordHash, roleId, createdAt = new Date(), lastLogin = null) {
-      this.id = id;
-      this.username = username;
-      this.email = email;
-      this.passwordHash = passwordHash;
-      this.roleId = roleId;
-      this.createdAt = createdAt;
-      this.lastLogin = lastLogin;
-      this.role = null; // Instance de Role associée
-    }
-  
-    // Méthode pour associer un rôle à l'utilisateur
-    setRole(role) {
-      if (role.id === this.roleId) {
+    constructor(id, login, name, role, email) {
+        this.id = id;
+        this.login = login;
+        this.name = name;
         this.role = role;
-      }
+        this.email = email;
     }
-  
-    // Autres méthodes possibles :
-    // - validatePassword(password)
-    // - updateLastLogin()
-  }
+
+    // Méthode statique pour récupérer l'utilisateur actuel depuis la session
+    static getCurrentUser() {
+        const storedUser = sessionStorage.getItem("user");
+        if (storedUser) {
+            const user = JSON.parse(storedUser);
+            return new User(user.id, user.login, user.name, user.role, user.email);
+        }
+        return null;
+    }
+
+    // Méthode pour se connecter
+    static async login(login, password) {
+        try {
+            const response = await fetch("http://82.165.56.139/Mona/loginUser.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: new URLSearchParams({
+                    login,
+                    password,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Erreur lors de la connexion");
+            }
+
+            // Enregistrer l'utilisateur dans la session
+            sessionStorage.setItem("user", JSON.stringify(data.user));
+            return new User(
+                data.user.id,
+                data.user.login,
+                data.user.name,
+                data.user.role,
+                data.user.email
+            );
+        } catch (error) {
+            console.error("Erreur lors de la connexion :", error);
+            throw error;
+        }
+    }
+
+    // Méthode pour se déconnecter
+    static logout() {
+        sessionStorage.removeItem("user");
+    }
+}
+
 export default User;

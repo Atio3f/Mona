@@ -214,3 +214,23 @@
 .cancel-button:hover {
     background-color: #7f8c8d;
 }
+
+.privacy-policy-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.privacy-policy-link p {
+    font-size: 0.9em;
+    color: #333;
+}
+
+.privacy-policy-link a {
+    color: #760500; /* Couleur harmonisée avec les titres */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.privacy-policy-link a:hover {
+    text-decoration: underline;
+}

@@ -1,21 +1,23 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "../css/UserProfile.css";
 import {
     FaUserCircle,
-    FaMapMarkerAlt,
     FaEnvelope,
     FaKey,
     FaEdit,
     FaUserTag,
     FaMonument,
+    FaLock,
 } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../components/AuthContext";
 import logo from "../data/logo.png";
+import ParcheminPopup from "../components/ParcheminPopup"; // Importez la popup
 
 const UserProfile = () => {
     const { user, logout } = useContext(AuthContext);
     const navigate = useNavigate();
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
 
     useEffect(() => {
         if (!user) {
@@ -47,34 +49,45 @@ const UserProfile = () => {
         return (
             <div className={`user-role ${roleStyles[role] || "role-default"}`}>
                 <FaUserTag className="role-icon" />
-                <span>{roleLabels[role] || "Rôle Inconnu"}</span>
+                {roleLabels[role] || "Rôle Inconnu"}
             </div>
         );
     };
 
+    const handleLogout = () => {
+        // Ouvrir la popup de confirmation
+        setIsPopupOpen(true);
+    };
+
+    const confirmLogout = () => {
+        // Confirmer la déconnexion
+        setIsPopupOpen(false);
+        logout();
+    };
+
     return (
         <div className="user-profile-container">
-            {/* Logo */}
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />
             </Link>
 
-            {/* Informations du profil utilisateur */}
             <div className="profile-info">
                 <div className="profile-header">
                     <div className="user-avatar">
                         <FaUserCircle className="profile-icon" />
                     </div>
-                    <h2>
-                        {user.nom} {user.prenom}
-                    </h2>
-                    {renderRole(user.role)}
-                    <button className="edit-profile-button">
-                        Modifier votre profil
-                        <FaEdit className="edit-icon" />
-                    </button>
+                    <div className="user-details">
+                        <h2>{`${user.nom} ${user.prenom}`}</h2>
+                        {renderRole(user.role)}
+                        <button className="edit-profile-button">
+                            Modifier votre profil
+                            <FaEdit className="edit-icon" />
+                        </button>
+                    </div>
                 </div>
+
                 <div className="profile-details">
+                    <h3>Informations personnelles</h3>
                     <div className="profile-detail">
                         <FaEnvelope className="detail-icon" />
                         <span className="label">E-mail :</span>
@@ -88,31 +101,59 @@ const UserProfile = () => {
                         <FaEdit className="edit-icon-inline" />
                     </div>
                 </div>
-            </div>
 
-            {/* Lien pour les Gestionnaires de Monuments */}
-            {user.role === "MonumentManager" && (
-                <div className="profile-link">
-                    <Link to="/myMonuments" className="monument-manager-link">
-                        <FaMonument className="link-icon" />
-                        Gérer mes monuments
+                <div className="additional-actions">
+                    <h3>Actions supplémentaires</h3>
+                    {user.role === "MonumentManager" && (
+                        <Link to="/myMonuments" className="monument-manager-link">
+                            <FaMonument className="link-icon" />
+                            Gérer mes monuments
+                        </Link>
+                    )}
+                    <Link to="/security" className="security-settings-link">
+                        <FaLock className="link-icon" />
+                        Paramètres de sécurité
                     </Link>
                 </div>
-            )}
+            </div>
 
-            {/* Lien vers la politique de confidentialité */}
             <div className="privacy-policy-link">
                 <p>
                     Consultez notre <Link to="/politique">Politique de Confidentialité</Link>.
                 </p>
             </div>
 
-            {/* Bouton de déconnexion */}
             <div className="logout-container">
-                <button className="logout-button" onClick={logout}>
+                <button className="logout-button" onClick={handleLogout}>
                     Se déconnecter
                 </button>
             </div>
+
+            {/* Popup de confirmation */}
+            <ParcheminPopup
+                isOpen={isPopupOpen}
+                title="Confirmer la déconnexion"
+                content={
+                    <div>
+                        <p>Êtes-vous sûr de vouloir vous déconnecter ?</p>
+                        <div className="popup-buttons">
+                            <button
+                                className="confirm-button"
+                                onClick={confirmLogout}
+                            >
+                                Oui
+                            </button>
+                            <button
+                                className="cancel-button"
+                                onClick={() => setIsPopupOpen(false)}
+                            >
+                                Non
+                            </button>
+                        </div>
+                    </div>
+                }
+                onClose={() => setIsPopupOpen(false)}
+            />
         </div>
     );
 };

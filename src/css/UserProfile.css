@@ -1,235 +1,133 @@
 .user-profile-container {
-    min-width: 1000px; /* Largeur maximale */
-    margin: 100px auto; /* Centre sous le Header */
+    width: 90%;
+    min-width: 1400px; /* Largeur maximale */
+    margin: 20px auto;
     padding: 20px;
     background-color: #fffae6; /* Beige clair */
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2); /* Ombre */
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2); /* Ombre légère */
     border-radius: 15px; /* Coins arrondis */
     font-family: "Arial", sans-serif;
 }
 
-.profile-info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 30px;
-}
-
+/* En-tête du profil */
 .profile-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 15px;
-    background-color: #fff;
-    border-radius: 15px;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    gap: 15px;
     margin-bottom: 20px;
-    position: relative;
 }
 
 .user-avatar {
-    font-size: 100px;
-    color: #555;
-    margin-right: 20px;
+    font-size: 60px; /* Taille ajustée */
+    color: #555; /* Couleur neutre */
 }
 
-.edit-profile-button {
-    display: flex;
-    align-items: center;
-    background-color: #a32d2d;
-    color: white;
-    border: none;
-    border-radius: 20px;
-    padding: 10px 20px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.edit-profile-button:hover {
-    background-color: #801e1e;
-}
-
-.edit-profile-button .edit-icon {
-    margin-left: 8px;
-}
-
-.profile-details {
-    width: 100%;
+.user-details {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    align-items: flex-start;
+    gap: 10px; /* Espacement entre les lignes */
 }
 
+/* Badges de rôle */
+.user-role {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 0.8rem; /* Taille réduite et cosy */
+    border-radius: 8px; /* Coins arrondis */
+    font-size: 0.75rem; /* Taille de police légèrement réduite */
+    font-weight: bold;
+    text-transform: uppercase;
+    color: white;
+    background: linear-gradient(135deg, #1abc9c, #16a085); /* Dégradé par défaut */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Ombre légère */
+    margin-top: 5px; /* Espacement au-dessus */
+}
+
+.role-icon {
+    margin-right: 5px;
+    font-size: 0.85rem; /* Taille plus petite de l'icône */
+}
+
+/* Couleurs des rôles */
+.role-admin {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.role-manager {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.role-monument-manager {
+    background: linear-gradient(135deg, #1abc9c, #16a085);
+}
+
+.role-event-manager {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+.role-user {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.role-guest {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+}
+
+/* Détails du profil */
 .profile-detail {
     display: flex;
     align-items: center;
-    font-size: 16px;
-    color: #555;
-    position: relative;
-    padding: 10px 15px;
-    background-color: #fff5e6;
-    border-radius: 10px;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 0.8rem 1rem; /* Espacement interne */
+    background-color: #fff5e6; /* Fond beige clair */
+    border-radius: 10px; /* Coins arrondis */
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1); /* Ombre douce */
+    margin-bottom: 1rem; /* Espacement inférieur */
+    font-size: 1rem; /* Taille de police lisible */
 }
 
 .detail-icon {
-    margin-right: 10px;
-    color: #a32d2d;
+    margin-right: 1rem;
+    color: #a32d2d; /* Couleur des icônes */
 }
 
-.label {
-    font-weight: bold;
-    margin-right: 10px;
-    color: #333;
-}
-
-.edit-icon-inline {
-    position: absolute;
-    right: 10px;
-    color: #a32d2d;
-    cursor: pointer;
-}
-
-.edit-icon-inline:hover {
-    color: #801e1e;
-}
-
-.profile-status {
-    text-align: center;
-    margin-top: 30px;
-}
-
-.status-title {
-    font-size: 18px;
-    color: #333;
-    margin-bottom: 15px;
-}
-
-.status-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-top: 15px;
-}
-
-.status-button {
-    background-color: #a32d2d;
-    color: white;
-    border: none;
-    border-radius: 20px;
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.status-button:hover {
-    background-color: #801e1e;
-}
-
-.logout-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 30px;
-}
-
+/* Boutons */
+.edit-profile-button,
 .logout-button {
-    background-color: #e74c3c; /* Rouge foncé */
+    background-color: #e74c3c; /* Rouge principal */
     color: white;
     border: none;
-    border-radius: 20px;
-    padding: 10px 20px;
-    font-size: 16px;
+    border-radius: 20px; /* Forme arrondie */
+    padding: 0.8rem 1.5rem; /* Taille uniforme */
+    font-size: 1rem; /* Taille de police */
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease; /* Transition fluide */
 }
 
+.edit-profile-button:hover,
 .logout-button:hover {
-    background-color: #c0392b; /* Rouge plus foncé au survol */
+    background-color: #c0392b; /* Rouge foncé au survol */
 }
 
-/* Popup de déconnexion */
-.logout-popup {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+/* Liens d'actions supplémentaires */
+.additional-actions .monument-manager-link,
+.additional-actions .security-settings-link {
     display: flex;
-    justify-content: center;
     align-items: center;
-    z-index: 1000; /* Au-dessus de tous les autres éléments */
-}
-
-.popup-content {
-    padding: 20px 30px;
-    border-radius: 10px;
-    text-align: center;
-    max-width: 500px;
-    width: 100%;
-}
-
-.popup-content h3 {
-    font-size: 18px;
-    margin-bottom: 20px;
-    color: #333;
-}
-
-.popup-buttons {
-    display: flex;
-    justify-content: space-around;
-    gap: 10px;
-}
-
-.confirm-button {
-    background-color: #e74c3c;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.confirm-button:hover {
-    background-color: #c0392b;
-}
-
-.cancel-button {
-    background-color: #95a5a6;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.cancel-button:hover {
-    background-color: #7f8c8d;
-}
-
-.privacy-policy-link {
-    margin-top: 20px;
-    text-align: center;
-}
-
-.privacy-policy-link p {
-    font-size: 0.9em;
-    color: #333;
-}
-
-.privacy-policy-link a {
-    color: #760500; /* Couleur harmonisée avec les titres */
     text-decoration: none;
-    font-weight: bold;
+    padding: 0.8rem 1rem; /* Taille uniforme */
+    background-color: #e7e3e3; /* Fond gris clair */
+    color: #444; /* Couleur du texte */
+    border-radius: 10px; /* Coins arrondis */
+    font-size: 1rem; /* Taille de police */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transition fluide */
+    margin-bottom: 1rem; /* Espacement entre les liens */
 }
 
-.privacy-policy-link a:hover {
-    text-decoration: underline;
+.additional-actions .monument-manager-link:hover,
+.additional-actions .security-settings-link:hover {
+    background-color: #ccc; /* Gris plus foncé au survol */
+    color: #000; /* Texte noir */
 }

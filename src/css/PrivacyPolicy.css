@@ -41,7 +41,7 @@ h2 {
     color: #760500; /* Couleur des sous-titres */
 }
 
-p, ul {
+.privacy-paragraph, .privacy-list {
     font-size: 0.8vw;
     margin-bottom: 0.6vw;
     text-align: left;

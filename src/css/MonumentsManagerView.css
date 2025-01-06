@@ -1,5 +1,16 @@
 .monuments-manager-view {
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Hauteur totale de la fenêtre */
+    overflow: hidden; /* Empêche les débordements */
+}
+
+.crud-container {
+    flex: 1; /* Prend tout l'espace disponible */
+    display: flex;
+    flex-direction: column;
+    overflow: auto; /* Ajoute un défilement si nécessaire */
+    padding: 20px; /* Ajoute un espace autour */
 }
 
 .page-title {
@@ -21,3 +32,4 @@
     color: gray;
     margin-top: 40px;
 }
+

@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }) => {
         // Supprime l'utilisateur de sessionStorage
         sessionStorage.removeItem("user");
         setUser(null);
-        navigate("/home");
+        navigate("/");
     };
 
     return (

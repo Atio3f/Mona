@@ -1,4 +1,4 @@
-class Event {
+class Evenement {
     constructor(
         id,
         title,
@@ -29,10 +29,10 @@ class Event {
                 throw new Error(data.message || "Erreur lors de la récupération des événements");
             }
 
-            // Convertir les données en instances d'Event
+            // Convertir les données en instances d'Evenement
             return data.map(
                 (event) =>
-                    new Event(
+                    new Evenement(
                         event.id,
                         event.title,
                         event.date,
@@ -51,18 +51,18 @@ class Event {
 
     // Méthode pour récupérer les événements pour une période donnée
     static async fetchByDateRange(startDate, endDate) {
-        const allEvents = await Event.fetchAll();
-        return allEvents.filter((event) => {
-            const eventDate = new Date(event.date);
+        const allEvenements = await Evenement.fetchAll();
+        return allEvenements.filter((evenement) => {
+            const eventDate = new Date(evenement.date);
             return eventDate >= new Date(startDate) && eventDate <= new Date(endDate);
         });
     }
 
     // Méthode pour récupérer les événements par utilisateur responsable
     static async fetchByResponsibleUser(userId) {
-        const allEvents = await Event.fetchAll();
-        return allEvents.filter((event) => event.responsibleUserId === userId);
+        const allEvenements = await Evenement.fetchAll();
+        return allEvenements.filter((evenement) => evenement.responsibleUserId === userId);
     }
 }
 
-export default Event;
+export default Evenement;

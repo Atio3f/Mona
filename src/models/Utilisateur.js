@@ -1,4 +1,4 @@
-class User {
+class Utilisateur {
     constructor(id, login, name, role, email) {
         this.id = id;
         this.login = login;
@@ -8,11 +8,17 @@ class User {
     }
 
     // Méthode statique pour récupérer l'utilisateur actuel depuis la session
-    static getCurrentUser() {
-        const storedUser = sessionStorage.getItem("user");
-        if (storedUser) {
-            const user = JSON.parse(storedUser);
-            return new User(user.id, user.login, user.name, user.role, user.email);
+    static getCurrentUtilisateur() {
+        const storedUtilisateur = sessionStorage.getItem("user");
+        if (storedUtilisateur) {
+            const utilisateur = JSON.parse(storedUtilisateur);
+            return new Utilisateur(
+                utilisateur.id,
+                utilisateur.login,
+                utilisateur.name,
+                utilisateur.role,
+                utilisateur.email
+            );
         }
         return null;
     }
@@ -39,7 +45,7 @@ class User {
 
             // Enregistrer l'utilisateur dans la session
             sessionStorage.setItem("user", JSON.stringify(data.user));
-            return new User(
+            return new Utilisateur(
                 data.user.id,
                 data.user.login,
                 data.user.name,
@@ -58,4 +64,4 @@ class User {
     }
 }
 
-export default User;
+export default Utilisateur;

@@ -1,7 +1,7 @@
 .search-bar-container {
   width: 100%;
   max-width: 1200px;
-  margin-bottom: 20px;
+  margin-bottom: 2.1vh;
 
 }
 
@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 20px; /* Ajout d'espace latéral */
+  padding: 1.2vh 1.2vh; /* Ajout d'espace latéral */
   min-height: 100vh;
   min-width: 100vw;
   margin-top: 4%; /* Correspond à la hauteur du Header + un petit espace */
@@ -21,34 +21,35 @@
 
 
 .header {
-  margin-bottom: 20px; /* Ajout d'espace entre le header et le reste */
+  margin-bottom: 1.2vh; /* Ajout d'espace entre le header et le reste */
 }
 
 .monument-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Grille responsive */
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(31.55vh, 1fr)); /* Grille responsive */
+  gap: 2.1vh;
   width: 100%;
   max-width: 1200px;
+  padding-top: 3vh;
 }
 
 
 .no-monuments-message {
   color: white;
-  font-size: 18px;
+  font-size: 1.1em;
   text-align: center;
-  margin-top: 20px;
+  margin-top: 1.2vh;
 }
 
 .logo-container {
   position: absolute; /* Fixe le logo en haut à gauche */
   top: 0px;
-  left: 20px;
+  left: 1.2vh;
   z-index: 100; /* Assurez-vous que le logo est au-dessus des autres éléments */
 }
 
 .project-logo {
-  width: 80px; /* Ajustez la taille du logo */
+  width: 8.4vh; /* Ajustez la taille du logo */
   height: auto;
   cursor: pointer; /* Change le curseur au survol */
   transition: transform 0.2s ease;
@@ -61,16 +62,16 @@
 .timeline-button-container {
   display: flex;
   justify-content: center;
-  margin-top: 20px;
+  margin-top: 1vw;
 }
 
 .timeline-button {
   background-color: #ff6f61;
   color: white;
-  padding: 10px 20px;
+  padding: 0.6vh 1.2vh;
   border: none;
   border-radius: 20px;
-  font-size: 16px;
+  font-size: 1em;
   cursor: pointer;
   transition: background-color 0.3s ease;
 }

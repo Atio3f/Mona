@@ -79,7 +79,7 @@ const MonumentGrid = () => {
             />
 
             {/* Logo redirigeant vers la page d'accueil */}
-            <Link to="/home" className="logo-container">
+            <Link to="/home" className="logo-container" onClick={handleBack}>
                 <img src={logo} alt="Logo du projet" className="project-logo" />
             </Link>
 

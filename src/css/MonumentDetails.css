@@ -57,11 +57,12 @@
     grid-gap: 10px; /* Espacement entre les miniatures */
     align-content: center; /* Centre les miniatures verticalement */
     height: 100%; /* S'adapte à la hauteur de la section */
+    height: 100%;
 }
 
 .thumbnail {
     width: 100%; /* Ajuste à la largeur de la colonne */
-    height: 250%;
+    height: 20.35vh;
     border-radius: 5px;
     border: 1px solid #ddd;
     object-fit: cover;

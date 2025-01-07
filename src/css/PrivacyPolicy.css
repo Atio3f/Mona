@@ -79,3 +79,12 @@ ul {
     font-weight: bold;
 }
 
+/*Texte "Mona"*/
+
+.app-title {
+
+    height: 5vh;
+    display:flex;
+    flex-direction: column;
+  
+  }

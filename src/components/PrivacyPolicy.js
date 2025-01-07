@@ -2,6 +2,7 @@ import React from "react";
 import "../css/PrivacyPolicy.css";
 import { Link } from "react-router-dom";
 import logo from "../data/logo.png";
+import texte from "../data/TexteMonaClair.png";
 
 const PrivacyPolicy = () => {
     return (
@@ -12,6 +13,7 @@ const PrivacyPolicy = () => {
             {/* Logo */}
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />
+                <img src={texte} alt="Mona" className="app-title" />
             </Link>
 
             {/* Contenu de la politique de confidentialité */}

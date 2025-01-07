@@ -22,9 +22,10 @@
   
   .monument-image {
     width: 100%; /* Adapte l'image à son conteneur */
-    max-width: 250px; /* Limite la largeur maximale */
+    /*max-width: 250px; /* Limite la largeur maximale */
     height: auto; /* Maintient le ratio d'aspect */
-    border-radius: 10px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
   }
   
   .details-container {

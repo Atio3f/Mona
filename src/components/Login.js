@@ -2,42 +2,61 @@ import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/Login.css";
 import { AuthContext } from "../components/AuthContext"; // Importer le contexte d'authentification
+import logo from "../data/logo.png"; // Importer le logo
 
 const Login = () => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const { login } = useContext(AuthContext); // Récupérer la fonction login depuis le contexte
     const navigate = useNavigate();
+    const [errorMessage, setErrorMessage] = useState("");
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        login(username, password); // Appeler la fonction login depuis le contexte
-        const storedUser = sessionStorage.getItem("user");
-        if (storedUser) {
-            navigate("/home"); // Redirige vers la page d'accueil après connexion réussie
+        if (username.trim() && password.trim()) {
+            login(username, password)
+                .then(() => {
+                    navigate("/home"); // Redirige vers la page d'accueil après connexion réussie
+                })
+                .catch(() => {
+                    setErrorMessage("Nom d'utilisateur ou mot de passe incorrect.");
+                });
+        } else {
+            setErrorMessage("Veuillez remplir tous les champs.");
         }
     };
 
     return (
-        <div className="login-container">
-            <h1>Connexion</h1>
-            <form onSubmit={handleSubmit}>
-                <input
-                    type="text"
-                    placeholder="Nom d'utilisateur"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    required
-                />
-                <input
-                    type="password"
-                    placeholder="Mot de passe"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
-                <button type="submit">Se connecter</button>
-            </form>
+        <div className="login-wrapper">
+            <div className="login-container">
+                {/* Logo affiché */}
+                <img src={logo} alt="Logo" className="login-logo" />
+                <h1>Bienvenue !</h1>
+                <p className="login-context">
+                    Connectez-vous pour accéder à votre espace personnel et profiter de nos services.
+                </p>
+                <form onSubmit={handleSubmit}>
+                    <input
+                        type="text"
+                        placeholder="Nom d'utilisateur"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        required
+                    />
+                    <input
+                        type="password"
+                        placeholder="Mot de passe"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                    />
+                    {errorMessage && <p className="message error">{errorMessage}</p>}
+                    <button type="submit">Se connecter</button>
+                </form>
+            </div>
+            <footer className="login-footer">
+                <p>Besoin d'aide ? Contactez notre support.</p>
+            </footer>
         </div>
     );
 };

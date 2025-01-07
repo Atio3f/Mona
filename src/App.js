@@ -10,7 +10,7 @@ import Calendar from "./components/Calendar";
 import UserProfile from "./components/UserProfile";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import MonumentsManagerView from "./components/MonumentsManagerView";
-
+import EventsManagerView from "./components/EventsManagerView";
 function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [user, setUser] = useState(null);

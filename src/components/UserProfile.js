@@ -14,6 +14,7 @@ import { AuthContext } from "../components/AuthContext";
 import logo from "../data/logo.png";
 import ParcheminPopup from "../components/ParcheminPopup"; // Importez la popup
 import { MdEvent } from "react-icons/md";
+import texte from "../data/TexteMonaClair.png";
 
 const UserProfile = () => {
     const { user, logout } = useContext(AuthContext);
@@ -70,6 +71,7 @@ const UserProfile = () => {
         <div className="user-profile-container">
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />
+                <img src={texte} alt="Mona" className="app-title" />
             </Link>
 
             <div className="profile-info">

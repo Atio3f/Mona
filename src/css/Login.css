@@ -38,6 +38,16 @@ body {
 }
 
 
+/*Texte "Mona"*/
+
+.app-title {
+
+    height: 10vh;
+
+}
+
+
+
 /* Titre */
 .login-container h1 {
     font-size: 26px;

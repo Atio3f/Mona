@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "../css/Login.css";
 import { AuthContext } from "../components/AuthContext"; // Importer le contexte d'authentification
 import logo from "../data/logo.png"; // Importer le logo
+import texte from "../data/TexteMona.png";
 
 const Login = () => {
     const [username, setUsername] = useState("");
@@ -31,6 +32,9 @@ const Login = () => {
             <div className="login-container">
                 {/* Logo affiché */}
                 <img src={logo} alt="Logo" className="login-logo" />
+
+                <img src={texte} alt="Mona" className="app-title" />
+
                 <h1>Bienvenue !</h1>
                 <p className="login-context">
                     Connectez-vous pour accéder à votre espace personnel et profiter de nos services.

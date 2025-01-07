@@ -58,7 +58,7 @@ body {
     border-radius: 5px;
     background: #760500; /* Rouge foncé */
     color: #fff6c8; /* Jaune pâle */
-    font-size: 16px;
+    font-size: 1em;
     font-weight: bold;
     cursor: pointer;
     transition: background 0.3s ease, transform 0.2s ease;

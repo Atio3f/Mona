@@ -70,6 +70,7 @@ function App() {
                     <Route path="/profile" element={<UserProfile onLogout={handleLogout} />} />
                     <Route path="/politique" element={<PrivacyPolicy />} />
                     <Route path="/myMonuments" element={<MonumentsManagerView />} />
+                    <Route path="/myEvents" element={<EventsManagerView/>} />
                 </Routes>
             </div>
         </div>

@@ -1,0 +1,21 @@
+.events-manager-view {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 100px); /* Hauteur totale moins le header */
+    margin-top: 100px; /* Espace en haut pour commencer plus bas */
+    margin-left: 20px; /* Espace à gauche */
+    margin-right: 20px; /* Espace à droite */
+    width: calc(100vw - 40px); /* Ajuste la largeur totale en tenant compte des marges */
+    overflow: hidden; /* Empêche les débordements */
+    box-sizing: border-box; /* Inclut padding et marges dans la largeur/hauteur */
+}
+
+
+.crud-container {
+    flex: 1; /* Prend tout l'espace restant après le header */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Ajoute un défilement si nécessaire */
+    padding: 10px; /* Optionnel : ajoute de l'espace interne autour du contenu */
+    align-items: start  ;
+}

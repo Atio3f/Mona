@@ -22,20 +22,21 @@ body {
     border: 5px solid #8B4513; /* Brun foncé */
     border-radius: 15px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-    width: 400px;
     padding: 40px 30px;
     text-align: center;
 }
 
 /* Logo */
+/* Logo */
 .login-logo {
-    width: 100px;
+    width: 150px; /* Agrandir le logo */
     height: auto;
-    margin-bottom: 20px;
-    border-radius: 50%; /* Rond pour un logo */
-    border: 3px solid #8B4513; /* Bordure brun foncé */
-    background-color: #fff; /* Optionnel : fond blanc pour le logo */
+    margin: 0 auto 20px; /* Centrer horizontalement et ajouter un espace en bas */
+    display: block; /* Garantir un comportement de bloc pour centrer */
+    border: none; /* Supprimer la bordure */
+    background: none; /* Supprimer le fond blanc */
 }
+
 
 /* Titre */
 .login-container h1 {

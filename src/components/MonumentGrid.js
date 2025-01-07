@@ -6,6 +6,7 @@ import "../css/MonumentGrid.css";
 import Header from "./Header";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../data/logo.png";
+import texte from "../data/TexteMonaClair.png";
 
 const MonumentGrid = () => {
     const [filteredMonuments, setFilteredMonuments] = useState([]); // Monuments filtrés pour la recherche
@@ -81,7 +82,9 @@ const MonumentGrid = () => {
             {/* Logo redirigeant vers la page d'accueil */}
             <Link to="/home" className="logo-container" onClick={handleBack}>
                 <img src={logo} alt="Logo du projet" className="project-logo" />
+                <img src={texte} alt="Mona" className="app-title" />
             </Link>
+
 
             {selectedMonument ? (
                 // Afficher les détails d'un monument si un monument est sélectionné

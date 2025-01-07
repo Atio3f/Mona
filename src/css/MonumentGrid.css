@@ -18,7 +18,15 @@
   margin-top: 4%; /* Correspond à la hauteur du Header + un petit espace */
 }
 
+/*Texte "Mona"*/
 
+.app-title {
+
+  height: 5vh;
+  display:flex;
+  flex-direction: column;
+
+}
 
 .header {
   margin-bottom: 1.2vh; /* Ajout d'espace entre le header et le reste */

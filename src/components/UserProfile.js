@@ -13,6 +13,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../components/AuthContext";
 import logo from "../data/logo.png";
 import ParcheminPopup from "../components/ParcheminPopup"; // Importez la popup
+import { MdEvent } from "react-icons/md";
 
 const UserProfile = () => {
     const { user, logout } = useContext(AuthContext);
@@ -90,14 +91,14 @@ const UserProfile = () => {
                     <h3>Informations personnelles</h3>
                     <div className="profile-detail">
                         <FaEnvelope className="detail-icon" />
-                        <span className="label">E-mail :</span>
-                        {user.email}
+                        <span className="label">E-mail : {user.email}</span>
+                        
                         <FaEdit className="edit-icon-inline" />
                     </div>
                     <div className="profile-detail">
                         <FaKey className="detail-icon" />
-                        <span className="label">Mot de passe :</span>
-                        ********
+                        <span className="label">Mot de passe : ********</span>
+                        
                         <FaEdit className="edit-icon-inline" />
                     </div>
                 </div>
@@ -108,6 +109,12 @@ const UserProfile = () => {
                         <Link to="/myMonuments" className="monument-manager-link">
                             <FaMonument className="link-icon" />
                             Gérer mes monuments
+                        </Link>
+                    )}
+                    {user.role === "EventManager" && (
+                        <Link to="/myEvents" className="event-manager-link">
+                            <MdEvent className="link-icon" />
+                            Gérer mes évènements
                         </Link>
                     )}
                     <Link to="/security" className="security-settings-link">

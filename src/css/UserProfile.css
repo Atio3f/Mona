@@ -113,7 +113,7 @@
 
 /* Liens d'actions supplémentaires */
 .additional-actions .monument-manager-link,
-.additional-actions .security-settings-link {
+.additional-actions .security-settings-link, .additional-actions .event-manager-link {
     display: flex;
     align-items: center;
     text-decoration: none;
@@ -127,7 +127,12 @@
 }
 
 .additional-actions .monument-manager-link:hover,
-.additional-actions .security-settings-link:hover {
+.additional-actions .security-settings-link:hover, .additional-actions .event-manager-link:hover {
     background-color: #ccc; /* Gris plus foncé au survol */
     color: #000; /* Texte noir */
+}
+
+.edit-icon-inline{
+    margin-left: 0.4vw; 
+    cursor: pointer;
 }

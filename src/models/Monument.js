@@ -187,19 +187,51 @@ class Monument {
 
     static async fetchByUserId(userId) {
         try {
-            const response = await fetch(`http://82.165.56.139/Mona/getMonumentsByUser.php?userId=${userId}`);
+            // Envoyer une requête GET au fichier PHP avec l'userId
+            const response = await fetch(`http://82.165.56.139/Mona/monuments_by_user.php?userId=${userId}`);
             const data = await response.json();
-
+    
+            // Vérifier si la réponse est réussie et contient des monuments
             if (!response.ok || !data.success) {
                 throw new Error(data.message || "Erreur lors de la récupération des monuments.");
             }
-
-            return data.data.map((monument) => new Monument(monument));
+    
+            // Transformer les résultats en instances de la classe Monument
+            return data.data.map((monument) => {
+                return new Monument({
+                    id: monument.monument_id,
+                    name: monument.monument_name,
+                    commune: monument.commune,
+                    latitude: monument.latitude,
+                    longitude: monument.longitude,
+                    protectionStatus: monument.protection_status,
+                    protectionDate: monument.protection_date,
+                    type: monument.type,
+                    imageUrl: monument.image_url,
+                    historicalDescription: monument.historical_description,
+                    culturalRestrictions: monument.cultural_restrictions,
+                    constructionYear: monument.construction_year,
+                    associatedManager: monument.associated_manager,
+                    isAvailable: monument.is_available,
+                    eventsCount: monument.events_count,
+                    preferredEventTypes: monument.preferred_event_types,
+                    resources: monument.resources,
+                    maintenanceSchedule: monument.maintenance_schedule,
+                    capacityLimit: monument.capacity_limit,
+                    visitorRules: monument.visitor_rules,
+                    creationDate: monument.creation_date,
+                    lastUpdated: monument.last_updated,
+                    approvalStatus: monument.approval_status,
+                    comments: monument.comments,
+                    userRating: monument.user_rating,
+                });
+            });
         } catch (error) {
             console.error("Erreur lors de la récupération des monuments par utilisateur :", error);
             throw error;
         }
     }
+    
 }
 
 export default Monument;

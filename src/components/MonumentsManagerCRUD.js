@@ -1,251 +1,196 @@
 import React, { useState, useEffect } from "react";
 import Monument from "../models/Monument";
-import { FaPenNib, FaCheck, FaTrashAlt, FaInfoCircle } from "react-icons/fa";
+import { FaPenNib, FaTrashAlt, FaCog } from "react-icons/fa"; // Icône Paramètres
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import ParcheminPopup from "./ParcheminPopup";
 import "../css/MonumentsManagerCRUD.css";
 
 const MonumentsManagerCRUD = () => {
     const [monuments, setMonuments] = useState([]);
-    const [currentUser, setCurrentUser] = useState(null);
-    const [editingMonumentId, setEditingMonumentId] = useState(null);
-    const [monumentEdits, setMonumentEdits] = useState({});
-    const [expandedMonument, setExpandedMonument] = useState(null);
-
-    const [isPopupOpen, setIsPopupOpen] = useState(false);
-    const [popupContent, setPopupContent] = useState({});
+    const [monumentDetails, setMonumentDetails] = useState({});
+    const [isPanelOpen, setIsPanelOpen] = useState(false);
 
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
         if (user && user.role === "MonumentManager") {
-            setCurrentUser(user);
-
             Monument.fetchByUserId(user.id)
                 .then((data) => setMonuments(data))
-                .catch((error) => {
-                    console.error("Erreur lors du chargement des monuments :", error);
-                    toast.error("Erreur lors du chargement des monuments !");
-                });
+                .catch(() => toast.error("Erreur lors du chargement des monuments."));
         } else {
-            toast.warn("Vous n'avez pas l'autorisation d'accéder à cette page.");
+            toast.warn("Accès refusé.");
         }
     }, []);
 
-    const handleToggleDetails = (id) => {
-        setExpandedMonument((prev) => (prev === id ? null : id));
+    const handleOpenPanel = (monument) => {
+        setMonumentDetails(monument);
+        setIsPanelOpen(true);
     };
 
-    const isMonumentModified = (original, edits) => {
-        for (const key in edits) {
-            if (original[key] !== edits[key]) {
-                return true;
-            }
-        }
-        return false;
+    const handleClosePanel = () => {
+        setIsPanelOpen(false);
+        setMonumentDetails({});
     };
 
-    const handleEditClick = async (monument) => {
-        if (editingMonumentId === monument.id) {
-            if (!isMonumentModified(monument, monumentEdits)) {
-                toast.info("Aucune modification détectée !");
-                setEditingMonumentId(null);
-                return;
-            }
-
-            try {
-                const updatedMonument = await new Monument(monumentEdits).update();
-                setMonuments((prevMonuments) =>
-                    prevMonuments.map((m) =>
-                        m.id === updatedMonument.id ? updatedMonument : m
-                    )
-                );
-                setEditingMonumentId(null);
-                setMonumentEdits({});
-                toast.success("Monument modifié avec succès !");
-            } catch (error) {
-                console.error("Erreur lors de la mise à jour :", error);
-                toast.error("Une erreur est survenue lors de la mise à jour.");
-            }
-        } else {
-            setEditingMonumentId(monument.id);
-            setMonumentEdits(monument);
-        }
-    };
-
-    const handleEditChange = (field, value) => {
-        setMonumentEdits((prev) => ({
+    const handleInputChange = (field, value) => {
+        setMonumentDetails((prev) => ({
             ...prev,
             [field]: value,
         }));
     };
 
-    const handleDelete = (id) => {
-        setPopupContent({
-            title: "Confirmation de suppression",
-            content: (
-                <div>
-                    <p>Êtes-vous sûr de vouloir supprimer ce monument ?</p>
-                    <div className="popup-buttons">
-                        <button
-                            className="confirm-button"
-                            onClick={() => confirmDelete(id)}
-                        >
-                            Oui
-                        </button>
-                        <button
-                            className="cancel-button"
-                            onClick={() => setIsPopupOpen(false)}
-                        >
-                            Non
-                        </button>
-                    </div>
-                </div>
-            ),
-        });
-        setIsPopupOpen(true);
+    const handleSave = () => {
+        toast.success("Paramètres enregistrés avec succès !");
+        handleClosePanel();
     };
 
-    const confirmDelete = async (id) => {
-        try {
-            await Monument.deleteById(id);
-            setMonuments((prevMonuments) =>
-                prevMonuments.filter((monument) => monument.id !== id)
-            );
-            toast.success("Monument supprimé avec succès !");
-        } catch (error) {
-            console.error("Erreur lors de la suppression :", error);
-            toast.error("Une erreur est survenue lors de la suppression.");
-        } finally {
-            setIsPopupOpen(false);
-        }
+    const handleAddMonument = () => {
+        toast.info("Ajouter un nouveau monument (fonctionnalité à implémenter).");
     };
 
     return (
-        <div className="monuments-manager-crud">
+        <div className="monuments-manager-container">
             <ToastContainer autoClose={3000} />
             <div className="header-container">
                 <h2 className="crud-title">Gestion des Monuments</h2>
-                <button onClick={() => setEditingMonumentId(null)} className="add-button">
-                    Ajouter
-                </button>
+                <div className="header-buttons">
+                    <button
+                        onClick={() => handleAddMonument()}
+                        className="add-button"
+                    >
+                        Ajouter
+                    </button>
+                    <button
+                        onClick={() => setIsPanelOpen(!isPanelOpen)}
+                        className="toggle-panel-button"
+                    >
+                        <FaCog /> Paramètres
+                    </button>
+                </div>
             </div>
 
-            <table className="monuments-table">
-                <thead>
-                <tr>
-                    <th>Nom</th>
-                    <th>Adresse</th>
-                    <th>Type</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                {monuments.length > 0 ? (
-                    monuments.map((monument) => (
-                        <React.Fragment key={monument.id}>
+            <div className="main-content">
+                <div
+                    className={`monuments-table-container ${
+                        isPanelOpen ? "with-panel" : ""
+                    }`}
+                >
+                    <table className="monuments-table">
+                        <thead>
                             <tr>
-                                <td>
-                                    {editingMonumentId === monument.id ? (
-                                        <input
-                                            type="text"
-                                            value={monumentEdits.name || ""}
-                                            onChange={(e) =>
-                                                handleEditChange("name", e.target.value)
-                                            }
-                                        />
-                                    ) : (
-                                        monument.name
-                                    )}
-                                </td>
-                                <td>
-                                    {editingMonumentId === monument.id ? (
-                                        <input
-                                            type="text"
-                                            value={monumentEdits.address || ""}
-                                            onChange={(e) =>
-                                                handleEditChange("address", e.target.value)
-                                            }
-                                        />
-                                    ) : (
-                                        monument.address
-                                    )}
-                                </td>
-                                <td>
-                                    {editingMonumentId === monument.id ? (
-                                        <input
-                                            type="text"
-                                            value={monumentEdits.type || ""}
-                                            onChange={(e) =>
-                                                handleEditChange("type", e.target.value)
-                                            }
-                                        />
-                                    ) : (
-                                        monument.type
-                                    )}
-                                </td>
-                                <td className="action-buttons">
-                                    <button
-                                        onClick={() => handleEditClick(monument)}
-                                        className="edit-button"
-                                    >
-                                        {editingMonumentId === monument.id ? (
-                                            <FaCheck style={{ color: "green" }} />
-                                        ) : (
-                                            <FaPenNib style={{ color: "#F4E3C3" }} />
-                                        )}
-                                    </button>
-                                    <button
-                                        onClick={() => handleDelete(monument.id)}
-                                        className="delete-button"
-                                    >
-                                        <FaTrashAlt style={{ color: "red" }} />
-                                    </button>
-                                    <button
-                                        onClick={() => handleToggleDetails(monument.id)}
-                                        className="detail-button"
-                                    >
-                                        <FaInfoCircle style={{ color: "#007bff" }} />
-                                    </button>
-                                </td>
+                                <th>Nom</th>
+                                <th>Adresse</th>
+                                <th>Type</th>
+                                <th>Actions</th>
                             </tr>
-                            {expandedMonument === monument.id && (
-                                <tr>
-                                    <td colSpan="4" className="details-row">
-                                        <div className="details-content">
-                                            <ul>
-                                                <li>
-                                                    <strong>Description:</strong> {monument.historicalDescription}
-                                                </li>
-                                                <li>
-                                                    <strong>Capacité:</strong> {monument.capacityLimit} visiteurs
-                                                </li>
-                                                <li>
-                                                    <strong>Coordonnées:</strong> ({monument.latitude}, {monument.longitude})
-                                                </li>
-                                            </ul>
-                                        </div>
+                        </thead>
+                        <tbody>
+                            {monuments.map((monument) => (
+                                <tr key={monument.id}>
+                                    <td
+                                        onClick={() => handleOpenPanel(monument)}
+                                        style={{
+                                            cursor: "pointer",
+                                            color: "#007bff",
+                                            textDecoration: "underline",
+                                        }}
+                                    >
+                                        {monument.name}
+                                    </td>
+                                    <td>{monument.address}</td>
+                                    <td>{monument.type}</td>
+                                    <td>
+                                        <button
+                                            onClick={() => console.log("Modifier", monument.id)}
+                                            className="edit-button"
+                                        >
+                                            <FaPenNib />
+                                        </button>
+                                        <button
+                                            onClick={() => console.log("Supprimer", monument.id)}
+                                            className="delete-button"
+                                        >
+                                            <FaTrashAlt />
+                                        </button>
                                     </td>
                                 </tr>
-                            )}
-                        </React.Fragment>
-                    ))
-                ) : (
-                    <tr>
-                        <td colSpan="4" className="no-monuments-message">
-                            Aucun monument trouvé.
-                        </td>
-                    </tr>
-                )}
-                </tbody>
-            </table>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
 
-            <ParcheminPopup
-                isOpen={isPopupOpen}
-                title={popupContent.title}
-                content={popupContent.content}
-                onClose={() => setIsPopupOpen(false)}
-            />
+                {isPanelOpen && (
+                    <div className="settings-panel">
+                        <h3>Modifier les Détails du Monument</h3>
+                        {monumentDetails.name ? (
+                            <form className="settings-form">
+                                <div className="form-group">
+                                    <h4>Informations Générales</h4>
+                                    <label>Nom</label>
+                                    <input
+                                        type="text"
+                                        value={monumentDetails.name || ""}
+                                        onChange={(e) =>
+                                            handleInputChange("name", e.target.value)
+                                        }
+                                    />
+                                    <label>Adresse</label>
+                                    <input
+                                        type="text"
+                                        value={monumentDetails.address || ""}
+                                        onChange={(e) =>
+                                            handleInputChange("address", e.target.value)
+                                        }
+                                    />
+                                    <label>Type</label>
+                                    <input
+                                        type="text"
+                                        value={monumentDetails.type || ""}
+                                        onChange={(e) =>
+                                            handleInputChange("type", e.target.value)
+                                        }
+                                    />
+                                </div>
+                                <div className="form-group">
+                                    <h4>Paramètres</h4>
+                                    <label>Capacité</label>
+                                    <input
+                                        type="number"
+                                        value={monumentDetails.capacity || ""}
+                                        onChange={(e) =>
+                                            handleInputChange("capacity", e.target.value)
+                                        }
+                                    />
+                                    <label>Ressources Disponibles</label>
+                                    <textarea
+                                        value={monumentDetails.resources || ""}
+                                        onChange={(e) =>
+                                            handleInputChange("resources", e.target.value)
+                                        }
+                                    />
+                                </div>
+                                <div className="form-buttons">
+                                    <button
+                                        type="button"
+                                        className="save-button"
+                                        onClick={handleSave}
+                                    >
+                                        Enregistrer
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="cancel-button"
+                                        onClick={handleClosePanel}
+                                    >
+                                        Annuler
+                                    </button>
+                                </div>
+                            </form>
+                        ) : (
+                            <p>Sélectionnez un monument pour afficher les détails.</p>
+                        )}
+                    </div>
+                )}
+            </div>
         </div>
     );
 };

@@ -33,7 +33,7 @@ const Login = () => {
                 {/* Logo affiché */}
                 <img src={logo} alt="Logo" className="login-logo" />
 
-                <img src={texte} alt="Mona" className="app-title" />
+                <img src={texte} alt="Mona" className="app-title-text" />
 
                 <h1>Bienvenue !</h1>
                 <p className="login-context">

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import './App.css';
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Login from "./components/Login";
 import MonumentGridView from "./views/MonumentGridView";
 import TimelineView from "./views/TimelineView";
@@ -11,9 +11,11 @@ import UserProfile from "./views/UserProfileView";
 import PrivacyPolicy from "./views/PrivacyPolicyView";
 import MonumentsManagerView from "./views/MonumentsManagerView";
 import EventsManagerView from "./views/EventsManagerView";
+
 function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [user, setUser] = useState(null);
+    const location = useLocation();
 
     useEffect(() => {
         const storedUser = sessionStorage.getItem("user");
@@ -48,6 +50,13 @@ function App() {
         setIsLoggedIn(false);
     };
 
+    // Redirection automatique vers /home si l'utilisateur est connecté et accède à "/"
+    useEffect(() => {
+        if (location.pathname === "/" && isLoggedIn) {
+            window.location.replace("/home");
+        }
+    }, [location.pathname, isLoggedIn]);
+
     return (
         <div className="App">
             {isLoggedIn && <Header username={user?.name} />}
@@ -70,7 +79,7 @@ function App() {
                     <Route path="/profile" element={<UserProfile onLogout={handleLogout} />} />
                     <Route path="/politique" element={<PrivacyPolicy />} />
                     <Route path="/myMonuments" element={<MonumentsManagerView />} />
-                    <Route path="/myEvents" element={<EventsManagerView/>} />
+                    <Route path="/myEvents" element={<EventsManagerView />} />
                 </Routes>
             </div>
         </div>

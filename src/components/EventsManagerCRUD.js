@@ -5,6 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "../css/EventsManagerCRUD.css"; // Fichier CSS spécifique
 import { AiOutlineMessage } from "react-icons/ai";
 import { FaEdit } from "react-icons/fa";
+import MonumentDetails from "../view/MonumentDetails";
 
 const EventsManagerCRUD = () => {
     const [evenements, setEvenements] = useState([]); // Tous les événements
@@ -14,6 +15,7 @@ const EventsManagerCRUD = () => {
     const [historiqueEventsOpen, setHistoriqueEventsOpen] = useState(false);
     const [aVenirEventsOpen, setaVenirEventsOpen] = useState(false);
     const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
+    const [selectedMonument, setSelectedMonument] = useState(null);
     let date = new Date().toISOString().split('T')[0];
 
     useEffect(() => {
@@ -58,83 +60,112 @@ const EventsManagerCRUD = () => {
     const getMonumentDetailsEvent = (evenement) => {
         //Permet d'ouvrir la conversation pour l'évènement avec le 
     };
-
+    const handleBack = () => {
+        // Revenir à la liste des monuments
+        setSelectedMonument(null);
+    };
     function calcDiffDay(eventDate){
-         // Convertir les dates en objets Date
-    const event = new Date(eventDate);
-    const current = new Date(date);
+        // Convertir les dates en objets Date
+        const event = new Date(eventDate);
+        const current = new Date(date);
 
-    // Calculer la différence en millisecondes
-    const diffInMs = event - current;
+        // Calculer la différence en millisecondes
+        const diffInMs = event - current;
 
-    // Convertir les millisecondes en jours
-    const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
+        // Convertir les millisecondes en jours
+        const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
 
-    return diffInDays;
+        return diffInDays;
     }
 
     return (
     <div className="events-manager-container">
         
-        (<div className="historiqueEvents">
-                
-            <button
-                onClick={() => setHistoriqueEventsOpen(!historiqueEventsOpen)}
-                className="toggle-event-button"
-            >
-                Historique
-            </button>
-            {historiqueEventsOpen ? (
-                <div className="listEvents">
-                    {evenementsHisto.length > 0 ? (
-                        evenementsHisto.map((evenement) => (
-                            <div key={evenement.id} className="eventHisto">
-                                <h3>{evenement.title}</h3> 
-                                <p>{evenement.date} (il y a {calcDiffDay(evenement.date) * (-1)} jours).</p>
-                                <h4>Lieu :</h4>
-                                <a className="eventLink" onClick={() => getMonumentDetailsEvent()}>{evenement.location}</a>
-                            </div>
-                            /* Pour plus tard peut être<EvenementCard
-                                key={evenement.id}
-                                evenement={evenement}
-                                onClick={() => handleEventClick(evenement)}
-                            />*/
-                        ))
-                    ) : (
-                        <p className="no-monuments-message">Aucun monument trouvé.</p>
-                    )}
-                </div>) : (<div></div>)}
-        </div>
-        <div className="aVenirEvents">
-            <button
-                    onClick={() => setaVenirEventsOpen(!aVenirEventsOpen)}
+        
+        {selectedMonument ? (
+            // Afficher les détails d'un monument si un monument est sélectionné
+            <MonumentDetails monument={selectedMonument} onBack={handleBack} />
+        ) : (
+            <>
+            <div className="historiqueEvents">
+                <button
+                    onClick={() => setHistoriqueEventsOpen(!historiqueEventsOpen)}
                     className="toggle-event-button"
                 >
-                    A Venir
+                    Historique
+                </button>
+                {historiqueEventsOpen ? (
+                    <div className="listEvents">
+                        {evenementsHisto.length > 0 ? (
+                            evenementsHisto.map((evenement) => (
+                                <div key={evenement.id} className="eventHisto">
+                                    <h3>{evenement.title}</h3>
+                                    <p>
+                                        {evenement.date} (il y a{" "}
+                                        {calcDiffDay(evenement.date) * -1} jours).
+                                    </p>
+                                    <h4>Lieu :</h4>
+                                    <a
+                                        className="eventLink"
+                                        onClick={() => getMonumentDetailsEvent()}
+                                    >
+                                        {evenement.location}
+                                    </a>
+                                </div>
+                            ))
+                        ) : (
+                            <p className="no-monuments-message">
+                                Aucun monument trouvé.
+                            </p>
+                        )}
+                    </div>
+                ) : (
+                    <div></div>
+                )}
+            </div>
+            <div className="aVenirEvents">
+            <button
+                onClick={() => setaVenirEventsOpen(!aVenirEventsOpen)}
+                className="toggle-event-button"
+            >
+                A Venir
             </button>
-            {aVenirEventsOpen ? (<div className="listEvents"></div>) : (<div>
-                {evenementsAVenir.length > 0 ? (
+            {aVenirEventsOpen ? (
+                <div className="listEvents">
+                    {evenementsAVenir.length > 0 ? (
                         evenementsAVenir.map((evenement) => (
-                            
                             <div key={evenement.id} className="eventAVenir">
-                                <h3>{evenement.title}</h3> 
-                                <p>{evenement.date}  (dans {calcDiffDay(evenement.date)} jours).</p>
+                                <h3>{evenement.title}</h3>
+                                <p>
+                                    {evenement.date} (dans{" "}
+                                    {calcDiffDay(evenement.date)} jours).
+                                </p>
                                 <div>
-                                    <FaEdit className="icon" onClick={() => modifEvent(evenement)}/>
-                                    <AiOutlineMessage className="icon" onClick={() => getConversationEvent(evenement)}/>
+                                    <FaEdit
+                                        className="icon"
+                                        onClick={() => modifEvent(evenement)}
+                                    />
+                                    <AiOutlineMessage
+                                        className="icon"
+                                        onClick={() =>
+                                            getConversationEvent(evenement)
+                                        }
+                                    />
                                 </div>
                             </div>
-                            /* Pour plus tard peut être<EvenementCard
-                                key={evenement.id}
-                                evenement={evenement}
-                                onClick={() => handleEventClick(evenement)}
-                            />*/
                         ))
                     ) : (
-                        <p className="no-monuments-message">Aucun monument trouvé.</p>
-                    )} </div>)}
-        </div>)
-
+                        <p className="no-monuments-message">
+                            Aucun monument trouvé.
+                        </p>
+                    )}
+                </div>
+            ) : (
+                <div></div>
+            )}
+        </div>
+    </>
+)}
     </div>)
 
 

@@ -7,6 +7,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "../css/EventsManagerView.css"; // Fichier CSS spécifique
 import { Link } from "react-router-dom";
 import logo from "../data/logo.png";
+import texte from "../data/TexteMonaClair.png";
 
 const EventsManagerView = () => {
     const [evenements, setEvenements] = useState([]); // Tous les événements
@@ -37,6 +38,7 @@ const EventsManagerView = () => {
 
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />
+                <img src={texte} alt="Mona" className="app-title" />
             </Link>
             <EventsManagerCRUD />
             <div className="crud-container">

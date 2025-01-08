@@ -4,6 +4,7 @@ import Header from "./Header"; // Composant pour le header
 import "../css/MonumentsManagerView.css"; // Fichier CSS spécifique
 import { Link } from "react-router-dom";
 import logo from "../data/logo.png";
+import texte from "../data/TexteMonaClair.png";
 
 const MonumentsManagerView = () => {
     const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
@@ -25,6 +26,7 @@ const MonumentsManagerView = () => {
 
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />
+                <img src={texte} alt="Mona" className="app-title" />
             </Link>
 
             {/* Intégration du composant CRUD */}

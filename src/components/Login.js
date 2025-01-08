@@ -47,7 +47,8 @@ const Login = () => {
 
                 
                 <p className="login-context">
-                    Connectez-vous pour accéder à votre espace personnel et profiter de nos services.
+                    {/*Connectez-vous pour accéder à votre espace personnel et profiter de nos services.*/}
+                    Connectez-vous pour accéder à votre espace personnel ou continuer en tant qu'invité.
                 </p>
                 <form onSubmit={handleSubmit}>
                     <input

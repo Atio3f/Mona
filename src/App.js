@@ -58,80 +58,15 @@ function App() {
             {isLoggedIn && <Header username={user?.name} />}
             <div className="app-content">
                 <Routes>
-                    <Route
-                        path="/"
-                        element={
-                            isLoggedIn ? (
-                                <Navigate to="/home" />
-                            ) : (
-                                <Login onLogin={handleLogin} />
-                            )
-                        }
-                    />
-                    <Route
-                        path="/home"
-                        element={
-                            <ProtectedRoute>
-                                <MonumentGridView />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/timeline"
-                        element={
-                            <ProtectedRoute>
-                                <TimelineView />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/calendar"
-                        element={
-                            <ProtectedRoute>
-                                <Calendar />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/monuments/:id"
-                        element={
-                            <ProtectedRoute>
-                                <MonumentDetails />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/profile"
-                        element={
-                            <ProtectedRoute>
-                                <UserProfile onLogout={handleLogout} />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/politique"
-                        element={
-                            <ProtectedRoute>
-                                <PrivacyPolicy />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/myMonuments"
-                        element={
-                            <ProtectedRoute>
-                                <MonumentsManagerView />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/myEvents"
-                        element={
-                            <ProtectedRoute>
-                                <EventsManagerView />
-                            </ProtectedRoute>
-                        }
-                    />
+                    <Route path="/" element={<Navigate to="/home"/>}/>
+                    <Route path="/home" element={<MonumentGridView />} />
+                    <Route path="/timeline" element={<TimelineView />} />
+                    <Route path="/calendar" element={<Calendar />} />
+                    <Route path="/monuments/:id" element={<MonumentDetails />} />
+                    <Route path="/profile" element={<UserProfile onLogout={handleLogout} />} />
+                    <Route path="/politique" element={<PrivacyPolicy />} />
+                    <Route path="/myMonuments" element={<MonumentsManagerView />} />
+                    <Route path="/myEvents" element={<EventsManagerView />} />
                 </Routes>
             </div>
         </div>

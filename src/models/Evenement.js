@@ -7,7 +7,8 @@ class Evenement {
         endTime,
         location,
         description,
-        responsible_user_id
+        responsible_user_id,
+        stateId
     ) {
         this.id = id;
         this.title = title;
@@ -17,6 +18,7 @@ class Evenement {
         this.location = location;
         this.description = description;
         this.responsible_user_id = responsible_user_id; // Attribut pour l'utilisateur responsable
+        this.stateId = stateId;
     }
 
     /**
@@ -43,7 +45,8 @@ class Evenement {
                         event.end_time,
                         event.location,
                         event.description,
-                        event.responsible_user_id // Champ utilisateur responsable
+                        event.responsible_user_id, // Champ utilisateur responsable
+                        event.stateId
                     )
             );
         } catch (error) {
@@ -92,7 +95,8 @@ class Evenement {
                     event.end_time,
                     event.location,
                     event.description,
-                    event.responsible_user_id // Champ utilisateur responsable
+                    event.responsible_user_id, // Champ utilisateur responsable
+                    event.stateId
                 )
             
         );

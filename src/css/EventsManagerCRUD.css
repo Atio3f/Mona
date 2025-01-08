@@ -6,10 +6,42 @@
     overflow: hidden; /* Empêche les débordements */
 }
 
-.eventAVenir {
+.eventHisto, .eventAVenir{
     display: flex;
     align-items: center;
-    gap : 0.2vw;
+    gap : 0.3vw;
     border-bottom: 1px solid #ddd;
 }
 
+
+.historiqueEvents, .aVenirEvents {
+    margin-bottom: 2vh;
+}
+
+.eventLink{
+    cursor: pointer;
+    color: royalblue;
+}
+
+.toggle-event-button{
+    border: none;
+    background-color:#760500;
+    color: #fff6c8;
+    width: 20%;
+    height: 2vw;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.toggle-event-button:hover{
+    filter:grayscale(10%);
+
+}
+
+@media (max-width: 1000px){
+    .toggle-event-button{
+        height : fit-content;
+        width: fit-content;
+    }
+    
+}

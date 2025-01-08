@@ -14,11 +14,11 @@ const EventsManagerCRUD = () => {
     const [historiqueEventsOpen, setHistoriqueEventsOpen] = useState(false);
     const [aVenirEventsOpen, setaVenirEventsOpen] = useState(false);
     const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
-    
+    let date = new Date().toISOString().split('T')[0];
 
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
-        const date = new Date().toISOString().split('T')[0];
+        date = new Date().toISOString().split('T')[0];
         if (user && user.role === "EventManager") {
             setCurrentUser(user);
             // Si l'utilisateur est un EventManager, charger ses événements
@@ -55,63 +55,87 @@ const EventsManagerCRUD = () => {
         //Permet d'ouvrir la conversation pour l'évènement avec le 
     };
 
+    const getMonumentDetailsEvent = (evenement) => {
+        //Permet d'ouvrir la conversation pour l'évènement avec le 
+    };
 
-    return (<div className="events-manager-container">
-        <div className="historiqueEvents">
-            
-                <button
-                    onClick={() => setHistoriqueEventsOpen(!historiqueEventsOpen)}
-                    className="toggle-panel-button"
-                >
-                    Historique
-                </button>
-                {historiqueEventsOpen ? (
-                    <div className="listEvents">
-                        {evenementsHisto.length > 0 ? (
-                            evenementsHisto.map((evenement) => (
-                                <div key={evenement.id} className="eventHisto">
-                                    <h3>{evenement.title}</h3> 
-                                    <p>{evenement.Date}</p>
-                                </div>
-                                /* Pour plus tard peut être<EvenementCard
-                                    key={evenement.id}
-                                    evenement={evenement}
-                                    onClick={() => handleEventClick(evenement)}
-                                />*/
-                            ))
-                        ) : (
-                            <p className="no-monuments-message">Aucun monument trouvé.</p>
-                        )}
-                    </div>) : (<div></div>)}
+    function calcDiffDay(eventDate){
+         // Convertir les dates en objets Date
+    const event = new Date(eventDate);
+    const current = new Date(date);
+
+    // Calculer la différence en millisecondes
+    const diffInMs = event - current;
+
+    // Convertir les millisecondes en jours
+    const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
+
+    return diffInDays;
+    }
+
+    return (
+    <div className="events-manager-container">
+        
+        (<div className="historiqueEvents">
+                
+            <button
+                onClick={() => setHistoriqueEventsOpen(!historiqueEventsOpen)}
+                className="toggle-event-button"
+            >
+                Historique
+            </button>
+            {historiqueEventsOpen ? (
+                <div className="listEvents">
+                    {evenementsHisto.length > 0 ? (
+                        evenementsHisto.map((evenement) => (
+                            <div key={evenement.id} className="eventHisto">
+                                <h3>{evenement.title}</h3> 
+                                <p>{evenement.date} (il y a {calcDiffDay(evenement.date) * (-1)} jours).</p>
+                                <h4>Lieu :</h4>
+                                <a className="eventLink" onClick={() => getMonumentDetailsEvent()}>{evenement.location}</a>
+                            </div>
+                            /* Pour plus tard peut être<EvenementCard
+                                key={evenement.id}
+                                evenement={evenement}
+                                onClick={() => handleEventClick(evenement)}
+                            />*/
+                        ))
+                    ) : (
+                        <p className="no-monuments-message">Aucun monument trouvé.</p>
+                    )}
+                </div>) : (<div></div>)}
         </div>
         <div className="aVenirEvents">
             <button
                     onClick={() => setaVenirEventsOpen(!aVenirEventsOpen)}
-                    className="toggle-panel-button"
+                    className="toggle-event-button"
                 >
                     A Venir
             </button>
             {aVenirEventsOpen ? (<div className="listEvents"></div>) : (<div>
                 {evenementsAVenir.length > 0 ? (
-                            evenementsAVenir.map((evenement) => (
-                                
-                                <div key={evenement.id} className="eventAVenir">
-                                    <h3>{evenement.title}</h3> 
-                                    <p>{evenement.Date}</p>
+                        evenementsAVenir.map((evenement) => (
+                            
+                            <div key={evenement.id} className="eventAVenir">
+                                <h3>{evenement.title}</h3> 
+                                <p>{evenement.date}  (dans {calcDiffDay(evenement.date)} jours).</p>
+                                <div>
                                     <FaEdit className="icon" onClick={() => modifEvent(evenement)}/>
                                     <AiOutlineMessage className="icon" onClick={() => getConversationEvent(evenement)}/>
                                 </div>
-                                /* Pour plus tard peut être<EvenementCard
-                                    key={evenement.id}
-                                    evenement={evenement}
-                                    onClick={() => handleEventClick(evenement)}
-                                />*/
-                            ))
-                        ) : (
-                            <p className="no-monuments-message">Aucun monument trouvé.</p>
-                        )} </div>)}
-        </div>
+                            </div>
+                            /* Pour plus tard peut être<EvenementCard
+                                key={evenement.id}
+                                evenement={evenement}
+                                onClick={() => handleEventClick(evenement)}
+                            />*/
+                        ))
+                    ) : (
+                        <p className="no-monuments-message">Aucun monument trouvé.</p>
+                    )} </div>)}
         </div>)
+
+    </div>)
 
 
     

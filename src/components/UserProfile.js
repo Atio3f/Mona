@@ -110,18 +110,18 @@ const UserProfile = () => {
                     {user.role === "MonumentManager" && (
                         <Link to="/myMonuments" className="monument-manager-link">
                             <FaMonument className="link-icon" />
-                            Gérer mes monuments
+                            &nbsp; Gérer mes monuments
                         </Link>
                     )}
                     {user.role === "EventManager" && (
                         <Link to="/myEvents" className="event-manager-link">
                             <MdEvent className="link-icon" />
-                            Gérer mes évènements
+                            &nbsp; Gérer mes évènements
                         </Link>
                     )}
                     <Link to="/security" className="security-settings-link">
                         <FaLock className="link-icon" />
-                        Paramètres de sécurité
+                        &nbsp; Paramètres de sécurité
                     </Link>
                 </div>
             </div>

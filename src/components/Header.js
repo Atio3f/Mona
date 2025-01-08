@@ -41,7 +41,7 @@ const Header = ({ onSearch }) => {
             {/* Profil utilisateur */}
             
                 {user ? (
-                    <>
+                    
                     <div className="header-user">
 
                         <FaUserCircle
@@ -57,11 +57,11 @@ const Header = ({ onSearch }) => {
                         />
                                 )}
                     </div>
-                    </>
+                    
                 ) : (
                     
                     <div className="connexion-button header-user" onClick={() => navigate("/login")}>
-                        <p >Se connecter</p>
+                        <span >Se connecter</span>
                     </div>
                 )}
             

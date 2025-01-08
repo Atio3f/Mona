@@ -27,6 +27,13 @@ const Login = () => {
         }
     };
 
+    const disconnected = (e) => {
+
+        e.preventDefault();
+        navigate("/home");
+
+    };
+
     return (
         <div className="login-wrapper">
             <div className="login-container">
@@ -60,6 +67,11 @@ const Login = () => {
                     {errorMessage && <p className="message error">{errorMessage}</p>}
                     <button type="submit">Se connecter</button>
                 </form>
+
+                <form onSubmit={disconnected}>
+                    <button type="submit">Continuer sans se connecter</button>
+                </form>
+
             </div>
             <footer className="login-footer">
                 <p>Besoin d'aide ? Contactez notre support.</p>

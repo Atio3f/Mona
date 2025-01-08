@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import Monument from "../models/Monument"; // Import du modèle
-import MonumentCard from "./MonumentCard";
-import MonumentDetails from "./MonumentDetails";
+import MonumentCard from "../components/MonumentCard";
+import MonumentDetails from "../view/MonumentDetails";
 import "../css/MonumentGrid.css";
-import Header from "./Header";
+import Header from "../components/Header";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";

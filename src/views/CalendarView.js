@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Event from "../models/Evenement"; // Importation de la classe modèle Event
 import "../css/Calendar.css";
-import Header from "./Header";
+import Header from "../components/Header";
 import { useNavigate, Link } from "react-router-dom";
 import logo from "../data/logo.png";
 

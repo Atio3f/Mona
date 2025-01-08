@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import "../css/Timeline.css";
 import { Link } from "react-router-dom"; // Importer Link pour la navigation
 import monuments from "../data/monuments.json";
-import TimelineMonumentDetail from "./TimelineMonumentDetail";
+import TimelineMonumentDetail from "../components/TimelineMonumentDetail";
 
 const Timeline = () => {
   const [currentIndex, setCurrentIndex] = useState(0);

@@ -2,13 +2,13 @@ import React, { useState, useEffect } from "react";
 import './App.css';
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./components/Login";
-import MonumentGrid from "./components/MonumentGrid";
-import Timeline from "./components/Timeline";
-import MonumentDetails from "./components/MonumentDetails";
+import MonumentGridView from "./views/MonumentGridView";
+import Timeline from "./views/Timeline";
+import MonumentDetails from "./view/MonumentDetails";
 import Header from "./components/Header";
-import Calendar from "./components/Calendar";
-import UserProfile from "./components/UserProfile";
-import PrivacyPolicy from "./components/PrivacyPolicy";
+import Calendar from "./views/Calendar";
+import UserProfile from "./views/UserProfile";
+import PrivacyPolicy from "./views/PrivacyPolicy";
 import MonumentsManagerView from "./views/MonumentsManagerView";
 import EventsManagerView from "./views/EventsManagerView";
 function App() {
@@ -63,7 +63,7 @@ function App() {
                             )
                         }
                     />
-                    <Route path="/home" element={<MonumentGrid />} />
+                    <Route path="/home" element={<MonumentGridView />} />
                     <Route path="/timeline" element={<Timeline />} />
                     <Route path="/calendar" element={<Calendar />} />
                     <Route path="/monuments/:id" element={<MonumentDetails />} />

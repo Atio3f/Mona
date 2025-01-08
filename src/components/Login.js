@@ -65,11 +65,11 @@ const Login = () => {
                         required
                     />
                     {errorMessage && <p className="message error">{errorMessage}</p>}
-                    <button type="submit">Se connecter</button>
+                    <button type="submit" className="boutton-pas-discret">Se connecter</button>
                 </form>
 
                 <form onSubmit={disconnected}>
-                    <button type="submit">Continuer sans se connecter</button>
+                    <button type="submit" className="boutton-discret">Continuer sans se connecter</button>
                 </form>
 
             </div>

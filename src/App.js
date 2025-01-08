@@ -57,7 +57,7 @@ function App() {
                         path="/"
                         element={
                             isLoggedIn ? (
-                                <Navigate to="/profile" />
+                                <Navigate to="/home" />
                             ) : (
                                 <Login onLogin={handleLogin} />
                             )

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Evenement from "../models/Evenement";
-import Header from "./Header"; // Composant pour le header
-import EventsManagerCRUD from "./EventsManagerCRUD";
+import Header from "../components/Header"; // Composant pour le header
+import EventsManagerCRUD from "../components/EventsManagerCRUD";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../css/EventsManagerView.css"; // Fichier CSS spécifique

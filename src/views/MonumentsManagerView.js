@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import MonumentsManagerCRUD from "./MonumentsManagerCRUD"; // Import du CRUD
-import Header from "./Header"; // Composant pour le header
+import MonumentsManagerCRUD from "../components/MonumentsManagerCRUD"; // Import du CRUD
+import Header from "../components/Header"; // Composant pour le header
 import "../css/MonumentsManagerView.css"; // Fichier CSS spécifique
 import { Link } from "react-router-dom";
 import logo from "../data/logo.png";

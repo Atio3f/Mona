@@ -15,7 +15,6 @@ import EventsManagerView from "./views/EventsManagerView";
 function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [user, setUser] = useState(null);
-    const location = useLocation();
 
     useEffect(() => {
         const storedUser = sessionStorage.getItem("user");
@@ -50,12 +49,9 @@ function App() {
         setIsLoggedIn(false);
     };
 
-    // Redirection automatique vers /home si l'utilisateur est connecté et accède à "/"
-    useEffect(() => {
-        if (location.pathname === "/" && isLoggedIn) {
-            window.location.replace("/home");
-        }
-    }, [location.pathname, isLoggedIn]);
+    const ProtectedRoute = ({ children }) => {
+        return isLoggedIn ? children : <Navigate to="/" />;
+    };
 
     return (
         <div className="App">
@@ -72,14 +68,70 @@ function App() {
                             )
                         }
                     />
-                    <Route path="/home" element={<MonumentGridView />} />
-                    <Route path="/timeline" element={<TimelineView />} />
-                    <Route path="/calendar" element={<Calendar />} />
-                    <Route path="/monuments/:id" element={<MonumentDetails />} />
-                    <Route path="/profile" element={<UserProfile onLogout={handleLogout} />} />
-                    <Route path="/politique" element={<PrivacyPolicy />} />
-                    <Route path="/myMonuments" element={<MonumentsManagerView />} />
-                    <Route path="/myEvents" element={<EventsManagerView />} />
+                    <Route
+                        path="/home"
+                        element={
+                            <ProtectedRoute>
+                                <MonumentGridView />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/timeline"
+                        element={
+                            <ProtectedRoute>
+                                <TimelineView />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/calendar"
+                        element={
+                            <ProtectedRoute>
+                                <Calendar />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/monuments/:id"
+                        element={
+                            <ProtectedRoute>
+                                <MonumentDetails />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/profile"
+                        element={
+                            <ProtectedRoute>
+                                <UserProfile onLogout={handleLogout} />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/politique"
+                        element={
+                            <ProtectedRoute>
+                                <PrivacyPolicy />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/myMonuments"
+                        element={
+                            <ProtectedRoute>
+                                <MonumentsManagerView />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/myEvents"
+                        element={
+                            <ProtectedRoute>
+                                <EventsManagerView />
+                            </ProtectedRoute>
+                        }
+                    />
                 </Routes>
             </div>
         </div>

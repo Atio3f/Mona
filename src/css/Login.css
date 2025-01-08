@@ -23,16 +23,27 @@ body {
     border-radius: 15px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
     padding: 40px 30px;
+    padding-top: 15px;
     text-align: center;
 }
 
-/* Logo */
+
+.logo-and-text {
+
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+
+
+}
+
+
 /* Logo */
 .login-logo {
     width: 150px; /* Agrandir le logo */
     height: auto;
-    margin: 0 auto 20px; /* Centrer horizontalement et ajouter un espace en bas */
-    display: block; /* Garantir un comportement de bloc pour centrer */
+    /*margin: 0 auto 20px; /* Centrer horizontalement et ajouter un espace en bas */
+    /*display: block; /* Garantir un comportement de bloc pour centrer */
     border: none; /* Supprimer la bordure */
     background: none; /* Supprimer le fond blanc */
 }
@@ -43,19 +54,15 @@ body {
 .app-title-text {
 
     height: 10vh;
+    margin-top: 50px;
+    margin-right: 10px;
+    margin-left: 0px;
 
 }
 
 
 
-/* Titre */
-.login-container h1 {
-    font-size: 26px;
-    margin-bottom: 10px;
-    color: #8B4513; /* Couleur brun foncé */
-    font-weight: bold;
-    text-shadow: 1px 1px #fff;
-}
+
 
 /* Contexte */
 .login-context {

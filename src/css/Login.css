@@ -89,6 +89,7 @@ body {
     outline: none;
     border: 2px solid #8B4513; /* Brun foncé */
     box-shadow: 0 0 5px rgba(139, 69, 19, 0.5);
+    padding: 9px;
 }
 
 /* Bouton de connexion */

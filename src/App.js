@@ -3,12 +3,12 @@ import './App.css';
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./components/Login";
 import MonumentGridView from "./views/MonumentGridView";
-import Timeline from "./views/Timeline";
+import TimelineView from "./views/TimelineView";
 import MonumentDetails from "./view/MonumentDetails";
 import Header from "./components/Header";
-import Calendar from "./views/Calendar";
-import UserProfile from "./views/UserProfile";
-import PrivacyPolicy from "./views/PrivacyPolicy";
+import Calendar from "./views/CalendarView";
+import UserProfile from "./views/UserProfileView";
+import PrivacyPolicy from "./views/PrivacyPolicyView";
 import MonumentsManagerView from "./views/MonumentsManagerView";
 import EventsManagerView from "./views/EventsManagerView";
 function App() {
@@ -64,7 +64,7 @@ function App() {
                         }
                     />
                     <Route path="/home" element={<MonumentGridView />} />
-                    <Route path="/timeline" element={<Timeline />} />
+                    <Route path="/timeline" element={<TimelineView />} />
                     <Route path="/calendar" element={<Calendar />} />
                     <Route path="/monuments/:id" element={<MonumentDetails />} />
                     <Route path="/profile" element={<UserProfile onLogout={handleLogout} />} />

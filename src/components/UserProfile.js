@@ -83,7 +83,7 @@ const UserProfile = () => {
                         <h2>{`${user.nom} ${user.prenom}`}</h2>
                         {renderRole(user.role)}
                         <button className="edit-profile-button">
-                            Modifier votre profil
+                            Modifier votre profil &nbsp;
                             <FaEdit className="edit-icon" />
                         </button>
                     </div>

@@ -71,13 +71,32 @@ class Evenement {
     /**
      * Méthode pour récupérer les événements pour un utilisateur responsable donné
      * @param {number} userId - ID de l'utilisateur responsable
-     * @returns {Promise<Evenement[]>} - Une promesse résolue avec un tableau d'événements
+     * @returns {Array} - contient tous les évènements liés à l'utilisateur
      */
     static async fetchByResponsibleUser(userId) {
-        const allEvenements = await Evenement.fetchAll();
+        const response = await fetch("http://82.165.56.139/Mona/getEvents.php");
 
+        let data = await response.json();
+     
+     
+        // Filtre des évènements obtenues pour ne prendre que ceux qui sont liés à l'utilisateur
+        data = data.filter((evenement) => evenement.responsible_user_id === userId);
+        
+        return data.map(
+            (event, index) => 
+                new Evenement(
+                    event.id,
+                    event.title,
+                    event.date,
+                    event.start_time,
+                    event.end_time,
+                    event.location,
+                    event.description,
+                    event.responsible_user_id // Champ utilisateur responsable
+                )
+            
+        );
         // Filtrer les événements par utilisateur responsable
-        return allEvenements.filter((evenement) => evenement.responsible_user_id === userId);
     }
 }
 

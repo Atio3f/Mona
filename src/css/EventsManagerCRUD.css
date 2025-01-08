@@ -5,3 +5,11 @@
     width: 100%; /* Prend toute la largeur disponible */
     overflow: hidden; /* Empêche les débordements */
 }
+
+.eventAVenir {
+    display: flex;
+    align-items: center;
+    gap : 0.2vw;
+    border-bottom: 1px solid #ddd;
+}
+

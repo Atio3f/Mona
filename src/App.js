@@ -59,6 +59,7 @@ function App() {
             <div className="app-content">
                 <Routes>
                     <Route path="/" element={<Navigate to="/home"/>}/>
+                    <Route path="/login" element={<Login />}/>
                     <Route path="/home" element={<MonumentGridView />} />
                     <Route path="/timeline" element={<TimelineView />} />
                     <Route path="/calendar" element={<Calendar />} />

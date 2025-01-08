@@ -39,20 +39,32 @@ const Header = ({ onSearch }) => {
             </div>
 
             {/* Profil utilisateur */}
-            <div className="header-user">
-                <FaUserCircle
-                    className="icon user-icon"
-                    onClick={() => navigate("/profile")} // Redirige vers /profile
-                />
-                <span className="username">{user?.prenom || "Invité"}</span>
-                <FaCog className="icon settings-icon" />
-                {user && ( // Affiche l'icône de déconnexion unfiquement si un utilisateur est connecté
-                    <FaSignOutAlt
-                        className="icon logout-icon"
-                        onClick={() => setShowLogoutPopup(true)} // Affiche la popup de confirmation
-                    />
+            
+                {user ? (
+                    <>
+                    <div className="header-user">
+
+                        <FaUserCircle
+                            className="icon user-icon"
+                            onClick={() => navigate("/profile")} // Redirige vers /profile
+                        />
+                        <span className="username">{user?.prenom || "Invité"}</span>
+                        <FaCog className="icon settings-icon" />
+                        {user && ( // Affiche l'icône de déconnexion uniquement si un utilisateur est connecté
+                        <FaSignOutAlt
+                            className="icon logout-icon"
+                            onClick={() => setShowLogoutPopup(true)} // Affiche la popup de confirmation
+                        />
+                                )}
+                    </div>
+                    </>
+                ) : (
+                    
+                    <div className="connexion-button header-user" onClick={() => navigate("/login")}>
+                        <p >Se connecter</p>
+                    </div>
                 )}
-            </div>
+            
 
             {/* Utilisation de ParcheminPopup */}
             <ParcheminPopup

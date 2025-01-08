@@ -123,6 +123,12 @@
   z-index: 1000; /* Au-dessus de tous les autres éléments */
 }
 
+.connexion-button{
+  cursor: pointer;
+}
+.connexion-button:hover{
+  filter:invert(2%);
+}
 
 
 @media screen and (max-width: 820px) {

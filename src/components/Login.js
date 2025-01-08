@@ -31,11 +31,14 @@ const Login = () => {
         <div className="login-wrapper">
             <div className="login-container">
                 {/* Logo affiché */}
-                <img src={logo} alt="Logo" className="login-logo" />
 
-                <img src={texte} alt="Mona" className="app-title-text" />
+                <div className="logo-and-text">
+                    <img src={logo} alt="Logo" className="login-logo" />
 
-                <h1>Bienvenue !</h1>
+                    <img src={texte} alt="Mona" className="app-title-text" />
+                </div>
+
+                
                 <p className="login-context">
                     Connectez-vous pour accéder à votre espace personnel et profiter de nos services.
                 </p>

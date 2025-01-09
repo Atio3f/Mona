@@ -27,7 +27,7 @@ class Evenement {
      */
     static async fetchAll() {
         try {
-            const response = await fetch("http://82.165.56.139/Mona/getEvents.php");
+            const response = await fetch("http://82.165.56.139/Mona/getAllEvenements.php");
             const data = await response.json();
 
             if (!response.ok) {
@@ -77,7 +77,7 @@ class Evenement {
      * @returns {Array} - contient tous les évènements liés à l'utilisateur
      */
     static async fetchByResponsibleUser(userId) {
-        const response = await fetch("http://82.165.56.139/Mona/getEvents.php");
+        const response = await fetch("http://82.165.56.139/Mona/getAllEvenements.php");
 
         let data = await response.json();
      

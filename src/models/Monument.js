@@ -62,7 +62,7 @@ class Monument {
     // Méthode statique pour récupérer tous les monuments
     static async fetchAll() {
         try {
-            const response = await fetch("http://82.165.56.139/Mona/getMonuments.php");
+            const response = await fetch("http://82.165.56.139/Mona/getAllMonuments.php");
             const data = await response.json();
 
             if (!response.ok) {

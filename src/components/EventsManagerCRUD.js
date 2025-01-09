@@ -17,7 +17,8 @@ const EventsManagerCRUD = () => {
     const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
     const [selectedMonument, setSelectedMonument] = useState(null);
     let date = new Date().toISOString().split('T')[0];
-
+    
+    
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
         date = new Date().toISOString().split('T')[0];
@@ -27,8 +28,8 @@ const EventsManagerCRUD = () => {
             Evenement.fetchByResponsibleUser(user.id)
             .then((data) => {
                 // Trier les événements par date (croissant)
-                const sortedData = data.sort((a, b) => new Date(a.date) - new Date(b.date));
-
+                const sortedData =  data.sort((a, b) => new Date(a.date) - new Date(b.date));
+                
                 // Mettre à jour les événements triés
                 setEvenementsUtil(sortedData);
 
@@ -155,9 +156,13 @@ const EventsManagerCRUD = () => {
                             </div>
                         ))
                     ) : (
-                        <p className="no-monuments-message">
-                            Aucun monument trouvé.
-                        </p>
+                        <div>
+                            <p className="no-monuments-message">
+                                Aucun monument trouvé.
+                            </p>
+
+                        </div>
+                        
                     )}
                 </div>
             ) : (

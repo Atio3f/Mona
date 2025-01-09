@@ -111,7 +111,7 @@ const Calendar = () => {
 
     return (
         <div className="body-with-header">
-            <Header username={currentUser ? currentUser.name : ""} onSearch={() => {}} />
+            {/*<Header username={currentUser ? currentUser.name : ""} onSearch={() => {}} />*/}
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />
             </Link>

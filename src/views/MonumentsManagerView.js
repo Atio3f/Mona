@@ -22,7 +22,7 @@ const MonumentsManagerView = () => {
     return (
         <div className="monuments-manager-view">
             {/* Header avec logo et gestion utilisateur */}
-            <Header username={currentUser ? currentUser.name : ""} />
+            {/*<Header username={currentUser ? currentUser.name : ""} />*/}
 
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />

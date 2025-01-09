@@ -9,6 +9,7 @@
   flex-direction: column;
   align-items: center;
   padding: 10px;
+  width: 23.75%;
 }
 
 .monument-card:hover {

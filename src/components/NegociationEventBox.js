@@ -1,4 +1,4 @@
-const  NegotiationEventView = (openEditChange) => {
+const  NegotiationEventBox = (openEditChange) => {
     return (<div className="desaccord" onClick={openEditChange}>
        <p>En désaccord</p>
        <p>Prix</p>
@@ -6,4 +6,4 @@ const  NegotiationEventView = (openEditChange) => {
         
     </div>);
 }
-export default NegotiationEventView;
+export default NegotiationEventBox;

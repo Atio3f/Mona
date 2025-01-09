@@ -19,7 +19,7 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (login, password) => {
         try {
-            const response = await fetch("http://82.165.56.139/Mona/user.php", {
+            const response = await fetch("http://82.165.56.139/Mona/user/user.php", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

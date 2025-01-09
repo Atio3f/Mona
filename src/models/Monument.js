@@ -62,7 +62,7 @@ class Monument {
     // Méthode statique pour récupérer tous les monuments
     static async fetchAll() {
         try {
-            const response = await fetch("http://82.165.56.139/Mona/getAllMonuments.php");
+            const response = await fetch("http://82.165.56.139/Mona/monument/getAllMonuments.php");
             const data = await response.json();
 
             if (!response.ok) {
@@ -80,7 +80,7 @@ class Monument {
     // Méthode statique pour récupérer un monument par ID
     static async fetchById(id) {
         try {
-            const response = await fetch(`http://82.165.56.139/Mona/getMonumentById.php?id=${id}`);
+            const response = await fetch(`http://82.165.56.139/Mona/monument/getMonumentById.php?id=${id}`);
             const data = await response.json();
 
             if (!response.ok) {
@@ -97,7 +97,7 @@ class Monument {
     // Méthode statique pour ajouter un nouveau monument
     static async create(monumentData) {
         try {
-            const response = await fetch("http://82.165.56.139/Mona/addMonument.php", {
+            const response = await fetch("http://82.165.56.139/Mona/monument/addMonument.php", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -122,7 +122,7 @@ class Monument {
     async update() {
         try {
             // Envoyer une requête POST au script PHP
-            const response = await fetch(`http://82.165.56.139/Mona/updateMonument.php`, {
+            const response = await fetch(`http://82.165.56.139/Mona/monument/updateMonument.php`, {
                 method: "POST", // Utilisation de POST conformément au script PHP
                 headers: {
                     "Content-Type": "application/json",
@@ -168,7 +168,7 @@ class Monument {
     // Méthode statique pour supprimer un monument par ID
     static async deleteById(id) {
         try {
-            const response = await fetch(`http://82.165.56.139/Mona/deleteMonument.php?id=${id}`, {
+            const response = await fetch(`http://82.165.56.139/Mona/monument/deleteMonument.php?id=${id}`, {
                 method: "DELETE",
             });
 
@@ -188,7 +188,7 @@ class Monument {
     static async fetchByUserId(userId) {
         try {
             // Envoyer une requête GET au fichier PHP avec l'userId
-            const response = await fetch(`http://82.165.56.139/Mona/monuments_by_user.php?userId=${userId}`);
+            const response = await fetch(`http://82.165.56.139/Mona/monument/monuments_by_user.php?userId=${userId}`);
             const data = await response.json();
     
             // Vérifier si la réponse est réussie et contient des monuments

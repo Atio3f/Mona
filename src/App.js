@@ -55,7 +55,7 @@ function App() {
 
     return (
         <div className="App">
-            {isLoggedIn && <Header username={user?.name} />}
+            {useLocation().pathname!="/login" && <Header username={user?.name} />}
             <div className="app-content">
                 <Routes>
                     <Route path="/" element={<Navigate to="/home"/>}/>

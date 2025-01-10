@@ -17,7 +17,7 @@ const  CreateEventView = () => {
         const date = form.querySelector(".date").value;
         const startTime = form.querySelector(".start_time").value;
         const endTime = form.querySelector(".end_time").value;
-        const maxPlaces = parseInt(form.querySelector(".placesEvent").value, 10);
+        //const maxPlaces = parseInt(form.querySelector(".placesEvent").value, 10);
         const price = parseFloat(form.querySelector(".price").value);
     
         // Ajout d'identifiants fictifs pour `id`, `id_monument`, `responsible_user_id`, et `stateId`
@@ -51,7 +51,7 @@ const  CreateEventView = () => {
         <div>
             
             <h2>Nouvel évènement</h2>
-                <form id="formCreateEvent" onSubmit="createEvent(event)">
+                <form id="formCreateEvent" onSubmit={createEvent}>
                     <h2>Créer un Événement</h2>
                     <label htmlFor="eventType">Type d'évènement</label>
                     

@@ -34,18 +34,17 @@ export const AuthProvider = ({ children }) => {
             console.log(data);
 
             if (!response.ok || !data.success) {
-                throw new Error(data.message || "Nom d'utilisateur ou mot de passe incorrect.");
+                return { success: false, message: data.message || "Nom d'utilisateur ou mot de passe incorrect." };
             }
 
             // Enregistre l'utilisateur dans sessionStorage et met à jour le state
             sessionStorage.setItem("user", JSON.stringify(data.user));
             setUser(data.user);
 
-            // Redirige vers la page d'accueil ou une autre route
-            navigate("/home");
+            return { success: true };
         } catch (error) {
             console.error("Erreur lors de la connexion :", error);
-            alert(error.message || "Une erreur est survenue. Veuillez réessayer.");
+            return { success: false, message: "Une erreur est survenue. Veuillez réessayer." };
         }
     };
 

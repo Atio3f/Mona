@@ -138,3 +138,19 @@ body {
   text-align: center;
   font-style: italic;
 }
+
+.input-error {
+  border: 8px solid red; /* Bordure énorme rouge */
+  border-radius: 10px; /* Arrondi */
+  box-shadow: 0 0 15px red; /* Effet de halo rouge */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Transition fluide */
+}
+
+.message.error {
+  color: red;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+
+

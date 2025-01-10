@@ -15,28 +15,37 @@ function CalendarComponent({ startDate, events }) {
 
     const next7Days = generateNext7Days(startDate);
 
+    // Obtenir la date actuelle
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); // Réinitialiser l'heure pour ne comparer que la date
+
     return (
         <div className="week-view">
-            {next7Days.map((day, index) => (
-                <div
-                    key={index}
-                    className={`day-column ${index === 0 ? 'today-column' : ''}`}
-                >
-                    <h4>
-                        {day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
-                    </h4>
-                    {events[day.toLocaleDateString('fr-CA')] ? (
-                        events[day.toLocaleDateString('fr-CA')].map((event, i) => (
-                            <div key={i} className="event-card">
-                                <span className="event-time">{event.time}</span>
-                                <span className="event-title">{event.title}</span>
-                            </div>
-                        ))
-                    ) : (
-                        <p className="no-events">Aucun événement</p>
-                    )}
-                </div>
-            ))}
+            {next7Days.map((day, index) => {
+                // Vérifie si le jour est le jour courant
+                const isToday = day.getTime() === today.getTime();
+
+                return (
+                    <div
+                        key={index}
+                        className={`day-column ${isToday ? 'current-day' : ''}`}
+                    >
+                        <h4>
+                            {day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
+                        </h4>
+                        {events[day.toLocaleDateString('fr-CA')] ? (
+                            events[day.toLocaleDateString('fr-CA')].map((event, i) => (
+                                <div key={i} className="event-card">
+                                    <span className="event-time">{event.time}</span>
+                                    <span className="event-title">{event.title}</span>
+                                </div>
+                            ))
+                        ) : (
+                            <p className="no-events">Aucun événement</p>
+                        )}
+                    </div>
+                );
+            })}
         </div>
     );
 }

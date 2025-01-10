@@ -3,8 +3,13 @@ import DateSelector from '../components/DateSelector';
 import CalendarComponent from '../components/CalendarComponent';
 import Evenement from '../models/Evenement';
 import '../css/CalendarView.css';
+import { Link, useNavigate } from "react-router-dom";
+import logo from "../data/logo.png";
+import texte from "../data/TexteMonaClair.png";
+
 
 function CalendarView() {
+    const navigate = useNavigate();
     const [selectedDate, setSelectedDate] = useState(new Date());
     const [events, setEvents] = useState({}); // État pour stocker les événements sous forme d'objet (clé = date)
 
@@ -40,9 +45,22 @@ function CalendarView() {
     const handleDaySelect = (date) => {
         setSelectedDate(date);
     };
+    
+
+const handleBack = () => {
+    // Naviguer vers la page de la frise chronologique
+    navigate("/home");
+};
 
     return (
         <div className="calendar-container">
+            
+            {/* Logo redirigeant vers la page d'accueil */}
+            <Link to="/home" className="logo-container" onClick={handleBack}>
+                <img src={logo} alt="Logo du projet" className="project-logo" />
+                <img src={texte} alt="Mona" className="app-title" />
+            </Link>
+
             <div className="calendar-layout">
                 <DateSelector onDaySelect={handleDaySelect} />
                 <CalendarComponent startDate={selectedDate} events={events} />

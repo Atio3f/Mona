@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import './App.css';
+import "./App.css";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Login from "./components/Login";
 import MonumentGridView from "./views/MonumentGridView";
@@ -12,68 +12,73 @@ import PrivacyPolicy from "./views/PrivacyPolicyView";
 import MonumentsManagerView from "./views/MonumentsManagerView";
 import EventsManagerView from "./views/EventsManagerView";
 import NegotiationEventView from "./views/NegotiationEventView";
+import Register from "./components/Register";
 
 function App() {
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [user, setUser] = useState(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [user, setUser] = useState(null);
 
-    useEffect(() => {
-        const storedUser = sessionStorage.getItem("user");
-        if (storedUser) {
-            setUser(JSON.parse(storedUser));
-            setIsLoggedIn(true);
-        }
-    }, []);
+  useEffect(() => {
+    const storedUser = sessionStorage.getItem("user");
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+      setIsLoggedIn(true);
+    }
+  }, []);
 
-    const handleLogin = (username, password) => {
-        const mockUser = {
-            username: "louis",
-            password: "1234",
-            name: "Louis Martel",
-            address: "8 Quai Stéphane Jay",
-            birthDate: "12/12/1985",
-            email: "louis.martel@email.com",
-        };
-
-        if (username === mockUser.username && password === mockUser.password) {
-            sessionStorage.setItem("user", JSON.stringify(mockUser));
-            setUser(mockUser);
-            setIsLoggedIn(true);
-        } else {
-            alert("Nom d'utilisateur ou mot de passe incorrect.");
-        }
+  const handleLogin = (username, password) => {
+    const mockUser = {
+      username: "louis",
+      password: "1234",
+      name: "Louis Martel",
+      address: "8 Quai Stéphane Jay",
+      birthDate: "12/12/1985",
+      email: "louis.martel@email.com",
     };
 
-    const handleLogout = () => {
-        sessionStorage.removeItem("user");
-        setUser(null);
-        setIsLoggedIn(false);
-    };
+    if (username === mockUser.username && password === mockUser.password) {
+      sessionStorage.setItem("user", JSON.stringify(mockUser));
+      setUser(mockUser);
+      setIsLoggedIn(true);
+    } else {
+      alert("Nom d'utilisateur ou mot de passe incorrect.");
+    }
+  };
 
-    const ProtectedRoute = ({ children }) => {
-        return isLoggedIn ? children : <Navigate to="/" />;
-    };
+  const handleLogout = () => {
+    sessionStorage.removeItem("user");
+    setUser(null);
+    setIsLoggedIn(false);
+  };
 
-    return (
-        <div className="App">
-            {useLocation().pathname!="/login" && <Header username={user?.name} />}
-            <div className="app-content">
-                <Routes>
-                    <Route path="/" element={<Navigate to="/home"/>}/>
-                    <Route path="/login" element={<Login />}/>
-                    <Route path="/home" element={<MonumentGridView />} />
-                    <Route path="/timeline" element={<TimelineView />} />
-                    <Route path="/calendar" element={<Calendar />} />
-                    <Route path="/monuments/:id" element={<MonumentDetails />} />
-                    <Route path="/profile" element={<UserProfile onLogout={handleLogout} />} />
-                    <Route path="/politique" element={<PrivacyPolicy />} />
-                    <Route path="/myMonuments" element={<MonumentsManagerView />} />
-                    <Route path="/myEvents" element={<EventsManagerView />} />
-                    <Route path="/negociation" element={<NegotiationEventView />}/>
-                </Routes>
-            </div>
-        </div>
-    );
+  const ProtectedRoute = ({ children }) => {
+    return isLoggedIn ? children : <Navigate to="/" />;
+  };
+
+  return (
+    <div className="App">
+      {useLocation().pathname != "/login" && <Header username={user?.name} />}
+      <div className="app-content">
+        <Routes>
+          <Route path="/" element={<Navigate to="/home" />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/home" element={<MonumentGridView />} />
+          <Route path="/timeline" element={<TimelineView />} />
+          <Route path="/calendar" element={<Calendar />} />
+          <Route path="/monuments/:id" element={<MonumentDetails />} />
+          <Route
+            path="/profile"
+            element={<UserProfile onLogout={handleLogout} />}
+          />
+          <Route path="/politique" element={<PrivacyPolicy />} />
+          <Route path="/myMonuments" element={<MonumentsManagerView />} />
+          <Route path="/myEvents" element={<EventsManagerView />} />
+          <Route path="/negociation" element={<NegotiationEventView />} />
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </div>
+    </div>
+  );
 }
 
 export default App;

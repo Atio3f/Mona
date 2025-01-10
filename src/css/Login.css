@@ -1,152 +1,140 @@
 /* Style général */
 body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Papyrus', 'Arial', sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    color: #3a3a3a; /* Couleur texte sombre */
+  margin: 0;
+  padding: 0;
+  font-family: "Papyrus", "Arial", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #3a3a3a; /* Couleur texte sombre */
 }
 
 /* Conteneur principal */
 .login-wrapper {
-    text-align: center;
-    width: 100%;
+  text-align: center;
+  width: 100%;
 }
 
 /* Conteneur principal */
 .login-container {
-    background-size: cover;
-    border: 5px solid #8B4513; /* Brun foncé */
-    border-radius: 15px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-    padding: 40px 30px;
-    padding-top: 15px;
-    text-align: center;
+  background-size: cover;
+  border: 5px solid #8b4513; /* Brun foncé */
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  padding: 40px 30px;
+  padding-top: 15px;
+  text-align: center;
 }
-
 
 .logo-and-text {
-
-    display: flex;
-    justify-content: center;
-    margin-bottom: 40px;
-
-
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
 }
-
 
 /* Logo */
 .login-logo {
-    width: 150px; /* Agrandir le logo */
-    height: auto;
-    /*margin: 0 auto 20px; /* Centrer horizontalement et ajouter un espace en bas */
-    /*display: block; /* Garantir un comportement de bloc pour centrer */
-    border: none; /* Supprimer la bordure */
-    background: none; /* Supprimer le fond blanc */
+  width: 150px; /* Agrandir le logo */
+  height: auto;
+  /*margin: 0 auto 20px; /* Centrer horizontalement et ajouter un espace en bas */
+  /*display: block; /* Garantir un comportement de bloc pour centrer */
+  border: none; /* Supprimer la bordure */
+  background: none; /* Supprimer le fond blanc */
 }
-
 
 /*Texte "Mona"*/
 
 .app-title-text {
-
-    height: 10vh;
-    margin-top: 50px;
-    margin-right: 10px;
-    margin-left: 0px;
-
+  height: 10vh;
+  margin-top: 50px;
+  margin-right: 10px;
+  margin-left: 0px;
 }
-
-
-
-
 
 /* Contexte */
 .login-context {
-    font-size: 14px;
-    color: #5F4B32; /* Brun clair */
-    margin-bottom: 20px;
+  font-size: 14px;
+  color: #5f4b32; /* Brun clair */
+  margin-bottom: 20px;
 }
-
 
 /* Champ de formulaire */
 .login-container input {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #D2B48C; /* Brun clair */
-    border-radius: 5px;
-    font-size: 16px;
-    box-sizing: border-box;
-    background: #f5f5dc; /* Beige clair */
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #d2b48c; /* Brun clair */
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+  background: #f5f5dc; /* Beige clair */
 }
 
 /* Focus sur champ */
 .login-container input:focus {
-    outline: none;
-    border: 2px solid #8B4513; /* Brun foncé */
-    box-shadow: 0 0 5px rgba(139, 69, 19, 0.5);
-    padding: 9px;
+  outline: none;
+  border: 2px solid #8b4513; /* Brun foncé */
+  box-shadow: 0 0 5px rgba(139, 69, 19, 0.5);
+  padding: 9px;
 }
 
 /* Bouton de connexion */
-.login-container button {
-    border: none;
-    border-radius: 5px;
-    font-size: 1em;
-    cursor: pointer;
-    transition: background 0.3s ease, transform 0.2s ease;
+.login-container button,
+.login-container a {
+  border: none;
+  border-radius: 5px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .boutton-pas-discret {
-    font-weight: bold;
-    margin-top: 10px;
-    padding: 12px;
-    width: 100%;
-    background: #B22222; /* Rouge profond */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    color: #fff; /* Blanc */
+  font-weight: bold;
+  margin-top: 10px;
+  padding: 12px;
+  width: 100%;
+  background: #b22222; /* Rouge profond */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  color: #fff; /* Blanc */
 }
 
 /* Hover sur bouton */
 .boutton-pas-discret:hover {
-    background: #8B0000; /* Rouge foncé */
-    transform: scale(1.05);
+  background: #8b0000; /* Rouge foncé */
+  transform: scale(1.05);
 }
 
 .boutton-discret {
-    margin-top: 30px;
-    background: none;
-    padding: 0%;
-    width: auto;
-    color: royalblue;
+  margin-top: 30px;
+  background: none;
+  padding: 0%;
+  width: auto;
+  color: royalblue;
 }
 
 /* Messages d'erreur ou de validation */
 .message {
-    margin-top: 15px;
-    font-size: 14px;
-    text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
 }
 
 /* Couleur de succès */
 .message.success {
-    color: #5F9EA0; /* Bleu sarcelle */
+  color: #5f9ea0; /* Bleu sarcelle */
 }
 
 /* Couleur d'erreur */
 .message.error {
-    color: #B22222; /* Rouge profond */
+  color: #b22222; /* Rouge profond */
 }
 
 /* Footer */
 .login-footer {
-    margin-top: 20px;
-    font-size: 12px;
-    color: #5F4B32; /* Brun clair */
-    text-align: center;
-    font-style: italic;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #5f4b32; /* Brun clair */
+  text-align: center;
+  font-style: italic;
 }

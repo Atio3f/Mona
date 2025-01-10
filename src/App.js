@@ -17,6 +17,7 @@ import Register from "./components/Register";
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState(null);
+  const location = useLocation(); // Utilisation d'une variable pour stocker l'emplacement actuel
 
   useEffect(() => {
     const storedUser = sessionStorage.getItem("user");
@@ -57,7 +58,10 @@ function App() {
 
   return (
     <div className="App">
-      {useLocation().pathname != "/login" && <Header username={user?.name} />}
+      {/* Afficher le Header sauf sur /login, /register et /profile */}
+      {location.pathname !== "/login" &&
+        location.pathname !== "/register" &&
+        location.pathname !== "/profile" && <Header username={user?.name} />}
       <div className="app-content">
         <Routes>
           <Route path="/" element={<Navigate to="/home" />} />

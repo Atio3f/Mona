@@ -1,0 +1,4 @@
+class Negociation {
+    constructor(){}
+
+}

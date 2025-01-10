@@ -107,10 +107,11 @@ const UserProfile = () => {
 
                 <div className="additional-actions">
                     <h3>Actions supplémentaires</h3>
-                    {user.role === "MonumentManager" && (
-                        <Link to="/myMonuments" className="monument-manager-link">
-                            <FaMonument className="link-icon" />
-                            &nbsp; Gérer mes monuments
+                    
+                    {user.role === "EventManager" && (
+                        <Link to="/createEvent" className="event-manager-link">
+                            <MdEvent className="link-icon" />
+                            &nbsp; Publier un évènement
                         </Link>
                     )}
                     {user.role === "EventManager" && (

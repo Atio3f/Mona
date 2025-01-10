@@ -85,7 +85,19 @@ const Header = ({ onSearch }) => {
                 }
                 onClose={() => setShowLogoutPopup(false)}
             />
+
+            <div className="filter-choose">
+
+                    <p>Trier par :</p>
+
+                    <button className="Date-filter">date</button>
+
+                    <button className="Name-filter">nom</button>
+
+            </div>
+
         </div>
+
     );
 };
 

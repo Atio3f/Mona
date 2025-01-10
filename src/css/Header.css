@@ -172,3 +172,15 @@
   100% { transform: rotate(0deg); }
 
 }
+
+
+.filter-choose {
+
+    display: flex;
+    position: absolute;
+    background-color: #f5e1c0;
+    top: 100%;
+    right: 45%;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}

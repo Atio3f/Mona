@@ -1,3 +1,5 @@
+
+
 const  NegotiationEventBox = (openEditChange) => {
     return (<div className="desaccord" >
        <p>En désaccord</p>

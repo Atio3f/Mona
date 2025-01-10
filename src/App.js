@@ -13,6 +13,7 @@ import MonumentsManagerView from "./views/MonumentsManagerView";
 import EventsManagerView from "./views/EventsManagerView";
 import NegotiationEventView from "./views/NegotiationEventView";
 import Register from "./components/Register";
+import CreateEventView from "./views/CreateEventView";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -76,6 +77,7 @@ function App() {
           />
           <Route path="/politique" element={<PrivacyPolicy />} />
           <Route path="/myMonuments" element={<MonumentsManagerView />} />
+          <Route path="/createEvent" element={<CreateEventView />}/>
           <Route path="/myEvents" element={<EventsManagerView />} />
           <Route path="/negociation" element={<NegotiationEventView />} />
           <Route path="/register" element={<Register />} />

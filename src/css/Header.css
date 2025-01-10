@@ -54,13 +54,13 @@
 
 .notification-wrapper {
   position: relative;
-  margin-top: 1.2vh;
+  margin-top: 13%;
 }
 
 .notification-badge {
   position: absolute;
-  top: -0.5vh;
-  right: -0.5vw;
+  top: -20%;
+  right: -20%;
   background-color: #e74c3c; /* Rouge vif */
   color: white;
   font-size: 0.6em;

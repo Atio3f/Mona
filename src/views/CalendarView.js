@@ -1,180 +1,54 @@
-import React, { useState, useEffect } from "react";
-import Event from "../models/Evenement"; // Importation de la classe modèle Event
-import "../css/Calendar.css";
-import Header from "../components/Header";
-import { useNavigate, Link } from "react-router-dom";
-import logo from "../data/logo.png";
+import React, { useState, useEffect } from 'react';
+import DateSelector from '../components/DateSelector';
+import CalendarComponent from '../components/CalendarComponent';
+import Evenement from '../models/Evenement';
+import '../css/CalendarView.css';
 
-const Calendar = () => {
-    const [weeklyEvents, setWeeklyEvents] = useState([]);
-    const [currentWeek, setCurrentWeek] = useState([]);
+function CalendarView() {
     const [selectedDate, setSelectedDate] = useState(new Date());
-    const [currentUser, setCurrentUser] = useState(null);
-    const navigate = useNavigate();
+    const [events, setEvents] = useState({}); // État pour stocker les événements sous forme d'objet (clé = date)
 
+    // Charger les événements depuis l'API au montage du composant
     useEffect(() => {
-        const storedUser = sessionStorage.getItem("user");
-        if (storedUser) {
-            setCurrentUser(JSON.parse(storedUser));
-        }
-
-        const fetchWeeklyEvents = async () => {
+        const fetchEvents = async () => {
             try {
-                // Générer les jours de la semaine actuelle
-                const days = [];
-                for (let i = 0; i < 7; i++) {
-                    const day = new Date(selectedDate);
-                    day.setDate(selectedDate.getDate() + i);
-                    days.push(day);
-                }
-                setCurrentWeek(days);
-
-                // Récupérer les événements via le modèle Event
-                const startDate = days[0].toISOString().split("T")[0];
-                const endDate = days[6].toISOString().split("T")[0];
-                const events = await Event.fetchByDateRange(startDate, endDate);
-
-                setWeeklyEvents(events);
+                const allEvents = await Evenement.fetchAll();
+                const eventsByDate = allEvents.reduce((acc, event) => {
+                    // Utilisation du fuseau horaire local pour créer la clé de date
+                    const dateKey = new Date(event.date).toLocaleDateString('fr-CA'); // Format YYYY-MM-DD
+                    if (!acc[dateKey]) {
+                        acc[dateKey] = [];
+                    }
+                    acc[dateKey].push({
+                        time: `${event.startTime} - ${event.endTime}`,
+                        title: event.title,
+                        description: event.description,
+                    });
+                    return acc;
+                }, {});
+                setEvents(eventsByDate);
             } catch (error) {
                 console.error("Erreur lors de la récupération des événements :", error);
+                alert("Impossible de charger les événements. Veuillez réessayer plus tard.");
             }
         };
 
-        fetchWeeklyEvents();
-    }, [selectedDate]);
+        fetchEvents();
+    }, []);
 
-    const renderEventsForDay = (date) => {
-        const eventsForDay = weeklyEvents.filter((event) => {
-            const eventDate = new Date(event.date);
-            return (
-                eventDate.getFullYear() === date.getFullYear() &&
-                eventDate.getMonth() === date.getMonth() &&
-                eventDate.getDate() === date.getDate()
-            );
-        });
-
-        if (eventsForDay.length === 0) {
-            return <div className="no-events">Aucun événement</div>;
-        }
-
-        return eventsForDay.map((event) => (
-            <div key={event.id} className="event-card">
-                <div className="event-time">
-                    {event.startTime} - {event.endTime}
-                </div>
-                <div className="event-title">{event.title}</div>
-                <div className="event-responsible">
-                    Responsable ID : {event.responsibleUserId}
-                </div>
-            </div>
-        ));
-    };
-
-    const handleListClick = () => {
-        navigate("/home");
-    };
-
-    const changeMonth = (direction) => {
-        const newDate = new Date(selectedDate);
-        newDate.setMonth(selectedDate.getMonth() + direction);
-        setSelectedDate(newDate);
-    };
-
-    const handleYearChange = (e) => {
-        const newDate = new Date(selectedDate);
-        newDate.setFullYear(parseInt(e.target.value));
-        setSelectedDate(newDate);
-    };
-
-    const renderCalendar = () => {
-        const startOfMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
-        const daysInMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1, 0).getDate();
-        const calendarDays = [];
-
-        for (let i = 1; i <= daysInMonth; i++) {
-            const day = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), i);
-            calendarDays.push(
-                <div
-                    key={i}
-                    className={`calendar-day ${
-                        day.toDateString() === selectedDate.toDateString() ? "selected-day" : ""
-                    }`}
-                    onClick={() => setSelectedDate(day)}
-                >
-                    {i}
-                </div>
-            );
-        }
-
-        return calendarDays;
+    // Gestion de la sélection d'un jour
+    const handleDaySelect = (date) => {
+        setSelectedDate(date);
     };
 
     return (
-        <div className="body-with-header">
-            {/*<Header username={currentUser ? currentUser.name : ""} onSearch={() => {}} />*/}
-            <Link to="/home" className="logo-container">
-                <img src={logo} alt="Logo du projet" className="project-logo" />
-            </Link>
-            <div className="calendar-container">
-                <div className="calendar-layout">
-                    <div className="sidebar">
-                        <div className="month-view">
-                            <div className="date-navigation">
-                                <button onClick={() => changeMonth(-1)} className="date-nav-button">{"<"}</button>
-                                <h3 className="month-display">
-                                    {selectedDate.toLocaleDateString("fr-FR", {
-                                        month: "long",
-                                    })}
-                                </h3>
-                                <button onClick={() => changeMonth(1)} className="date-nav-button">{">"}</button>
-                                <select
-                                    value={selectedDate.getFullYear()}
-                                    onChange={handleYearChange}
-                                    className="year-selector"
-                                >
-                                    {Array.from({ length: 10 }, (_, i) => {
-                                        const year = new Date().getFullYear() - 5 + i;
-                                        return (
-                                            <option key={year} value={year}>
-                                                {year}
-                                            </option>
-                                        );
-                                    })}
-                                </select>
-                            </div>
-                            <div className="calendar-grid">{renderCalendar()}</div>
-                        </div>
-                        <div className="links">
-                            <a href="#">Événements à venir</a>
-                            <a href="#">Mes réservations</a>
-                            <a href="#">Mes abonnements</a>
-                        </div>
-                    </div>
-                    <div className="week-view">
-                        {currentWeek.map((day, index) => (
-                            <div
-                                key={index}
-                                className={`day-column ${
-                                    day.toDateString() === new Date().toDateString() ? "today-column" : ""
-                                }`}
-                            >
-                                <h4>
-                                    {day.toLocaleDateString("fr-FR", { weekday: "long" })}{" "}
-                                    {day.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}
-                                </h4>
-                                {renderEventsForDay(day)}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-                <div className="timeline-button-container">
-                    <button className="timeline-button" onClick={handleListClick}>
-                        Afficher la Liste
-                    </button>
-                </div>
+        <div className="calendar-container">
+            <div className="calendar-layout">
+                <DateSelector onDaySelect={handleDaySelect} />
+                <CalendarComponent startDate={selectedDate} events={events} />
             </div>
         </div>
     );
-};
+}
 
-export default Calendar;
+export default CalendarView;

@@ -1,0 +1,86 @@
+/* Conteneur principal */
+.sidebar {
+    width: 100%;
+    max-width: 400px; /* Largeur maximale */
+    padding: 20px;
+    background: linear-gradient(135deg, #ffecd1, #ffe4b3);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* Navigation pour changer de mois/année */
+.date-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.date-nav-button {
+    background-color: #ff6f61;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.date-nav-button:hover {
+    transform: scale(1.1);
+    background-color: #e65a50;
+}
+
+.month-display {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    text-transform: capitalize;
+    background-color: #fff5e6;
+    padding: 10px 20px;
+    border-radius: 25px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Grille des jours */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 colonnes pour les jours */
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Style des jours */
+.calendar-day {
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Effet au survol */
+.calendar-day:hover {
+    background-color: #ffe4b3;
+    transform: scale(1.05);
+}
+
+/* Style pour le jour courant */
+.calendar-day.today {
+    background-color: #e0e0e0; /* Gris clair */
+    color: #555; /* Texte en gris foncé */
+    font-weight: bold;
+    cursor: default; /* Désactive le curseur pointer */
+    box-shadow: none; /* Supprime l'ombre */
+}

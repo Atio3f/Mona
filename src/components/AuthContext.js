@@ -31,6 +31,7 @@ export const AuthProvider = ({ children }) => {
             });
 
             const data = await response.json();
+            console.log(data);
 
             if (!response.ok || !data.success) {
                 throw new Error(data.message || "Nom d'utilisateur ou mot de passe incorrect.");

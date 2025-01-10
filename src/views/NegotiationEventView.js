@@ -1,12 +1,18 @@
+import React, { useState, useEffect } from "react";
 import NegotiationEventBox from "../components/NegociationEventBox";
+import { Link } from "react-router-dom";
+import logo from "../data/logo.png";
+import texte from "../data/TexteMonaClair.png";
 
 
 const  NegotiationEventView = () => {
-
+    const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
     const openChangeEvent = (event) => {
         console.log("ACCES openChangeEvent");
     };
-
+    const handleBack = () => {
+        
+    };
 
     return (<div>
         <Link to="/home" className="logo-container" onClick={handleBack}>
@@ -19,7 +25,11 @@ const  NegotiationEventView = () => {
             <div className="gridNegotiation">
                 {<NegotiationEventBox username={currentUser ? currentUser.name : ""} openEditChange={openChangeEvent} />}
             </div>
+            <div className="gridNegotiation">
+                {<NegotiationEventBox username={currentUser ? currentUser.name : ""} openEditChange={openChangeEvent} />}
+            </div>
         </div>
+        
     </div>);
 }
 export default NegotiationEventView;

@@ -43,7 +43,7 @@ const UserProfile = () => {
             Admin: "Administrateur",
             Manager: "Manager",
             MonumentManager: "Gestionnaire de Monuments",
-            EventManager: "Gestionnaire d'Événements",
+            EventManager: "Prestataire d'Événements",
             User: "Utilisateur",
             Guest: "Invité",
         };

@@ -1,5 +1,5 @@
 const  NegotiationEventBox = (openEditChange) => {
-    return (<div className="desaccord" onClick={openEditChange}>
+    return (<div className="desaccord" >
        <p>En désaccord</p>
        <p>Prix</p>
        <p>12€/pers</p><hr/><p>8€/pers</p>

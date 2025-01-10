@@ -6,6 +6,7 @@ import "../css/EventsManagerCRUD.css"; // Fichier CSS spécifique
 import { AiOutlineMessage } from "react-icons/ai";
 import { FaEdit } from "react-icons/fa";
 import MonumentDetails from "../view/MonumentDetails";
+import { useNavigate } from "react-router-dom";
 
 const EventsManagerCRUD = () => {
     const [evenements, setEvenements] = useState([]); // Tous les événements
@@ -17,6 +18,7 @@ const EventsManagerCRUD = () => {
     const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
     const [selectedMonument, setSelectedMonument] = useState(null);
     let date = new Date().toISOString().split('T')[0];
+    const navigate = useNavigate();
     
     
     useEffect(() => {
@@ -51,8 +53,9 @@ const EventsManagerCRUD = () => {
         }
     }, []);
     
-    const getConversationEvent = (evenement) => {
+    const GetConversationEvent = (evenement) => {
         //Permet d'ouvrir la conversation pour l'évènement avec le 
+        navigate("/negociation");// /:idEvent
     };
     const modifEvent = (evenement) => {
         //Permet d'ouvrir la conversation pour l'évènement avec le 
@@ -149,7 +152,7 @@ const EventsManagerCRUD = () => {
                                     <AiOutlineMessage
                                         className="icon"
                                         onClick={() =>
-                                            getConversationEvent(evenement)
+                                            GetConversationEvent(evenement)
                                         }
                                     />
                                 </div>

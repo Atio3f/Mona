@@ -8,14 +8,14 @@ const PrivacyPolicy = () => {
     return (
         <div className="privacy-policy-container">
             {/* Titre principal centré */}
-            <h1 className="page-title">Mona</h1>
+            
 
             {/* Logo */}
             <Link to="/home" className="logo-container">
                 <img src={logo} alt="Logo du projet" className="project-logo" />
                 <img src={texte} alt="Mona" className="app-title" />
             </Link>
-
+            <h1 className="page-title">Mona</h1>
             {/* Contenu de la politique de confidentialité */}
             <div className="privacy-policy-content">
                 <h2>Politique de Confidentialité</h2>

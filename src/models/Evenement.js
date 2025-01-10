@@ -1,3 +1,5 @@
+import Monument from "./Monument";
+
 class Evenement {
     constructor(
         id,
@@ -5,7 +7,7 @@ class Evenement {
         date,
         startTime,
         endTime,
-        location,
+        id_monument,
         description,
         responsible_user_id,
         stateId
@@ -15,10 +17,16 @@ class Evenement {
         this.date = date;
         this.startTime = startTime;
         this.endTime = endTime;
-        this.location = location;
+        this.id_monument = id_monument;
         this.description = description;
         this.responsible_user_id = responsible_user_id; // Attribut pour l'utilisateur responsable
         this.stateId = stateId;
+    }
+
+    static falseData(){
+        const event1 = new Evenement(14, "Balade", "2025-05-05", "20:00:00", "22:00:00", 3, "Petite balade", "14", 1);
+        const event2 = new Evenement(14, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", "14", 1);
+        return [event1, event2];
     }
 
     /**
@@ -27,7 +35,7 @@ class Evenement {
      */
     static async fetchAll() {
         try {
-            const response = await fetch("http://82.165.56.139/Mona/evenement/getAllEvenements.php");
+            const response = await fetch("http://82.165.56.139/MonaApi/data/backend/getEvenements.php");
             const data = await response.json();
 
             if (!response.ok) {
@@ -43,7 +51,7 @@ class Evenement {
                         event.date,
                         event.start_time,
                         event.end_time,
-                        event.location,
+                        event.id_monument,
                         event.description,
                         event.responsible_user_id, // Champ utilisateur responsable
                         event.stateId
@@ -77,14 +85,13 @@ class Evenement {
      * @returns {Array} - contient tous les évènements liés à l'utilisateur
      */
     static async fetchByResponsibleUser(userId) {
-        const response = await fetch("http://82.165.56.139/Mona/evenement/getAllEvenements.php");
-
-        let data = await response.json();
-     
-     
-        // Filtre des évènements obtenues pour ne prendre que ceux qui sont liés à l'utilisateur
-        data = data.filter((evenement) => evenement.responsible_user_id === userId);
+        const response = await fetch("http://82.165.56.139/MonaApi/data/backend/getEvenements.php");
         
+        let data = await response.json();
+        console.log(data.data);  
+        data = data.data;
+        // Filtre des évènements obtenues pour ne prendre que ceux qui sont liés à l'utilisateur
+        //data = data.filter((evenement) => evenement.responsible_user_id === userId);
         return data.map(
             (event, index) => 
                 new Evenement(
@@ -93,14 +100,16 @@ class Evenement {
                     event.date,
                     event.start_time,
                     event.end_time,
-                    event.location,
+                    event.id_monument,
                     event.description,
                     event.responsible_user_id, // Champ utilisateur responsable
                     event.stateId
                 )
             
-        );
+        ); 
         // Filtrer les événements par utilisateur responsable
+       
+       
     }
 }
 

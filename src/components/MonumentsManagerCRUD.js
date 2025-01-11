@@ -2,9 +2,21 @@ import React, { useState, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import Monument from "../models/Monument";
 import { ToastContainer, toast } from "react-toastify";
+import { TbBuildingStore } from "react-icons/tb"; // Importer l'icône
 import "react-toastify/dist/ReactToastify.css";
 import "leaflet/dist/leaflet.css";
 import "../css/MonumentsManagerCRUD.css";
+import L from "leaflet";
+import ReactDOMServer from "react-dom/server"; // Pour convertir un composant React en HTML
+
+// Créer une icône Leaflet personnalisée
+const chateauIcon = new L.DivIcon({
+    html: ReactDOMServer.renderToString(<TbBuildingStore style={{ color: "#0077FF", fontSize: "24px" }} />),
+    className: "custom-chateau-icon",
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+    popupAnchor: [0, -16],
+});
 
 const MonumentsManagerCRUD = () => {
     const [monuments, setMonuments] = useState([]);
@@ -71,15 +83,19 @@ const MonumentsManagerCRUD = () => {
                             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         />
-                        {selectedMonument && (
-                            <Marker position={[selectedMonument.latitude, selectedMonument.longitude]}>
+                        {monuments.map((monument) => (
+                            <Marker
+                                key={monument.id}
+                                position={[monument.latitude, monument.longitude]}
+                                icon={chateauIcon} // Utilisation de l'icône personnalisée
+                            >
                                 <Popup>
-                                    <strong>{selectedMonument.name}</strong>
+                                    <strong>{monument.name}</strong>
                                     <br />
-                                    {selectedMonument.commune}
+                                    {monument.commune}
                                 </Popup>
                             </Marker>
-                        )}
+                        ))}
                         {selectedMonument && (
                             <CenterMapOnMonument monument={selectedMonument} />
                         )}

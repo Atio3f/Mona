@@ -55,7 +55,7 @@ const Login = () => {
           </div>
 
           <p className="login-context">
-            Connectez-vous pour accéder à votre espace personnel ou continuer en tant ma bi222te.
+            Connectez-vous pour accéder à votre espace personnel ou continuer en tant ma BITE.
           </p>
 
           {/* Formulaire de connexion */}

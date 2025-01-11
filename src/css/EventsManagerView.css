@@ -17,5 +17,4 @@
     flex-direction: column;
     overflow: hidden; /* Ajoute un défilement si nécessaire */
     padding: 10px; /* Optionnel : ajoute de l'espace interne autour du contenu */
-    align-items: start  ;
 }

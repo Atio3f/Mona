@@ -1,0 +1,53 @@
+/* MonumentListItem.css */
+
+/* Style général pour un élément de la liste des monuments */
+.monument-item {
+    cursor: pointer;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    list-style: none;
+}
+
+.monument-item:hover {
+    background-color: #eef4ff;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.monument-item.active {
+    background-color: #0077FF;
+    color: white;
+    border-color: #005bb5;
+    box-shadow: 0px 4px 12px rgba(0, 119, 255, 0.2);
+}
+
+/* Style pour la liste des détails des monuments */
+.monument-details {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: 14px;
+}
+
+.monument-details li {
+    margin-bottom: 5px;
+}
+
+.monument-details li strong {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .monument-item {
+        padding: 10px;
+    }
+
+    .monument-details li {
+        font-size: 12px;
+    }
+}

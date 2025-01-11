@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import Monument from "../models/Monument";
+import MonumentListItem from "./MonumentListItem";
 import { ToastContainer, toast } from "react-toastify";
 import { TbBuildingStore } from "react-icons/tb";
 import "react-toastify/dist/ReactToastify.css";
@@ -9,13 +10,13 @@ import "../css/MonumentsManagerCRUD.css";
 import L from "leaflet";
 import ReactDOMServer from "react-dom/server";
 
-// Créer une icône Leaflet personnalisée pour les châteaux
+// Créer une icône Leaflet personnalisée pour les châteaux avec une taille plus grande
 const chateauIcon = new L.DivIcon({
-    html: ReactDOMServer.renderToString(<TbBuildingStore style={{ color: "#0077FF", fontSize: "24px" }} />),
+    html: ReactDOMServer.renderToString(<TbBuildingStore style={{ color: "#0077FF", fontSize: "48px" }} />),
     className: "custom-chateau-icon",
-    iconSize: [32, 32],
-    iconAnchor: [16, 16],
-    popupAnchor: [0, -16],
+    iconSize: [48, 48],
+    iconAnchor: [24, 48],
+    popupAnchor: [0, -48],
 });
 
 const MonumentsManagerCRUD = () => {
@@ -55,24 +56,12 @@ const MonumentsManagerCRUD = () => {
                     <h3>Mes monuments</h3>
                     <ul>
                         {monuments.map((monument) => (
-                            <li
+                            <MonumentListItem
                                 key={monument.id}
-                                onClick={() => setSelectedMonument(monument)}
-                                className={`monument-item ${
-                                    selectedMonument?.id === monument.id ? "active" : ""
-                                }`}
-                            >
-                                <ul className="monument-details">
-                                    <li><strong>Nom :</strong> {monument.name}</li>
-                                    <li><strong>Commune :</strong> {monument.commune}</li>
-                                    <li><strong>Type :</strong> {monument.type || "N/A"}</li>
-                                    <li><strong>Description :</strong> {monument.description || "Aucune description"}</li>
-                                    <li><strong>Date de création :</strong> {monument.creationDate || "Inconnue"}</li>
-                                    <li><strong>Propriétaire :</strong> {monument.owner || "Non spécifié"}</li>
-                                    <li><strong>Latitude :</strong> {monument.latitude}</li>
-                                    <li><strong>Longitude :</strong> {monument.longitude}</li>
-                                </ul>
-                            </li>
+                                monument={monument}
+                                isActive={selectedMonument?.id === monument.id}
+                                onSelect={() => setSelectedMonument(monument)}
+                            />
                         ))}
                     </ul>
                 </div>
@@ -92,7 +81,7 @@ const MonumentsManagerCRUD = () => {
                             <Marker
                                 key={monument.id}
                                 position={[monument.latitude, monument.longitude]}
-                                icon={chateauIcon} // Icône personnalisée
+                                icon={chateauIcon}
                             >
                                 <Popup>
                                     <strong>{monument.name}</strong>

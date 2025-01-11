@@ -19,7 +19,7 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (login, password) => {
         try {
-            const response = await fetch("http://82.165.56.139/MonaApi/data/backend/login.php", {
+            const response = await fetch("http://82.165.56.139/MonaApi/data/backJP/api.php/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -31,15 +31,14 @@ export const AuthProvider = ({ children }) => {
             });
 
             const data = await response.json();
-            console.log(data);
 
-            if (!response.ok || !data.success) {
-                return { success: false, message: data.message || "Nom d'utilisateur ou mot de passe incorrect." };
+            if (!response.ok) {
+                return { success: false, message: data.erreur || "Nom d'utilisateur ou mot de passe incorrect." };
             }
 
             // Enregistre l'utilisateur dans sessionStorage et met à jour le state
-            sessionStorage.setItem("user", JSON.stringify(data.user));
-            setUser(data.user);
+            sessionStorage.setItem("user", JSON.stringify(data.utilisateur));
+            setUser(data.utilisateur);
 
             return { success: true };
         } catch (error) {
@@ -52,7 +51,7 @@ export const AuthProvider = ({ children }) => {
         // Supprime l'utilisateur de sessionStorage
         sessionStorage.removeItem("user");
         setUser(null);
-        navigate("/");
+        navigate("/"); // Redirige vers la page d'accueil ou une page de connexion
     };
 
     return (

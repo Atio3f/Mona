@@ -25,36 +25,25 @@ class Utilisateur {
         return null;
     }
 
-    // Méthode pour se connecter
-    static async login(login, password) {
+    // Méthode pour se connecter (utilise le AuthContext)
+    static async login(login, password, authLogin) {
         try {
-            const response = await fetch("http://82.165.56.139/Mona/user.php", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    action: "login",
-                    login,
-                    password,
-                }),
-            });
+            // Appelle la fonction login du AuthContext
+            const result = await authLogin(login, password);
 
-            const data = await response.json();
-
-            if (!response.ok || !data.success) {
-                throw new Error(data.message || "Erreur lors de la connexion");
+            if (!result.success) {
+                throw new Error(result.message || "Erreur lors de la connexion");
             }
 
-            // Enregistrer l'utilisateur dans la session
-            sessionStorage.setItem("user", JSON.stringify(data.user));
+            // Si réussi, retourne un nouvel objet Utilisateur
+            const utilisateur = result.utilisateur;
             return new Utilisateur(
-                data.user.id,
-                data.user.login,
-                data.user.nom,
-                data.user.prenom,
-                data.user.role,
-                data.user.email
+                utilisateur.id,
+                utilisateur.login,
+                utilisateur.nom,
+                utilisateur.prenom,
+                utilisateur.role,
+                utilisateur.email
             );
         } catch (error) {
             console.error("Erreur lors de la connexion :", error);

@@ -9,7 +9,8 @@ const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const { login } = useContext(AuthContext);
+  const [infoMessage, setInfoMessage] = useState(""); // Pour afficher un message d'information
+  const { login, user } = useContext(AuthContext); // Supposons que `user` contient les infos utilisateur
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -33,7 +34,16 @@ const Login = () => {
     }
   };
 
+  const handleProfileClick = () => {
+    if (user?.role === "MonumentManager") {
+      navigate("/myMonuments");
+    } else {
+      setInfoMessage("La route /myEvenement est en cours de développement.");
+    }
+  };
+
   const clearError = () => setErrorMessage(""); // Réinitialise le message d'erreur
+  const clearInfo = () => setInfoMessage(""); // Réinitialise le message d'information
 
   return (
       <div className="login-wrapper">
@@ -87,6 +97,19 @@ const Login = () => {
               Se connecter
             </button>
           </form>
+
+          {/* Icône de profil */}
+          <div className="profile-icon" onClick={handleProfileClick}>
+            <i className="fas fa-user-circle"></i>
+          </div>
+
+          {/* Message d'information */}
+          {infoMessage && (
+              <div className="info-popup">
+                <p>{infoMessage}</p>
+                <button onClick={clearInfo}>OK</button>
+              </div>
+          )}
         </div>
       </div>
   );

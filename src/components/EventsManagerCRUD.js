@@ -5,7 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "../css/EventsManagerCRUD.css"; // Fichier CSS spécifique
 import { AiOutlineMessage } from "react-icons/ai";
 import { FaEdit } from "react-icons/fa";
-import MonumentDetails from "../view/MonumentDetails";
+import MonumentDetails from "../views/MonumentDetails";
 import { useNavigate } from "react-router-dom";
 
 const EventsManagerCRUD = () => {

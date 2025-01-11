@@ -9,33 +9,38 @@ import {
     FaCog,
     FaSignOutAlt,
 } from "react-icons/fa";
-import { AuthContext } from "./AuthContext"; // Assurez-vous d'avoir le bon chemin pour AuthContext
+import { AuthContext } from "./AuthContext";
 import { useNavigate } from "react-router-dom";
-import ParcheminPopup from "./ParcheminPopup"; // Importer le composant de la popup
+import ParcheminPopup from "./ParcheminPopup";
 
 const Header = ({ onSearch }) => {
     const { user, logout } = useContext(AuthContext);
-    const navigate = useNavigate(); // Hook pour la navigation
-    const [showLogoutPopup, setShowLogoutPopup] = useState(false); // Gère l'affichage de la popup
-    const [showDevelopmentPopup, setShowDevelopmentPopup] = useState(false); // Gère l'affichage de la popup "en cours de développement"
+    const navigate = useNavigate();
+    const [showLogoutPopup, setShowLogoutPopup] = useState(false);
+    const [showDevelopmentPopup, setShowDevelopmentPopup] = useState(false);
 
     const confirmLogout = () => {
-        logout(); // Déconnexion
-        setShowLogoutPopup(false); // Ferme la popup
+        logout();
+        setShowLogoutPopup(false);
     };
 
     const handleProfileClick = () => {
-        console.log(user)
+        navigate("/profile");
+    };
+
+    const handleSettingsClick = () => {
         if (user?.role === "MonumentManager") {
-            navigate("/myMonuments"); // Redirige vers la route /myMonuments
+            navigate("/myMonuments");
+        } else if (user?.role === "EventManager") {
+            navigate("/myEvents");
         } else {
-            setShowDevelopmentPopup(true); // Affiche la popup
+            // Optionnel : afficher une alerte ou rediriger vers une page par défaut
+            console.warn("Role inconnu. Redirection par défaut.");
         }
     };
 
     return (
         <div className="header">
-            {/* Barre de recherche */}
             <div className="header-search">
                 <FaSearch className="icon search-icon" />
                 <input
@@ -47,7 +52,6 @@ const Header = ({ onSearch }) => {
                 <FaFilter className="icon filter-icon" />
             </div>
 
-            {/* Icones du centre */}
             <div className="header-icons">
                 <FaShoppingBag className="icon" />
                 <div className="notification-wrapper">
@@ -56,21 +60,18 @@ const Header = ({ onSearch }) => {
                 </div>
             </div>
 
-            {/* Profil utilisateur */}
             {user ? (
                 <div className="header-user">
                     <FaUserCircle
                         className="icon user-icon"
+                        onClick={handleProfileClick}
                     />
                     <span className="username">{user?.prenom || "Invité"}</span>
-                    <FaCog className="icon settings-icon"
-                           onClick={handleProfileClick} />
-                    {user && (
-                        <FaSignOutAlt
-                            className="icon logout-icon"
-                            onClick={() => setShowLogoutPopup(true)} // Affiche la popup de confirmation
-                        />
-                    )}
+                    <FaCog className="icon settings-icon" onClick={handleSettingsClick} />
+                    <FaSignOutAlt
+                        className="icon logout-icon"
+                        onClick={() => setShowLogoutPopup(true)}
+                    />
                 </div>
             ) : (
                 <div
@@ -81,7 +82,6 @@ const Header = ({ onSearch }) => {
                 </div>
             )}
 
-            {/* Popup de confirmation de déconnexion */}
             <ParcheminPopup
                 isOpen={showLogoutPopup}
                 title="Confirmation de déconnexion"
@@ -104,13 +104,10 @@ const Header = ({ onSearch }) => {
                 onClose={() => setShowLogoutPopup(false)}
             />
 
-            {/* Popup "en cours de développement" */}
             <ParcheminPopup
                 isOpen={showDevelopmentPopup}
                 title="Fonctionnalité en développement"
-                content={
-                    <p>La route /myEvenement est en cours de développement.</p>
-                }
+                content={<p>La route est en cours de développement.</p>}
                 onClose={() => setShowDevelopmentPopup(false)}
             />
         </div>

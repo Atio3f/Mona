@@ -4,7 +4,7 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Login from "./components/Login";
 import MonumentGridView from "./views/MonumentGridView";
 import TimelineView from "./views/TimelineView";
-import MonumentDetails from "./view/MonumentDetails";
+import MonumentDetails from "./views/MonumentDetails";
 import Header from "./components/Header";
 import Calendar from "./views/CalendarView";
 import UserProfile from "./views/UserProfileView";
@@ -16,74 +16,38 @@ import Register from "./components/Register";
 import CreateEventView from "./views/CreateEventView";
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState(null);
-  const location = useLocation(); // Utilisation d'une variable pour stocker l'emplacement actuel
+  const location = useLocation();
 
   useEffect(() => {
     const storedUser = sessionStorage.getItem("user");
     if (storedUser) {
       setUser(JSON.parse(storedUser));
-      setIsLoggedIn(true);
     }
   }, []);
 
-  const handleLogin = (username, password) => {
-    const mockUser = {
-      username: "louis",
-      password: "1234",
-      name: "Louis Martel",
-      address: "8 Quai Stéphane Jay",
-      birthDate: "12/12/1985",
-      email: "louis.martel@email.com",
-    };
-
-    if (username === mockUser.username && password === mockUser.password) {
-      sessionStorage.setItem("user", JSON.stringify(mockUser));
-      setUser(mockUser);
-      setIsLoggedIn(true);
-    } else {
-      alert("Nom d'utilisateur ou mot de passe incorrect.");
-    }
-  };
-
-  const handleLogout = () => {
-    sessionStorage.removeItem("user");
-    setUser(null);
-    setIsLoggedIn(false);
-  };
-
-  const ProtectedRoute = ({ children }) => {
-    return isLoggedIn ? children : <Navigate to="/" />;
-  };
-
   return (
-    <div className="App">
-      {/* Afficher le Header sauf sur /login, /register et /profile */}
-      {location.pathname !== "/login" &&
-        location.pathname !== "/register" &&
-        location.pathname !== "/profile" && <Header username={user?.name} />}
-      <div className="app-content">
-        <Routes>
-          <Route path="/" element={<Navigate to="/home" />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/home" element={<MonumentGridView />} />
-          <Route path="/timeline" element={<TimelineView />} />
-          <Route path="/calendar" element={<Calendar />} />
-          <Route path="/monuments/:id" element={<MonumentDetails />} />
-          <Route
-            path="/profile"
-            element={<UserProfile onLogout={handleLogout} />}
-          />
-          <Route path="/politique" element={<PrivacyPolicy />} />
-          <Route path="/myMonuments" element={<MonumentsManagerView />} />
-          <Route path="/createEvent" element={<CreateEventView />}/>
-          <Route path="/myEvents" element={<EventsManagerView />} />
-          <Route path="/negociation" element={<NegotiationEventView />} />
-          <Route path="/register" element={<Register />} />
-        </Routes>
+      <div className="App">
+        {location.pathname !== "/login" &&
+            location.pathname !== "/register" && <Header />}
+        <div className="app-content">
+          <Routes>
+            <Route path="/" element={<Navigate to="/home" />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/home" element={<MonumentGridView />} />
+            <Route path="/timeline" element={<TimelineView />} />
+            <Route path="/calendar" element={<Calendar />} />
+            <Route path="/monuments/:id" element={<MonumentDetails />} />
+            <Route path="/profile" element={<UserProfile />} />
+            <Route path="/politique" element={<PrivacyPolicy />} />
+            <Route path="/myMonuments" element={<MonumentsManagerView />} />
+            <Route path="/createEvent" element={<CreateEventView />} />
+            <Route path="/myEvents" element={<EventsManagerView />} />
+            <Route path="/negociation" element={<NegotiationEventView />} />
+            <Route path="/register" element={<Register />} />
+          </Routes>
+        </div>
       </div>
-    </div>
   );
 }
 

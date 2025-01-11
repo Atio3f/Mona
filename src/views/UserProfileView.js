@@ -22,6 +22,7 @@ const UserProfile = () => {
     const [isPopupOpen, setIsPopupOpen] = useState(false);
 
     useEffect(() => {
+        console.log(user);
         if (!user) {
             navigate("/");
         }

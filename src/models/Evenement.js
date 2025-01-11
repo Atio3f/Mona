@@ -11,21 +11,22 @@ class Evenement {
         this.stateId = stateId;
     }
 
+    // Récupérer tous les événements
     static async fetchAll() {
         try {
-            const response = await fetch("http://82.165.56.139/MonaApi/data/backend/getEvenements.php");
+            const response = await fetch("http://82.165.56.139/MonaApi/data/backJP/api.php/monuments");
             const data = await response.json();
 
-            if (!response.ok || !data.success) {
+            if (!response.ok) {
                 throw new Error(data.message || "Erreur lors de la récupération des événements");
             }
 
-            return data.data.map(
+            return data.map(
                 (event) =>
                     new Evenement(
                         event.id,
                         event.title,
-                        event.date, // Garder la date telle qu'elle est
+                        event.date,
                         event.start_time,
                         event.end_time,
                         event.id_monument,
@@ -36,6 +37,37 @@ class Evenement {
             );
         } catch (error) {
             console.error("Erreur lors de la récupération des événements :", error);
+            throw error;
+        }
+    }
+
+    // Récupérer les événements par utilisateur
+    static async fetchByUserId(userId) {
+        try {
+            const url = `http://82.165.56.139/MonaApi/data/backJP/api.php/monuments?responsible_user_id=${userId}`;
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Erreur lors de la récupération des événements par utilisateur");
+            }
+
+            return data.map(
+                (event) =>
+                    new Evenement(
+                        event.id,
+                        event.title,
+                        event.date,
+                        event.start_time,
+                        event.end_time,
+                        event.id_monument,
+                        event.description,
+                        event.responsible_user_id,
+                        event.stateId
+                    )
+            );
+        } catch (error) {
+            console.error("Erreur lors de la récupération des événements par utilisateur :", error);
             throw error;
         }
     }

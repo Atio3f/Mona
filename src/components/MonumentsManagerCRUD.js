@@ -2,14 +2,14 @@ import React, { useState, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import Monument from "../models/Monument";
 import { ToastContainer, toast } from "react-toastify";
-import { TbBuildingStore } from "react-icons/tb"; // Importer l'icône
+import { TbBuildingStore } from "react-icons/tb";
 import "react-toastify/dist/ReactToastify.css";
 import "leaflet/dist/leaflet.css";
 import "../css/MonumentsManagerCRUD.css";
 import L from "leaflet";
-import ReactDOMServer from "react-dom/server"; // Pour convertir un composant React en HTML
+import ReactDOMServer from "react-dom/server";
 
-// Créer une icône Leaflet personnalisée
+// Créer une icône Leaflet personnalisée pour les châteaux
 const chateauIcon = new L.DivIcon({
     html: ReactDOMServer.renderToString(<TbBuildingStore style={{ color: "#0077FF", fontSize: "24px" }} />),
     className: "custom-chateau-icon",
@@ -62,11 +62,16 @@ const MonumentsManagerCRUD = () => {
                                     selectedMonument?.id === monument.id ? "active" : ""
                                 }`}
                             >
-                                <div className="monument-card">
-                                    <h4>{monument.name}</h4>
-                                    <p>{monument.commune}</p>
-                                    <p>Type : {monument.type || "N/A"}</p>
-                                </div>
+                                <ul className="monument-details">
+                                    <li><strong>Nom :</strong> {monument.name}</li>
+                                    <li><strong>Commune :</strong> {monument.commune}</li>
+                                    <li><strong>Type :</strong> {monument.type || "N/A"}</li>
+                                    <li><strong>Description :</strong> {monument.description || "Aucune description"}</li>
+                                    <li><strong>Date de création :</strong> {monument.creationDate || "Inconnue"}</li>
+                                    <li><strong>Propriétaire :</strong> {monument.owner || "Non spécifié"}</li>
+                                    <li><strong>Latitude :</strong> {monument.latitude}</li>
+                                    <li><strong>Longitude :</strong> {monument.longitude}</li>
+                                </ul>
                             </li>
                         ))}
                     </ul>
@@ -87,7 +92,7 @@ const MonumentsManagerCRUD = () => {
                             <Marker
                                 key={monument.id}
                                 position={[monument.latitude, monument.longitude]}
-                                icon={chateauIcon} // Utilisation de l'icône personnalisée
+                                icon={chateauIcon} // Icône personnalisée
                             >
                                 <Popup>
                                     <strong>{monument.name}</strong>

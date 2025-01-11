@@ -1,70 +1,108 @@
-# Getting Started with Create React App
+# **<span style="color: #D4A373;">Mona</span>** - Plateforme de gestion des monuments et événements
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## **<span style="color: #B08968;">À propos</span>**
+Mona est une application qui connecte les **<span style="color: #D4A373;">propriétaires de monuments historiques</span>**, les **<span style="color: #D4A373;">prestataires d’événements</span>**, et les **<span style="color: #D4A373;">visiteurs</span>**, facilitant la découverte et la valorisation du patrimoine. La plateforme offre des fonctionnalités adaptées à chaque type d'utilisateur pour simplifier la communication et la gestion des événements.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## **<span style="color: #B08968;">Fonctionnalités principales</span>**
+### **<span style="color: #D4A373;">Pour les visiteurs :</span>**
+- **<span style="color: #B08968;">Réservation simplifiée :</span>** Naviguez sur le site pour découvrir et réserver des monuments ou événements.
+- **<span style="color: #D4A373;">Calendrier personnel :</span>** Consultez vos réservations en un coup d’œil.
 
-### `npm start`
+### **<span style="color: #D4A373;">Pour les propriétaires de monuments :</span>**
+- **<span style="color: #B08968;">Ajout de monuments :</span>** Devenez propriétaire et publiez votre monument après vérification.
+- **<span style="color: #D4A373;">Gestion des événements :</span>** Acceptez ou refusez les demandes de prestataires.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### **<span style="color: #D4A373;">Pour les prestataires d’événements :</span>**
+- **<span style="color: #B08968;">Ajout d’événements :</span>** Proposez des activités sur les monuments disponibles.
+- **<span style="color: #D4A373;">Gestion des erreurs :</span>** Corrigez les incohérences directement dans l'interface.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## **<span style="color: #B08968;">Scénarios d'utilisation</span>**
+### **<span style="color: #D4A373;">1. Visiteur</span>**
+1. Accède au site en tant qu'invité.
+2. Recherche un monument et clique sur **<span style="color: #B08968;">"Réserver"</span>**.
+3. Se connecte ou crée un compte pour finaliser la réservation.
+4. Vérifie ses réservations dans son calendrier.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### **<span style="color: #D4A373;">2. Propriétaire</span>**
+1. Accède au site et se connecte.
+2. Clique sur **<span style="color: #B08968;">"Devenir propriétaire"</span>** pour publier un monument.
+3. Soumet une pièce d’identité pour vérification.
+4. Accède à son tableau de bord pour gérer ses monuments et événements.
 
-### `npm run build`
+### **<span style="color: #D4A373;">3. Prestataire</span>**
+1. Crée un compte en fournissant son **<span style="color: #B08968;">numéro de SIRET</span>**.
+2. Propose un événement pour un monument spécifique.
+3. Gère les contre-propositions des propriétaires.
+4. Vérifie ses événements validés dans son calendrier.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## **<span style="color: #B08968;">Technologies utilisées</span>**
+- **Frontend :** *<span style="color: #D4A373;">ReactJS</span>* pour l'interface utilisateur.
+- **Backend :** L'application utilise une API RESTful en **PHP**, accessible depuis `http://82.165.56.139/MonaApi/data/backJP/api.php/<entite>` pour interagir avec les données des utilisateurs, événements et monuments. Voici quelques exemples :
+    - **GET /utilisateurs** : Récupère tous les utilisateurs.
+      ```json
+      [
+        {
+          "id": 1,
+          "login": "admin",
+          "nom": "Dupont",
+          "prenom": "Marie",
+          "email": "admin@example.com",
+          "role": "Admin"
+        }
+      ]
+      ```
+    - **POST /monuments** : Ajoute un nouveau monument.
+      ```json
+      {
+        "nom": "Cathédrale Notre-Dame",
+        "commune": "Paris",
+        "latitude": 48.852968,
+        "longitude": 2.349902,
+        "description": "Une célèbre cathédrale gothique."
+      }
+      ```
+    - Tous les endpoints acceptent et renvoient des données au format JSON.
+    - Consultez la [documentation API complète](http://82.165.56.139/MonaApi/data/backJP/api.php) pour plus d'informations.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## **<span style="color: #D4A373;">Installation et configuration</span>**
+1. **<span style="color: #B08968;">Clonez le projet :</span>**
+   ```bash
+   git clone https://github.com/votre-repo/monadev.git
+   ```
+2. **<span style="color: #D4A373;">Installez les dépendances :</span>**
+   ```bash
+   npm install
+   ```
+3. **<span style="color: #B08968;">Lancez le projet :</span>**
+   ```bash
+   npm start
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## **<span style="color: #B08968;">Aperçu de l'interface</span>**
+- Une interface utilisateur accessible et optimisée pour tous les appareils.
+- **<span style="color: #D4A373;">Pop-ups interactives</span>** pour guider les utilisateurs.
+- **<span style="color: #B08968;">Calendriers personnalisés</span>** pour la gestion des réservations.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## **<span style="color: #D4A373;">Équipe de développement</span>**
+- **<span style="color: #B08968;">MonaDev Groupe 14</span>**
 
-## Learn More
+### Membres de l'équipe :
+- *Nom* : **Yani DJOUDAD**  
+  *Email* : *Yani.Djoudad@etu.univ-grenoble-alpes.fr*
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- *Nom* : **Yani DJOUDAD**  
+  *Email* : *Yani.Djoudad@etu.univ-grenoble-alpes.fr*
+---

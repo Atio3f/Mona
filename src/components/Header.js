@@ -49,7 +49,20 @@ const Header = ({ onSearch }) => {
                     className="search-input"
                     onChange={(e) => onSearch(e.target.value)}
                 />
-                <FaFilter className="icon filter-icon" />
+
+                <FaFilter className="icon filter-icon"/>
+                
+
+                <div className="filter-choose">
+
+                    <p>Trier par :</p>
+
+                    <button className="Date-filter">date</button>
+
+                    <button className="Name-filter">nom</button>
+
+                </div>
+
             </div>
 
             <div className="header-icons">

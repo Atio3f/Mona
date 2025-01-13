@@ -42,6 +42,10 @@ const Login = () => {
     }
   };
 
+  const handleRegisterClick = () => {
+    navigate("/register");
+  }
+
   const disconnected = (e) => {
     e.preventDefault();
     navigate("/home");
@@ -103,6 +107,10 @@ const Login = () => {
             </button>
           </form>
           <form onSubmit={disconnected}>
+          <button className="boutton-pas-discret" onClick={handleRegisterClick}>
+            S'inscrire
+            </button>
+
             <button type="submit" className="boutton-discret">
               Continuer sans se connecter
             </button>

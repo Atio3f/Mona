@@ -6,12 +6,12 @@ import "../css/HomePage.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 const HomePage = () => {
-    return (
-      <div className="home-page">
-        {/* Affichage de MonumentGrid */}
-        <MonumentGrid />
-      </div>
-    );
-  };
-  
+  return (
+    <div className="home-page">
+      {/* Affichage de MonumentGrid */}
+      <MonumentGrid />
+    </div>
+  );
+};
+
 export default HomePage;

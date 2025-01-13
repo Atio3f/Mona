@@ -42,6 +42,15 @@ const Login = () => {
     }
   };
 
+  const handleRegisterClick = () => {
+    navigate("/register");
+  }
+
+  const disconnected = (e) => {
+    e.preventDefault();
+    navigate("/home");
+  };
+  
   const clearError = () => setErrorMessage(""); // Réinitialise le message d'erreur
   const clearInfo = () => setInfoMessage(""); // Réinitialise le message d'information
 
@@ -97,7 +106,16 @@ const Login = () => {
               Se connecter
             </button>
           </form>
+          
+          <button className="boutton-pas-discret" onClick={handleRegisterClick}>
+            S'inscrire
+            </button>
 
+            <button className="boutton-discret" onClick={disconnected}>
+              Continuer sans se connecter
+            </button>
+          
+     
           {/* Icône de profil */}
           <div className="profile-icon" onClick={handleProfileClick}>
             <i className="fas fa-user-circle"></i>

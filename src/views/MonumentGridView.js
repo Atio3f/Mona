@@ -72,12 +72,12 @@ const MonumentGrid = () => {
 
     return (
         <div className="monument-grid-page">
-            {/* Header avec gestion de la recherche et profil utilisateur */}
+            {/* Header avec gestion de la recherche et profil utilisateur 
             <Header
                 username={currentUser ? currentUser.name : ""}
                 onSearch={handleSearch}
                 onProfileClick={handleProfileClick}
-            />
+            />*/}
 
             {/* Logo redirigeant vers la page d'accueil */}
             <Link to="/home" className="logo-container" onClick={handleBack}>
@@ -85,12 +85,17 @@ const MonumentGrid = () => {
                 <img src={texte} alt="Mona" className="app-title" />
             </Link>
 
+            <div className="timeline-button-container">
+                        <button className="timeline-button" onClick={handleTimelineClick}>
+                            Afficher le Calendrier
+                        </button>
+                    </div>
 
             {selectedMonument ? (
                 // Afficher les détails d'un monument si un monument est sélectionné
                 <MonumentDetails monument={selectedMonument} onBack={handleBack} />
             ) : (
-                <div>
+                <div className="scroll">
                     <div className="monument-grid">
                         {filteredMonuments.length > 0 ? (
                             filteredMonuments.map((monument) => (
@@ -106,11 +111,7 @@ const MonumentGrid = () => {
                     </div>
 
                     {/* Bouton pour afficher le calendrier */}
-                    <div className="timeline-button-container">
-                        <button className="timeline-button" onClick={handleTimelineClick}>
-                            Afficher le Calendrier
-                        </button>
-                    </div>
+                    
                 </div>
             )}
         </div>

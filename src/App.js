@@ -17,11 +17,16 @@ import CreateEventView from "./views/CreateEventView";
 
 function App() {
   const [user, setUser] = useState(null);
+  const [eventId, setEventId] = useState(-1);
   const location = useLocation();
 
   useEffect(() => {
     const storedUser = sessionStorage.getItem("user");
     if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
+    const eventId = location.pathname == "negociation" ? sessionStorage.getItem("eventId") : -1;
+    if (eventId) {
       setUser(JSON.parse(storedUser));
     }
   }, []);

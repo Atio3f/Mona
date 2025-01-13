@@ -18,6 +18,11 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+.negotiation-box.debut {
+  background-color: #f9f9f9; /* Rouge pour l'état "refuse" */
+}
+
+
 .negotiation-box.attente {
   background-color: #ffeb3b; /* Jaune pour l'état "attente" */
 }

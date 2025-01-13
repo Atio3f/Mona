@@ -25,6 +25,7 @@ const NegotiationEventView = () => {
             <NegotiationEventBox
               username={currentUser ? currentUser.name : ""}
               openEditChange={openChangeEvent}
+              opponentProposal={5}
             />
           }
         </div>

@@ -16,8 +16,8 @@
 /*Loading card*/
 .monument-card.loading {
 
-  background-color: #e0e0e0;
-  animation: shimmer 1.5s infinite;
+  /*background-color: #e0e0e0;*/
+  animation: load 1.5s infinite;
   color: transparent;
 
 }
@@ -137,7 +137,7 @@
   margin-right: 5px;
 }
 
-@keyframes shimmer {
+@keyframes load {
   0% {
     background-position: -200px 0;
   }

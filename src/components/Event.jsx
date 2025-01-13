@@ -1,13 +1,17 @@
 import { useNavigate } from "react-router-dom";
+import "../css/event.css"
+import React from "react";
 
 const Event = ({ event }) => {
     const navigate = useNavigate();
 
     return (
         <div className="event">
+            <span> { event.responsible_user_id } organise </span>
+            <strong> { event.title } </strong>
             <div className="creator">
-                <img
-                    src="" // photo profile du créateur
+                <img // photo profile du créateur
+                    src=""
                     alt=""
                     className="creator-pp"
                 />
@@ -15,8 +19,8 @@ const Event = ({ event }) => {
             </div>
 
             <div className="description">
-                <span className="description-title">  </span>
-                <p className="actual-description">  </p>
+                <span className="description-title"> Description </span>
+                <p className="actual-description">{ event.description }</p>
             </div>
 
             <div className="actions">
@@ -27,6 +31,24 @@ const Event = ({ event }) => {
                     }}
                 >
                     🛒
+                </button>
+                <button
+                    className="icon-button"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        console.log("Ajouter à la liste des favoris");
+                    }}
+                >
+                    ➕
+                </button>
+                <button
+                    className="icon-button"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        console.log("Favori marqué");
+                    }}
+                >
+                    ❤️
                 </button>
             </div>
         </div>

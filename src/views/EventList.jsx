@@ -1,19 +1,17 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import Evenement from "../models/Evenement";
-import Event from "../components/Event";
+import Event from '../components/Event';
+import '../css/event.css';
 
 const EventList = () => {
     const [events, setEvents] = useState([]);
 
     useEffect(() => {
-        async function fetchEvent() {
-            try {
-                setEvents(await Evenement.fetchAll());
-            } catch (error) {
-                console.error("Erreur lors du chargement des evenements :", error);
-            }
+        async function fetchEvents() {
+            const fetchedEvents = await Evenement.fetchAll();
+            setEvents(fetchedEvents);
         }
-        fetchEvent();
+        fetchEvents();
     }, []);
 
     const groupedEvents = events.reduce((acc, event) => {
@@ -26,18 +24,19 @@ const EventList = () => {
     }, {});
 
     return (
-        <div className="event-list">
-            { Object.keys(groupedEvents).map(category => (
-                <div key={ category } className="category">
-                    <h2>{ category }</h2>
-                    { groupedEvents[category].map(event => (
-                        <Event key={event.id} event={event} />
-                    )) }
+        <div>
+            {Object.keys(groupedEvents).map(category => (
+                <div key={category} className="category">
+                    <h2>{category}</h2>
+                    <div className="event-list">
+                        {groupedEvents[category].map(event => (
+                            <Event key={event.id} event={event} />
+                        ))}
+                    </div>
                 </div>
-            )) }
+            ))}
         </div>
     );
-};
-
+}
 
 export default EventList;

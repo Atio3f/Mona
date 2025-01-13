@@ -14,6 +14,8 @@ import EventsManagerView from "./views/EventsManagerView";
 import NegotiationEventView from "./views/NegotiationEventView";
 import Register from "./components/Register";
 import CreateEventView from "./views/CreateEventView";
+import EventGrid from "./views/EventList";
+import EventList from "./views/EventList";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -35,6 +37,7 @@ function App() {
             <Route path="/" element={<Navigate to="/home" />} />
             <Route path="/login" element={<Login />} />
             <Route path="/home" element={<MonumentGridView />} />
+            <Route path="/event" element={ < EventList /> } />
             <Route path="/timeline" element={<TimelineView />} />
             <Route path="/calendar" element={<Calendar />} />
             <Route path="/monuments/:id" element={<MonumentDetails />} />

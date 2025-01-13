@@ -28,10 +28,23 @@ class Monument {
         this.construction_year = construction_year;
         this.associated_manager = associated_manager;
     }
+    
+    static falseData(){
+        const monu1 = new Monument(1, "Chateau de Grenoble", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+        const monu2 = new Monument(2, "Chateau de Grenoble2", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1950, 1);
+        const monu3 = new Monument(3, "Chateau de Grenoble3", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 2);
+        const monu4 = new Monument(4, "Chateau de Grenoble4", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 5);
+        const monu5 = new Monument(5, "Chateau de Grenoble5", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 8);
+        const monu6 = new Monument(6, "Chateau de Grenoble6", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+        const monu7 = new Monument(7, "Chateau de Grenoble7", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+        const monu8 = new Monument(8, "Chateau de Grenoble8", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+        const monu9 = new Monument(9, "Chateau de Grenoble9", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+        return [monu1, monu2, monu3, monu4, monu5, monu6, monu7, monu8, monu9];
+    }
 
     // Méthode pour récupérer tous les monuments
     static async fetchAll() {
-        try {
+        /*try {
             const response = await fetch(`http://82.165.56.139/MonaApi/data/backJP/api.php/monuments`);
             const data = await response.json();
 
@@ -44,7 +57,8 @@ class Monument {
         } catch (error) {
             console.error("Erreur lors de la récupération des monuments :", error);
             throw error;
-        }
+        }*/
+        return this.falseData;
     }
 
     // Méthode pour récupérer les monuments liés à un utilisateur
@@ -67,7 +81,7 @@ class Monument {
 
     // Méthode pour récupérer les détails d'un monument spécifique
     static async fetchDetailsByMonumentId(monumentId) {
-        try {
+        /*try {
             const response = await fetch(
                 `http://82.165.56.139/MonaApi/data/backJP/api.php/monument_details?monument_id=${monumentId}`
             );
@@ -81,7 +95,9 @@ class Monument {
         } catch (error) {
             console.error("Erreur lors de la récupération des détails du monument :", error);
             throw error;
-        }
+        }*/
+        return this.falseData;
+
     }
 }
 

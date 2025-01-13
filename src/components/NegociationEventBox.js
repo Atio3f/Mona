@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import "../css/Negociation.css";
 
-const NegotiationEventBox = ({ negociationInfos }) => {  //initialStatus, subject, opponentProposal
-  const [status, setStatus] = useState(initialStatus);  //Status vaut "debut", "attente" et "accepte"
+const NegotiationEventBox = ({ negociationInfos}) => {  //initialStatus, subject, opponentProposal
+  const [status, setStatus] = useState(null);  //Status vaut "debut", "attente" et "accepte"
   const [myProposal, setMyProposal] = useState("");   
 
   useEffect(() => {
+    //negociationInfos.state
     setMyProposal();
     handleStatusChange();
   }, []);
@@ -18,7 +19,7 @@ const NegotiationEventBox = ({ negociationInfos }) => {  //initialStatus, subjec
     if(myProposal == ""){
       setStatus("debut");
     }else{
-      if(opponentProposal==myProposal){
+      if(5==myProposal){
         setStatus("accepte");
       }else{
         setStatus("attente");
@@ -28,11 +29,11 @@ const NegotiationEventBox = ({ negociationInfos }) => {  //initialStatus, subjec
 
   return (
     <div className={`negotiation-box ${status}`}>
-      <h3>{subject}</h3>
+      <h3>{negociationInfos.attModified}</h3>
       <p>
-        En {status} sur le {subject}
+        En {status} sur le {negociationInfos.attModified}
       </p>
-      <p>Prestataire62 propose : {opponentProposal}</p>
+      <p>Prestataire62 propose : {5}</p>
       <hr />
       <input
         type="text"

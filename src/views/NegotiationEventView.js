@@ -4,6 +4,7 @@ import "../css/Negociation.css";
 import { Link } from "react-router-dom";
 import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";
+import Negociation from "../models/Negociation";
 
 const NegotiationEventView = () => {
   const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
@@ -34,7 +35,7 @@ const NegotiationEventView = () => {
       </Link>
       <h2>Echanges avec Prestataire62 pour nomEvenement le 12 janvier 2025</h2>
       <div className="espaceNegotiation">
-        {negociations.map((nego) => (
+        {/*negociations.map((nego) => (
           <div className="gridNegotiation">
            {
              <NegotiationEventBox
@@ -45,7 +46,7 @@ const NegotiationEventView = () => {
              />
            }
           </div>
-          ))}
+          ))*/}
         <div className="gridNegotiation">
           {
             <NegotiationEventBox

@@ -1,12 +1,21 @@
 class Negociation {
-    constructor({eventId, numberChange, attModified, oldValue, newValue, state}){
-        eventId,
-        numberChange,
-        attModified,
-        oldValue,
-        newValue,
-        state,
-        whoChange   //0 si prestataire et 1 si propriétaire de monuments
+    constructor(
+        {eventId,
+            numberChange,
+            attModified,
+            oldValue,
+            newValue,
+            state,
+            whoChange}
+    )
+    {
+        this.eventId = eventId;
+        this.numberChange = numberChange;
+        this.attModified = attModified;
+        this.oldValue = oldValue;
+        this.newValue = newValue;
+        this.state = state;
+        this.whoChange = whoChange;  //0 si prestataire et 1 si propriétaire de monuments
     }
 
     //Ne pas retirer
@@ -16,7 +25,7 @@ class Negociation {
         const nego3 = new Negociation(14, 3, "Places", 500, 450, "refus", 1);
         const nego4 = new Negociation(15, 1, "Prix", 60, 50, "refus", 1);
 
-        return [nego1, FcNumericalSorting21, nego3, nego4];
+        return [nego1, nego2, nego3, nego4];
     }
 
     static async getNegociationsForEvent(eventId){

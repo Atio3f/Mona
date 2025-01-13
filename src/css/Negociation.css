@@ -1,0 +1,36 @@
+/* Negociation.css */
+
+.espaceNegotiation {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+}
+
+.negotiation-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.negotiation-box.attente {
+  background-color: #ffeb3b; /* Jaune pour l'état "attente" */
+}
+
+.negotiation-box.accepte {
+  background-color: #4caf50; /* Vert pour l'état "accepte" */
+}
+
+.negotiation-box.accepte .status-buttons {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.negotiation-box.refuse {
+  background-color: #f44336; /* Rouge pour l'état "refuse" */
+}

@@ -106,15 +106,15 @@ const Login = () => {
               Se connecter
             </button>
           </form>
-          <form onSubmit={disconnected}>
+          
           <button className="boutton-pas-discret" onClick={handleRegisterClick}>
             S'inscrire
             </button>
 
-            <button type="submit" className="boutton-discret">
+            <button className="boutton-discret" onClick={disconnected}>
               Continuer sans se connecter
             </button>
-          </form>
+          
      
           {/* Icône de profil */}
           <div className="profile-icon" onClick={handleProfileClick}>

@@ -16,6 +16,11 @@ const Register = () => {
     const navigate = useNavigate();
     const [errorMessage, setErrorMessage] = useState("");
 
+    const login = (e) => {
+      e.preventDefault();
+      navigate("/login");
+    };
+
     return (
       <div className="register-wrapper">
         <div className="register-container">
@@ -72,6 +77,15 @@ const Register = () => {
               S'inscrire
             </button>
           </form>
+
+          <p className="register-context">
+            Vous possédez déjà un compte ?
+          </p>
+
+          <button className="boutton-connexion" onClick={login}>
+              Connexion
+          </button>
+
         </div>
       </div>
     );

@@ -4,35 +4,46 @@ import "../css/Negociation.css";
 import { Link } from "react-router-dom";
 import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";
-import Negociation from '../models/Negociation';
+import Negociation from "../models/Negociation";
 
 const NegotiationEventView = () => {
   const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
   const [eventId, setEventId] = useState(-1);
+  const [negociations, setNego] = useState([]); // Stocke les négociations
 
   useEffect(() => {
+    // Récupérer l'utilisateur connecté depuis le sessionStorage
     const user = JSON.parse(sessionStorage.getItem("user"));
-        if (user) {
-            setCurrentUser(user);
-        }
+    if (user) {
+      setCurrentUser(user);
+    }
+
+    // Récupérer l'eventId depuis le sessionStorage
     const eventId = JSON.parse(sessionStorage.getItem("eventId"));
-      if (eventId) {
-        setEventId(eventId);
-      }
+    if (eventId) {
+      setEventId(eventId);
+    }
     console.log(eventId);
-   
+    // Récupérer les négociations associées à l'eventId
+    const fetchData = async () => {
+      if (eventId !== -1) { // Vérifie que l'eventId est valide
+        try {
+          const data = await Negociation.getNegociationsForEvent(eventId);
+          setNego(data); // Met à jour l'état avec les négociations récupérées
+        } catch (error) {
+          console.error("Erreur lors de la récupération des négociations :", error);
+          setNego([]); // Définit un tableau vide en cas d'erreur
+        }
+      }
+    };
+
     fetchData();
-    //console.log(negociations);
-}, []);
-  const fetchData = async () => {
-    const eventId = 1;
-    const negociations = await Negociation.getNegociationsForEvent(eventId);
-    console.log("Négociations :", negociations);
-  };
+  }, [eventId]); // Dépendance sur eventId
 
   const openChangeEvent = (event) => {
     console.log("ACCES openChangeEvent");
   };
+
   const handleBack = () => {};
 
   return (
@@ -43,45 +54,23 @@ const NegotiationEventView = () => {
       </Link>
       <h2>Echanges avec Prestataire62 pour nomEvenement le 12 janvier 2025</h2>
       <div className="espaceNegotiation">
-        {/*negociations.map((nego) => (
-          <div className="gridNegotiation">
-           {
-             <NegotiationEventBox
-               username={currentUser ? currentUser.name : ""}
-               openEditChange={openChangeEvent}
-               opponentProposal={5}
-               negociationInfos={nego}
-             />
-           }
-          </div>
-          ))*/}
-        <div className="gridNegotiation">
-          {
+        {/* Vérifie que les négociations sont un tableau avant d'utiliser map */}
+        {Array.isArray(negociations) && negociations.length > 0 ? (
+          negociations.map((nego, index) => (
             <NegotiationEventBox
+              key={index} // Utilisez une clé unique, idéalement `nego.id` s'il existe.
               username={currentUser ? currentUser.name : ""}
               openEditChange={openChangeEvent}
-              opponentProposal={5}
+              opponentProposal={5} // Remplacez `5` par une propriété pertinente si nécessaire
+              negociationInfos={nego}
             />
-          }
-        </div>
-        <div className="gridNegotiation">
-          {
-            <NegotiationEventBox
-              username={currentUser ? currentUser.name : ""}
-              openEditChange={openChangeEvent}
-            />
-          }
-        </div>
-        <div className="gridNegotiation">
-          {
-            <NegotiationEventBox
-              username={currentUser ? currentUser.name : ""}
-              openEditChange={openChangeEvent}
-            />
-          }
-        </div>
+          ))
+        ) : (
+          <p>Aucune négociation trouvée.</p>
+        )}
       </div>
     </div>
   );
 };
+
 export default NegotiationEventView;

@@ -1,35 +1,61 @@
 class Negociation {
-    constructor(
-        {eventId,
-            numberChange,
-            attModified,
-            oldValue,
-            newValue,
-            state,
-            whoChange}
-    )
-    {
+    constructor({ eventId, numberChange, attModified, oldValue, newValue, state, whoChange }) {
         this.eventId = eventId;
         this.numberChange = numberChange;
         this.attModified = attModified;
         this.oldValue = oldValue;
         this.newValue = newValue;
         this.state = state;
-        this.whoChange = whoChange;  //0 si prestataire et 1 si propriétaire de monuments
+        this.whoChange = whoChange;
     }
 
     //Ne pas retirer
     static falseData(){
-        const nego1 = new Negociation(14, 1, "Prix", 5, 20, "refus", 1);
-        const nego2 = new Negociation(14, 2, "Prix", 20, 20, "accepte", 0);
-        const nego3 = new Negociation(14, 3, "Places", 500, 450, "refus", 1);
-        const nego4 = new Negociation(15, 1, "Prix", 60, 50, "refus", 1);
+        const nego1 = new Negociation({
+            eventId: 14,
+            numberChange: 1,
+            attModified: "Prix",
+            oldValue: 5,
+            newValue: 20,
+            state: "refus",
+            whoChange: 1
+        });
+        const nego2 = new Negociation({
+            eventId: 18,
+            numberChange: 2,
+            attModified: "Prix",
+            oldValue: 20,
+            newValue: 20,
+            state: "accepte",
+            whoChange: 0
+        });
+    
+        const nego3 = new Negociation({
+            eventId: 18,
+            numberChange: 3,
+            attModified: "Places",
+            oldValue: 500,
+            newValue: 450,
+            state: "refus",
+            whoChange: 1
+        });
+    
+        const nego4 = new Negociation({
+            eventId: 18,
+            numberChange: 1,
+            attModified: "Prix",
+            oldValue: 60,
+            newValue: 50,
+            state: "refus",
+            whoChange: 1
+        });
 
         return [nego1, nego2, nego3, nego4];
     }
 
     static async getNegociationsForEvent(eventId){
-        return this.falseData();
+        console.log(this.falseData().filter((nego) => true));
+        return this.falseData().filter((nego) => nego.eventId == eventId);
     }
 }
 

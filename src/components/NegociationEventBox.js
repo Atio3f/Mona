@@ -2,13 +2,14 @@ import React, { useEffect, useState } from "react";
 import "../css/Negociation.css";
 
 const NegotiationEventBox = ({ negociationInfos}) => {  //initialStatus, subject, opponentProposal
-  const [status, setStatus] = useState(null);  //Status vaut "debut", "attente" et "accepte"
+  const [status, setStatus] = useState("");  //Status vaut "debut", "attente" et "accepte"
   const [myProposal, setMyProposal] = useState("");   
 
   useEffect(() => {
     //negociationInfos.state
-    setMyProposal();
+    setMyProposal("");
     handleStatusChange();
+    console.log(negociationInfos);
   }, []);
 
   const handleProposalChange = (e) => {
@@ -16,10 +17,11 @@ const NegotiationEventBox = ({ negociationInfos}) => {  //initialStatus, subject
   };
 
   const handleStatusChange = (newStatus) => {
+     console.log(myProposal);
     if(myProposal == ""){
       setStatus("debut");
     }else{
-      if(5==myProposal){
+      if(negociationInfos.newValue==myProposal){
         setStatus("accepte");
       }else{
         setStatus("attente");
@@ -33,13 +35,13 @@ const NegotiationEventBox = ({ negociationInfos}) => {  //initialStatus, subject
       <p>
         En {status} sur le {negociationInfos?.attModified ?? "yo"}
       </p>
-      <p>Prestataire62 propose : {5}</p>
+      <p>Prestataire62 propose : {negociationInfos?.newValue ?? 5}</p>
       <hr />
       <input
         type="text"
         value={myProposal}
         onChange={handleProposalChange}
-        placeholder="Votre proposition"
+        placeholder= {myProposal!="" ? myProposal : "Votre proposition"}
       />
       <div className="status-buttons">
         <button onClick={() => handleStatusChange("attente")}>Envoyer</button>    

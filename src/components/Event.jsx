@@ -7,16 +7,16 @@ const Event = ({ event }) => {
         <div className="event">
             <div className="creator">
                 <img
-                    src={ profilePicture } // photo profile du créateur
-                    alt={ login }
+                    src="" // photo profile du créateur
+                    alt=""
                     className="creator-pp"
                 />
-                <p className="creator-name"> { login } </p>
+                <p className="creator-name"></p>
             </div>
 
             <div className="description">
-                <span className="description-title"> { name } </span>
-                <p className="actual-description"> { description } </p>
+                <span className="description-title">  </span>
+                <p className="actual-description">  </p>
             </div>
 
             <div className="actions">

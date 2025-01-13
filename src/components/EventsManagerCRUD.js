@@ -44,6 +44,7 @@ const EventsManagerCRUD = () => {
     }, []);
 
     const GetConversationEvent = (evenement) => {
+        sessionStorage.setItem("eventId", JSON.stringify(evenement.id));
         navigate(`/negociation`);// /${evenement.id}`);
     };
 

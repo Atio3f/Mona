@@ -29,9 +29,9 @@ const NegotiationEventBox = ({ negociationInfos}) => {  //initialStatus, subject
 
   return (
     <div className={`negotiation-box ${status}`}>
-      <h3>{negociationInfos.attModified}</h3>
+      <h3>{negociationInfos?.attModified ?? "yo"}</h3>
       <p>
-        En {status} sur le {negociationInfos.attModified}
+        En {status} sur le {negociationInfos?.attModified ?? "yo"}
       </p>
       <p>Prestataire62 propose : {5}</p>
       <hr />

@@ -29,6 +29,8 @@ class Negociation {
     }
 
     static async getNegociationsForEvent(eventId){
-        return this.falseData().filter(eventId);
+        return this.falseData();
     }
 }
+
+export default Negociation;

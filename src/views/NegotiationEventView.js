@@ -4,11 +4,11 @@ import "../css/Negociation.css";
 import { Link } from "react-router-dom";
 import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";
-import Negociation from "../models/Negociation";
+import Negociation from '../models/Negociation';
 
 const NegotiationEventView = () => {
   const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
-  const [eventId, setEventId] = useState(null);
+  const [eventId, setEventId] = useState(-1);
 
   useEffect(() => {
     const user = JSON.parse(sessionStorage.getItem("user"));
@@ -19,8 +19,16 @@ const NegotiationEventView = () => {
       if (eventId) {
         setEventId(eventId);
       }
-    const negociations = Negociation.getNegociationsForEvent(eventId);
+    console.log(eventId);
+   
+    fetchData();
+    //console.log(negociations);
 }, []);
+  const fetchData = async () => {
+    const eventId = 1;
+    const negociations = await Negociation.getNegociationsForEvent(eventId);
+    console.log("Négociations :", negociations);
+  };
 
   const openChangeEvent = (event) => {
     console.log("ACCES openChangeEvent");

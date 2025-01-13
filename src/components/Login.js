@@ -42,6 +42,11 @@ const Login = () => {
     }
   };
 
+  const disconnected = (e) => {
+    e.preventDefault();
+    navigate("/home");
+  };
+  
   const clearError = () => setErrorMessage(""); // Réinitialise le message d'erreur
   const clearInfo = () => setInfoMessage(""); // Réinitialise le message d'information
 
@@ -97,7 +102,12 @@ const Login = () => {
               Se connecter
             </button>
           </form>
-
+          <form onSubmit={disconnected}>
+            <button type="submit" className="boutton-discret">
+              Continuer sans se connecter
+            </button>
+          </form>
+     
           {/* Icône de profil */}
           <div className="profile-icon" onClick={handleProfileClick}>
             <i className="fas fa-user-circle"></i>

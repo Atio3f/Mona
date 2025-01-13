@@ -6,12 +6,23 @@ const MonumentCard = ({ monument, onClick }) => {
     const navigate = useNavigate();
     const userRating = monument.user_rating || 0;
 
+    setTimeout(() => {
+
+        const card = document.querySelector('.monument-card');
+        const image = document.querySelector('.monument-image');
+
+        card.classList.remove('loading');
+        image.src= "..//images/Chateau-de-Versailles.jpg";
+
+
+    }, 1000);
+
     return (
-        <div className="monument-card" onClick={onClick}>
+        <div className="monument-card loading" onClick={onClick}>
             {/* Image Section */}
             <div className="monument-image-container">
                 <img
-                    src="/images/Chateau-de-Versailles.jpg"
+                    src=""
                     alt={monument.name}
                     className="monument-image"
                 />

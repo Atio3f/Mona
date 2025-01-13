@@ -12,6 +12,23 @@
   width: 23.75%;
 }
 
+
+/*Loading card*/
+.monument-card.loading {
+
+  background-color: #e0e0e0;
+  animation: shimmer 1.5s infinite;
+  color: transparent;
+
+}
+
+.monument-card.loading * {
+
+    opacity: 0;
+
+}
+
+
 .monument-card:hover {
   transform: scale(1.05);
   box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
@@ -118,4 +135,13 @@
 .star {
   color: gold;
   margin-right: 5px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
 }

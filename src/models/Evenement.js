@@ -1,5 +1,5 @@
 class Evenement {
-    constructor(id, title, date, startTime, endTime, id_monument, description, responsible_user_id, stateId) {
+    constructor(id, title, date, startTime, endTime, id_monument, description, responsible_user_id, stateId, attributsBonus) {
         this.id = id;
         this.title = title;
         this.date = date;
@@ -9,15 +9,16 @@ class Evenement {
         this.description = description;
         this.responsible_user_id = responsible_user_id;
         this.stateId = stateId;
+        this.attributsBonus = attributsBonus;   //Liste de tous les attributs bonus négociés entre le prestataire et le proprio
     }
 
     //Retire pas les données si la BDD marche un jour sur 2 et que tu me demandes de faire des données fictives
     static falseData(){
-        const event1 = new Evenement(14, "Balade", "2025-05-05", "20:00:00", "22:00:00", 3, "Petite balade", 14, 1);
-        const event2 = new Evenement(15, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1);
-        const event3 = new Evenement(16, "Balade en Foret", "2025-01-01", "13:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1);
-        const event4 = new Evenement(17, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1);
-        const event5 = new Evenement(18, "Balade de forain", "2025-02-02", "16:00:00", "20:00:00", 1, "Petite balade à Verdun", 14, 1);
+        const event1 = new Evenement(14, "Balade", "2025-05-05", "20:00:00", "22:00:00", 3, "Petite balade", 14, 1, []);
+        const event2 = new Evenement(15, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1, []);
+        const event3 = new Evenement(16, "Balade en Foret", "2025-01-01", "13:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1, []);
+        const event4 = new Evenement(17, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1, []);
+        const event5 = new Evenement(18, "Balade de forain", "2025-02-02", "16:00:00", "20:00:00", 1, "Petite balade à Verdun", 14, 1, []);
         return [event1, event2, event3 , event4 , event5];
     }
 
@@ -55,7 +56,7 @@ class Evenement {
 
     // Récupérer les événements par utilisateur
     static async fetchByUserId(userId) {
-        return this.falseData();
+        return this.falseData().filter((event) => true);
         /*
         try {
             const url = `http://82.165.56.139/MonaApi/data/backJP/api.php/monuments?responsible_user_id=${userId}`;

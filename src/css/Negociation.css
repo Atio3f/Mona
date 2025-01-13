@@ -18,7 +18,7 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.negotiation-box.debut {
+.negotiation-box.Proposition {
   background-color: #f9f9f9; /* Rouge pour l'état "refuse" */
 }
 
@@ -27,15 +27,23 @@
   background-color: #ffeb3b; /* Jaune pour l'état "attente" */
 }
 
-.negotiation-box.accepte {
+.negotiation-box.Accepté {
   background-color: #4caf50; /* Vert pour l'état "accepte" */
 }
 
-.negotiation-box.accepte .status-buttons {
+.negotiation-box.Accepté .status-buttons {
   pointer-events: none;
   opacity: 0.5;
 }
 
-.negotiation-box.refuse {
+.negotiation-box.Refusé {
   background-color: #f44336; /* Rouge pour l'état "refuse" */
+}
+
+input{
+  margin-bottom: 0.8vh;
+}
+
+button {
+  margin-top: 0.2vh;
 }

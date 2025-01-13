@@ -57,7 +57,9 @@ class Monument {
         const monu25 = new Monument(25, "Chateau de Grenoble7", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
         const monu26 = new Monument(26, "Chateau de Grenoble8", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
         const monu27 = new Monument(27, "Chateau de Grenoble9", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        return [monu1, monu2, monu3, monu4, monu5, monu6, monu7, monu8, monu9];
+        return [monu1, monu2, monu3, monu4, monu5, monu6, monu7, monu8, monu9 ,monu10
+             , monu11 , monu12, monu13, monu14, monu15 , monu16,monu17,monu18,monu19,monu20,
+             monu21,monu22,monu23,monu24,monu25,monu26,monu27];
     }
 
     // Méthode pour récupérer tous les monuments

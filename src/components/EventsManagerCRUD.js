@@ -44,7 +44,7 @@ const EventsManagerCRUD = () => {
     }, []);
 
     const GetConversationEvent = (evenement) => {
-        navigate(`/negociation/${evenement.id}`);
+        navigate(`/negociation`);// /${evenement.id}`);
     };
 
     const modifEvent = (evenement) => {

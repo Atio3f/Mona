@@ -11,8 +11,17 @@ class Evenement {
         this.stateId = stateId;
     }
 
+    //Retire pas les données si la BDD marche un jour sur 2 et que tu me demandes de faire des données fictives
+    static falseData(){
+        const event1 = new Evenement(14, "Balade", "2025-05-05", "20:00:00", "22:00:00", 3, "Petite balade", "14", 1);
+        const event2 = new Evenement(14, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", "14", 1);
+        return [event1, event2];
+    }
+
     // Récupérer tous les événements
     static async fetchAll() {
+        return this.falseData();
+        /*
         try {
             const response = await fetch("http://82.165.56.139/MonaApi/data/backJP/api.php/monuments");
             const data = await response.json();
@@ -38,11 +47,13 @@ class Evenement {
         } catch (error) {
             console.error("Erreur lors de la récupération des événements :", error);
             throw error;
-        }
+        }*/
     }
 
     // Récupérer les événements par utilisateur
     static async fetchByUserId(userId) {
+        return this.falseData();
+        /*
         try {
             const url = `http://82.165.56.139/MonaApi/data/backJP/api.php/monuments?responsible_user_id=${userId}`;
             const response = await fetch(url);
@@ -69,7 +80,7 @@ class Evenement {
         } catch (error) {
             console.error("Erreur lors de la récupération des événements par utilisateur :", error);
             throw error;
-        }
+        }*/
     }
 }
 

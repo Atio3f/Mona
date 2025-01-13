@@ -57,7 +57,7 @@ const NegotiationEventView = () => {
         <img src={logo} alt="Logo du projet" className="project-logo" />
         <img src={texte} alt="Mona" className="app-title" />
       </Link>
-      <h2>Echanges avec Prestataire62 pour {evenement.title} le 12 janvier 2025</h2>
+      <h2>Echanges avec Prestataire62 pour {evenement?.title} le 12 janvier 2025</h2>
       <div className="espaceNegotiation">
         {/* Vérifie que les négociations sont un tableau avant d'utiliser map */}
         {Array.isArray(negociations) && negociations.length > 0 ? (

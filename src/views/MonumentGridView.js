@@ -72,12 +72,12 @@ const MonumentGrid = () => {
 
     return (
         <div className="monument-grid-page">
-            {/* Header avec gestion de la recherche et profil utilisateur */}
+            {/* Header avec gestion de la recherche et profil utilisateur 
             <Header
                 username={currentUser ? currentUser.name : ""}
                 onSearch={handleSearch}
                 onProfileClick={handleProfileClick}
-            />
+            />*/}
 
             {/* Logo redirigeant vers la page d'accueil */}
             <Link to="/home" className="logo-container" onClick={handleBack}>

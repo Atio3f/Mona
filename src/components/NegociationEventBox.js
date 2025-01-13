@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "../css/Negociation.css";
 
-const NegotiationEventBox = ({ initialStatus, subject, opponentProposal }) => {
+const NegotiationEventBox = ({ negociationInfos }) => {  //initialStatus, subject, opponentProposal
   const [status, setStatus] = useState(initialStatus);  //Status vaut "debut", "attente" et "accepte"
   const [myProposal, setMyProposal] = useState("");   
 

@@ -7,6 +7,20 @@ import texte from "../data/TexteMonaClair.png";
 
 const NegotiationEventView = () => {
   const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
+  const [eventId, setEventId] = useState(null);
+
+  useEffect(() => {
+    const user = JSON.parse(sessionStorage.getItem("user"));
+        if (user) {
+            setCurrentUser(user);
+        }
+    const eventId = JSON.parse(sessionStorage.getItem("eventId"));
+      if (eventId) {
+        setEventId(eventId);
+      }
+    const negociations = Negociation.getNegociationsForEvent(eventId);
+}, []);
+
   const openChangeEvent = (event) => {
     console.log("ACCES openChangeEvent");
   };
@@ -20,6 +34,18 @@ const NegotiationEventView = () => {
       </Link>
       <h2>Echanges avec Prestataire62 pour nomEvenement le 12 janvier 2025</h2>
       <div className="espaceNegotiation">
+        {negociations.map((nego) => (
+          <div className="gridNegotiation">
+           {
+             <NegotiationEventBox
+               username={currentUser ? currentUser.name : ""}
+               openEditChange={openChangeEvent}
+               opponentProposal={5}
+               negociationInfos={nego}
+             />
+           }
+          </div>
+          ))}
         <div className="gridNegotiation">
           {
             <NegotiationEventBox

@@ -13,9 +13,10 @@ class Evenement {
 
     //Retire pas les données si la BDD marche un jour sur 2 et que tu me demandes de faire des données fictives
     static falseData(){
-        const event1 = new Evenement(14, "Balade", "2025-05-05", "20:00:00", "22:00:00", 3, "Petite balade", "14", 1);
-        const event2 = new Evenement(14, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", "14", 1);
-        return [event1, event2];
+        const event1 = new Evenement(14, "Balade", "2025-05-05", "20:00:00", "22:00:00", 3, "Petite balade", 14, 1);
+        const event2 = new Evenement(15, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1);
+        const event3 = new Evenement(16, "Balade de forain", "2025-02-02", "15:00:00", "20:00:00", 1, "Petite balade à Verdun", 14, 1);
+        return [event1, event2, event3];
     }
 
     // Récupérer tous les événements

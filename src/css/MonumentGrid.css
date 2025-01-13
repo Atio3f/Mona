@@ -13,9 +13,10 @@
   flex-direction: column;
   align-items: center;
   padding: 1.2vh 1.2vh; /* Ajout d'espace latéral */
-  min-height: 100vh;
-  min-width: 100vw;
-  margin-top: 4%; /* Correspond à la hauteur du Header + un petit espace */
+  /*min-height: 100vh;*/
+  width: 1300px;
+  margin-top: 0%; /* Correspond à la hauteur du Header + un petit espace */
+  
 }
 
 /*Texte "Mona"*/
@@ -38,7 +39,8 @@
   gap: 2.1vh;
   width: 100%;
   max-width: 1200px;
-  padding-top: 3vh;
+  padding-top: 5vh;
+  padding-bottom: 5vh;
 }
 
 
@@ -86,4 +88,15 @@
 
 .timeline-button:hover {
   background-color: #e65a50;
+}
+
+.scroll {
+
+    position: absolute;
+    top: 10%;
+    left: 13.75%;
+    height: 82vh;
+    width: 100vw;
+    overflow-y: scroll;
+    padding-left: 5%;
 }

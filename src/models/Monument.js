@@ -35,38 +35,38 @@ class Monument {
         this.associated_manager = associated_manager;
     }
     
-    static falseData(){
-        const monu1 = new Monument(1, "Chateau de Grenoble", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu2 = new Monument(2, "Chateau de Grenoble2", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1950, 1);
-        const monu3 = new Monument(3, "Chateau de Grenoble3", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 2);
-        const monu4 = new Monument(4, "Chateau de Grenoble4", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 5);
-        const monu5 = new Monument(5, "Chateau de Grenoble5", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 8);
-        const monu6 = new Monument(6, "Chateau de Grenoble6", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu7 = new Monument(7, "Chateau de Grenoble7", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu8 = new Monument(8, "Chateau de Grenoble8", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu9 = new Monument(9, "Chateau de Grenoble9", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu10 = new Monument(10, "Chateau de Grenoble", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu11 = new Monument(11, "Chateau de Grenoble2", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1950, 1);
-        const monu12 = new Monument(12, "Chateau de Grenoble3", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 2);
-        const monu13 = new Monument(13, "Chateau de Grenoble4", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 5);
-        const monu14 = new Monument(14, "Chateau de Grenoble5", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 8);
-        const monu15 = new Monument(15, "Chateau de Grenoble6", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu16 = new Monument(16, "Chateau de Grenoble7", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu17 = new Monument(17, "Chateau de Grenoble8", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu18 = new Monument(18, "Chateau de Grenoble9", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu19 = new Monument(19, "Chateau de Grenoble", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu20 = new Monument(20, "Chateau de Grenoble2", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1950, 1);
-        const monu21 = new Monument(21, "Chateau de Grenoble3", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 2);
-        const monu22 = new Monument(22, "Chateau de Grenoble4", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 5);
-        const monu23 = new Monument(23, "Chateau de Grenoble5", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 8);
-        const monu24 = new Monument(24, "Chateau de Grenoble6", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu25 = new Monument(25, "Chateau de Grenoble7", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu26 = new Monument(26, "Chateau de Grenoble8", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        const monu27 = new Monument(27, "Chateau de Grenoble9", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
-        return [monu1, monu2, monu3, monu4, monu5, monu6, monu7, monu8, monu9 ,monu10
-             , monu11 , monu12, monu13, monu14, monu15 , monu16,monu17,monu18,monu19,monu20,
-             monu21,monu22,monu23,monu24,monu25,monu26,monu27];
-    }
+    // static falseData(){
+    //     const monu1 = new Monument(1, "Chateau de Grenoble", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu2 = new Monument(2, "Chateau de Grenoble2", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1950, 1);
+    //     const monu3 = new Monument(3, "Chateau de Grenoble3", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 2);
+    //     const monu4 = new Monument(4, "Chateau de Grenoble4", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 5);
+    //     const monu5 = new Monument(5, "Chateau de Grenoble5", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 8);
+    //     const monu6 = new Monument(6, "Chateau de Grenoble6", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu7 = new Monument(7, "Chateau de Grenoble7", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu8 = new Monument(8, "Chateau de Grenoble8", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu9 = new Monument(9, "Chateau de Grenoble9", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu10 = new Monument(10, "Chateau de Grenoble", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu11 = new Monument(11, "Chateau de Grenoble2", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1950, 1);
+    //     const monu12 = new Monument(12, "Chateau de Grenoble3", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 2);
+    //     const monu13 = new Monument(13, "Chateau de Grenoble4", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 5);
+    //     const monu14 = new Monument(14, "Chateau de Grenoble5", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 8);
+    //     const monu15 = new Monument(15, "Chateau de Grenoble6", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu16 = new Monument(16, "Chateau de Grenoble7", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu17 = new Monument(17, "Chateau de Grenoble8", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu18 = new Monument(18, "Chateau de Grenoble9", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu19 = new Monument(19, "Chateau de Grenoble", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu20 = new Monument(20, "Chateau de Grenoble2", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1950, 1);
+    //     const monu21 = new Monument(21, "Chateau de Grenoble3", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 2);
+    //     const monu22 = new Monument(22, "Chateau de Grenoble4", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 5);
+    //     const monu23 = new Monument(23, "Chateau de Grenoble5", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 8);
+    //     const monu24 = new Monument(24, "Chateau de Grenoble6", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu25 = new Monument(25, "Chateau de Grenoble7", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu26 = new Monument(26, "Chateau de Grenoble8", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     const monu27 = new Monument(27, "Chateau de Grenoble9", "Fontaine", "85.0377", "-147.7387", "blabla", "blc", "Description historique", "Aucune restric", 1960, 10);
+    //     return [monu1, monu2, monu3, monu4, monu5, monu6, monu7, monu8, monu9 ,monu10
+    //          , monu11 , monu12, monu13, monu14, monu15 , monu16,monu17,monu18,monu19,monu20,
+    //          monu21,monu22,monu23,monu24,monu25,monu26,monu27];
+    // }
 
     // Méthode pour récupérer tous les monuments
     static async fetchAll() {

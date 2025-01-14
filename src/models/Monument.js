@@ -90,20 +90,86 @@ class Monument {
     // Méthode pour récupérer les monuments liés à un utilisateur
     static async fetchByUserId(userId) {
         try {
-            const response = await fetch(`http://82.165.56.139/MonaApi/data/backPSQL/api.php/monuments?user_id=${userId}`);
+            const response = await fetch(`http://82.165.56.139/MonaApi/data/tmp/api.php/monuments?user_id=${userId}`);
+
+            // Vérifiez si la réponse est en JSON
+            const contentType = response.headers.get("content-type");
+            if (!contentType || !contentType.includes("application/json")) {
+                throw new Error(
+                    `La réponse n'est pas en JSON. Type reçu : ${contentType || "inconnu"}.`
+                );
+            }
+
             const data = await response.json();
 
             if (!response.ok || !data) {
                 throw new Error(data.message || "Erreur lors de la récupération des monuments liés à l'utilisateur.");
             }
 
-            // Mapper les données de l'API vers des instances de la classe Monument
-            return data.map((monument) => new Monument(monument));
+            // Séparer les attributs des deux tables
+            const result = data.map((entry) => {
+                // Attributs de `historic_monuments`
+                const monumentData = {
+                    id: entry.id,
+                    nom: entry.nom,
+                    reference: entry.reference,
+                    type: entry.type,
+                    region: entry.region,
+                    departement: entry.departement,
+                    commune: entry.commune,
+                    adresse: entry.adresse,
+                    latitude: entry.latitude,
+                    longitude: entry.longitude,
+                    statut_juridique: entry.statut_juridique,
+                    auteur: entry.auteur,
+                    datation: entry.datation,
+                    siecle: entry.siecle,
+                    histoire: entry.histoire,
+                    photo_url: entry.photo_url,
+                    dernieremaj: entry.dernieremaj,
+                    dateajout: entry.dateajout,
+                    description: entry.description,
+                    etablissement_affectataire: entry.etablissement_affectataire,
+                    copyright: entry.copyright,
+                };
+
+                // Attributs de `monuments_details`
+                const detailsData = {
+                    id: entry["md.id"], // Préfixé si identique à celui de `historic_monuments`
+                    monument_id: entry.monument_id,
+                    utilisateur_id: entry.utilisateur_id,
+                    exigences_evenement: entry.exigences_evenement,
+                    participants_estimes: entry.participants_estimes,
+                    calendrier_evenement: entry.calendrier_evenement,
+                    repartition_budget: entry.repartition_budget,
+                    ressources_demandees: entry.ressources_demandees,
+                    plan_activites: entry.plan_activites,
+                    impact_environnemental: entry.impact_environnemental,
+                    cree_le: entry.cree_le,
+                    mis_a_jour_le: entry.mis_a_jour_le,
+                };
+
+                // Créer un objet `Monument` et associer ses détails
+                return {
+                    monument: new Monument(monumentData),
+                    details: detailsData,
+                };
+            });
+
+            return result;
         } catch (error) {
+            // Gérer les erreurs et afficher des logs appropriés
             console.error("Erreur lors de la récupération des monuments par utilisateur :", error);
+
+            if (error instanceof SyntaxError) {
+                console.error("La réponse de l'API n'est pas au format JSON attendu.");
+            }
+
             throw error;
         }
     }
+
+
 
     // Méthode pour récupérer les détails d'un monument spécifique
     static async fetchDetailsByMonumentId(monumentId) {

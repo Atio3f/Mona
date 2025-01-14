@@ -20,14 +20,15 @@ const chateauIcon = new L.DivIcon({
 });
 
 const MonumentsManagerCRUD = () => {
-    const [monuments, setMonuments] = useState([]);
+    const [monumentsWithDetails, setMonumentsWithDetails] = useState([]);
     const [selectedMonument, setSelectedMonument] = useState(null);
 
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
-        if (user && user.role == 2) {
+        console.log(user);
+        if (user && user.role === 2) {
             Monument.fetchByUserId(user.id)
-                .then((data) => setMonuments(data))
+                .then((data) => setMonumentsWithDetails(data))
                 .catch((error) => {
                     console.error("Erreur lors du chargement des monuments :", error);
                     toast.error("Erreur lors du chargement des monuments.");
@@ -36,6 +37,7 @@ const MonumentsManagerCRUD = () => {
             toast.warn("Accès refusé. Vous n'êtes pas autorisé à gérer les monuments.");
         }
     }, []);
+    console.log(monumentsWithDetails);
 
     const CenterMapOnMonument = ({ monument }) => {
         const map = useMap();
@@ -55,12 +57,13 @@ const MonumentsManagerCRUD = () => {
                 <div className="monuments-list">
                     <h3>Mes monuments</h3>
                     <ul>
-                        {monuments.map((monument) => (
+                        {monumentsWithDetails.map(({ monument, details }) => (
                             <MonumentListItem
                                 key={monument.id}
                                 monument={monument}
-                                isActive={selectedMonument?.id === monument.id}
-                                onSelect={() => setSelectedMonument(monument)}
+                                details={details}
+                                isActive={selectedMonument?.monument?.id === monument.id}
+                                onSelect={() => setSelectedMonument({ monument, details })}
                             />
                         ))}
                     </ul>
@@ -77,21 +80,21 @@ const MonumentsManagerCRUD = () => {
                             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         />
-                        {monuments.map((monument) => (
+                        {monumentsWithDetails.map(({ monument }) => (
                             <Marker
                                 key={monument.id}
                                 position={[monument.latitude, monument.longitude]}
                                 icon={chateauIcon}
                             >
                                 <Popup>
-                                    <strong>{monument.name}</strong>
+                                    <strong>{monument.nom}</strong>
                                     <br />
                                     {monument.commune}
                                 </Popup>
                             </Marker>
                         ))}
                         {selectedMonument && (
-                            <CenterMapOnMonument monument={selectedMonument} />
+                            <CenterMapOnMonument monument={selectedMonument.monument} />
                         )}
                     </MapContainer>
                 </div>

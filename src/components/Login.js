@@ -35,7 +35,7 @@ const Login = () => {
   };
 
   const handleProfileClick = () => {
-    if (user?.role === "MonumentManager") {
+    if (user?.role === "GestMonument") {
       navigate("/myMonuments");
     } else {
       setInfoMessage("La route /myEvenement est en cours de développement.");

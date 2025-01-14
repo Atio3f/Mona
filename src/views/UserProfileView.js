@@ -34,8 +34,8 @@ const UserProfile = () => {
         const roleStyles = {
             Admin: "role-admin",
             Manager: "role-manager",
-            MonumentManager: "role-monument-manager",
-            EventManager: "role-event-manager",
+            GestMonument: "role-monument-manager",
+            GestEvenement: "role-event-manager",
             User: "role-user",
             Guest: "role-guest",
         };
@@ -43,8 +43,8 @@ const UserProfile = () => {
         const roleLabels = {
             Admin: "Administrateur",
             Manager: "Manager",
-            MonumentManager: "Gestionnaire de Monuments",
-            EventManager: "Prestataire d'Événements",
+            GestMonument: "Gestionnaire de Monuments",
+            GestEvenement: "Prestataire d'Événements",
             User: "Utilisateur",
             Guest: "Invité",
         };
@@ -109,13 +109,13 @@ const UserProfile = () => {
                 <div className="additional-actions">
                     <h3>Actions supplémentaires</h3>
                     
-                    {user.role === "EventManager" && (
+                    {user.role === 1 && (
                         <Link to="/createEvent" className="event-manager-link">
                             <MdEvent className="link-icon" />
                             &nbsp; Publier un évènement
                         </Link>
                     )}
-                    {user.role === "EventManager" && (
+                    {user.role === 1 && (
                         <Link to="/myEvents" className="event-manager-link">
                             <MdEvent className="link-icon" />
                             &nbsp; Gérer mes évènements

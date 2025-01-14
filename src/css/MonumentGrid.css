@@ -103,6 +103,6 @@
     overflow-y: scroll;
     margin-inline: 5px;
     margin-bottom: 3vh;
-    
-
+    border-top: solid #f8e4c3;
+    border-bottom: solid #f8e4c3;
 }

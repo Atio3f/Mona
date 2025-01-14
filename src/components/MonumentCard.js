@@ -18,7 +18,7 @@ const MonumentCard = ({ monument, onClick }) => {
                 
                 card.classList.remove("loading");
                 image.src = "../images/Chateau-de-Versailles.jpg";
-            }, Math.floor(Math.random()*700));
+            }, Math.floor(Math.random()*100));
         }
     }, []);
 

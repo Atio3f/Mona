@@ -17,7 +17,7 @@
 .monument-card.loading {
 
   /*background-color: #e0e0e0;*/
-  animation: load 1.5s infinite;
+  animation: load 0.75s infinite;
   color: transparent;
 
 }

@@ -34,13 +34,14 @@
 }
 
 .monument-grid {
-  display: grid;
+  display: flex;
+  justify-content: center;
   grid-template-columns: repeat(auto-fill, minmax(31.55vh, 1fr)); /* Grille responsive */
   gap: 2.1vh;
   width: 100%;
   max-width: 1200px;
-  padding-top: 5vh;
-  padding-bottom: 5vh;
+  /*padding-top: 5vh;*/
+  /*padding-bottom: 5vh;*/
 }
 
 
@@ -91,12 +92,15 @@
 }
 
 .scroll {
-
-    position: absolute;
+    /*position: absolute;*/
     top: 10%;
-    left: 13.75%;
-    height: 82vh;
-    width: 100vw;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    /*left: 13.75%;*/
+    height: 80vh; 
+    /*width: 100vw;*/
     overflow-y: scroll;
-    padding-left: 5%;
+    margin-inline: 5px;
+    margin-bottom: 20vh;
 }

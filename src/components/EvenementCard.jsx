@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import "../css/event.css"
 import React from "react";
 
-const Event = ({ event }) => {
+const EvenementCard = ({ event }) => {
     const navigate = useNavigate();
 
     return (
@@ -55,4 +55,4 @@ const Event = ({ event }) => {
     );
 };
 
-export default Event;
+export default EvenementCard;

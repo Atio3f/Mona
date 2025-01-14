@@ -10,12 +10,12 @@ import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";
 
 const MonumentGrid = () => {
-  const [filteredMonuments, setFilteredMonuments] = useState([]); // Monuments filtrés pour la recherche
-  const [monumentList, setMonumentList] = useState([]); // Liste complète des monuments
-  const [searchTerm, setSearchTerm] = useState(""); // Terme de recherche
-  const [selectedMonument, setSelectedMonument] = useState(null); // Monument sélectionné pour afficher les détails
-  const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
-  const navigate = useNavigate(); // Hook pour gérer la navigation
+    const [filteredMonuments, setFilteredMonuments] = useState([]); // Monuments filtrés pour la recherche
+    const [monumentList, setMonumentList] = useState([]); // Liste complète des monuments
+    const [searchTerm, setSearchTerm] = useState(""); // Terme de recherche
+    const [selectedMonument, setSelectedMonument] = useState(null); // Monument sélectionné pour afficher les détails
+    const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
+    const navigate = useNavigate(); // Hook pour gérer la navigation
 
   useEffect(() => {
     const fetchMonuments = async () => {

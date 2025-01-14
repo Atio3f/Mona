@@ -109,13 +109,13 @@ const UserProfile = () => {
                 <div className="additional-actions">
                     <h3>Actions supplémentaires</h3>
                     
-                    {user.role === 1 && (
+                    {user.role === 3 && (
                         <Link to="/createEvent" className="event-manager-link">
                             <MdEvent className="link-icon" />
                             &nbsp; Publier un évènement
                         </Link>
                     )}
-                    {user.role === 1 && (
+                    {user.role === 3 && (
                         <Link to="/myEvents" className="event-manager-link">
                             <MdEvent className="link-icon" />
                             &nbsp; Gérer mes évènements

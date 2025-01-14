@@ -15,7 +15,7 @@ const EventsManagerView = () => {
     // Charger les événements selon l'utilisateur connecté
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user")); // Récupérer les infos utilisateur
-        if (user && user.role === 1) {
+        if (user && user.role === 3) {
             setCurrentUser(user);
             Evenement.fetchByUserId(user.id)
                 .then((data) => {

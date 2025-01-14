@@ -46,7 +46,7 @@ const MonumentDetails = ({ monument, onBack }) => {
             {/* Section des détails et description */}
             <div className="details-description">
                 <div className="left-column">
-                    <h1 className="monument-title">{monument.name || "Nom du monument"}</h1>
+                    <h1 className="monument-title">{monument.name}</h1>
                     <p className="monument-address">
                         <GiPositionMarker/> {monument.address || "Adresse inconnue"}
                     </p>
@@ -68,7 +68,7 @@ const MonumentDetails = ({ monument, onBack }) => {
                         <span className="hours-label">🕒 Horaires : </span>
                         <span className="status-dot"></span>
                         <span className="hours-text">
-                            {monument.opening_hours || "Ouvert 8h - 23h"}
+                            {monument.horaires}
                         </span>
                     </div>
                     <div className="ratings">⭐ {monument.user_rating || "N/A"}</div>

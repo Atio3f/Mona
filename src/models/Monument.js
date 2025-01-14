@@ -10,6 +10,8 @@ class Monument {
                     type,
                     image_url,
                     horaires,
+                    adresse,
+                    note,
                     historical_description,
                     cultural_restrictions,
                     construction_year,
@@ -25,6 +27,8 @@ class Monument {
         this.type = type;
         this.image_url = image_url;
         this.horaires = horaires;
+        this.adresse = adresse;
+        this.note = note;
         this.historical_description = historical_description;
         this.cultural_restrictions = cultural_restrictions;
         this.construction_year = construction_year;

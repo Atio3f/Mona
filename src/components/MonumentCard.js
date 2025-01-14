@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import "../css/MonumentCard.css";
 import { useNavigate } from "react-router-dom";
 
@@ -6,25 +6,31 @@ const MonumentCard = ({ monument, onClick }) => {
     const navigate = useNavigate();
     const userRating = monument.user_rating || 0;
 
-    setTimeout(() => {
+    const cardRef = useRef(null);
+    const imageRef = useRef(null);
 
-        const card = document.querySelector('.monument-card');
-        const image = document.querySelector('.monument-image');
+    useEffect(() => {
+        const card = cardRef.current;
+        const image = imageRef.current;
 
-        card.classList.remove('loading');
-        image.src= "..//images/Chateau-de-Versailles.jpg";
-
-
-    }, 1000);
+        if (card && image) {
+            setTimeout(() => {
+                
+                card.classList.remove("loading");
+                image.src = "../images/Chateau-de-Versailles.jpg";
+            }, 1000);
+        }
+    }, []);
 
     return (
-        <div className="monument-card loading" onClick={onClick}>
+        <div className="monument-card loading" onClick={onClick} ref={cardRef}>
             {/* Image Section */}
             <div className="monument-image-container">
                 <img
                     src=""
                     alt={monument.name}
                     className="monument-image"
+                    ref={imageRef}
                 />
                 <div className="badge">événement</div>
             </div>
@@ -69,7 +75,9 @@ const MonumentCard = ({ monument, onClick }) => {
                 </div>
             </div>
         </div>
+
     );
+
 };
 
 export default MonumentCard;

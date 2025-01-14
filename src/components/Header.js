@@ -29,9 +29,9 @@ const Header = ({ onSearch }) => {
     };
 
     const handleSettingsClick = () => {
-        if (user?.role === "MonumentManager") {
+        if (user?.role === "GestMonument") {
             navigate("/myMonuments");
-        } else if (user?.role === "EventManager") {
+        } else if (user?.role === 1) {
             navigate("/myEvents");
         } else {
             // Optionnel : afficher une alerte ou rediriger vers une page par défaut

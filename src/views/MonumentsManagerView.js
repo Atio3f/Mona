@@ -12,7 +12,7 @@ const MonumentsManagerView = () => {
     useEffect(() => {
         // Vérifier si un utilisateur est connecté
         const user = JSON.parse(sessionStorage.getItem("user"));
-        if (user && user.role === "MonumentManager") {
+        if (user && user.role === "GestMonument") {
             setCurrentUser(user);
         } else {
             alert("Vous n'avez pas l'autorisation d'accéder à cette page.");

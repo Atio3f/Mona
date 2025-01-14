@@ -29,7 +29,7 @@ const Header = ({ onSearch }) => {
     };
 
     const handleSettingsClick = () => {
-        if (user?.role === "GestMonument") {
+        if (user?.role === "2") {
             navigate("/myMonuments");
         } else if (user?.role === 1) {
             navigate("/myEvents");

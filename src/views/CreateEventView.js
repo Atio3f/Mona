@@ -1,11 +1,14 @@
+import React, {useState} from "react";
 import { Link } from "react-router-dom";
 import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";
 import Evenement from "../models/Evenement";
-
+import '../css/createEventView.css';
 
 const  CreateEventView = () => {
-
+    
+    const [eventType, setEventType] = useState("aucun");
+    const [difficEscape, setDifficEscape] = useState("");
 
     function createEvent(event) {
         event.preventDefault(); // Empêche le rechargement de la page
@@ -40,7 +43,12 @@ const  CreateEventView = () => {
     
         console.log("Événement créé :", newEvent);
     }
-
+    const eventTypeChange = () => {    
+        setEventType( document.getElementById("eventType").value);
+    }
+    const difficEscapeChange = () => {    
+        setDifficEscape( document.getElementById("difficulteEscape").value);
+    }
 
     return (
     <div className="creationEventCadre" >
@@ -51,41 +59,50 @@ const  CreateEventView = () => {
         <div>
             
             <h2>Nouvel évènement</h2>
+            
                 <form id="formCreateEvent" onSubmit={createEvent}>
                     <h2>Créer un Événement</h2>
-                    <label htmlFor="eventType">Type d'évènement</label>
+                    <div id="formEvent">
+                        <select id="eventType" className="eventType" name="eventType" onChange={eventTypeChange}>
+                            <option value="aucun" defaultValue={true}>Choississez un type d'évènement</option>
+                            <option value="EscapeGame">Escape Game</option>
+                            <option value="ChasseTresor">Chasse au Trésor</option>
+                            <option value="Theatre">Pièce de théâtre</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                        <div>
+                            {eventType =="EscapeGame" ? (
+                                <select id="difficulteEscape"name="difficulteEscape"  onChange={difficEscapeChange}>
+                                    <option value="debutant" defaultValue={true}>Débutant</option>
+                                    <option value="intermediaire">Intermédiaire</option>
+                                    <option value="difficile">Difficile</option>
+                                </select>
+                            )
+                            :(eventType =="ChasseTresor" ? (<></>) 
+                            :(eventType =="Theatre" ? (<></>)
+                            :eventType =="Autre" ? (<></>) 
+                            : <></>) )
+                            }
+                        </div>
+                        <input type="text" id="title" className="title" placeholder="Entrez le titre de l'événement" required  />
+
+                        <textarea id="description" className="description" placeholder="Ajoutez une description" rows="4" required ></textarea>
+
+                        <input type="date" id="date" className="date" required />
+
+                        <input type="time" id="start-time" className="start_time" required />
+
+                        <input type="time" id="end-time" className="end_time" required  />
+
+                        <input type="number" id="placesEvent" className="max_places" min="1" placeholder="Entrez le nombre maximum de places" required />
+
+                        <input type="number" id="price" className="price" min="0" step="0.01" placeholder="Entrez le prix par personne" required />
+                        <br></br>
+                        <button type="submit" >
+                            Soumettre
+                        </button>
                     
-                    <select name="eventType" id="cars">
-                        <option value="EscapeGame">Escape Game</option>
-                        <option value="ChasseTresor">Chasse au Trésor</option>
-                        <option value="Theatre">Pièce de théâtre</option>
-                        <option value="Autre">Autre</option>
-                    </select>
-
-                    <label htmlFor="title">Titre de l'événement :</label>
-                    <input type="text" id="title" className="title" placeholder="Entrez le titre de l'événement" required  />
-
-                    <label htmlFor="description">Description :</label>
-                    <textarea id="description" className="description" placeholder="Ajoutez une description" rows="4" required ></textarea>
-
-                    <label htmlFor="date">Date :</label>
-                    <input type="date" id="date" className="date" required />
-
-                    <label htmlFor="start-time">Heure de démarrage :</label>
-                    <input type="time" id="start-time" className="start_time" required />
-
-                    <label htmlFor="end-time">Heure de fin :</label>
-                    <input type="time" id="end-time" className="end_time" required  />
-
-                    <label htmlFor="max-places">Nombre maximum de places :</label>
-                    <input type="number" id="placesEvent" className="max_places" min="1" placeholder="Entrez le nombre maximum de places" required />
-
-                    <label htmlFor="price">Prix par personne (€) :</label>
-                    <input type="number" id="price" className="price" min="0" step="0.01" placeholder="Entrez le prix par personne" required />
-
-                    <button type="submit" >
-                        Soumettre
-                    </button>
+                </div>
                 </form>
                 <div>
                     <h4>Recommandation de monument correspondant aux critères : </h4>

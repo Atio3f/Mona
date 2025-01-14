@@ -39,6 +39,8 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden; /* Désactive le défilement horizontal */
+  background-image: url("./assets/fond.png");
+  background-size: 100vw;
 }
 
 /* Appliquer un curseur noir sur toute l'application */

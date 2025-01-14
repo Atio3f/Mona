@@ -32,20 +32,20 @@ const UserProfile = () => {
 
     const renderRole = (role) => {
         const roleStyles = {
-            Admin: "role-admin",
+            1: "role-admin",
             Manager: "role-manager",
-            GestMonument: "role-monument-manager",
-            GestEvenement: "role-event-manager",
-            User: "role-user",
+            2: "role-monument-manager",
+            3: "role-event-manager",
+            4: "role-user",
             Guest: "role-guest",
         };
 
         const roleLabels = {
-            Admin: "Administrateur",
+            1: "Administrateur",
             Manager: "Manager",
-            GestMonument: "Gestionnaire de Monuments",
-            GestEvenement: "Prestataire d'Événements",
-            User: "Utilisateur",
+            2: "Gestionnaire de Monuments",
+            3: "Prestataire d'Événements",
+            4: "Utilisateur",
             Guest: "Invité",
         };
 

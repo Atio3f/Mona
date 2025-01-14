@@ -21,6 +21,24 @@ const Register = () => {
       navigate("/login");
     };
 
+    const textToDate = () => {
+
+        const input = document.querySelector('.date-input');
+
+        input.type = "date";
+
+    }
+
+
+    const dateToText = () => {
+
+      const input = document.querySelector('.date-input');
+
+      input.type = "text";
+
+  }
+
+
     return (
       <div className="register-wrapper">
         <div className="register-container">
@@ -52,7 +70,10 @@ const Register = () => {
               />
               <input
                 type="text"
+                className="date-input"
                 placeholder="Date de naissance"
+                onFocus={textToDate}
+                onBlur={dateToText}
                 value={birthDate}
                 onChange={(e) => setBirthDate(e.target.value)}
                 required

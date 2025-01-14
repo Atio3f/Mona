@@ -1,7 +1,7 @@
 class Monument {
     constructor({
                     id,
-                    name,
+                    nom,
                     commune,
                     latitude,
                     longitude,
@@ -15,7 +15,7 @@ class Monument {
                     associated_manager
                 }) {
         this.id = id;
-        this.name = name;
+        this.name = nom;
         this.commune = commune;
         this.latitude = latitude;
         this.longitude = longitude;
@@ -64,8 +64,8 @@ class Monument {
 
     // Méthode pour récupérer tous les monuments
     static async fetchAll() {
-        /*try {
-            const response = await fetch(`http://82.165.56.139/MonaApi/data/backJP/api.php/monuments`);
+        try {
+            const response = await fetch(`http://82.165.56.139/MonaApi/data/backPSQL/api.php/monuments`);
             const data = await response.json();
 
             if (!response.ok || !data) {
@@ -77,14 +77,14 @@ class Monument {
         } catch (error) {
             console.error("Erreur lors de la récupération des monuments :", error);
             throw error;
-        }*/
-        return this.falseData;
+        }
+        /*return this.falseData;*/
     }
 
     // Méthode pour récupérer les monuments liés à un utilisateur
     static async fetchByUserId(userId) {
         try {
-            const response = await fetch(`http://82.165.56.139/MonaApi/data/backJP/api.php/monuments?user_id=${userId}`);
+            const response = await fetch(`http://82.165.56.139/MonaApi/data/backPSQL/api.php/monuments?user_id=${userId}`);
             const data = await response.json();
 
             if (!response.ok || !data) {
@@ -101,9 +101,9 @@ class Monument {
 
     // Méthode pour récupérer les détails d'un monument spécifique
     static async fetchDetailsByMonumentId(monumentId) {
-        /*try {
+        try {
             const response = await fetch(
-                `http://82.165.56.139/MonaApi/data/backJP/api.php/monument_details?monument_id=${monumentId}`
+                `http://82.165.56.139/MonaApi/data/backPSQL/api.php/monument_details?monument_id=${monumentId}`
             );
             const data = await response.json();
 
@@ -115,8 +115,8 @@ class Monument {
         } catch (error) {
             console.error("Erreur lors de la récupération des détails du monument :", error);
             throw error;
-        }*/
-        return this.falseData;
+        }
+        /*return this.falseData;*/
 
     }
 }

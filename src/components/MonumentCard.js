@@ -68,7 +68,7 @@ const MonumentCard = ({ monument, onClick }) => {
 
             {/* Footer Section */}
             <div className="monument-footer">
-                <span className="monument-name">{monument.name || "Fort de la Bastille"}</span>
+                <span className="monument-name">{monument.name}</span>
                 <div className="rating">
                     <span className="star">❤️</span>
                     <span>{userRating}</span>

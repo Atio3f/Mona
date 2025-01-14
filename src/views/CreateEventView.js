@@ -28,7 +28,11 @@ const  CreateEventView = () => {
         const id_monument = 1; // Exemple : lier à un monument existant
         const responsible_user_id = 2; // Exemple : utilisateur connecté
         const stateId = 1; // Exemple : état initial de l'événement (ex: brouillon)
-    
+        let attBonus = {};
+        if(difficEscape != ""){
+            attBonus["difficEscape"] = difficEscape;
+        }
+
         const newEvent = new Evenement(
             id,
             title,
@@ -38,12 +42,14 @@ const  CreateEventView = () => {
             id_monument,
             description,
             responsible_user_id,
-            stateId
+            stateId,
+            attBonus
         );
     
         console.log("Événement créé :", newEvent);
     }
     const eventTypeChange = () => {    
+        setDifficEscape("");
         setEventType( document.getElementById("eventType").value);
     }
     const difficEscapeChange = () => {    
@@ -73,8 +79,8 @@ const  CreateEventView = () => {
                         <div>
                             {eventType =="EscapeGame" ? (
                                 <select id="difficulteEscape"name="difficulteEscape"  onChange={difficEscapeChange}>
-                                    <option value="debutant" defaultValue={true}>Débutant</option>
-                                    <option value="intermediaire">Intermédiaire</option>
+                                    <option value="débutant" defaultValue={true}>Débutant</option>
+                                    <option value="intermédiaire">Intermédiaire</option>
                                     <option value="difficile">Difficile</option>
                                 </select>
                             )

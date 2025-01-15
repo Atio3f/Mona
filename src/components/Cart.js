@@ -42,24 +42,22 @@ const Cart = () => {
   };
 
   return (
-    <div className="cart-page">
-      {/* Header avec gestion du profil utilisateur */}
-      <Header
-        username={currentUser ? currentUser.name : ""}
-        onProfileClick={handleProfileClick}
-      />
-
+    
+    
       <div className="cart-container">
-        <h2>Monuments dans votre Panier</h2>
-
-        <div className="cart-content">
+        <div className="your-cart">
+          <h1 className="title">Panier</h1>
+          <h2>Votre panier est vide</h2>
+        </div>
+        <h3>Cela pourrait vous intéresser</h3>
+        <div className="suggestions">
           {monumentList.length > 0 ? (
             monumentList.map((monument) => (
               <MonumentCard
                 key={monument.id}
                 monument={monument}
                 onClick={() => handleMonumentClick(monument)}
-                className="cart-item" // Assurez-vous d'ajouter la nouvelle classe ici
+                className="suggest-event" // Assurez-vous d'ajouter la nouvelle classe ici
               />
             ))
           ) : (
@@ -67,7 +65,7 @@ const Cart = () => {
           )}
         </div>
       </div>
-    </div>
+   
   );
 };
 

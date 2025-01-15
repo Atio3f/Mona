@@ -1,101 +1,90 @@
-/* Cart.css */
-
-/* Conteneur principal de la page du panier */
-.cart-page {
-    background-color: transparent;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-}
-
-/* Titre principal de la page */
-.cart-container h2 {
-    text-align: center;
-    font-size: 24px;
-    color: #333;
-    margin-bottom: 20px;
-}
-
-/* Conteneur pour les cartes de monuments dans le panier, en mode grille */
-.cart-content {
+/* Conteneur principal */
+.cart-container {
     display: flex;
-    flex-wrap: wrap; /* Permet à l'affichage des cartes de se replier si nécessaire */
-    gap: 20px;
-    justify-content: center;
-    padding: 10px;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-/* Style des cartes de monuments */
-.cart-content .cart-item {
-    width: 100%;
-    max-width: 300px; /* Limite la largeur des cartes */
-    background-color: transparent; /* Enlève le fond blanc */
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.cart-content .cart-item:hover {
-    transform: scale(1.05); /* Zoom léger au survol */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-/* Image de la carte du monument */
-.cart-item img {
-    width: 100%;
-    height: 250px; /* Ajuste la hauteur de l'image */
-    object-fit: cover;
-    border-bottom: 2px solid #ddd;
-}
-
-/* Contenu textuel de la carte */
-.cart-item .card-info {
-    padding: 15px;
-}
-
-.cart-item .card-info h3 {
-    font-size: 18px;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 20px 40px;
+    height: 100vh;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+  
+  /* Titre principal */
+  .title {
+    position: absolute;
+    top: 25%; /* Ajusté pour une meilleure position */
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    font-weight: bold;
     color: #333;
     margin: 0;
-    font-weight: 600;
-}
-
-.cart-item .card-info p {
-    font-size: 14px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  
+  /* Sous-titre (h2) */
+  .your-cart h2 {
+    text-align: left;
+    font-size: 1.5rem;
     color: #666;
-    margin: 10px 0 0;
-}
-
-/* Message pour indiquer qu'il n'y a pas de monuments dans le panier */
-.cart-content p {
-    font-size: 18px;
-    color: #888;
-    text-align: center;
-    width: 100%;
-    padding: 20px;
-}
-
-/* Bouton de navigation vers le profil de l'utilisateur */
-.cart-page .profile-button {
+    margin-bottom: 20px;
+    padding-left: 40px;
+    padding-right: 40px;
+    display: block; /* Force un retour à la ligne avant les cartes */
+  }
+  
+  /* Bloc des suggestions */
+  .suggestions {
     display: flex;
-    justify-content: center;
-    margin-top: 20px;
-}
-
-.cart-page .profile-button button {
-    background-color: #007bff;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    font-size: 16px;
-    border-radius: 5px;
+    flex-direction: row;
+    overflow-x: auto; /* Permet de défiler horizontalement uniquement */
+    width: 100%; /* Limite la largeur du conteneur */
+    padding-bottom: 100px;
+    scroll-snap-type: x mandatory;
+    gap: 40px;
+    padding-left: 40px;
+    padding-right: 40px;
+    position: absolute;
+    top: 60%; /* Positionne les cartes plus bas, mais encore dans la zone visible */
+    left: 0;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    white-space: nowrap;
+  }
+  
+  /* Style des cartes des monuments */
+  .suggest-event {
+    flex-shrink: 0;
     cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.cart-page .profile-button button:hover {
-    background-color: #0056b3;
-}
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    scroll-snap-align: start;
+    padding: 10px;
+    width: 250px;
+    height: 200px;
+  }
+  
+  .suggest-event:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Style des images dans les cartes */
+  .suggest-event img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  /* Titre des suggestions */
+  .suggestions h3 {
+    font-size: 1.8rem;
+    color: #444;
+    margin-bottom: 15px;
+    text-align: left;
+    margin-left: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  

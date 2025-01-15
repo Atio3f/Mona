@@ -39,7 +39,7 @@
     border: 1px solid #ddd;
     border-radius: 8px;
     cursor: pointer;
-    background-color: #fff;
+    background: linear-gradient(145deg, #fdf1db, #f9e2c7);
     transition: transform 0.2s, box-shadow 0.2s;
 }
 

@@ -53,16 +53,6 @@
     border-color: #4a90e2;
 }
 
-.monument-details {
-    list-style-type: none; /* Supprime les puces */
-    padding: 15px; /* Ajoute un espace intérieur */
-    margin: 10px 0; /* Ajoute un espace entre les cartes */
-    background-color: #ffe4c4;
-    border-radius: 5px;
-    border: 1px solid #ddd;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
 .monument-details li {
     margin: 5px 0; /* Espacement entre les lignes */
     padding: 0;

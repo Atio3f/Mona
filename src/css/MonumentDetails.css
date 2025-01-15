@@ -1,207 +1,213 @@
 .monument-details {
-    padding: 20px;
-    background-size: cover;
-    background-position: center;
-    border-radius: 20px;
-    max-width: 1200px;
-    margin: 5vh auto 0; /* Assure un espacement sous le header */
-    color: #5a5a5a;
+  padding: 20px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  max-width: 1200px;
+  margin: 5vh auto 0; /* Assure un espacement sous le header */
+  color: #5a5a5a;
+  list-style-type: none; /* Supprime les puces */
+  padding: 15px; /* Ajoute un espace intérieur */
+  margin: 10px 0; /* Ajoute un espace entre les cartes */
+  /* background-color: #ffe4c4;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); */
 }
 
 .details-header {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .back-button {
-    background: none;
-    border: none;
-    color: #5a5a5a;
-    cursor: pointer;
-    padding: 10px;
-    align-self: flex-start; /* Positionne la flèche au début */
-    font-size: 32px; /* Augmente la taille pour plus d'épaisseur */
-    font-weight: bold; /* Rend la flèche plus épaisse */
-    color: #ff0000; /* Rouge vif par défaut */
-    transition: color 0.3s ease;
+  background: none;
+  border: none;
+  color: #5a5a5a;
+  cursor: pointer;
+  padding: 10px;
+  align-self: flex-start; /* Positionne la flèche au début */
+  font-size: 32px; /* Augmente la taille pour plus d'épaisseur */
+  font-weight: bold; /* Rend la flèche plus épaisse */
+  color: #ff0000; /* Rouge vif par défaut */
+  transition: color 0.3s ease;
 }
 
 .back-button:hover {
-    color: #5a5a5a; /* Gris au survol */
+  color: #5a5a5a; /* Gris au survol */
 }
 
 .images-section {
-    display: flex;
-    gap: 1vw;
-    margin-bottom: 1.2vw;
-    width: 100%; /* Prend toute la largeur disponible */
+  display: flex;
+  gap: 1vw;
+  margin-bottom: 1.2vw;
+  width: 100%; /* Prend toute la largeur disponible */
 }
 
 .main-image-container {
-    flex: 3; /* Augmente la largeur relative de l'image principale */
+  flex: 3; /* Augmente la largeur relative de l'image principale */
 }
 
 .main-image {
-    width: 100%;
-    height: 42vh; /* Augmente la hauteur pour un meilleur équilibre */
-    border-radius: 10px;
-    border: 2px solid #e5eeef;
-    object-fit: cover;
+  width: 100%;
+  height: 42vh; /* Augmente la hauteur pour un meilleur équilibre */
+  border-radius: 10px;
+  border: 2px solid #e5eeef;
+  object-fit: cover;
 }
 
 .thumbnails-container {
-    flex: 2; /* La section des miniatures occupe moins d'espace que l'image principale */
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
-    grid-gap: 10px; /* Espacement entre les miniatures */
-    align-content: center; /* Centre les miniatures verticalement */
-    height: 100%; /* S'adapte à la hauteur de la section */
-    height: 100%;
+  flex: 2; /* La section des miniatures occupe moins d'espace que l'image principale */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
+  grid-gap: 10px; /* Espacement entre les miniatures */
+  align-content: center; /* Centre les miniatures verticalement */
+  height: 100%; /* S'adapte à la hauteur de la section */
+  height: 100%;
 }
 
 .thumbnail {
-    width: 100%; /* Ajuste à la largeur de la colonne */
-    height: 20.35vh;
-    border-radius: 5px;
-    border: 1px solid #e5eeef;
-    object-fit: cover;
+  width: 100%; /* Ajuste à la largeur de la colonne */
+  height: 20.35vh;
+  border-radius: 5px;
+  border: 1px solid #e5eeef;
+  object-fit: cover;
 }
 
 .main-image:hover {
-    border: 2px solid #879698;
+  border: 2px solid #879698;
 }
 
 .thumbnail:hover {
-    border: 1px solid #879698;
+  border: 1px solid #879698;
 }
 
 .divider {
-    border: 0;
-    height: 2px;
-    background: #ccc;
-    margin: 1vw 0;
+  border: 0;
+  height: 2px;
+  background: #ccc;
+  margin: 1vw 0;
 }
 
 .details-description {
-    display: flex;
-    gap: 1vw;
+  display: flex;
+  gap: 1vw;
 }
 
 .left-column {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1vh;
-    text-align: left; /* Assure que tout le texte est aligné à gauche */
-    align-items: flex-start; /* Aligne les éléments à gauche */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  text-align: left; /* Assure que tout le texte est aligné à gauche */
+  align-items: flex-start; /* Aligne les éléments à gauche */
 }
 
-
 .monument-title {
-    font-size: 1.5em;
-    color: #8b0000; /* Rouge foncé */
-    margin-bottom: 10px;
+  font-size: 1.5em;
+  color: #8b0000; /* Rouge foncé */
+  margin-bottom: 10px;
 }
 
 .monument-address,
 .ratings,
 .schedule {
-    font-size: 1em;
-    color: #5a5a5a;
+  font-size: 1em;
+  color: #5a5a5a;
 }
 
 .right-column {
-    flex: 1;
-    background-color: #f6e9d8; /* Fond clair pour contraster */
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  background-color: #f6e9d8; /* Fond clair pour contraster */
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .right-column h2 {
-    font-size: 20px;
-    color: #8b0000; /* Rouge foncé */
-    margin-bottom: 1vh;
+  font-size: 20px;
+  color: #8b0000; /* Rouge foncé */
+  margin-bottom: 1vh;
 }
 
 .right-column p {
-    font-size: 16px;
-    line-height: 1.5;
-    color: #5a5a5a;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #5a5a5a;
 }
 
 .event-section {
-    display: flex;
-    align-items: center;
-    margin-top: 1vh;
+  display: flex;
+  align-items: center;
+  margin-top: 1vh;
 }
 
 .event-label {
-    font-size: 14px;
-    font-weight: bold;
-    margin-right: 1vw;
-    color: #5a5a5a;
+  font-size: 14px;
+  font-weight: bold;
+  margin-right: 1vw;
+  color: #5a5a5a;
 }
 
 .event-tags-container {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .event-tag {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    color: white;
-    text-align: center;
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
 }
 
 .event-tag-0 {
-    background-color: #9b59b6; /* Violet */
+  background-color: #9b59b6; /* Violet */
 }
 
 .event-tag-1 {
-    background-color: #34495e; /* Gris foncé */
+  background-color: #34495e; /* Gris foncé */
 }
 
 .event-tag-2 {
-    background-color: #d4af37; /* Doré */
+  background-color: #d4af37; /* Doré */
 }
 
 .event-tag-3 {
-    background-color: #e67e22; /* Orange */
+  background-color: #e67e22; /* Orange */
 }
 
 .event-tag-4 {
-    background-color: #1abc9c; /* Vert clair */
+  background-color: #1abc9c; /* Vert clair */
 }
 
 .opening-hours {
-    display: flex;
-    align-items: center;
-    margin-top: 1vh;
-    font-size: 16px;
-    color: #5a5a5a;
+  display: flex;
+  align-items: center;
+  margin-top: 1vh;
+  font-size: 16px;
+  color: #5a5a5a;
 }
 
 .hours-label {
-    font-weight: bold;
-    margin-right: 0.6vh;
+  font-weight: bold;
+  margin-right: 0.6vh;
 }
 
 .status-dot {
-    width: 0.5vw;
-    height: 10px;
-    background-color: green;
-    border-radius: 50%;
-    margin-right: 0.8vh;
+  width: 0.5vw;
+  height: 10px;
+  background-color: green;
+  border-radius: 50%;
+  margin-right: 0.8vh;
 }
 
 .hours-text {
-    color: #5a5a5a;
-    font-weight: bold;
+  color: #5a5a5a;
+  font-weight: bold;
 }

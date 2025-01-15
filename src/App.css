@@ -13,7 +13,6 @@
   padding-top: 4%; /* Ajustez cette valeur à la hauteur réelle de votre header */
 }
 
-
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
     animation: App-logo-spin infinite 20s linear;
@@ -40,16 +39,18 @@ body {
   padding: 0;
   overflow-x: hidden; /* Désactive le défilement horizontal */
   background-image: url("./assets/fond.png");
-  background-size: 100vw;
+  background-size: cover; /* L'image couvre toute la fenêtre */
+  background-position: top left;
+  background-repeat: no-repeat; /* Évite que l'image se répète */
+  height: 100vh; /* Assure que le body prend toute la hauteur de la fenêtre */
 }
 
 /* Appliquer un curseur noir sur toute l'application */
-body, html, #root {
+body,
+html,
+#root {
   /* cursor: url("assets/cursor.png"), auto; /* Remplacez par le chemin de votre curseur noir */
 }
-
-
-
 
 @keyframes App-logo-spin {
   from {

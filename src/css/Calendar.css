@@ -1,6 +1,3 @@
-body{
-    background-image: url("../assets/fond.png");
-}
 /* Conteneur principal pour centrer Calendar */
 .calendar-container {
     margin: 70px auto; /* Centre le calendrier horizontalement */

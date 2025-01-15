@@ -1,3 +1,13 @@
+A faire :
+
+Ajouter Login + mdp tous les users
+Tests
+Archi logiciel
+Checklist sécu
+2 Captures meilleures interfaces
+Evaluer les membres (on s'aime tous)
+
+
 # **<span style="color: #D4A373;">Mona</span>** - Plateforme de gestion des monuments et événements
 
 ## **<span style="color: #B08968;">À propos</span>**

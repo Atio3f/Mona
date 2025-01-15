@@ -41,6 +41,10 @@ const Header = ({ onSearch }) => {
       console.warn("Role inconnu. Redirection par défaut.");
     }
   };
+  const handleCartClick = () => {
+    navigate("/cart");
+  };
+  
 
   return (
     <div className="header">
@@ -68,7 +72,7 @@ const Header = ({ onSearch }) => {
       </div>
 
       <div className="header-icons">
-        <FaShoppingBag className="icon" />
+      <FaShoppingBag className="icon" onClick={handleCartClick} />
         <div className="notification-wrapper">
           <FaBell className="icon notification-icon" />
           <span className="notification-badge">1</span>

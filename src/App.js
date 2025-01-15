@@ -16,6 +16,7 @@ import Register from "./components/Register";
 import CreateEventView from "./views/CreateEventView";
 import EventGrid from "./views/EventList";
 import EventList from "./views/EventList";
+import Cart from "./views/CartView";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -53,6 +54,7 @@ function App() {
             <Route path="/myEvents" element={<EventsManagerView />} />
             <Route path="/negociation" element={<NegotiationEventView />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/cart" element={<Cart />} />
           </Routes>
         </div>
       </div>

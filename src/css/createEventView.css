@@ -24,3 +24,11 @@
     width: 50%;
     height: 120%;
 }
+
+.hidden{
+    visibility: hidden;
+}
+
+.visible {
+    visibility: visible;
+}

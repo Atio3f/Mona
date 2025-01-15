@@ -32,6 +32,25 @@ const  CreateEventView = () => {
         "Mayotte": ["Mayotte"]
     };
 
+    const textToDate = (event) => {
+
+        const input = document.querySelector('.date');
+
+        input.type = "date";
+
+    }
+
+    const dateToText = (event) => {
+
+        const input = document.querySelector('.date');
+  
+        input.type = "text";
+        input.value = "Date de l'évènement";
+  
+    }
+
+
+
     function createEvent(event) {
         event.preventDefault(); // Empêche le rechargement de la page
     
@@ -76,32 +95,39 @@ const  CreateEventView = () => {
     const difficEscapeChange = () => {    
         setDifficEscape( document.getElementById("difficulteEscape").value);
     }
-    const eventRegionChange = () => {
-        console.log(dicoRegionDepart[document.getElementById("eventRegion").value]);
+    const eventRegionChange = (event) => {
+        const p =  event.target.value;
+        setRegion(p);
+            
+            const departSelect = document.getElementById("eventDepartement");
 
-        setRegion( document.getElementById("eventRegion").value);
-        console.log(region);
-        console.log(dicoRegionDepart[region]);
-        let option;
-        const departs = dicoRegionDepart[region];
-        departs.map((departement) => {
-            option = document.createElement("option");
-            option.value = departement;
-            option.text = departement;
-            document.getElementById("eventDepartement").add(option);
-            }
-        )
+            // Supprimer toutes les anciennes options
+            departSelect.options.length = 0; 
+            <option value="aucun" hidden>Région</option>
+
+            // Ajouter les nouvelles options
+            dicoRegionDepart[event.target.value].map((departement) => {
+                let option = document.createElement("option");
+                option.value = departement;
+                option.text = departement;
+                departSelect.add(option);
+            });
+        
         
     }
     const eventDepartementChange = () => {
         setEventType( document.getElementById("eventType").value);
+        if(document.getElementById("eventType").value == "aucun"){
+            
+        }
     }
+
 
     return (
     <div className="creationEventCadre" >
         <div>
             
-            <h2>Nouvel évènement</h2>
+           
             
                 <form id="formCreateEvent" onSubmit={createEvent}>
                     <h2>Créer un Événement</h2>
@@ -131,7 +157,7 @@ const  CreateEventView = () => {
 
                         <textarea id="description" className="description" placeholder="Ajoutez une description" rows="4" required ></textarea>
 
-                        <input type="date" id="date" className="date" required />
+                        <input type="text" onFocus={textToDate} onBlur={dateToText} id="date" className="date" required />
 
                         <input type="time" id="start-time" className="start_time" required />
 
@@ -146,22 +172,23 @@ const  CreateEventView = () => {
                         </button>
                     
                 </div>
-                </form>
                 <div>
                     <h4>Recommandation de monument correspondant aux critères : </h4>
                     <div>
+                        
                         <select id="eventRegion" className="eventRegion" name="eventRegion"  onChange={eventRegionChange}>
                             <option value="aucun" hidden>Région</option>
-                            {Object.keys(dicoRegionDepart).map((region) => { 
-                                console.log(region);
+                            {Object.keys(dicoRegionDepart).map((region) => {
                                 return <option key={region} value={region}>{region}</option>
                                 })}
                         </select>
-                        <select id="eventDepartement" className="eventDepartement" name="eventDepartement"  onChange={eventDepartementChange}>
+                        <select id="eventDepartement" className={region == "aucun" ? "hidden" : "visible"} name="eventDepartement"  onChange={eventDepartementChange}>
                             <option value="aucun" >Département</option>
                         </select>
                     </div>
                 </div>
+                </form>
+
         </div>
     </div>);
 }

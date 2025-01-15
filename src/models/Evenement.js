@@ -24,16 +24,16 @@ class Evenement {
 
     // Récupérer tous les événements
     static async fetchAll() {
-        return this.falseData();
-        /*
-        try {
-            const response = await fetch("http://82.165.56.139/MonaApi/data/backJP/api.php/monuments");
+        //return this.falseData();
+        
+        /*try {
+            const response = await fetch("http://82.165.56.139/MonaApi/data/backPSQL/api.php/evenements");
             const data = await response.json();
 
             if (!response.ok) {
                 throw new Error(data.message || "Erreur lors de la récupération des événements");
             }
-
+            console.log(data);
             return data.map(
                 (event) =>
                     new Evenement(
@@ -45,7 +45,8 @@ class Evenement {
                         event.id_monument,
                         event.description,
                         event.responsible_user_id,
-                        event.stateId
+                        event.stateId,
+                        event.attributsBonus
                     )
             );
         } catch (error) {
@@ -59,7 +60,7 @@ class Evenement {
         return this.falseData().filter((event) => true);
         /*
         try {
-            const url = `http://82.165.56.139/MonaApi/data/backJP/api.php/monuments?responsible_user_id=${userId}`;
+            const url = `http://82.165.56.139/MonaApi/data/backJP/api.php/evenements?responsible_user_id=${userId}`;
             const response = await fetch(url);
             const data = await response.json();
 
@@ -78,7 +79,8 @@ class Evenement {
                         event.id_monument,
                         event.description,
                         event.responsible_user_id,
-                        event.stateId
+                        event.stateId,
+                        event.attributsBonus
                     )
             );
         } catch (error) {

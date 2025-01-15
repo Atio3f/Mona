@@ -76,7 +76,7 @@ const MonumentListItem = ({ monument, details, isActive, onSelect }) => {
                         <li><strong>Longitude :</strong> {monument.longitude}</li>
                     </ul>
                     <FaCog
-                        className="settings-icon"
+                        className="settings-icon-item"
                         onClick={(e) => {
                             e.stopPropagation(); // Empêche la propagation pour ne pas sélectionner l'élément
                             setIsPopupOpen(true);

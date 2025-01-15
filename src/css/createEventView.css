@@ -5,7 +5,7 @@
     justify-content: center;
  
 }
-#formEvent > button{
+#formEvent > button, #attributBonus{
     grid-column: span 2;
     justify-self: center; /* Centre le bouton horizontalement */
     width: 35%;
@@ -14,4 +14,13 @@
 
 #formEvent > input, #formEvent > textarea{
     text-align: center;
+}
+
+
+
+#title, #eventType {
+    grid-column: span 2;
+    justify-self: center; /* Centre le bouton horizontalement */
+    width: 50%;
+    height: 120%;
 }

@@ -37,14 +37,6 @@
     height: 100%;
   }
   
-  .monument-title {
-    font-size: 24px;
-    font-weight: bold;
-    color: #ff6f61;
-    margin-bottom: 10px;
-    text-align: left; /* Aligne le titre à gauche */
-  }
-  
   .address {
     font-size: 16px;
     margin-bottom: 10px;

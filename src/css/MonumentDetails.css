@@ -104,15 +104,25 @@
   align-items: flex-start; /* Aligne les éléments à gauche */
 }
 
+.monument-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 1em;
+  font-weight: bold;
+}
+
 .monument-title {
+  margin: 0;
   font-size: 1.5em;
   color: #8b0000; /* Rouge foncé */
-  margin-bottom: 10px;
 }
 
 .monument-address,
 .ratings,
 .schedule {
+  margin: 0;
   font-size: 1em;
   color: #5a5a5a;
 }

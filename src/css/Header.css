@@ -222,3 +222,60 @@
   background: #8b0000;
 
 }
+
+
+
+
+
+.notifications-box {
+  position: absolute;
+  top: 80px;
+  right: 130px;
+  background-color: #f5e1c0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  z-index: 1000;
+  padding: 10px;
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.notifications-box::before {
+  content: "";
+  position: absolute;
+  top: -10px; /* Positionnement au-dessus de la boîte */
+  right: 140px; /* Position horizontale du triangle */
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent; /* Triangle gauche */
+  border-right: 10px solid transparent; /* Triangle droit */
+  border-bottom: 10px solid #f5e1c0; /* Triangle bas (blanc pour correspondre à la boîte) */
+}
+
+.notifications-box h4 {
+  margin: 0 0 10px;
+}
+
+.notifications-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notifications-box li {
+  margin: 5px 0;
+  padding: 5px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.notifications-box li:last-child {
+  border-bottom: none;
+}

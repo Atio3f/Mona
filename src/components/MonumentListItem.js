@@ -107,6 +107,7 @@ const MonumentListItem = ({ monument, details, isActive, onSelect }) => {
                     formData={formData}
                     setFormData={setFormData}
                     predefinedResources={predefinedResources}
+                    monumentId={monument.id} // Passer l'ID du monument
                 />
             )}
         </>

@@ -1,9 +1,29 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import "../../css/PopupForm.css";
 import TagsSelector from "../TagsSelector";
+import MonumentDisponibilite from "../../models/MonumentDisponibilite";
 
-const PopupForm = ({ onClose, formData, setFormData, predefinedResources }) => {
+const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monumentId }) => {
+    const [disponibilites, setDisponibilites] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const loadDisponibilites = async () => {
+            try {
+                const data = await MonumentDisponibilite.fetchByMonumentId(monumentId);
+                setDisponibilites(data);
+            } catch (error) {
+                console.error("Erreur lors du chargement des disponibilités :", error);
+                alert("Impossible de charger les disponibilités. Veuillez réessayer plus tard.");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadDisponibilites();
+    }, [monumentId]);
+
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setFormData((prevData) => ({
@@ -21,30 +41,6 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources }) => {
 
     const handleSubmit = async () => {
         console.log("Données du formulaire :", formData);
-
-        /* Exemple de requête API désactivé
-        try {
-            const response = await fetch(
-                "http://votre-api-endpoint/api/monuments_details", // Remplacez par l'URL de votre API
-                {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(formData), // Envoie les données du formulaire
-                }
-            );
-
-            if (response.ok) {
-                console.log("Mise à jour réussie !");
-                onClose(); // Ferme la popup après le succès
-            } else {
-                console.error("Erreur lors de la mise à jour :", response.statusText);
-            }
-        } catch (error) {
-            console.error("Erreur réseau :", error);
-        }
-        */
     };
 
     return (
@@ -72,12 +68,22 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources }) => {
                     </label>
                     <label>
                         Calendrier événement :
-                        <input
-                            type="text"
-                            name="calendrier_evenement"
-                            value={formData.calendrier_evenement}
-                            onChange={handleInputChange}
-                        />
+                        {loading ? (
+                            <p>Chargement des disponibilités...</p>
+                        ) : (
+                            <select
+                                name="calendrier_evenement"
+                                value={formData.calendrier_evenement}
+                                onChange={handleInputChange}
+                            >
+                                <option value="">Sélectionnez une période</option>
+                                {disponibilites.map((dispo) => (
+                                    <option key={dispo.id} value={`${dispo.date_debut} au ${dispo.date_fin}`}>
+                                        {`${dispo.date_debut} au ${dispo.date_fin}`}
+                                    </option>
+                                ))}
+                            </select>
+                        )}
                     </label>
                     <label>
                         Répartition budget :
@@ -133,6 +139,7 @@ PopupForm.propTypes = {
     formData: PropTypes.object.isRequired,
     setFormData: PropTypes.func.isRequired,
     predefinedResources: PropTypes.array.isRequired,
+    monumentId: PropTypes.number.isRequired,
 };
 
 export default PopupForm;

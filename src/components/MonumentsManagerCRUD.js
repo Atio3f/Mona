@@ -37,7 +37,6 @@ const MonumentsManagerCRUD = () => {
             toast.warn("Accès refusé. Vous n'êtes pas autorisé à gérer les monuments.");
         }
     }, []);
-    console.log(monumentsWithDetails);
 
     const CenterMapOnMonument = ({ monument }) => {
         const map = useMap();

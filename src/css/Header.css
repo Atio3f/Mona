@@ -255,9 +255,6 @@
   right: 140px; /* Position horizontale du triangle */
   width: 0;
   height: 0;
-  border-left: 10px solid transparent; /* Triangle gauche */
-  border-right: 10px solid transparent; /* Triangle droit */
-  border-bottom: 10px solid #f5e1c0; /* Triangle bas (blanc pour correspondre à la boîte) */
 }
 
 .notifications-box h4 {

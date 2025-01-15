@@ -84,6 +84,11 @@ const Header = ({ onSearch }) => {
     };
   }, []);
 
+  // Fonction pour ajouter une notification personnalisée
+  const addNotification = (message) => {
+    setNotifications((prevNotifications) => [...prevNotifications, message]);
+  };
+
   return (
     <div className="header">
       <Link to="/home" className="logo-container">

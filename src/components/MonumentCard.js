@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import "../css/MonumentCard.css";
 import { useNavigate } from "react-router-dom";
+import { FaHeart } from "react-icons/fa";
 
 const MonumentCard = ({ monument, onClick }) => {
     const navigate = useNavigate();
@@ -62,7 +63,7 @@ const MonumentCard = ({ monument, onClick }) => {
                         console.log("Favori marqué");
                     }}
                 >
-                    ❤️
+                    <FaHeart className="like" />
                 </button>
             </div>
 
@@ -70,7 +71,7 @@ const MonumentCard = ({ monument, onClick }) => {
             <div className="monument-footer">
                 <span className="monument-name">{monument.name}</span>
                 <div className="rating">
-                    <span className="star">❤️</span>
+                    <span className="star"><FaHeart className="like" /></span>
                     <span>{userRating}</span>
                 </div>
             </div>

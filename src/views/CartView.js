@@ -5,7 +5,7 @@ import Cart from '../components/Cart'; // Import the Cart component
 const CartView = () => {
   return (
     <div>
-      <h1>Your Shopping Cart</h1>
+      <h1>Panier</h1>
       <Cart />
     </div>
   );

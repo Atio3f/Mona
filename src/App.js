@@ -39,6 +39,9 @@ function App() {
 
   return (
     <div className="App">
+      {location.pathname !== "/login" && location.pathname !== "/register" && (
+        <Header />
+      )}
       <div className="app-content">
         <Routes>
           <Route path="/*" element={<Navigate to="/home" />} />

@@ -108,7 +108,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: 40px;
   font-size: 1em;
   font-weight: bold;
 }
@@ -239,4 +239,17 @@
 .book-event-button:hover {
   background: #8b0000; /* Rouge foncé */
   transform: scale(1.05);
+}
+
+.like {
+
+  color: #8b0000;
+
+
+}
+
+.ratings {
+
+  padding-top: 5px;
+
 }

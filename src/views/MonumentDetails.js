@@ -1,7 +1,7 @@
 import React from "react";
 import "../css/MonumentDetails.css";
 import { GiPositionMarker } from "react-icons/gi";
-import { IoIosStar } from "react-icons/io";
+import { FaHeart } from "react-icons/fa";
 
 const MonumentDetails = ({ monument, onBack }) => {
   if (!monument) {
@@ -54,7 +54,7 @@ return (
                 <div className="monument-header">
                     <h1 className="monument-title">{monument.name}</h1>
                     <div className="ratings">
-                        <IoIosStar className="" /> {monument.note}
+                        <FaHeart className="like" /> {monument.note}
                     </div>
                 </div>
                 <p className="monument-address">

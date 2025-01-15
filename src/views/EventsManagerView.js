@@ -29,11 +29,6 @@ const EventsManagerView = () => {
 
     return (
         <div className="events-manager-view">
-            {/* Header avec logo et gestion utilisateur */}
-            <Link to="/home" className="logo-container">
-                <img src={logo} alt="Logo du projet" className="project-logo" />
-                <img src={texte} alt="Mona" className="app-title" />
-            </Link>
             <div className="crud-container">
                 <h1>Gestion des événements</h1>
                 <EventsManagerCRUD evenements={evenementsUtil} />

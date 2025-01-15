@@ -70,10 +70,6 @@ const UserProfile = () => {
 
     return (
         <div className="user-profile-container">
-            <Link to="/home" className="logo-container">
-                <img src={logo} alt="Logo du projet" className="project-logo" />
-                <img src={texte} alt="Mona" className="app-title" />
-            </Link>
 
             <div className="profile-info">
                 <div className="profile-header">

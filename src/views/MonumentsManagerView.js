@@ -24,11 +24,6 @@ const MonumentsManagerView = () => {
             {/* Header avec logo et gestion utilisateur */}
             {/*<Header username={currentUser ? currentUser.name : ""} />*/}
 
-            <Link to="/home" className="logo-container">
-                <img src={logo} alt="Logo du projet" className="project-logo" />
-                <img src={texte} alt="Mona" className="app-title" />
-            </Link>
-
             {/* Intégration du composant CRUD */}
             <div className="crud-container">
                 {currentUser && <MonumentsManagerCRUD />}

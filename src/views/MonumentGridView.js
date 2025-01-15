@@ -5,17 +5,15 @@ import MonumentCard from "../components/MonumentCard";
 import MonumentDetails from "./MonumentDetails";
 import "../css/MonumentGrid.css";
 import Header from "../components/Header";
-import { Link, useNavigate } from "react-router-dom";
-import logo from "../data/logo.png";
-import texte from "../data/TexteMonaClair.png";
+import { useNavigate } from "react-router-dom";
 
 const MonumentGrid = () => {
-    const [filteredMonuments, setFilteredMonuments] = useState([]); // Monuments filtrés pour la recherche
-    const [monumentList, setMonumentList] = useState([]); // Liste complète des monuments
-    const [searchTerm, setSearchTerm] = useState(""); // Terme de recherche
-    const [selectedMonument, setSelectedMonument] = useState(null); // Monument sélectionné pour afficher les détails
-    const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
-    const navigate = useNavigate(); // Hook pour gérer la navigation
+  const [filteredMonuments, setFilteredMonuments] = useState([]); // Monuments filtrés pour la recherche
+  const [monumentList, setMonumentList] = useState([]); // Liste complète des monuments
+  const [searchTerm, setSearchTerm] = useState(""); // Terme de recherche
+  const [selectedMonument, setSelectedMonument] = useState(null); // Monument sélectionné pour afficher les détails
+  const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
+  const navigate = useNavigate(); // Hook pour gérer la navigation
 
   useEffect(() => {
     const fetchMonuments = async () => {
@@ -77,12 +75,6 @@ const MonumentGrid = () => {
         onSearch={handleSearch} // Passer la fonction de recherche
         onProfileClick={handleProfileClick}
       />
-
-      {/* Logo redirigeant vers la page d'accueil */}
-      <Link to="/home" className="logo-container" onClick={handleBack}>
-        <img src={logo} alt="Logo du projet" className="project-logo" />
-        <img src={texte} alt="Mona" className="app-title" />
-      </Link>
 
       <div className="timeline-button-container">
         <button className="timeline-button" onClick={handleTimelineClick}>

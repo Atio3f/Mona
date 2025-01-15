@@ -2,7 +2,6 @@
   width: 100%;
   max-width: 1200px;
   margin-bottom: 2.1vh;
-
 }
 
 .monument-grid-page {
@@ -16,17 +15,14 @@
   /*min-height: 100vh;*/
   width: 1300px;
   margin-top: 0%; /* Correspond à la hauteur du Header + un petit espace */
-  
 }
 
 /*Texte "Mona"*/
 
 .app-title {
-
   height: 5vh;
-  display:flex;
+  display: flex;
   flex-direction: column;
-
 }
 
 .header {
@@ -36,14 +32,16 @@
 .monument-grid {
   display: flex;
   justify-content: center;
-  grid-template-columns: repeat(auto-fill, minmax(31.55vh, 1fr)); /* Grille responsive */
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(31.55vh, 1fr)
+  ); /* Grille responsive */
   gap: 2.1vh;
   width: 100%;
   max-width: 1200px;
   /*padding-top: 5vh;*/
   /*padding-bottom: 5vh;*/
 }
-
 
 .no-monuments-message {
   color: white;
@@ -53,14 +51,13 @@
 }
 
 .logo-container {
-  position: absolute; /* Fixe le logo en haut à gauche */
-  top: 0px;
-  left: 1.2vh;
+  display: flex;
+  align-items: center;
   z-index: 100; /* Assurez-vous que le logo est au-dessus des autres éléments */
 }
 
 .project-logo {
-  width: 8.4vh; /* Ajustez la taille du logo */
+  width: 3em; /* Ajustez la taille du logo */
   height: auto;
   cursor: pointer; /* Change le curseur au survol */
   transition: transform 0.2s ease;
@@ -92,15 +89,15 @@
 }
 
 .scroll {
-    /*position: absolute;*/
-    top: 10%;
-    display: flex;
-    justify-content: center;
-    width: 100vw;
-    /*left: 13.75%;*/
-    height: 80vh; 
-    /*width: 100vw;*/
-    overflow-y: scroll;
-    margin-inline: 5px;
-    margin-bottom: 3vh;
+  /*position: absolute;*/
+  top: 10%;
+  display: flex;
+  justify-content: center;
+  width: 100vw;
+  /*left: 13.75%;*/
+  height: 80vh;
+  /*width: 100vw;*/
+  overflow-y: scroll;
+  margin-inline: 5px;
+  margin-bottom: 3vh;
 }

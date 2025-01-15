@@ -58,10 +58,6 @@ const  CreateEventView = () => {
 
     return (
     <div className="creationEventCadre" >
-        <Link to="/home" className="logo-container">
-            <img src={logo} alt="Logo du projet" className="project-logo" />
-            <img src={texte} alt="Mona" className="app-title" />
-        </Link>
         <div>
             
             <h2>Nouvel évènement</h2>

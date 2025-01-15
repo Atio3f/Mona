@@ -67,6 +67,53 @@ const MonumentGrid = () => {
     navigate("/profile");
   };
 
+
+    useEffect(() => {
+        
+            setTimeout(() => {
+                
+                let card = document.querySelector('.zero');
+                cacher(card);
+                
+                card = document.querySelector('.one');
+                cacher(card);
+
+                card = document.querySelector('.two');
+                cacher(card);
+
+                card = document.querySelector('.three');
+                cacher(card);
+
+                card = document.querySelector('.four');
+                cacher(card);
+
+                card = document.querySelector('.five');
+                cacher(card);
+
+                card = document.querySelector('.six');
+                cacher(card);
+
+                card = document.querySelector('.seven');
+                cacher(card);
+
+                const p = document.querySelector('.no-monuments-message');
+
+                if (p) {
+                  p.classList.remove("no-display");
+                }
+
+            }, 1000);
+        
+    }, []);
+
+
+    function cacher(card) {
+      if (card) {
+        card.classList.add("no-display");
+      }
+    }
+
+
   return (
     <div className="monument-grid-page">
       {/* Header avec gestion de la recherche et profil utilisateur */}
@@ -97,7 +144,16 @@ const MonumentGrid = () => {
                 />
               ))
             ) : (
-              <p className="no-monuments-message">Aucun monument trouvé.</p>
+              <>
+              <div className="flCard one"></div>
+              <div className="flCard two"></div>
+              <div className="flCard three"></div>
+              <div className="flCard four"></div>
+              <div className="flCard five"></div>
+              <div className="flCard six"></div>
+              <div className="flCard seven"></div>
+              <div className="flCard zero"></div>
+              <p className="no-monuments-message no-display">Aucun monument trouvé.</p></>
             )}
           </div>
         </div>

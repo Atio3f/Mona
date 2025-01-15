@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { FaCog } from "react-icons/fa";
-import "../css/MonumentListItem.css"; // Ajoutez les styles nécessaires
+import "../css/MonumentListItem.css";
 import { toast } from "react-toastify";
-import TagsSelector from "./TagsSelector"; // Import du composant TagsSelector
-import PopupForm from "./pop-up/PopupForm"; // Import de la popup dédiée
+import PopupForm from "./pop-up/PopupForm";
+import TagsSelector from "./TagsSelector"; // Import pour TagsSelector
 
 const MonumentListItem = ({ monument, details, isActive, onSelect }) => {
     const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -18,19 +18,32 @@ const MonumentListItem = ({ monument, details, isActive, onSelect }) => {
         impact_environnemental: details?.impact_environnemental || "",
     });
 
-    const predefinedResources = ["Éclairage", "Sonorisation", "Chapiteau"];
+    const predefinedResources = [
+        "Éclairage",
+        "Sonorisation",
+        "Chapiteau",
+        "Vidéo-Projection",
+        "Scène",
+        "Podium",
+        "Décoration",
+        "Mobilier",
+        "Électricité",
+        "Chauffage",
+        "Climatisation",
+        "Infographie",
+        "Photographie",
+        "Transport",
+        "Sécurité",
+        "Catering",
+        "Signalétique",
+        "Accès Internet",
+        "Équipements Audiovisuels",
+        "Animateurs/Présentateurs",
+        "Installation et Démontage"
+    ];
 
-    // Gestion des changements dans les champs du formulaire
-    const handleInputChange = (e) => {
-        const { name, value } = e.target;
-        setFormData((prevData) => ({
-            ...prevData,
-            [name]: value,
-        }));
-    };
-
-    // Gestion de la sauvegarde des données
     const handleSave = async () => {
+        /*
         try {
             const response = await fetch(
                 `http://82.165.56.139/MonaApi/data/backPSQL/api.php/monument_details`,
@@ -52,11 +65,13 @@ const MonumentListItem = ({ monument, details, isActive, onSelect }) => {
             }
 
             toast.success("Détails mis à jour avec succès.");
-            setIsPopupOpen(false); // Ferme la popup après la sauvegarde
+            setIsPopupOpen(false);
         } catch (error) {
             console.error("Erreur lors de la mise à jour :", error);
             toast.error("Erreur lors de la mise à jour des détails.");
         }
+
+         */
     };
 
     return (
@@ -78,7 +93,7 @@ const MonumentListItem = ({ monument, details, isActive, onSelect }) => {
                     <FaCog
                         className="settings-icon-item"
                         onClick={(e) => {
-                            e.stopPropagation(); // Empêche la propagation pour ne pas sélectionner l'élément
+                            e.stopPropagation();
                             setIsPopupOpen(true);
                         }}
                     />
@@ -87,80 +102,12 @@ const MonumentListItem = ({ monument, details, isActive, onSelect }) => {
 
             {isPopupOpen && (
                 <PopupForm
-                    title="Modifier les détails du monument"
                     onClose={() => setIsPopupOpen(false)}
                     onSave={handleSave}
-                >
-                    <form>
-                        <label>
-                            Exigences événement :
-                            <input
-                                type="text"
-                                name="exigences_evenement"
-                                value={formData.exigences_evenement}
-                                onChange={handleInputChange}
-                            />
-                        </label>
-                        <label>
-                            Participants estimés :
-                            <input
-                                type="number"
-                                name="participants_estimes"
-                                value={formData.participants_estimes}
-                                onChange={handleInputChange}
-                            />
-                        </label>
-                        <label>
-                            Calendrier événement :
-                            <input
-                                type="text"
-                                name="calendrier_evenement"
-                                value={formData.calendrier_evenement}
-                                onChange={handleInputChange}
-                            />
-                        </label>
-                        <label>
-                            Répartition budget :
-                            <input
-                                type="text"
-                                name="repartition_budget"
-                                value={formData.repartition_budget}
-                                onChange={handleInputChange}
-                            />
-                        </label>
-                        <label>
-                            Ressources demandées :
-                            <TagsSelector
-                                predefinedOptions={predefinedResources}
-                                selectedOptions={formData.ressources_demandees}
-                                onChange={(newTags) =>
-                                    setFormData((prev) => ({
-                                        ...prev,
-                                        ressources_demandees: newTags,
-                                    }))
-                                }
-                            />
-                        </label>
-                        <label>
-                            Plan activités :
-                            <input
-                                type="text"
-                                name="plan_activites"
-                                value={formData.plan_activites}
-                                onChange={handleInputChange}
-                            />
-                        </label>
-                        <label>
-                            Impact environnemental :
-                            <input
-                                type="text"
-                                name="impact_environnemental"
-                                value={formData.impact_environnemental}
-                                onChange={handleInputChange}
-                            />
-                        </label>
-                    </form>
-                </PopupForm>
+                    formData={formData}
+                    setFormData={setFormData}
+                    predefinedResources={predefinedResources}
+                />
             )}
         </>
     );

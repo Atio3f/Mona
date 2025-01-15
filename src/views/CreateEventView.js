@@ -9,6 +9,28 @@ const  CreateEventView = () => {
     
     const [eventType, setEventType] = useState("aucun");
     const [difficEscape, setDifficEscape] = useState("");
+    const [region, setRegion] = useState("aucun");
+    const [departement, setDepartement] = useState("aucun");
+    const dicoRegionDepart = {
+        "Auvergne-Rhône-Alpes": ["Ain", "Allier", "Ardèche", "Cantal", "Drôme", "Isère", "Loire", "Haute-Loire", "Puy-de-Dôme", "Rhône", "Savoie", "Haute-Savoie"],
+        "Bourgogne-Franche-Comté": ["Côte-d'Or", "Doubs", "Jura", "Nièvre", "Haute-Saône", "Saône-et-Loire", "Yonne", "Territoire de Belfort"],
+        "Bretagne": ["Côtes-d'Armor", "Finistère", "Ille-et-Vilaine", "Morbihan"],
+        "Centre-Val de Loire": ["Cher", "Eure-et-Loir", "Indre", "Indre-et-Loire", "Loir-et-Cher", "Loiret"],
+        "Corse": ["Corse-du-Sud", "Haute-Corse"],
+        "Grand Est": ["Ardennes", "Aube", "Marne", "Haute-Marne", "Meurthe-et-Moselle", "Meuse", "Moselle", "Bas-Rhin", "Haut-Rhin", "Vosges"],
+        "Hauts-de-France": ["Aisne", "Nord", "Oise", "Pas-de-Calais", "Somme"],
+        "Île-de-France": ["Paris", "Seine-et-Marne", "Yvelines", "Essonne", "Hauts-de-Seine", "Seine-Saint-Denis", "Val-de-Marne", "Val-d'Oise"],
+        "Normandie": ["Calvados", "Eure", "Manche", "Orne", "Seine-Maritime"],
+        "Nouvelle-Aquitaine": ["Charente", "Charente-Maritime", "Corrèze", "Creuse", "Dordogne", "Gironde", "Landes", "Lot-et-Garonne", "Pyrénées-Atlantiques", "Deux-Sèvres", "Vienne", "Haute-Vienne"],
+        "Occitanie": ["Ariège", "Aude", "Aveyron", "Gard", "Haute-Garonne", "Gers", "Hérault", "Lot", "Lozère", "Hautes-Pyrénées", "Pyrénées-Orientales", "Tarn", "Tarn-et-Garonne"],
+        "Pays de la Loire": ["Loire-Atlantique", "Maine-et-Loire", "Mayenne", "Sarthe", "Vendée"],
+        "Provence-Alpes-Côte d'Azur": ["Alpes-de-Haute-Provence", "Hautes-Alpes", "Alpes-Maritimes", "Bouches-du-Rhône", "Var", "Vaucluse"],
+        "Guadeloupe": ["Guadeloupe"],
+        "Martinique": ["Martinique"],
+        "Guyane": ["Guyane"],
+        "La Réunion": ["La Réunion"],
+        "Mayotte": ["Mayotte"]
+    };
 
     function createEvent(event) {
         event.preventDefault(); // Empêche le rechargement de la page
@@ -29,7 +51,7 @@ const  CreateEventView = () => {
         const responsible_user_id = 2; // Exemple : utilisateur connecté
         const stateId = 1; // Exemple : état initial de l'événement (ex: brouillon)
         let attBonus = {};
-        if(difficEscape != ""){
+        if(eventType == "EscapeGame"){
             attBonus["difficEscape"] = difficEscape;
         }
 
@@ -48,12 +70,31 @@ const  CreateEventView = () => {
     
         console.log("Événement créé :", newEvent);
     }
-    const eventTypeChange = () => {    
-        setDifficEscape("");
+    const eventTypeChange = () => {
         setEventType( document.getElementById("eventType").value);
     }
     const difficEscapeChange = () => {    
         setDifficEscape( document.getElementById("difficulteEscape").value);
+    }
+    const eventRegionChange = () => {
+        console.log(dicoRegionDepart[document.getElementById("eventRegion").value]);
+
+        setRegion( document.getElementById("eventRegion").value);
+        console.log(region);
+        console.log(dicoRegionDepart[region]);
+        let option;
+        const departs = dicoRegionDepart[region];
+        departs.map((departement) => {
+            option = document.createElement("option");
+            option.value = departement;
+            option.text = departement;
+            document.getElementById("eventDepartement").add(option);
+            }
+        )
+        
+    }
+    const eventDepartementChange = () => {
+        setEventType( document.getElementById("eventType").value);
     }
 
     return (
@@ -65,16 +106,16 @@ const  CreateEventView = () => {
                 <form id="formCreateEvent" onSubmit={createEvent}>
                     <h2>Créer un Événement</h2>
                     <div id="formEvent">
-                        <select id="eventType" className="eventType" name="eventType" onChange={eventTypeChange}>
-                            <option value="aucun" defaultValue={true}>Choississez un type d'évènement</option>
+                        <select id="eventType" className="eventType" name="eventType"  onChange={eventTypeChange}>
+                            <option value="aucun" hidden>Choississez un type d'évènement</option>
                             <option value="EscapeGame">Escape Game</option>
                             <option value="ChasseTresor">Chasse au Trésor</option>
                             <option value="Theatre">Pièce de théâtre</option>
                             <option value="Autre">Autre</option>
                         </select>
-                        <div>
+                        <div id="attributBonus">
                             {eventType =="EscapeGame" ? (
-                                <select id="difficulteEscape"name="difficulteEscape"  onChange={difficEscapeChange}>
+                                <select id="difficulteEscape"name="difficulteEscape"  value={difficEscape} onChange={difficEscapeChange}>
                                     <option value="débutant" defaultValue={true}>Débutant</option>
                                     <option value="intermédiaire">Intermédiaire</option>
                                     <option value="difficile">Difficile</option>
@@ -108,6 +149,18 @@ const  CreateEventView = () => {
                 </form>
                 <div>
                     <h4>Recommandation de monument correspondant aux critères : </h4>
+                    <div>
+                        <select id="eventRegion" className="eventRegion" name="eventRegion"  onChange={eventRegionChange}>
+                            <option value="aucun" hidden>Région</option>
+                            {Object.keys(dicoRegionDepart).map((region) => { 
+                                console.log(region);
+                                return <option key={region} value={region}>{region}</option>
+                                })}
+                        </select>
+                        <select id="eventDepartement" className="eventDepartement" name="eventDepartement"  onChange={eventDepartementChange}>
+                            <option value="aucun" >Département</option>
+                        </select>
+                    </div>
                 </div>
         </div>
     </div>);

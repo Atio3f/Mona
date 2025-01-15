@@ -72,29 +72,13 @@ const MonumentGrid = () => {
         
             setTimeout(() => {
                 
-                let card = document.querySelector('.zero');
+
+              for (let i = 0 ; i < 8 ; i++) {
+
+                let card = document.querySelector('.flCard');
                 cacher(card);
                 
-                card = document.querySelector('.one');
-                cacher(card);
-
-                card = document.querySelector('.two');
-                cacher(card);
-
-                card = document.querySelector('.three');
-                cacher(card);
-
-                card = document.querySelector('.four');
-                cacher(card);
-
-                card = document.querySelector('.five');
-                cacher(card);
-
-                card = document.querySelector('.six');
-                cacher(card);
-
-                card = document.querySelector('.seven');
-                cacher(card);
+              }
 
                 const p = document.querySelector('.no-monuments-message');
 
@@ -110,6 +94,7 @@ const MonumentGrid = () => {
     function cacher(card) {
       if (card) {
         card.classList.add("no-display");
+        card.classList.remove("flCard");
       }
     }
 
@@ -145,14 +130,14 @@ const MonumentGrid = () => {
               ))
             ) : (
               <>
-              <div className="flCard one"></div>
-              <div className="flCard two"></div>
-              <div className="flCard three"></div>
-              <div className="flCard four"></div>
-              <div className="flCard five"></div>
-              <div className="flCard six"></div>
-              <div className="flCard seven"></div>
-              <div className="flCard zero"></div>
+              <div className="flCard"></div>
+              <div className="flCard"></div>
+              <div className="flCard"></div>
+              <div className="flCard"></div>
+              <div className="flCard"></div>
+              <div className="flCard"></div>
+              <div className="flCard"></div>
+              <div className="flCard"></div>
               <p className="no-monuments-message no-display">Aucun monument trouvé.</p></>
             )}
           </div>

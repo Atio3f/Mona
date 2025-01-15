@@ -5,8 +5,8 @@ import logo from "../data/logo.png"; // Importer le logo
 import texte from "../data/TexteMona.png";
 
 const Register = () => {
-    const [firstName, setFirstName] = useState("");
-    const [lastName, setLastName] = useState("");
+    const [prenom, setprenom] = useState("");
+    const [nom, setLastName] = useState("");
 
     const [email, setEmail] = useState("");
     const [birthDate, setBirthDate] = useState("");
@@ -39,23 +39,74 @@ const Register = () => {
   }
 
 
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+
+    // Validation des champs
+    if (!prenom || !nom || !email || !birthDate || !password || !confirmPassword) {
+      setErrorMessage("Tous les champs sont obligatoires.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setErrorMessage("Les mots de passe ne correspondent pas.");
+      return;
+    }
+
+    try {
+      // Envoi de la requête POST pour créer un utilisateur
+      const response = await fetch("http://82.165.56.139/MonaApi/data/tmp/api.php/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          login: email,
+          mdp: password,
+          email: email,
+          nom: nom,
+          prenom: prenom,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // Succès : redirection ou affichage d'un message de succès
+        alert("Utilisateur créé avec succès !");
+        navigate("/login");
+      } else {
+        // Gestion des erreurs côté serveur
+        setErrorMessage(data.message || "Une erreur s'est produite.");
+      }
+    } catch (error) {
+      // Gestion des erreurs réseau ou autres
+      setErrorMessage("Erreur de connexion au serveur. Veuillez réessayer plus tard.");
+
+    }
+  };
+
+
+
+
     return (
       <div className="register-wrapper">
         <div className="register-container">
           <h2>Inscription</h2>
-          <form>
+          <form onSubmit={handleRegister}>
             <div style={{ display: "flex", gap: "1rem" }}>
               <input
                 type="text"
                 placeholder="Prénom"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
+                value={prenom}
+                onChange={(e) => setprenom(e.target.value)}
                 required
               />
               <input
                 type="text"
                 placeholder="Nom"
-                value={lastName}
+                value={nom}
                 onChange={(e) => setLastName(e.target.value)}
                 required
               />

@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import "../css/Header.css";
 import {
@@ -9,6 +9,7 @@ import {
   FaUserCircle,
   FaCog,
   FaSignOutAlt,
+  FaTrash,
 } from "react-icons/fa";
 import { AuthContext } from "./AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -20,7 +21,14 @@ const Header = ({ onSearch }) => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
   const [showLogoutPopup, setShowLogoutPopup] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
   const [showDevelopmentPopup, setShowDevelopmentPopup] = useState(false);
+
+  const [notifications, setNotifications] = useState([    
+    "Bienvenue sur Mona !",
+    "Un nouvel événement est disponible.",
+    "Un lieu que vous suivez a été mis à jour.",
+  ]);
 
   const confirmLogout = () => {
     logout();
@@ -30,6 +38,10 @@ const Header = ({ onSearch }) => {
   const handleProfileClick = () => {
     navigate("/profile");
   };
+
+  const handleCartClick = () => {
+    navigate("/cart");
+  }
 
   const handleSettingsClick = () => {
     if (user?.role == 2) {
@@ -41,10 +53,36 @@ const Header = ({ onSearch }) => {
       console.warn("Role inconnu. Redirection par défaut.");
     }
   };
-  const handleCartClick = () => {
-    navigate("/cart");
+
+    // Référence pour la boîte de notifications
+    const notificationsRef = useRef();
+
+  const toggleNotifications = () => {
+    setShowNotifications((prev) => !prev);
   };
-  
+
+  const deleteNotification = (indexToDelete) => {
+    setNotifications((prevNotifications) =>
+      prevNotifications.filter((_, index) => index !== indexToDelete)
+    );
+  };
+
+  // Fermer les notifications si on clique en dehors de la boîte
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        notificationsRef.current &&
+        !notificationsRef.current.contains(event.target)
+      ) {
+        setShowNotifications(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <div className="header">
@@ -72,12 +110,26 @@ const Header = ({ onSearch }) => {
       </div>
 
       <div className="header-icons">
-      <FaShoppingBag className="icon" onClick={handleCartClick} />
+        <FaShoppingBag className="icon" onClick={handleCartClick}/>
         <div className="notification-wrapper">
-          <FaBell className="icon notification-icon" />
-          <span className="notification-badge">1</span>
+          <FaBell className="icon notification-icon" onClick={toggleNotifications}/>
+          <span className="notification-badge">{notifications.length}</span>
         </div>
       </div>
+
+      {showNotifications && (
+        <div className="notifications-box" ref={notificationsRef}>
+          <h4>Notifications</h4>
+          <ul>
+            {notifications.map((notif, index) => (
+              <li key={index} className="notification-item">
+                <span>{notif}</span>
+                <FaTrash className="icon trash-icon" onClick={() => deleteNotification(index)} title="Supprimer"/>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {user ? (
         <div className="header-user">

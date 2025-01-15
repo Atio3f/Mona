@@ -4,6 +4,7 @@ import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";
 import Evenement from "../models/Evenement";
 import '../css/createEventView.css';
+import Monument from "../models/Monument";
 
 const  CreateEventView = () => {
     
@@ -118,9 +119,27 @@ const  CreateEventView = () => {
     const eventDepartementChange = () => {
         setEventType( document.getElementById("eventType").value);
         if(document.getElementById("eventType").value == "aucun"){
-            
+            showListMonuReco();
         }
     }
+
+    const showListMonuReco = () => {
+        const fetchMonuments = async (places) => {
+          try {
+            const monuments = await Monument.fetchReco(departement, places);
+            //setMonumentList(monuments);
+            //setFilteredMonuments(monuments);
+            //On va ensuite ajouter les différents aperçus des monuments proposés
+          } catch (error) {
+            console.error("Erreur lors du chargement des monuments :", error);
+            alert("Une erreur est survenue lors du chargement des monuments.");
+          }
+        };
+        setDepartement("");
+        fetchMonuments(document.getElementById("eventDepartement").value);
+    
+        
+      }
 
 
     return (

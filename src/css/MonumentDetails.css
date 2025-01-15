@@ -221,3 +221,22 @@
   color: #5a5a5a;
   font-weight: bold;
 }
+.monument-button-container{
+  width: 100%;
+}
+.book-event-button {
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  padding: 12px;
+  width: 100%;
+  background: #b22222; /* Rouge profond */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  color: #fff; /* Blanc */
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.book-event-button:hover {
+  background: #8b0000; /* Rouge foncé */
+  transform: scale(1.05);
+}

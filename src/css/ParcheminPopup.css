@@ -1,5 +1,34 @@
 /* ParcheminPopup.css */
 
+/* Close button in the top-right corner */
+.close-button {
+    position: absolute;
+    top: 55px;
+    right: 45px;
+    background: transparent;
+    border: none;
+    font-size: 40px; /* Size of the "×" symbol */
+    cursor: pointer;
+    color: darkgray; /* Gray color for the button */
+    transition: color 0.3s ease;
+}
+
+.close-button:hover {
+    color: #760500; /* Slightly darker gray on hover */
+}
+
+/* Bouton Oui */
+.popup-body .popup-buttons .send-button {
+    background-color: #760500; /* Updated Rouge parchemin */
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.popup-body .popup-buttons .send-button:hover {
+    background-color: #7d2c30; /* Rouge plus sombre */
+    transform: translateY(-2px);
+}
+
 /* Fond semi-transparent pour l'arrière-plan */
 .popup-overlay {
     position: fixed;
@@ -18,12 +47,12 @@
 .popup-content {
     position: relative;
     background-image: url("../assets/pup_up1.png"); /* Chemin vers l'image de parchemin */
-    background-size: cover; /* L'image couvre tout l'espace */
+    background-size: contain; /* L'image couvre tout l'espace */
     background-repeat: no-repeat;
     background-position: center;
     width: 500px; /* Ajustez la largeur selon vos besoins */
     height: 400px; /* Ajustez la hauteur selon vos besoins */
-    padding: 30px; /* Ajoutez un padding pour espacer le contenu */
+    padding: 50px; /* Ajoutez un padding pour espacer le contenu */
     border: none; /* Pas de bordure */
     display: flex;
     flex-direction: column;
@@ -35,9 +64,13 @@
 .popup-title {
     font-size: 24px;
     font-weight: bold;
-    color: #442c0e; /* Couleur pour correspondre au style du parchemin */
+    color: #760500; /* Couleur mise à jour */
     margin-bottom: 20px;
-    text-align: center;
+    text-align: left; /* Aligné en haut à gauche */
+    align-self: flex-start;
+    position: relative;
+    top: -5px; /* Légèrement vers le haut */
+    left: 10px; /* Légèrement vers la droite */
 }
 
 /* Contenu de la popup */

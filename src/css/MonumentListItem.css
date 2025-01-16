@@ -1,16 +1,6 @@
 /* MonumentListItem.css */
 
 /* Style général pour un élément de la liste des monuments */
-.monument-item {
-    cursor: pointer;
-    padding: 15px;
-    margin-bottom: 10px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background-color: #f9f9f9;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-    list-style: none;
-}
 
 .monument-item:hover {
     background-color: #eef4ff;
@@ -25,20 +15,49 @@
 }
 
 /* Style pour la liste des détails des monuments */
-.monument-details {
-    padding: 0;
-    margin: 0;
+    .monument-details {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        font-size: 16px; /* Taille standard */
+        text-align: left; /* Aligne tout le texte à gauche */
+        line-height: 1.8; /* Augmente l'espacement entre les lignes */
+    }
+
+    .monument-details li {
+        margin-bottom: 10px; /* Ajoute un espace entre chaque ligne */
+        text-align: left;
+        display: flex; /* Utilise flexbox pour aligner le nom et la valeur */
+        gap: 10px; /* Espacement entre le nom et la valeur */
+    }
+
+    .monument-details li strong {
+        font-weight: bold;
+        color: #333; /* Couleur sombre pour les noms des attributs */
+        display: inline-block;
+        min-width: 150px; /* Largeur minimale pour aligner les noms */
+        text-transform: uppercase; /* Met le nom des attributs en majuscules */
+        font-size: 15px;
+        text-decoration: underline;
+    }
+
+    .monument-details li span {
+        color: #0077FF; /* Couleur bleue pour les valeurs des attributs */
+        font-weight: normal; /* Poids de police normal pour les valeurs */
+        font-size: 16px;
+    }
+
+
+.monument-item {
+    padding: 20px 25px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #fff4e0; /* Couleur douce pour l'arrière-plan */
+    text-align: left; /* Assure l'alignement global à gauche */
     list-style: none;
-    font-size: 14px;
-}
-
-.monument-details li {
-    margin-bottom: 5px;
-}
-
-.monument-details li strong {
-    font-weight: 600;
-    color: #333;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-left: 20px; /* Ajoute un espace à gauche */
 }
 
 /* Responsiveness */

@@ -20,11 +20,26 @@ const UserProfile = () => {
     const { user, logout } = useContext(AuthContext);
     const navigate = useNavigate();
     const [isPopupOpen, setIsPopupOpen] = useState(false);
+    const [isEditing, setIsEditing] = useState(false);
+    const [editData, setEditData] = useState({
+        prenom: "",
+        nom: "",
+        email: "",
+    });
+    const [passwordPopupOpen, setPasswordPopupOpen] = useState(false);
+
+
 
     useEffect(() => {
         console.log(user);
         if (!user) {
             navigate("/");
+        } else {
+            setEditData({
+                prenom: user.prenom,
+                nom: user.nom,
+                email: user.email,
+            });
         }
     }, [user, navigate]);
 
@@ -68,6 +83,50 @@ const UserProfile = () => {
         logout();
     };
 
+    const handleEditToggle = () => {
+        setIsEditing(!isEditing);
+    };
+
+    const handleInputChange = (e) => {
+        const { name, value } = e.target;
+        setEditData((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handleSaveChanges = async () => {
+        try {
+            const response = await fetch("http://82.165.56.139/MonaApi/data/backPSQL/api.php/utilisateurs", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(editData),
+            });
+
+            if (response.ok) {
+                alert("Modifications enregistrées avec succès !");
+                setIsEditing(false);
+            } else {
+                alert("Une erreur est survenue lors de la sauvegarde des modifications.");
+            }
+        } catch (error) {
+            console.error("Erreur :", error);
+            alert("Erreur de connexion au serveur.");
+        }
+    };
+
+    const handleCancelEdit = () => {
+        setIsEditing(false);
+        setEditData({
+            prenom: user.prenom,
+            nom: user.nom,
+            email: user.email,
+        });
+    };
+
+    const handlePasswordChange = () => {
+        setPasswordPopupOpen(true);
+    };
+
     return (
         <div className="user-profile-container">
 
@@ -77,30 +136,97 @@ const UserProfile = () => {
                         <FaUserCircle className="profile-icon" />
                     </div>
                     <div className="user-details">
-                        <h2>{`${user.nom} ${user.prenom}`}</h2>
+                        <h2>{`${editData.nom} ${editData.prenom}`}</h2>
                         {renderRole(user.role)}
-                        <button className="edit-profile-button">
+                        {!isEditing && (
+                        <button className="edit-profile-button" onClick={handleEditToggle}>
                             Modifier votre profil &nbsp;
                             <FaEdit className="edit-icon" />
                         </button>
+                        )}
                     </div>
                 </div>
 
                 <div className="profile-details">
                     <h3>Informations personnelles</h3>
+
+                    <div className="profile-detail">
+                        <FaUserCircle className="detail-icon" />
+                        {isEditing ? (
+                            <input
+                                type="text"
+                                name="prenom"
+                                value={editData.prenom}
+                                onChange={handleInputChange}
+                                className="edit-input"
+                                placeholder="Prénom"
+                            />
+                        ) : (
+                            <span className="label">Prénom : {user.prenom}</span>
+                        )}
+                    </div>
+
+                    <div className="profile-detail">
+                        <FaUserCircle className="detail-icon" />
+                        {isEditing ? (
+                            <input
+                                type="text"
+                                name="nom"
+                                value={editData.nom}
+                                onChange={handleInputChange}
+                                className="edit-input"
+                                placeholder="Nom"
+                            />
+                        ) : (
+                            <span className="label">Nom : {user.nom}</span>
+                        )}
+                    </div>
+
+
                     <div className="profile-detail">
                         <FaEnvelope className="detail-icon" />
-                        <span className="label">E-mail : {user.email}</span>
-                        
-                        <FaEdit className="edit-icon-inline" />
+                        {isEditing ? (
+                            <input
+                                type="email"
+                                name="email"
+                                value={editData.email}
+                                onChange={handleInputChange}
+                                className="edit-input"
+                                placeholder="Email"
+                            />
+                        ) : (
+                            <span className="label">E-mail : {user.email}</span>
+                        )}
                     </div>
+
                     <div className="profile-detail">
                         <FaKey className="detail-icon" />
-                        <span className="label">Mot de passe : ********</span>
-                        
-                        <FaEdit className="edit-icon-inline" />
+                        <span className="label">Mot de passe :</span>
+                        {isEditing ? (
+                        <button
+                            className="change-password-button"
+                            onClick={handlePasswordChange}
+                        >
+                            Modifier le mot de passe
+                        </button>
+                        ) : (
+                            <span className="password-placeholder">********</span>
+                        )}
                     </div>
+
                 </div>
+
+                {isEditing && (
+                    <div className="edit-actions">
+                        <button className="save-button" onClick={handleSaveChanges}>
+                            Enregistrer
+                        </button>
+                        <button className="cancel-button" onClick={handleEditToggle}>
+                            Annuler
+                        </button>
+                    </div>
+                )}
+
 
                 <div className="additional-actions">
                     <h3>Actions supplémentaires</h3>
@@ -161,6 +287,35 @@ const UserProfile = () => {
                 }
                 onClose={() => setIsPopupOpen(false)}
             />
+
+            {/* Popup pour changement de mot de passe */}
+            <ParcheminPopup
+                isOpen={passwordPopupOpen}
+                title="Modifier le mot de passe"
+                content={
+                    <div>
+                        <div className="password-field">
+                            <label>Ancien mot de passe :</label>
+                            <input type="password" className="password-input" />
+                        </div>
+                        <div className="password-field">
+                            <label>Nouveau mot de passe :</label>
+                            <input type="password" className="password-input" />
+                        </div>
+                        <div className="popup-buttons">
+                            <button className="confirm-button">OK</button>
+                            <button
+                                className="cancel-button"
+                                onClick={() => setPasswordPopupOpen(false)}
+                            >
+                                Annuler
+                            </button>
+                        </div>
+                    </div>
+                }
+                onClose={() => setPasswordPopupOpen(false)}
+            />
+
         </div>
     );
 };

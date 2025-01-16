@@ -5,6 +5,9 @@ import texte from "../data/TexteMonaClair.png";
 import Evenement from "../models/Evenement";
 import '../css/createEventView.css';
 import Monument from "../models/Monument";
+import MonumentDetails from "./MonumentDetails";
+import MonumentCard from "../components/MonumentCard";
+import { RxReload } from "react-icons/rx";
 
 const  CreateEventView = () => {
     
@@ -13,6 +16,9 @@ const  CreateEventView = () => {
     const [region, setRegion] = useState("aucun");
     const [departement, setDepartement] = useState("aucun");
     const [date, setDate] = useState("");
+    const [selectedMonument, setSelectedMonument] = useState(null);
+    const [filteredMonuments, setFilteredMonuments] = useState([]); // Monuments filtrés pour la recherche
+
     const dicoRegionDepart = {
         "Auvergne-Rhône-Alpes": ["Ain", "Allier", "Ardèche", "Cantal", "Drôme", "Isère", "Loire", "Haute-Loire", "Puy-de-Dôme", "Rhône", "Savoie", "Haute-Savoie"],
         "Bourgogne-Franche-Comté": ["Côte-d'Or", "Doubs", "Jura", "Nièvre", "Haute-Saône", "Saône-et-Loire", "Yonne", "Territoire de Belfort"],
@@ -33,7 +39,7 @@ const  CreateEventView = () => {
         "La Réunion": ["La Réunion"],
         "Mayotte": ["Mayotte"]
     };
-
+    
     const textToDate = (event) => {
 
         const input = document.querySelector('.date');
@@ -60,7 +66,7 @@ const  CreateEventView = () => {
         const form = document.getElementById("formCreateEvent");
     
         const title = form.querySelector(".titleCreate").value;
-        const description = form.querySelector(".description").value;
+        const description = form.querySelector(".descriptionEvent").value;
         const date = form.querySelector(".date").value;
         const startTime = form.querySelector(".start_time").value;
         const endTime = form.querySelector(".end_time").value;
@@ -119,16 +125,26 @@ const  CreateEventView = () => {
         
     }
     const eventDepartementChange = () => {
-        setEventType( document.getElementById("eventType").value);
+        setDepartement( document.getElementById("eventType").value);
         if(document.getElementById("eventType").value == "aucun"){
             showListMonuReco();
         }
     }
+    
+    const handleBack = () => {
+        // Revenir à la liste des monuments
+        setSelectedMonument(null);
+      };
+
+    const handleMonumentClick = (monument) => {
+        // Gérer le clic sur un monument pour afficher les détails
+        setSelectedMonument(monument);
+    };
 
     const showListMonuReco = () => {
         const fetchMonuments = async (places) => {
           try {
-            const monuments = await Monument.fetchReco(departement, places);
+            const monuments = await Monument.fetchReco(departement, places, date);
             //setMonumentList(monuments);
             //setFilteredMonuments(monuments);
             //On va ensuite ajouter les différents aperçus des monuments proposés
@@ -137,8 +153,7 @@ const  CreateEventView = () => {
             alert("Une erreur est survenue lors du chargement des monuments.");
           }
         };
-        setDepartement("");
-        fetchMonuments(document.getElementById("eventDepartement").value);
+        fetchMonuments(document.getElementById("eventDepartement").value, document.getElementById("placesEvent").value, date);
     
         
       }
@@ -176,7 +191,7 @@ const  CreateEventView = () => {
                         </div>
                         <input type="text" id="titleCreate" className="titleCreate" placeholder="Entrez le titre de l'événement" required  />
 
-                        <textarea id="description" className="description" placeholder="Ajoutez une description" rows="4" required ></textarea>
+                        <textarea id="descriptionEvent" className="descriptionEvent" placeholder="Ajoutez une description" rows="4" required ></textarea>
 
                         <input type="text" onFocus={textToDate} onBlur={dateToText} id="date" className="date" placeholder="Date de l'évènement" required />
 
@@ -184,7 +199,7 @@ const  CreateEventView = () => {
 
                         <input type="time" id="end-time" className="end_time" required  />
 
-                        <input type="number" id="placesEvent" className="max_places" min="1" placeholder="Entrez le nombre maximum de places" required />
+                        <input type="number" id="placesEvent" className="placesEvent" min="1" placeholder="Entrez le nombre maximum de places" required />
 
                         <input type="number" id="price" className="price" min="0" step="0.01" placeholder="Entrez le prix par personne" required />
                         <br></br>
@@ -206,6 +221,38 @@ const  CreateEventView = () => {
                         <select id="eventDepartement" className={region == "aucun" ? "hidden" : "visible"} name="eventDepartement"  onChange={eventDepartementChange}>
                             <option value="aucun" >Département</option>
                         </select>
+                        <RxReload className="reloadSearchMonument" onClick={showListMonuReco}/>
+                    </div>
+                    <div id="GridMonument">
+                        {/*selectedMonument ? (
+                            // Afficher les détails d'un monument si un monument est sélectionné
+                            <MonumentDetails monument={selectedMonument} onBack={handleBack} />
+                            ) : (
+                            <div className="scroll">
+                                <div className="monument-grid">
+                                {filteredMonuments.length > 0 ? (
+                                    filteredMonuments.map((monument) => (
+                                    <MonumentCard
+                                        key={monument.id}
+                                        monument={monument}
+                                        onClick={() => handleMonumentClick(monument)}
+                                    />
+                                    ))
+                                ) : (
+                                    <>
+                                    <div className="flCard"></div>
+                                    <div className="flCard"></div>
+                                    <div className="flCard"></div>
+                                    <div className="flCard"></div>
+                                    <div className="flCard"></div>
+                                    <div className="flCard"></div>
+                                    <div className="flCard"></div>
+                                    <div className="flCard"></div>
+                                    <p className="no-monuments-message no-display">Aucun monument trouvé.</p></>
+                                )}
+                                </div>
+                            </div>
+                            )*/}
                     </div>
                 </div>
                 </form>

@@ -1,3 +1,6 @@
+import MonumentDisponibilite from "./MonumentDisponibilite";
+import CONFIG from "../config/config";
+
 class Evenement {
     constructor(id, title, date, startTime, endTime, id_monument, description, responsible_user_id, stateId, attributsBonus) {
         this.id = id;
@@ -87,6 +90,70 @@ class Evenement {
             console.error("Erreur lors de la récupération des événements par utilisateur :", error);
             throw error;
         }*/
+    }
+
+    async addEvent(){
+        
+        /*try {
+            const url = `http://82.165.56.139/MonaApi/data/backJP/api.php/evenements?responsible_user_id=${userId}`;
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Erreur lors de la récupération des événements par utilisateur");
+            }
+
+            return data.map(
+                (event) =>
+                    new Evenement(
+                        event.id,
+                        event.title,
+                        event.date,
+                        event.start_time,
+                        event.end_time,
+                        event.id_monument,
+                        event.description,
+                        event.responsible_user_id,
+                        event.stateId,
+                        event.attributsBonus
+                    )
+            );
+        } catch (error) {
+            console.error("Erreur lors de la récupération des événements par utilisateur :", error);
+            throw error;
+        }*/
+       const dateAjout = new Date()//pour envoyer la date d'ajout
+            try {
+                const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        "titre": this.title,
+                        "date": this.date,
+                        "heureDebut": this.heureDebut,
+                        "heureFin": this.heureFin,
+                        "lieu": this.lieu,
+                        "description": this.description,
+                        "responsable": this.responsible_user_id,
+                        "etat": this.stateId,
+                        "date_ajout" : dateAjout
+                    } 
+                    )
+                });
+    
+                const data = await response.json();
+    
+                if (!response.ok || !data) {
+                    throw new Error(data.message || "Erreur lors de l'ajout de la disponibilité.");
+                }
+    
+                return new MonumentDisponibilite(data);
+            } catch (error) {
+                console.error("Erreur lors de l'ajout de la disponibilité :", error);
+                throw error;
+            }
     }
 }
 

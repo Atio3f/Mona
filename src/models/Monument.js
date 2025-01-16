@@ -193,6 +193,28 @@ class Monument {
         /*return this.falseData;*/
 
     }
+
+     // Méthode pour récupérer les monuments disponibles à un certain horaire et correspondant aux demandes pour un évènement là-bas
+     static async fetchReco(monumentId) {
+        try {
+            const response = await fetch(
+                `http://82.165.56.139/MonaApi/data/backPSQL/api.php/monument_details?monument_id=${monumentId}`
+            );
+            const data = await response.json();
+
+            if (!response.ok || !data) {
+                throw new Error(data.message || "Erreur lors de la récupération des détails du monument.");
+            }
+
+            return data;
+        } catch (error) {
+            console.error("Erreur lors de la récupération des détails du monument :", error);
+            throw error;
+        }
+        /*return this.falseData;*/
+
+    }
+
 }
 
 export default Monument;

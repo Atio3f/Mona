@@ -12,6 +12,7 @@ const  CreateEventView = () => {
     const [difficEscape, setDifficEscape] = useState("");
     const [region, setRegion] = useState("aucun");
     const [departement, setDepartement] = useState("aucun");
+    const [date, setDate] = useState("");
     const dicoRegionDepart = {
         "Auvergne-Rhône-Alpes": ["Ain", "Allier", "Ardèche", "Cantal", "Drôme", "Isère", "Loire", "Haute-Loire", "Puy-de-Dôme", "Rhône", "Savoie", "Haute-Savoie"],
         "Bourgogne-Franche-Comté": ["Côte-d'Or", "Doubs", "Jura", "Nièvre", "Haute-Saône", "Saône-et-Loire", "Yonne", "Territoire de Belfort"],
@@ -38,15 +39,16 @@ const  CreateEventView = () => {
         const input = document.querySelector('.date');
 
         input.type = "date";
-
+        input.value = date;
     }
 
     const dateToText = (event) => {
-
+        setDate(document.querySelector('.date').value);
         const input = document.querySelector('.date');
   
         input.type = "text";
-        input.value = "Date de l'évènement";
+        input.value = document.querySelector('.date').value != "" ? document.querySelector('.date').value.split('-').reverse().join('/') : "Date de l'évènement" ; //On met l'apercu de la date dans l'ordre JJ/MM/AAAA pour garder la cohérence avec celui de l'input(et la lisibilité)
+        console.log();
   
     }
 
@@ -57,7 +59,7 @@ const  CreateEventView = () => {
     
         const form = document.getElementById("formCreateEvent");
     
-        const title = form.querySelector(".title").value;
+        const title = form.querySelector(".titleCreate").value;
         const description = form.querySelector(".description").value;
         const date = form.querySelector(".date").value;
         const startTime = form.querySelector(".start_time").value;
@@ -172,11 +174,11 @@ const  CreateEventView = () => {
                             : <></>) )
                             }
                         </div>
-                        <input type="text" id="title" className="title" placeholder="Entrez le titre de l'événement" required  />
+                        <input type="text" id="titleCreate" className="titleCreate" placeholder="Entrez le titre de l'événement" required  />
 
                         <textarea id="description" className="description" placeholder="Ajoutez une description" rows="4" required ></textarea>
 
-                        <input type="text" onFocus={textToDate} onBlur={dateToText} id="date" className="date" required />
+                        <input type="text" onFocus={textToDate} onBlur={dateToText} id="date" className="date" placeholder="Date de l'évènement" required />
 
                         <input type="time" id="start-time" className="start_time" required />
 

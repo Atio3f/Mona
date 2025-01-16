@@ -27,6 +27,7 @@ const MonumentsManagerCRUD = () => {
         const user = JSON.parse(sessionStorage.getItem("user"));
         console.log(user);
         if (user && user.role === 2) {
+            console.log("user" + user.id);
             Monument.fetchByUserId(user.id)
                 .then((data) => setMonumentsWithDetails(data))
                 .catch((error) => {
@@ -37,6 +38,7 @@ const MonumentsManagerCRUD = () => {
             toast.warn("Accès refusé. Vous n'êtes pas autorisé à gérer les monuments.");
         }
     }, []);
+    console.log(monumentsWithDetails);
 
     const CenterMapOnMonument = ({ monument }) => {
         const map = useMap();
@@ -56,15 +58,19 @@ const MonumentsManagerCRUD = () => {
                 <div className="monuments-list">
                     <h3>Mes monuments</h3>
                     <ul>
-                        {monumentsWithDetails.map(({ monument, details }) => (
-                            <MonumentListItem
-                                key={monument.id}
-                                monument={monument}
-                                details={details}
-                                isActive={selectedMonument?.monument?.id === monument.id}
-                                onSelect={() => setSelectedMonument({ monument, details })}
-                            />
-                        ))}
+                        {monumentsWithDetails.map(({ monument, details }) => {
+                            // Ajouter un log pour afficher la variable monument
+                            console.log("Monument NAANNA:", monument);
+
+                            return (
+                                <MonumentListItem
+                                    monument={monument}
+                                    details={details}
+                                    isActive={selectedMonument?.monument?.id === monument.id}
+                                    onSelect={() => setSelectedMonument({ monument, details })}
+                                />
+                            );
+                        })}
                     </ul>
                 </div>
 

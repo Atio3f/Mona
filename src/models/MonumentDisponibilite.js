@@ -35,26 +35,30 @@ class MonumentDisponibilite {
         try {
             console.log("Fonction fetchByMonumentId déclenchée avec monumentId =", monumentId);
 
+            // Appel de l'API pour récupérer les disponibilités
             const response = await fetch(`${CONFIG.BASE_URL}monument_disponibilites?id=${monumentId}`);
 
             if (!response.ok) {
-                // Si la réponse HTTP n'est pas OK, on génère une erreur explicite
+                // Gérer une éventuelle erreur HTTP
                 throw new Error(`Erreur HTTP : ${response.status}`);
             }
 
+            // Conversion de la réponse en JSON
             const data = await response.json();
             console.log("Données reçues :", data);
 
-            if (!data || typeof data !== "object") {
-                // Si `data` est null ou n'est pas un objet, on lève une erreur explicite
-                throw new Error("L'API a renvoyé une réponse vide ou un format inattendu.");
+            // Vérifier si les données reçues sont valides
+            if (!data || !Array.isArray(data)) {
+                throw new Error("L'API a renvoyé une réponse vide ou un format inattendu. Un tableau JSON est attendu.");
             }
 
-            // Si la réponse est un objet unique, l'encapsuler dans un tableau
-            const disponibilites = [data];
+            // Parcourir les données pour construire des objets MonumentDisponibilite
+            const disponibilites = data.map((item) => new MonumentDisponibilite(item));
 
-            // Retourner les disponibilités sous forme d'instances de la classe MonumentDisponibilite
-            return disponibilites.map((dispo) => new MonumentDisponibilite(dispo));
+            console.log("Disponibilités construites :", disponibilites);
+
+            // Retourner le tableau d'objets MonumentDisponibilite
+            return disponibilites;
         } catch (error) {
             console.error("Erreur lors de la récupération des disponibilités pour le monument :", error);
             throw error;

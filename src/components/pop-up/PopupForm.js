@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import "../../css/PopupForm.css";
-import TagsSelector from "../TagsSelector";
+import DisponibiliteCard from "../DisponibiliteCard";
 import MonumentDisponibilite from "../../models/MonumentDisponibilite";
 
 const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monumentId }) => {
@@ -13,9 +13,10 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monume
             try {
                 const data = await MonumentDisponibilite.fetchByMonumentId(monumentId);
                 setDisponibilites(data);
+                console.log("Disponibilités pour le monument "+ monumentId + data);
             } catch (error) {
                 console.error("Erreur lors du chargement des disponibilités :", error);
-                alert("Impossible de charger les disponibilités. Veuillez réessayer plus tard.");
+                //alert("Impossible de charger les disponibilités. Veuillez réessayer plus tard.");
             } finally {
                 setLoading(false);
             }
@@ -29,13 +30,6 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monume
         setFormData((prevData) => ({
             ...prevData,
             [name]: value,
-        }));
-    };
-
-    const handleTagsChange = (newTags) => {
-        setFormData((prevData) => ({
-            ...prevData,
-            ressources_demandees: newTags,
         }));
     };
 
@@ -67,22 +61,17 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monume
                         />
                     </label>
                     <label>
-                        Calendrier événement :
+                        Périodes de disponibilité :
                         {loading ? (
                             <p>Chargement des disponibilités...</p>
-                        ) : (
-                            <select
-                                name="calendrier_evenement"
-                                value={formData.calendrier_evenement}
-                                onChange={handleInputChange}
-                            >
-                                <option value="">Sélectionnez une période</option>
+                        ) : disponibilites.length > 0 ? (
+                            <div className="disponibilite-list">
                                 {disponibilites.map((dispo) => (
-                                    <option key={dispo.id} value={`${dispo.date_debut} au ${dispo.date_fin}`}>
-                                        {`${dispo.date_debut} au ${dispo.date_fin}`}
-                                    </option>
+                                    <DisponibiliteCard key={dispo.id} disponibilite={dispo} />
                                 ))}
-                            </select>
+                            </div>
+                        ) : (
+                            <p>Aucune disponibilité trouvée.</p>
                         )}
                     </label>
                     <label>
@@ -96,11 +85,7 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monume
                     </label>
                     <label>
                         Ressources demandées :
-                        <TagsSelector
-                            predefinedOptions={predefinedResources}
-                            selectedOptions={formData.ressources_demandees}
-                            onChange={handleTagsChange}
-                        />
+                        {/* Ce champ peut être transformé selon vos besoins */}
                     </label>
                     <label>
                         Plan activités :

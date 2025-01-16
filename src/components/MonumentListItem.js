@@ -4,9 +4,10 @@ import { FaCog } from "react-icons/fa";
 import "../css/MonumentListItem.css";
 import { toast } from "react-toastify";
 import PopupForm from "./pop-up/PopupForm";
-import TagsSelector from "./TagsSelector"; // Import pour TagsSelector
+import DisponibiliteCard from "./DisponibiliteCard"; // Import pour DisponibiliteCard
 
 const MonumentListItem = ({ monument, details, isActive, onSelect }) => {
+    console.log(monument);
     const [isPopupOpen, setIsPopupOpen] = useState(false);
     const [formData, setFormData] = useState({
         exigences_evenement: details?.exigences_evenement || "",

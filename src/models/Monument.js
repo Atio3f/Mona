@@ -90,6 +90,7 @@ class Monument {
 
     // Méthode pour récupérer les monuments liés à un utilisateur
     static async fetchByUserId(userId) {
+        console.log("Fonction fetchByUserId : "+userId);
         try {
             const response = await fetch(`http://82.165.56.139/MonaApi/data/tmp/api.php/monuments?user_id=${userId}`);
 
@@ -111,7 +112,7 @@ class Monument {
             const result = data.map((entry) => {
                 // Attributs de `historic_monuments`
                 const monumentData = {
-                    id: entry.id,
+                    id: entry.monument_id,
                     nom: entry.nom,
                     reference: entry.reference,
                     type: entry.type,

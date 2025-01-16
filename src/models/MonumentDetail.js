@@ -5,8 +5,7 @@ class MonumentDetail {
                     id,
                     monument_id,
                     utilisateur_id,
-                    exigences_evenement,
-                    participants_estimes,
+                    materiel_disponible,
                     repartition_budget,
                     ressources_demandees,
                     plan_activites,
@@ -21,13 +20,12 @@ class MonumentDetail {
                     connectivite_internet,
                     cout_par_heure,
                     niveau_acces_infrastructures,
-                    risque_environnemental
+                    risque_environnemental,
                 }) {
         this.id = id;
         this.monument_id = monument_id;
         this.utilisateur_id = utilisateur_id;
-        this.exigences_evenement = exigences_evenement;
-        this.participants_estimes = participants_estimes;
+        this.materiel_disponible = materiel_disponible;
         this.repartition_budget = repartition_budget;
         this.ressources_demandees = ressources_demandees;
         this.plan_activites = plan_activites;
@@ -64,7 +62,6 @@ class MonumentDetail {
 
     // Méthode statique pour récupérer les détails d'un monument spécifique
     static async fetchByMonumentId(monumentId) {
-        console.log("Lancement de la fonction fetchByMonumentId avec monumentId =", monumentId);
         try {
             const response = await fetch(`${CONFIG.BASE_URL}monument_details?monument_id=${monumentId}`);
             const data = await response.json();
@@ -73,40 +70,56 @@ class MonumentDetail {
                 throw new Error(data.message || "Erreur lors de la récupération des détails du monument.");
             }
 
-            console.log("Réponse brute de l'API :", data);
-
-            // Création manuelle de l'objet MonumentDetail
-            const monumentDetail = new MonumentDetail({
-                id: data.id,
-                monument_id: data.monument_id,
-                utilisateur_id: data.utilisateur_id,
-                exigences_evenement: data.exigences_evenement,
-                participants_estimes: data.participants_estimes,
-                repartition_budget: data.repartition_budget,
-                ressources_demandees: data.ressources_demandees,
-                plan_activites: data.plan_activites,
-                impact_environnemental: data.impact_environnemental,
-                cree_le: data.cree_le,
-                mis_a_jour_le: data.mis_a_jour_le,
-                type_evenements_autorises: data.type_evenements_autorises,
-                zones_accessibles: data.zones_accessibles,
-                contraintes_acoustiques: data.contraintes_acoustiques,
-                capacite_maximale: data.capacite_maximale,
-                disponibilite_stationnement: data.disponibilite_stationnement,
-                connectivite_internet: data.connectivite_internet,
-                cout_par_heure: data.cout_par_heure,
-                niveau_acces_infrastructures: data.niveau_acces_infrastructures,
-                risque_environnemental: data.risque_environnemental,
-            });
-
-            console.log("Objet MonumentDetail créé :", monumentDetail);
-            return monumentDetail;
+            return new MonumentDetail(data);
         } catch (error) {
             console.error("Erreur lors de la récupération des détails du monument :", error);
             throw error;
         }
     }
 
+    // Méthode d'instance pour mettre à jour un monument
+    async update() {
+        try {
+            const response = await fetch(`${CONFIG.BASE_URL}monument_details/${this.id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    monument_id: this.monument_id,
+                    utilisateur_id: this.utilisateur_id,
+                    materiel_disponible: this.materiel_disponible,
+                    repartition_budget: this.repartition_budget,
+                    ressources_demandees: this.ressources_demandees,
+                    plan_activites: this.plan_activites,
+                    impact_environnemental: this.impact_environnemental,
+                    type_evenements_autorises: this.type_evenements_autorises,
+                    zones_accessibles: this.zones_accessibles,
+                    contraintes_acoustiques: this.contraintes_acoustiques,
+                    capacite_maximale: this.capacite_maximale,
+                    disponibilite_stationnement: this.disponibilite_stationnement,
+                    connectivite_internet: this.connectivite_internet,
+                    cout_par_heure: this.cout_par_heure,
+                    niveau_acces_infrastructures: this.niveau_acces_infrastructures,
+                    risque_environnemental: this.risque_environnemental,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Erreur lors de la mise à jour des détails du monument.");
+            }
+
+            // Mettre à jour l'objet local avec les nouvelles données retournées par l'API
+            Object.assign(this, data);
+
+            return data;
+        } catch (error) {
+            console.error("Erreur lors de la mise à jour des détails du monument :", error);
+            throw error;
+        }
+    }
 
     // Méthode statique pour récupérer les détails par utilisateur
     static async fetchByUserId(utilisateurId) {
@@ -130,8 +143,7 @@ class MonumentDetail {
             id: ${this.id},
             monument_id: ${this.monument_id},
             utilisateur_id: ${this.utilisateur_id},
-            exigences_evenement: ${this.exigences_evenement},
-            participants_estimes: ${this.participants_estimes},
+            materiel_disponible: ${this.materiel_disponible},
             repartition_budget: ${this.repartition_budget},
             ressources_demandees: ${this.ressources_demandees},
             plan_activites: ${this.plan_activites},

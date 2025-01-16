@@ -105,3 +105,46 @@ button:hover {
         width: 100%; /* Les boutons occupent toute la largeur */
     }
 }
+
+.tabs {
+    display: flex;
+    justify-content: center; /* Centre les onglets horizontalement */
+    gap: 1rem; /* Espace entre les boutons */
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #dca986; /* Ligne de séparation pour délimiter les onglets */
+}
+
+.tabs button {
+    background-color: #fef4e5; /* Fond clair pour contraster */
+    color: #4a2f21; /* Couleur de texte sombre pour être visible */
+    border: 1px solid #dca986; /* Bordure pour les boutons */
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border-radius: 0.5rem 0.5rem 0 0; /* Coins arrondis en haut */
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Animation au survol */
+}
+
+.tabs button:hover {
+    background-color: #dca986; /* Fond plus sombre au survol */
+    color: #fff; /* Texte en blanc */
+}
+
+.tabs button.active {
+    background-color: #dca986; /* Fond différent pour l'onglet actif */
+    color: #fff; /* Texte en blanc pour l'onglet actif */
+    border-bottom: none; /* Supprimer la bordure inférieure pour un effet d'intégration */
+    font-weight: bold;
+}
+
+    .tab-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+@media (max-width: 600px) {
+    .tab-content {
+        grid-template-columns: 1fr;
+    }
+}

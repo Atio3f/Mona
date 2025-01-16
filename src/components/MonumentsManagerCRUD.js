@@ -60,7 +60,7 @@ const MonumentsManagerCRUD = () => {
                     <ul>
                         {monumentsWithDetails.map(({ monument, details }) => {
                             // Ajouter un log pour afficher la variable monument
-                            console.log("Monument NAANNA:", monument);
+                            console.log("Monument NAANNA:", details);
 
                             return (
                                 <MonumentListItem

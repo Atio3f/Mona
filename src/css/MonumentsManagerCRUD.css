@@ -21,9 +21,9 @@
 
 .monuments-list h3 {
     font-size: 1.5rem;
-    color: #4a90e2;
+    color: #ff6f61;
     margin-bottom: 10px;
-    border-bottom: 2px solid #4a90e2;
+    border-bottom: 2px solid #ff6f61;
     padding-bottom: 5px;
 }
 
@@ -50,7 +50,7 @@
 
 .monument-item.active {
     background-color: #e6f7ff;
-    border-color: #4a90e2;
+    border-color: #ff6f61;
 }
 
 .monument-details li {

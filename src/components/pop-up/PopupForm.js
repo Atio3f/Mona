@@ -60,110 +60,66 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monume
     };
 
     return (
-        <div className="popup-form">
-            <div className="popup-form-content">
-                <h3>Modifier les détails du monument</h3>
-                <div className="popup-form-body">
-                    <div className="left-column">
-                        {loadingDetails ? (
-                            <p>Chargement des détails...</p>
-                        ) : errorDetails ? (
-                            <p className="error-message">{errorDetails}</p>
-                        ) : monumentDetails ? (
-                            <>
-                                <label>
-                                    Exigences événement :
-                                    <input
-                                        type="text"
-                                        name="exigences_evenement"
-                                        value={formData.exigences_evenement || monumentDetails.exigences_evenement || ""}
-                                        onChange={handleInputChange}
-                                    />
-                                </label>
-                                <label>
-                                    Participants estimés :
-                                    <input
-                                        type="number"
-                                        name="participants_estimes"
-                                        value={formData.participants_estimes || monumentDetails.participants_estimes || ""}
-                                        onChange={handleInputChange}
-                                    />
-                                </label>
-                                <label>
-                                    Répartition budget :
-                                    <input
-                                        type="text"
-                                        name="repartition_budget"
-                                        value={formData.repartition_budget || monumentDetails.repartition_budget || ""}
-                                        onChange={handleInputChange}
-                                    />
-                                </label>
-                                <label>
-                                    Plan activités :
-                                    <input
-                                        type="text"
-                                        name="plan_activites"
-                                        value={formData.plan_activites || monumentDetails.plan_activites || ""}
-                                        onChange={handleInputChange}
-                                    />
-                                </label>
-                                <label>
-                                    Impact environnemental :
-                                    <input
-                                        type="text"
-                                        name="impact_environnemental"
-                                        value={formData.impact_environnemental || monumentDetails.impact_environnemental || ""}
-                                        onChange={handleInputChange}
-                                    />
-                                </label>
-                                <label>
-                                    Capacité maximale :
-                                    <input
-                                        type="number"
-                                        name="capacite_maximale"
-                                        value={formData.capacite_maximale || monumentDetails.capacite_maximale || ""}
-                                        onChange={handleInputChange}
-                                    />
-                                </label>
-                                <label>
-                                    Coût par heure :
-                                    <input
-                                        type="number"
-                                        name="cout_par_heure"
-                                        value={formData.cout_par_heure || monumentDetails.cout_par_heure || ""}
-                                        onChange={handleInputChange}
-                                    />
-                                </label>
-                            </>
-                        ) : (
-                            <p>Aucun détail trouvé.</p>
-                        )}
-                    </div>
-                    <div className="right-column">
-                        <label>
-                            Périodes de disponibilité :
-                            {loadingDisponibilites ? (
-                                <p>Chargement des disponibilités...</p>
-                            ) : errorDisponibilites ? (
-                                <p className="error-message">{errorDisponibilites}</p>
-                            ) : disponibilites.length > 0 ? (
-                                <div className="disponibilite-list">
-                                    {disponibilites.map((dispo) => (
-                                        <DisponibiliteCard key={dispo.id} disponibilite={dispo} />
-                                    ))}
-                                </div>
+        <>
+            <div className="overlay"></div>
+            <div className="popup-form">
+                <div className="popup-form-content">
+                    <h3>Modifier les détails du monument</h3>
+                    <div className="popup-form-body">
+                        <div className="left-column">
+                            {loadingDetails ? (
+                                <p>Chargement des détails...</p>
+                            ) : errorDetails ? (
+                                <p className="error-message">{errorDetails}</p>
+                            ) : monumentDetails ? (
+                                Object.keys(monumentDetails)
+                                    .filter(
+                                        (key) =>
+                                            key !== "monumentId" &&
+                                            key !== "utilisateurId" &&
+                                            key !== "participants_estimes" // Exclure `participants_estimes`
+                                    )
+                                    .map((key, index) => (
+                                        <label key={index}>
+                                            {key.replace(/_/g, " ").toUpperCase()} :
+                                            <input
+                                                type={typeof monumentDetails[key] === "number" ? "number" : "text"}
+                                                name={key}
+                                                value={formData[key] || monumentDetails[key] || ""}
+                                                onChange={handleInputChange}
+                                            />
+                                        </label>
+                                    ))
                             ) : (
-                                <p>Aucune disponibilité trouvée.</p>
+                                <p>Aucun détail trouvé.</p>
                             )}
-                        </label>
+                        </div>
+                        <div className="right-column">
+                            <label>
+                                Périodes de disponibilité :
+                                {loadingDisponibilites ? (
+                                    <p>Chargement des disponibilités...</p>
+                                ) : errorDisponibilites ? (
+                                    <p className="error-message">{errorDisponibilites}</p>
+                                ) : disponibilites.length > 0 ? (
+                                    <div className="disponibilite-list">
+                                        {disponibilites.map((dispo) => (
+                                            <DisponibiliteCard key={dispo.id} disponibilite={dispo} />
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <p>Aucune disponibilité trouvée.</p>
+                                )}
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div className="popup-form-footer">
-                    <button onClick={handleSubmit}>Enregistrer</button>
-                    <button onClick={onClose}>Annuler</button>
+                    <div className="popup-form-footer">
+                        <button onClick={handleSubmit}>Enregistrer</button>
+                        <button onClick={onClose}>Annuler</button>
+                    </div>
                 </div>
             </div>
-        </div>
+        </>
     );
 };
 

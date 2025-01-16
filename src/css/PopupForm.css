@@ -3,99 +3,105 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 70%;
-    max-width: 900px;
+    width: 90vw; /* Utilisation de 90% de la largeur de l'écran */
+    max-width: 1200px; /* Largeur maximale */
+    max-height: 90vh; /* Limiter la hauteur à 90% de l'écran */
+    overflow-y: auto; /* Ajouter un défilement si le contenu dépasse la hauteur */
     background-color: #fef4e5;
-    border: 2px solid #dca986;
-    border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
+    border: 0.2rem solid #dca986;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+    z-index: 1001;
     font-family: 'Arial', sans-serif;
 }
 
 .popup-form-content {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
+    padding: 1.5rem;
     color: #4a2f21;
 }
 
 .popup-form-content h3 {
     text-align: center;
-    color: #822929;
-    margin-bottom: 20px;
+    margin-bottom: 1.5rem;
     font-size: 1.5rem;
 }
 
 .popup-form-body {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
+    display: grid; /* Utiliser une grille pour gérer beaucoup de champs */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Colonnes adaptatives */
+    gap: 1rem; /* Espacement entre les champs */
 }
 
 .popup-form-body label {
-    font-weight: bold;
-    margin-bottom: 10px;
-    display: block;
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column; /* Empiler le label et l'input */
+    gap: 0.5rem; /* Espacement entre le label et l'input */
     color: #4a2f21;
 }
 
 .popup-form-body input {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #dca986;
-    border-radius: 8px;
+    padding: 0.8rem;
+    border: 0.1rem solid #dca986;
+    border-radius: 0.5rem;
     font-size: 1rem;
-    margin-bottom: 15px;
     background-color: #fff8ef;
 }
 
-.popup-form-body .left-column,
-.popup-form-body .right-column {
-    flex: 1;
+.popup-form-footer {
     display: flex;
-    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
 }
 
-.popup-form-actions {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-}
-
-.popup-form-actions .btn-cancel,
-.popup-form-actions .btn-save {
-    padding: 10px 20px;
+button {
+    padding: 0.8rem 1.5rem;
     font-size: 1rem;
     border: none;
-    border-radius: 8px;
+    border-radius: 0.5rem;
     cursor: pointer;
+    background-color: #dca986;
+    color: #fff;
     transition: background-color 0.3s ease;
 }
 
-.popup-form-actions .btn-cancel {
-    background-color: #dca986;
-    color: #fff;
-}
-
-.popup-form-actions .btn-cancel:hover {
+button:hover {
     background-color: #b3795e;
 }
 
-.popup-form-actions .btn-save {
-    background-color: #822929;
-    color: #fff;
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
 }
 
-.popup-form-actions .btn-save:hover {
-    background-color: #6b1f20;
-}
+/* Ajout de règles pour petits écrans */
+@media (max-width: 600px) {
+    .popup-form {
+        width: 95vw;
+        max-height: 85vh;
+    }
 
-.popup-form-content .disponibilite-list {
-    max-height: 200px;
-    overflow-y: auto;
-    border: 1px solid #dca986;
-    border-radius: 8px;
-    background-color: #fff8ef;
-    padding: 10px;
+    .popup-form-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .popup-form-body {
+        grid-template-columns: 1fr; /* Une seule colonne sur les petits écrans */
+    }
+
+    .popup-form-footer {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    button {
+        width: 100%; /* Les boutons occupent toute la largeur */
+    }
 }

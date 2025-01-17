@@ -126,33 +126,9 @@ const Header = ({ onSearch , currentPath}) => {
                 onClick={toggleNotifications} />
               <span className="notification-badge">{notifications.length}</span>
             </div>
-          </div></>
-
-      )}
-
-      {cacheRecherche && (
-
-        <div className="header-icon">
-
-          <div className="icon" onClick={handleCartClick}>
-            <FaShoppingBag /> Boutique
           </div>
-
-          <div className="notification-wrapper">
-            <div className="icon notification-icon" onClick={toggleNotifications}>
-              <FaBell /> Notifications
-              <span className="notification-badge">{notifications.length}</span>
-            </div>
-          </div>
-
-
-        </div>
-
-      )}
-
-
-
-      {showNotifications && (
+          
+          {showNotifications && (
         <div className="notifications-box" ref={notificationsRef}>
           <h4>Notifications</h4>
           <ul>
@@ -190,7 +166,80 @@ const Header = ({ onSearch , currentPath}) => {
         >
           <span>Se connecter</span>
         </div>
+      )}</>
+
       )}
+
+      {cacheRecherche && (
+
+        <><div className="header-icons-no-search">
+
+          <div className="icon" onClick={handleCartClick}>
+            <FaShoppingBag /> Panier
+          </div>
+
+          <div className="notification-wrapper-no-search">
+            <div className="icon bell-div" onClick={toggleNotifications}>
+              <FaBell className="notification-icon" /> Notifications
+              <span className="notification-badge-no-search">{notifications.length}</span>
+            </div>
+          </div>
+
+        </div>
+
+        {showNotifications && (
+        <div className="notifications-box-no-search" ref={notificationsRef}>
+          <h4>Notifications</h4>
+          <ul>
+            {notifications.map((notif, index) => (
+              <li key={index} className="notification-item">
+                <span>{notif}</span>
+                <FaTrash
+                  className="icon trash-icon"
+                  onClick={() => deleteNotification(index)}
+                  title="Supprimer"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {user ? (
+        <div className="header-user">
+          <FaUserCircle
+            className="icon user-icon"
+            onClick={handleProfileClick}
+          />
+          <span className="username">{user?.prenom || "Invité"}</span>
+          <div className="settings-div icon" onClick={handleSettingsClick}>
+            <FaCog className="settings-icon icon" /> Gestion
+          </div>
+
+          <div className="logout-icon logout-div">
+            <FaSignOutAlt
+              
+              onClick={() => setShowLogoutPopup(true)}
+            /> Déconnexion
+          </div>
+        </div>
+        
+      ) : (
+        <div
+          className="connexion-button header-user"
+          onClick={() => navigate("/login")}
+        >
+          <span>Se connecter</span>
+        </div>
+      )}
+
+        </>
+
+      )}
+
+
+
+      
 
       <ParcheminPopup
         isOpen={showLogoutPopup}

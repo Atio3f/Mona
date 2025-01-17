@@ -25,7 +25,8 @@ const Header = ({ onSearch , currentPath}) => {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showDevelopmentPopup, setShowDevelopmentPopup] = useState(false);
 
-  const cacheRecherche = currentPath === "/profile";
+  const cacheRecherche = currentPath === "/profile"
+                      || currentPath === "/myMonuments";
 
   const [notifications, setNotifications] = useState([
     "Bienvenue sur Mona !",

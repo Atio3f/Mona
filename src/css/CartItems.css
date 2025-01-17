@@ -1,4 +1,4 @@
-.cart-items-container {
+.cart-items-list {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -6,7 +6,7 @@
     padding-right: 50px;
   }
   
-  .empty-cart {
+  .empty-cart-message {
     font-size: 1.5rem;
     color: #666;
     text-align: center;
@@ -20,16 +20,16 @@
     border-radius: 10px;
     padding: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    background-color: transparent; /* Remove white background */
+    background-color: transparent;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
   
   .cart-item:hover {
-    transform: scale(1.005); /* Slightly smaller scaling for a smoother effect */
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Enhance hover shadow for emphasis */
+    transform: scale(1.005);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
   }
   
-  .item-image img {
+  .item-image-container img {
     width: 80px;
     height: 80px;
     object-fit: cover;
@@ -40,7 +40,7 @@
     flex-grow: 1;
   }
   
-  .item-name {
+  .item-type {
     font-size: 1.2rem;
     font-weight: bold;
   }
@@ -50,28 +50,40 @@
     color: #ff5c5c;
   }
   
-
-  input[type="number"] {
-    border: 1px solid #ccc; /* Subtle border to define the input area */
-    border-radius: 8px; /* Match the border radius of the cart-item */
+  .item-quantity {
+    border: 1px solid #ccc;
+    border-radius: 8px;
     padding: 5px 10px;
     width: 80px;
     font-size: 1rem;
-    background-color: transparent; /* Make the background transparent */
-    color: #333; /* Match text color with the theme */
-    text-align: center; /* Center-align the numbers */
-    outline: none; /* Remove default outline */
+    background-color: transparent;
+    color: #333;
+    text-align: center;
+    outline: none;
     transition: border-color 0.3s ease;
   }
   
-  input[type="number"]:focus {
-    border-color: #e67e22; /* Highlight the input on focus */
+  .item-quantity:focus {
+    border-color: #e67e22;
   }
   
-  input[type="number"]::placeholder {
-    color: #aaa; /* Subtle placeholder color */
+  .item-quantity::placeholder {
+    color: #aaa;
   }
-
+  
+  .icon {
+    cursor: pointer;
+    font-size: 1.5rem;
+  }
+  
+  .share-icon {
+    color: #007bff;
+  }
+  
+  .trash-icon {
+    color: #ff5c5c;
+  }
+  
   .remove-button {
     background-color: #ff5c5c;
     color: #fff;

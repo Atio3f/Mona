@@ -1,61 +1,58 @@
 import React, { useState } from "react";
 import { FaTrash, FaShare } from "react-icons/fa";
 import PropTypes from "prop-types";
-import "../css/CartItems.css"; // Optional: Add specific styling for this component.
+import "../css/CartItems.css"; // Import the updated CSS file
 
-const CartItems = ({ items, onRemove }) => {
-  // State to track numeric input for each item
+const CartItemsList = ({ items, onRemove }) => {
   const [inputValues, setInputValues] = useState(
     items.reduce((acc, item) => ({ ...acc, [item.id]: 1 }), {})
   );
 
   const handleInputChange = (id, value) => {
-    // Validate the input as a number and prevent anything other than integers
     const numericValue = parseInt(value, 10);
-    
-    // Only update the value if it's a valid number
     if (!isNaN(numericValue) && numericValue > 0) {
       setInputValues((prev) => ({ ...prev, [id]: numericValue }));
     }
   };
 
   return (
-    <div className="cart-items-container">
+    <div className="cart-items-list">
       {items.length === 0 ? (
-        <p className="empty-cart">Votre panier est vide.</p>
+        <p className="empty-cart-message">Votre panier est vide.</p>
       ) : (
         items.map((item) => {
-          const modifiedPrice = item.price * (inputValues[item.id] || 1); // Default to 1 if input is invalid
+          const modifiedPrice = item.price * (inputValues[item.id] || 1);
           return (
             <div key={item.id} className="cart-item">
-              <div className="item-image">
+              <div className="item-image-container">
                 <img
                   src={item.image}
-                  alt={"Monument A"}
+                  alt={item.name}
                 />
               </div>
               <div className="item-details">
-                <h3 className="item-name">{item.name}</h3>
+                <h3 className="item-type">{item.type + " • "}</h3>
                 <p className="item-price">{modifiedPrice}€</p>
+                <h4 className="item-name">{item.name}</h4>
               </div>
               <p>Quantité : </p>
               <input
-                type="number" // Keeps the input as a number type
+                className="item-quantity"
+                type="number"
                 value={inputValues[item.id]}
                 onChange={(e) => handleInputChange(item.id, e.target.value)}
-                style={{ width: "80px", padding: "5px" }}
                 placeholder="1"
-                min="1" // Restrict negative values
-              />
-              <FaTrash
-                className="icon trash-icon"
-                onClick={() => onRemove(item.id)}
-                title="Supprimer"
+                min="1"
               />
               <FaShare
                 className="icon share-icon"
                 onClick={() => onRemove(item.id)}
                 title="Partager"
+              />
+              <FaTrash
+                className="icon trash-icon"
+                onClick={() => onRemove(item.id)}
+                title="Supprimer"
               />
             </div>
           );
@@ -65,7 +62,7 @@ const CartItems = ({ items, onRemove }) => {
   );
 };
 
-CartItems.propTypes = {
+CartItemsList.propTypes = {
   items: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.number.isRequired,
@@ -78,4 +75,4 @@ CartItems.propTypes = {
   onRemove: PropTypes.func.isRequired,
 };
 
-export default CartItems;
+export default CartItemsList;

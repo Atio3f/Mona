@@ -12,14 +12,12 @@ const Cart = () => {
   const [currentUser, setCurrentUser] = useState(null);
   const navigate = useNavigate();
   localStorage.setItem(
-    
     "cartItems",
     JSON.stringify([
-      { id: 1, name: "Monument A", type : "Visite Simple",  image: "../../public/images/Chateau-de-Versailles.jpg", price: 19.89 },
-      { id: 2, name: "Monument B",type : "Chasse au trésor",  image: "../../public/images/Chateau-de-Versailles.jpg", price: 39.89 },
+      { id: 1, name: "Fort de la Bastille", type : "Visite Simple", image: "/images/Chateau-de-Versailles.jpg", price: 19.89 },
+      { id: 2, name: "Nom du lieu", type : "Chasse au trésor", image: "/images/Chateau-de-Versailles.jpg", price: 39.89 },
     ])
   );
-  
 
   useEffect(() => {
     // Fetch all monuments for suggestions.
@@ -57,11 +55,11 @@ const Cart = () => {
   };
 
   return (
-    <div className="cart-container">
-      <div className="main-content">
-        <div className="title-section">
-          <h1 className="title">Panier</h1>
-          <h2 className="subtitle">
+    <div className="cart-page">
+      <div className="cart-main-content">
+        <div className="cart-title-section">
+          <h1 className="cart-title">Panier</h1>
+          <h2 className="cart-subtitle">
             {cartItems.length === 0
               ? ""
               : "Voici vos événements sélectionnés :"}
@@ -71,16 +69,16 @@ const Cart = () => {
         <CartItems items={cartItems} onRemove={handleRemoveItem} />
       </div>
 
-      <div className="suggestions-section">
-        <h3>Cela pourrait vous intéresser</h3>
-        <div className="suggestions">
+      <div className="cart-suggestions-section">
+        <h3>Suggestions</h3>
+        <div className="cart-suggestions">
           {monumentList.length > 0 ? (
             monumentList.map((monument) => (
               <MonumentCard
                 key={monument.id}
                 monument={monument}
                 onClick={() => handleMonumentClick(monument)}
-                className="suggest-event"
+                className="cart-suggest-event"
               />
             ))
           ) : (

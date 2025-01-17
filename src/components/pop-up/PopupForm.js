@@ -12,18 +12,37 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monume
 
     useEffect(() => {
         const fetchDisponibilites = async () => {
-            const disponibilitesData = await MonumentDisponibilite.fetchByMonumentId(monumentId);
-            setDisponibilites(disponibilitesData || []);
+            try {
+                const disponibilitesData = await MonumentDisponibilite.fetchByMonumentId(monumentId);
+                if (disponibilitesData) {
+                    setDisponibilites(disponibilitesData);
+                } else {
+                    setDisponibilites([]); // Définit une liste vide si null ou undefined
+                }
+            } catch (error) {
+                console.error("Erreur lors de la récupération des disponibilités :", error);
+                setDisponibilites([]); // Définit une liste vide en cas d'erreur
+            }
         };
 
         const fetchMonumentDetails = async () => {
-            const detailsData = await MonumentDetail.fetchByMonumentId(monumentId);
-            setMonumentDetails(detailsData || null);
+            try {
+                const detailsData = await MonumentDetail.fetchByMonumentId(monumentId);
+                if (detailsData) {
+                    setMonumentDetails(detailsData);
+                } else {
+                    setMonumentDetails(null); // Définit null si aucune donnée
+                }
+            } catch (error) {
+                console.error("Erreur lors de la récupération des détails du monument :", error);
+                setMonumentDetails(null); // Définit null en cas d'erreur
+            }
         };
 
         fetchDisponibilites();
         fetchMonumentDetails();
     }, [monumentId]);
+
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;

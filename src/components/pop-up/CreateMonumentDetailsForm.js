@@ -1,35 +1,18 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
-import "../../css/PopupForm.css";
-import MonumentDetail from "../../models/MonumentDetail";
+import "../../css/CreateMonumentDetailsForm.css";
 
 const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
-    const [formData, setFormData] = useState({
-        monument_id: "",
-        utilisateur_id: "",
-        materiel_disponible: "",
-        repartition_budget: "",
-        ressources_demandees: "",
-        plan_activites: "",
-        impact_environnemental: "",
-        type_evenements_autorises: "",
-        zones_accessibles: "",
-        contraintes_acoustiques: "",
-        capacite_maximale: "",
-        disponibilite_stationnement: "",
-        connectivite_internet: "",
-        cout_par_heure: "",
-        niveau_acces_infrastructures: "",
-        risque_environnemental: "",
-    });
+    const attributes = [
+        { key: "monument_id", label: "ID du Monument", type: "number" },
+        { key: "utilisateur_id", label: "ID de l'Utilisateur", type: "number" },
+        // Champs restants
+    ];
 
-    const multipleChoiceFields = {
-        materiel_disponible: ["Chaises", "Tables", "Équipement audio", "Équipement lumière", "Espace extérieur pour festival musical"],
-        repartition_budget: ["70 pourcent pour artistes", "20 pourcent pour logistique", "10 pourcent pour marketing"],
-        ressources_demandees: ["1 scène principale", "2 groupes électrogènes", "500 chaises", "300 m2 de tapis"],
-        type_evenements_autorises: ["Concerts", "Spectacles", "Événements privés", "Festivals"],
-        zones_accessibles: ["Esplanade centrale", "Salle intérieure", "Toit panoramique", "Jardins"],
-    };
+    const [formData, setFormData] = useState({});
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    const currentAttribute = attributes[currentIndex];
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -39,87 +22,66 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         }));
     };
 
-    const handleCheckboxChange = (field, option) => {
-        const currentValues = String(formData[field] || "").split(",").map((val) => val.trim());
-        const newValues = currentValues.includes(option)
-            ? currentValues.filter((val) => val !== option)
-            : [...currentValues, option];
-
-        setFormData((prevData) => ({
-            ...prevData,
-            [field]: newValues.join(", "),
-        }));
-    };
-
-    const handleSave = async () => {
-        try {
-            const newMonumentDetail = new MonumentDetail({ ...formData });
-            await newMonumentDetail.create(); // Assurez-vous que `create` est implémenté dans le modèle
-            onSave(); // Notifiez le parent de la sauvegarde réussie
-        } catch (error) {
-            console.error("Erreur lors de la création du monument :", error);
+    const handleNext = () => {
+        if (currentIndex < attributes.length - 1) {
+            setCurrentIndex(currentIndex + 1);
         }
     };
 
-    const renderField = (key, value) => {
-        if (multipleChoiceFields[key]) {
-            const currentValues = String(value || "").split(",").map((val) => val.trim());
-            return (
-                <div key={key}>
-                    <label>{key.replace(/_/g, " ").toUpperCase()} :</label>
-                    <div className="checkbox-group">
-                        {multipleChoiceFields[key].map((option) => (
-                            <label key={option}>
-                                <input
-                                    type="checkbox"
-                                    checked={currentValues.includes(option)}
-                                    onChange={() => handleCheckboxChange(key, option)}
-                                />
-                                {option}
-                            </label>
-                        ))}
-                    </div>
-                </div>
-            );
-        } else {
-            return (
-                <label key={key}>
-                    {key.replace(/_/g, " ").toUpperCase()} :
-                    <input
-                        type={typeof value === "number" ? "number" : "text"}
-                        name={key}
-                        value={formData[key] || ""}
-                        onChange={handleInputChange}
-                    />
-                </label>
-            );
+    const handlePrevious = () => {
+        if (currentIndex > 0) {
+            setCurrentIndex(currentIndex - 1);
         }
     };
 
-    const keys = Object.keys(formData);
+    const handleSave = () => {
+        onSave(formData); // Envoi les données au parent
+    };
+
+    const renderField = () => {
+        return (
+            <input
+                type={currentAttribute.type}
+                name={currentAttribute.key}
+                value={formData[currentAttribute.key] || ""}
+                onChange={handleInputChange}
+            />
+        );
+    };
 
     return (
-        <>
-            <div className="overlay"></div>
-            <div className="popup-form">
-                <div className="popup-form-content">
-                    <h3>Créer un nouveau monument</h3>
-                    <div className="form-body">
-                        {keys.map((key) => renderField(key, formData[key]))}
+        <div className="overlay">
+            <div className="create-form-overlay">
+                <div className="popup-form">
+                    <div className="popup-form-content">
+                        <h3>Ajouter un nouveau monument</h3>
+                        <div className="field-container">
+                            <label>{currentAttribute.label} :</label>
+                            {renderField()}
+                        </div>
+                        <div className="navigation-buttons">
+                            <button onClick={handlePrevious} disabled={currentIndex === 0}>
+                                Précédent
+                            </button>
+                            {currentIndex < attributes.length - 1 ? (
+                                <button onClick={handleNext}>Suivant</button>
+                            ) : (
+                                <button onClick={handleSave}>Enregistrer</button>
+                            )}
+                        </div>
                     </div>
-                    <div className="popup-form-footer">
-                        <button onClick={onClose}>Annuler</button>
-                        <button onClick={handleSave}>Enregistrer</button>
-                    </div>
+                    <button className="close-button" onClick={onClose}>
+                        X
+                    </button>
                 </div>
             </div>
-        </>
-    );
-};
+        </div>
+            );
+            };
 
-CreateMonumentDetailsForm.propTypes = {
-    onClose: PropTypes.func.isRequired,
-    onSave: PropTypes.func.isRequired,
-};
+            CreateMonumentDetailsForm.propTypes = {
+            onClose: PropTypes.func.isRequired,
+            onSave: PropTypes.func.isRequired,
+        };
 
-export default CreateMonumentDetailsForm;
+            export default CreateMonumentDetailsForm;

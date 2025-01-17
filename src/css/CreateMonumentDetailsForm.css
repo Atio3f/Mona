@@ -1,0 +1,124 @@
+.overlay {
+    position: fixed; /* Fixe la modale par rapport à la fenêtre */
+    top: 0;
+    left: 0;
+    width: 100vw; /* Recouvre toute la largeur */
+    height: 100vh; /* Recouvre toute la hauteur */
+    background: rgba(0, 0, 0, 0.5); /* Arrière-plan semi-transparent */
+    z-index: 1000; /* Assure que la modale est au-dessus des autres éléments */
+    display: flex; /* Utilisation de flexbox */
+    justify-content: center; /* Centre horizontalement */
+    align-items: center; /* Centre verticalement */
+}
+
+.popup-form {
+    background-color: #fef4e5;
+    border: 2px solid #dca986;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 90%; /* Adapte la taille sur les petits écrans */
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+}
+
+.popup-form-content h3 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    color: #4a2f21;
+}
+
+.field-container {
+    margin-bottom: 20px;
+}
+
+.field-container label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #4a2f21;
+}
+
+.field-container input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #dca986;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.checkbox-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #4a2f21;
+}
+
+.checkbox-group input {
+    margin-right: 10px;
+}
+
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.navigation-buttons button {
+    padding: 10px 15px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #dca986;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+.navigation-buttons button:hover {
+    background-color: #b3795e;
+}
+
+.navigation-buttons button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #dca986;
+}
+
+.create-form-overlay {
+    position: fixed; /* Fixe le conteneur au viewport */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5); /* Arrière-plan semi-transparent */
+    display: flex;
+    justify-content: center; /* Centre horizontalement */
+    align-items: center; /* Centre verticalement */
+    z-index: 1000; /* Au-dessus de tout autre élément */
+}
+
+.popup-form {
+    background-color: #fef4e5;
+    border: 2px solid #dca986;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 90%; /* Pour écrans plus petits */
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}

@@ -45,12 +45,12 @@ body {
   height: 100vh; /* Assure que le body prend toute la hauteur de la fenêtre */
 }
 
-/* Appliquer un curseur noir sur toute l'application */
-body,
-html,
-#root {
-  /* cursor: url("assets/cursor.png"), auto; /* Remplacez par le chemin de votre curseur noir */
+.create-form-overlay {
+  display: flex !important; /* Force le centrage */
+  justify-content: center;
+  align-items: center;
 }
+
 
 @keyframes App-logo-spin {
   from {

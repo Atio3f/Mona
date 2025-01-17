@@ -1,130 +1,140 @@
 .cart-items-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding-left: 50px;
-    padding-right: 50px;
-  }
-  
-  .empty-cart-message {
-    font-size: 1.5rem;
-    color: #666;
-    text-align: center;
-  }
-  
-  .cart-item {
-    display: flex;
-    align-items: center;
-    justify-content: center; /* Centrer l'élément dans le conteneur */
-    gap: 1rem; /* Espacement entre les éléments */
-    border: 1px solid transparent;
-    border-radius: 10px;
-    padding: 0.625rem; /* 10px = 0.625rem */
-    box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.1); /* 4px = 0.25rem, 10px = 0.625rem */
-    background-color: transparent;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  
-  
-  .cart-item:hover {
-    transform: scale(1.005);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
-  }
-  
-  .item-image-container img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border-radius: 8px;
-  }
-  
-  .item-details {
-    display: flex;
-    flex-direction: column; /* Aligner les éléments de manière verticale */
-    gap: 0.625rem; /* 10px = 0.625rem */
-    flex-grow: 1;
-    justify-content: center; /* Centrer les éléments dans .item-details */
-    align-items: center; /* Centrer horizontalement */
-  }
-  
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 50px;
+  padding-right: 50px;
+}
+
+.empty-cart-message {
+  font-size: 1.5rem;
+  color: #666;
+  text-align: center;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centrer l'élément dans le conteneur */
+  gap: 1rem; /* Espacement entre les éléments */
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.625rem; /* 10px = 0.625rem */
+  box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.1); /* 4px = 0.25rem, 10px = 0.625rem */
+  background-color: transparent;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.cart-item:hover {
+  transform: scale(1.005);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.item-image-container img {
+  width: 200px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right:2.8rem;
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column; /* Aligner les éléments de manière verticale */
+  gap: 0.625rem; /* 10px = 0.625rem */
+  flex-grow: 1;
+  justify-content: center; /* Centrer les éléments dans .item-details */
+  align-items: center; /* Centrer horizontalement */
+}
+
 .item-type, .item-price {
-  display: inline-block; /* Permet aux deux éléments de se tenir côte à côte */
-  font-size: 1rem;
-    }
+display: inline-block; /* Permet aux deux éléments de se tenir côte à côte */
+font-size: 1rem;
+  }
 
 .item-type {
-  font-weight: bold;
-  font-size: 1rem;
-  margin:0;
-    }
+font-weight: bold;
+font-size: 1rem;
+margin:0;
+  }
 
 .item-price {
-  font-size: 1rem;
-  color: #760500;
-  margin-left: auto; /* Aligne l'élément à droite */
-  margin:0;
-    }
+font-size: 1rem;
+color: #760500;
+margin-left: auto; /* Aligne l'élément à droite */
+margin:0;
+  }
+
+.item-date {
+font-size: 0.85rem;
+font-weight: bold;
+color: #760500;
+margin:0;
+}
 
 .item-name {
-  font-size: 0.8rem;
-  font-weight: bold;
-  color: #aaa;
-    }
-  .item-quantity {
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 5px 10px;
-    width: 80px;
-    font-size: 1rem;
-    background-color: transparent;
-    color: #333;
-    text-align: center;
-    outline: none;
-    transition: border-color 0.3s ease;
+font-size: 0.8rem;
+font-weight: bold;
+color: #aaa;
+margin:0;
   }
-  
-  .item-quantity:focus {
-    border-color: #e67e22;
-  }
-  
-  .item-quantity::placeholder {
-    color: #aaa;
-  }
-  
-  .icon {
-    cursor: pointer;
-    font-size: 1.5rem;
-  }
-  
-  .share-icon {
-    color: #5a5a5a;
-  }
-  
-  .trash-icon {
-    color: #5a5a5a;
-  }
-  
 
-  
-  /* Section du bouton Passer la commande */
+
+.item-quantity {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 5px 10px;
+  width: 80px;
+  font-size: 1rem;
+  background-color: transparent;
+  color: #333;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.item-quantity:focus {
+  border-color: #e67e22;
+}
+
+.item-quantity::placeholder {
+  color: #aaa;
+}
+
+.icon {
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.share-icon {
+  color: #5a5a5a;
+}
+
+.trash-icon {
+  color: #5a5a5a;
+}
+
+
+
+/* Section du bouton Passer la commande */
 .checkout-section {
-    display: flex;
-    justify-content: center; /* Centrer le bouton */
-    margin-top: 20px;
-  }
-  
-  .checkout-button {
-    background-color: #760500; /* Couleur du bouton */
-    color: #fff; /* Texte blanc */
-    font-size: 1.2rem;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 8px; /* Coins arrondis */
-    cursor: pointer;
-    transition: background-color 0.3s ease; /* Effet au survol */
-  }
-  
-  .checkout-button:hover {
-    background-color: #760500; /* Couleur au survol */
-  }
-  
+  display: flex;
+  justify-content: center; /* Centrer le bouton */
+  margin-top: 20px;
+}
+
+.checkout-button {
+  background-color: #760500; /* Couleur du bouton */
+  color: #fff; /* Texte blanc */
+  font-size: 1.2rem;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px; /* Coins arrondis */
+  cursor: pointer;
+  transition: background-color 0.3s ease; /* Effet au survol */
+}
+
+.checkout-button:hover {
+  background-color: #760500; /* Couleur au survol */
+}

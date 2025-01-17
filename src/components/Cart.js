@@ -14,8 +14,8 @@ const Cart = () => {
   localStorage.setItem(
     "cartItems",
     JSON.stringify([
-      { id: 1, name: "Fort de la Bastille", type : "Visite Simple", image: "/images/Chateau-de-Versailles.jpg", price: 19.89 },
-      { id: 2, name: "Nom du lieu", type : "Chasse au trésor", image: "/images/Chateau-de-Versailles.jpg", price: 39.89 },
+      { id: 1, name: "Fort de la Bastille", date: "2025-01-17", type: "Visite Simple", image: "/images/placeholder-image.webp", price: 19.89 },
+      { id: 2, name: "Nom du lieu", date: "2025-01-17", type: "Chasse au trésor", image: "/images/placeholder-image.webp", price: 39.89 },
     ])
   );
 

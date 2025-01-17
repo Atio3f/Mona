@@ -27,7 +27,8 @@ const MonumentsManagerCRUD = () => {
 
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
-        if (user && user.role === 2) {
+        if (user && user.role == 2) {
+            console.log("User connected :", user);
             Monument.fetchByUserId(user.id)
                 .then((data) => setMonumentsWithDetails(data))
                 .catch((error) => {

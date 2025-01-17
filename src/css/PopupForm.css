@@ -67,7 +67,7 @@ button {
     transition: background-color 0.3s ease;
 }
 
-button:hover {
+.addClassHere:hover {                                                   /* UTILISER CLASSE */
     background-color: #b3795e;
 }
 
@@ -180,6 +180,6 @@ button:disabled {
     cursor: not-allowed;
 }
 
-button:hover:enabled {
+.addClassHere:hover:enabled {                                           /* UTILISER CLASSE */
     background-color: #b3795e;
 }

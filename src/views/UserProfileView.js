@@ -130,6 +130,10 @@ const UserProfile = () => {
     setPasswordPopupOpen(true);
   };
 
+  const handleBecomePrestataire = () => {
+    navigate('/devenirPrestataire');
+  }
+
   return (
     <div className="user-profile-container">
       <div className="profile-info">
@@ -166,7 +170,6 @@ const UserProfile = () => {
                 value={editData.prenom}
                 onChange={handleInputChange}
                 className="edit-input"
-                placeholder="Prénom"
               />
             ) : (
               <span className="label">Prénom : {user.prenom}</span>

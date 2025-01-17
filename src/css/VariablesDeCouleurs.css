@@ -1,0 +1,51 @@
+/*
+
+Ce fichier CSS est dédié aux variables de couleurs définissant les propriétés visuelles
+des éléments du site afin de garder une cohérence dans le design de deux éléments du
+même type.
+
+*/
+
+
+/* 
+
+IMPORTANT -- A FAIRE :
+
+1) Modifier les fichier CSS de façon à ce que chaque couleur soit référencée par une variable.
+
+2) Essayer de limiter le nombre de couleurs trop similaires dans le site.
+
+3) Completer au besoin (Mais ça normalement je m'en occupe)
+
+*/
+
+
+:root {
+
+/* -- La section :root permet de faire s'appliquer les variables à tous types d'éléments -- */
+
+    --light-orange: #ff6f61;        /* Couleurs des bouttons clairs tel que "Afficher le Calendrier" */
+    --light-button: white;
+
+    --generic-tab: #f8e4c3;         /* Couleur des cartes et de la nav-bar */
+
+    --icon-static: #5a5a5a;         /* Couleurs des icônes de la nav-bar */
+    --icon-hover: #e67e22;
+    --logout-hover: #e74c3c;
+
+    --bold-title: #760500;          /* Couleurs des titres et textes */
+    --text-color: #333;
+    /* light-orange */
+
+    --button-red: #b22222;          /* Couleurs des bouttons */
+    --button-hover: #8b0000;
+    /* light-button */
+
+    --generic-dark-red: #8b4513;    /* Couleurs génériques */
+    --generic-light-beige: #f6e9d8;
+
+    --icon-blue: #0077ff;           /* Couleurs bleues utilisées */
+    --text-blue: royalblue;
+
+
+}

@@ -29,7 +29,7 @@ const MonumentDetails = ({ monument, onBack }) => {
         <div className="images-section">
           <div className="main-image-container">
             <img
-              src="/images/Chateau-de-Versailles.jpg"
+              src="./images/placeholder-image.webp"
               alt="Monument"
               className="main-image"
             />
@@ -38,7 +38,7 @@ const MonumentDetails = ({ monument, onBack }) => {
             {[...Array(4)].map((_, index) => (
               <img
                 key={index}
-                src="/images/Chateau-de-Versailles.jpg"
+                src="./images/placeholder-image.webp"
                 alt={`Thumbnail ${index + 1}`}
                 className="thumbnail"
               />

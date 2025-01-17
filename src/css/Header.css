@@ -73,7 +73,7 @@
   top: -20%;
   right: -20%;
   background-color: var(--generic-red); /* Rouge vif */
-  color: white;
+  color: var(--white);
   font-size: 0.6em;
   font-weight: bold;
   border-radius: 50%;
@@ -85,7 +85,7 @@
   top: -20%;
   right: -10%;
   background-color: var(--generic-red); /* Rouge vif */
-  color: white;
+  color: var(--white);
   font-size: 0.6em;
   font-weight: bold;
   border-radius: 50%;
@@ -170,7 +170,7 @@
   border: none;
   outline: none;
   background: transparent;
-  color: #000; /* Texte noir */
+  color: var(--black); /* Texte noir */
   font-size: 1em;
   margin: 0 10px;
 }
@@ -282,8 +282,8 @@
   position: absolute;
   top: 80px;
   right: 200px;
-  background-color: #f5e1c0;
-  border: 1px solid #ccc;
+  background-color: var(--notification-box);
+  border: 1px solid var(--notification-border);
   border-radius: 5px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
   width: 300px;
@@ -295,8 +295,8 @@
   position: absolute;
   top: 80px;
   right: 645px;
-  background-color: #f5e1c0;
-  border: 1px solid #ccc;
+  background-color: var(--notification-box);
+  border: 1px solid var(--notification-border);
   border-radius: 5px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
   width: 300px;
@@ -309,7 +309,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px solid #f1f1f1;
+  border-bottom: 1px solid var(--white);
 }
 
 .notifications-box::before {
@@ -335,7 +335,7 @@
   text-align: left;
   margin: 5px 0;
   padding: 5px 10px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--white);
 }
 
 .notifications-box li:last-child {

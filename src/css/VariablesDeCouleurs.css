@@ -25,7 +25,7 @@ IMPORTANT -- A FAIRE :
 /* -- La section :root permet de faire s'appliquer les variables à tous types d'éléments -- */
 
     --light-orange: #ff6f61;        /* Couleurs des bouttons clairs tel que "Afficher le Calendrier" */
-    --light-button: white;
+    --white: white;
 
     --generic-tab: #f8e4c3;         /* Couleur des cartes et de la nav-bar */
 
@@ -49,5 +49,10 @@ IMPORTANT -- A FAIRE :
 
     --icon-blue: #0077ff;           /* Couleurs bleues utilisées */
     --text-blue: royalblue;
+
+    --notification-box: #f5e1c0;    /* Couleurs utilisées dans la notification-box */
+    --notification-border: #ccc;
+
+    --black: black;                 /* Le noir */
 
 }

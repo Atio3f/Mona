@@ -1,54 +1,77 @@
 import React, { useState, useEffect } from "react";
-import Monument from "../models/Monument"; // Import du modèle
-import MonumentCard from "../components/MonumentCard"; // Assurez-vous que la carte du monument a aussi été mise à jour
-import "../css/Cart.css"; // Assurez-vous que ton fichier CSS est correct
+import Monument from "../models/Monument";
+import MonumentCard from "../components/MonumentCard";
+import CartItems from "../components/CartItems"; // Import the new CartItems component.
+import "../css/Cart.css";
 import Header from "../components/Header";
 import { useNavigate } from "react-router-dom";
 
 const Cart = () => {
-  const [monumentList, setMonumentList] = useState([]); // Liste des monuments dans le panier
-  const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
-  const navigate = useNavigate(); // Hook pour gérer la navigation
+  const [monumentList, setMonumentList] = useState([]);
+  const [cartItems, setCartItems] = useState([]); // State for cart items.
+  const [currentUser, setCurrentUser] = useState(null);
+  const navigate = useNavigate();
+  localStorage.setItem(
+    
+    "cartItems",
+    JSON.stringify([
+      { id: 1, name: "Monument A", type : "Visite Simple",  image: "../../public/images/Chateau-de-Versailles.jpg", price: 19.89 },
+      { id: 2, name: "Monument B",type : "Chasse au trésor",  image: "../../public/images/Chateau-de-Versailles.jpg", price: 39.89 },
+    ])
+  );
+  
 
   useEffect(() => {
-    // Récupérer les monuments pour le panier
+    // Fetch all monuments for suggestions.
     const fetchMonuments = async () => {
       try {
         const monuments = await Monument.fetchAll();
         setMonumentList(monuments);
       } catch (error) {
-        console.error("Erreur lors du chargement des monuments dans le panier :", error);
-        alert("Une erreur est survenue lors du chargement des monuments.");
+        console.error("Erreur lors du chargement des monuments :", error);
+        alert("Une erreur est survenue.");
       }
     };
 
     fetchMonuments();
 
-    // Charger l'utilisateur connecté depuis sessionStorage
+    // Load current user from session storage.
     const user = JSON.parse(sessionStorage.getItem("user"));
     if (user) {
       setCurrentUser(user);
     }
+
+    // Fetch cart items from local storage.
+    const storedCartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+    setCartItems(storedCartItems);
   }, []);
 
-  const handleProfileClick = () => {
-    // Naviguer vers la page de profil
-    navigate("/profile");
-  };
-
   const handleMonumentClick = (monument) => {
-    // Gérer le clic sur un monument pour afficher ses détails
     navigate(`/monument/${monument.id}`);
   };
 
+  const handleRemoveItem = (itemId) => {
+    const updatedItems = cartItems.filter((item) => item.id !== itemId);
+    setCartItems(updatedItems);
+    localStorage.setItem("cartItems", JSON.stringify(updatedItems)); // Update local storage.
+  };
+
   return (
-    
-    
-      <div className="cart-container">
-        <div className="your-cart">
+    <div className="cart-container">
+      <div className="main-content">
+        <div className="title-section">
           <h1 className="title">Panier</h1>
-          <h2>Votre panier est vide</h2>
+          <h2 className="subtitle">
+            {cartItems.length === 0
+              ? ""
+              : "Voici vos événements sélectionnés :"}
+          </h2>
         </div>
+        {/* Render CartItems */}
+        <CartItems items={cartItems} onRemove={handleRemoveItem} />
+      </div>
+
+      <div className="suggestions-section">
         <h3>Cela pourrait vous intéresser</h3>
         <div className="suggestions">
           {monumentList.length > 0 ? (
@@ -57,15 +80,15 @@ const Cart = () => {
                 key={monument.id}
                 monument={monument}
                 onClick={() => handleMonumentClick(monument)}
-                className="suggest-event" // Assurez-vous d'ajouter la nouvelle classe ici
+                className="suggest-event"
               />
             ))
           ) : (
-            <p>Aucun monument dans le panier.</p>
+            <p>Aucune suggestion disponible.</p>
           )}
         </div>
       </div>
-   
+    </div>
   );
 };
 

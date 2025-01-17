@@ -1,90 +1,142 @@
 /* Conteneur principal */
 .cart-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 20px 40px;
-    height: 100vh;
-    overflow-x: hidden;
-    box-sizing: border-box;
-  }
-  
-  /* Titre principal */
-  .title {
-    position: absolute;
-    top: 25%; /* Ajusté pour une meilleure position */
-    left: 0;
-    transform: translateY(-50%);
-    font-size: 2.5rem;
-    font-weight: bold;
-    color: #333;
-    margin: 0;
-    padding-left: 40px;
-    padding-right: 40px;
-  }
-  
-  /* Sous-titre (h2) */
-  .your-cart h2 {
-    text-align: left;
-    font-size: 1.5rem;
-    color: #666;
-    margin-bottom: 20px;
-    padding-left: 40px;
-    padding-right: 40px;
-    display: block; /* Force un retour à la ligne avant les cartes */
-  }
-  
-  /* Bloc des suggestions */
-  .suggestions {
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto; /* Permet de défiler horizontalement uniquement */
-    width: 100%; /* Limite la largeur du conteneur */
-    padding-bottom: 100px;
-    scroll-snap-type: x mandatory;
-    gap: 40px;
-    padding-left: 40px;
-    padding-right: 40px;
-    position: absolute;
-    top: 60%; /* Positionne les cartes plus bas, mais encore dans la zone visible */
-    left: 0;
-    transform: translateY(-50%);
-    box-sizing: border-box;
-    white-space: nowrap;
-  }
-  
-  /* Style des cartes des monuments */
-  .suggest-event {
-    flex-shrink: 0;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    scroll-snap-align: start;
-    padding: 10px;
-    width: 250px;
-    height: 200px;
-  }
-  
-  .suggest-event:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  }
-  
-  /* Style des images dans les cartes */
-  .suggest-event img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 8px;
-  }
-  
-  /* Titre des suggestions */
-  .suggestions h3 {
-    font-size: 1.8rem;
-    color: #444;
-    margin-bottom: 15px;
-    text-align: left;
-    margin-left: 0;
-    padding-left: 40px;
-    padding-right: 40px;
-  }
-  
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+/* Section principale */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Section titre */
+.title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 40px;
+  padding-right: 40px;
+  text-align: left; /* Alignement des textes à gauche */
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 0;
+  text-align: left; /* Alignement à gauche */
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: #666;
+  margin: 0;
+  text-align: left; /* Alignement à gauche */
+}
+
+/* Liste des items du panier */
+.cart-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-left: 40px;
+  padding-right: 40px;
+  text-align: left; /* Alignement à gauche */
+}
+
+/* Suggestions */
+.suggestions-section {
+  margin-top: auto;
+  padding: 20px 40px;
+  text-align: left; /* Alignement à gauche */
+}
+
+.suggestions-section h3 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: left; /* Alignement à gauche */
+}
+
+.suggestions {
+  display: flex;
+  gap: 20px;
+  height: 350px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  white-space: nowrap;
+  padding-bottom: 10px;
+  text-align: left; /* Alignement à gauche */
+}
+
+.suggest-event {
+  flex-shrink: 0;
+  cursor: pointer;
+  width: 250px; /* Fixed width */
+  height: 400px; /* Fixed height */
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left; /* Alignement à gauche */
+  overflow: hidden; /* Prevent overflow */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.suggest-event:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.suggest-event .monument-image-container {
+  width: 100%;
+  height: 180px; /* Fixed image height */
+  overflow: hidden;
+}
+
+.suggest-event .monument-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 10px;
+  text-align: left;
+  gap: 5px;
+}
+
+.suggest-event img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensure image doesn't stretch */
+}
+
+/* Title and Description */
+.monument-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  text-overflow: ellipsis; /* Truncate text if it overflows */
+  white-space: wrap;
+  height: 50px;
+  overflow: hidden;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #ff5c5c;
+}
+
+.star {
+  color: gold;
+  margin-right: 5px;
+}

@@ -1,0 +1,88 @@
+.cart-items-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+  
+  .empty-cart {
+    font-size: 1.5rem;
+    color: #666;
+    text-align: center;
+  }
+  
+  .cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: transparent; /* Remove white background */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .cart-item:hover {
+    transform: scale(1.005); /* Slightly smaller scaling for a smoother effect */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Enhance hover shadow for emphasis */
+  }
+  
+  .item-image img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  .item-details {
+    flex-grow: 1;
+  }
+  
+  .item-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+  
+  .item-price {
+    font-size: 1rem;
+    color: #ff5c5c;
+  }
+  
+
+  input[type="number"] {
+    border: 1px solid #ccc; /* Subtle border to define the input area */
+    border-radius: 8px; /* Match the border radius of the cart-item */
+    padding: 5px 10px;
+    width: 80px;
+    font-size: 1rem;
+    background-color: transparent; /* Make the background transparent */
+    color: #333; /* Match text color with the theme */
+    text-align: center; /* Center-align the numbers */
+    outline: none; /* Remove default outline */
+    transition: border-color 0.3s ease;
+  }
+  
+  input[type="number"]:focus {
+    border-color: #e67e22; /* Highlight the input on focus */
+  }
+  
+  input[type="number"]::placeholder {
+    color: #aaa; /* Subtle placeholder color */
+  }
+
+  .remove-button {
+    background-color: #ff5c5c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .remove-button:hover {
+    background-color: #e04b4b;
+  }
+  

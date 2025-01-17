@@ -227,21 +227,7 @@
 .filter-choose {
   display: none;
   gap: 5px;
-  position: absolute;.header-user {
-    display: flex;
-    align-items: center;
-    gap: 10px; /* Espacement entre les éléments */
-    background-color: var(--generic-light-beige); /* Beige légèrement plus foncé */
-    padding: 1.1vh 2vh; /* Augmentez les marges internes */
-    border-radius: 20px;
-    font-size: 1em; /* Augmentez la taille de la police */
-    flex-shrink: 0; /* Empêche de réduire l'élément utilisateur */
-  }
-  
-  .header-user span {
-    color: var(--medium-grey); /* Gris foncé */
-    font-weight: bold;
-  }
+  position: absolute;
   background-color: var(--generic-tab);
   /*top: 100%;*/
   right: 35%;

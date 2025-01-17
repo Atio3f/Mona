@@ -24,7 +24,7 @@ const Header = ({ onSearch }) => {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showDevelopmentPopup, setShowDevelopmentPopup] = useState(false);
 
-  const [notifications, setNotifications] = useState([    
+  const [notifications, setNotifications] = useState([
     "Bienvenue sur Mona !",
     "Un nouvel événement est disponible.",
     "Un lieu que vous suivez a été mis à jour.",
@@ -41,12 +41,13 @@ const Header = ({ onSearch }) => {
 
   const handleCartClick = () => {
     navigate("/cart");
-  }
+  };
 
   const handleSettingsClick = () => {
+    console.log(user.role);
     if (user?.role == 2) {
       navigate("/myMonuments");
-    } else if (user?.role === 1) {
+    } else if (user?.role == 3) {
       navigate("/myEvents");
     } else {
       // Optionnel : afficher une alerte ou rediriger vers une page par défaut
@@ -54,8 +55,8 @@ const Header = ({ onSearch }) => {
     }
   };
 
-    // Référence pour la boîte de notifications
-    const notificationsRef = useRef();
+  // Référence pour la boîte de notifications
+  const notificationsRef = useRef();
 
   const toggleNotifications = () => {
     setShowNotifications((prev) => !prev);
@@ -115,9 +116,12 @@ const Header = ({ onSearch }) => {
       </div>
 
       <div className="header-icons">
-        <FaShoppingBag className="icon" onClick={handleCartClick}/>
+        <FaShoppingBag className="icon" onClick={handleCartClick} />
         <div className="notification-wrapper">
-          <FaBell className="icon notification-icon" onClick={toggleNotifications}/>
+          <FaBell
+            className="icon notification-icon"
+            onClick={toggleNotifications}
+          />
           <span className="notification-badge">{notifications.length}</span>
         </div>
       </div>
@@ -129,7 +133,11 @@ const Header = ({ onSearch }) => {
             {notifications.map((notif, index) => (
               <li key={index} className="notification-item">
                 <span>{notif}</span>
-                <FaTrash className="icon trash-icon" onClick={() => deleteNotification(index)} title="Supprimer"/>
+                <FaTrash
+                  className="icon trash-icon"
+                  onClick={() => deleteNotification(index)}
+                  title="Supprimer"
+                />
               </li>
             ))}
           </ul>

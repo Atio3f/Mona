@@ -68,3 +68,28 @@
     height: 100%; /* La carte prend toute la hauteur interne */
     width: 100%; /* La carte prend toute la largeur interne */
 }
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.add-monument-button {
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-monument-button:hover {
+    background: linear-gradient(145deg, #fdf1db, #f9e2c7);
+}

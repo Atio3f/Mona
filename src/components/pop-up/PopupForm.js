@@ -1,48 +1,35 @@
 import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import "../../css/PopupForm.css";
-import DisponibiliteCard from "../DisponibiliteCard";
 import MonumentDisponibilite from "../../models/MonumentDisponibilite";
 import MonumentDetail from "../../models/MonumentDetail";
 
 const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monumentId }) => {
-    const [disponibilites, setDisponibilites] = useState([]);
     const [monumentDetails, setMonumentDetails] = useState(null);
-    const [activeTab, setActiveTab] = useState("general");
+    const [activeFieldIndex, setActiveFieldIndex] = useState(0); // Index du champ actif
+
+    // Champs non atomiques avec choix standards
+    const multipleChoiceFields = {
+        materiel_disponible: ["Chaises", "Tables", "Équipement audio", "Équipement lumière", "Espace extérieur pour festival musical"],
+        repartition_budget: ["70 pourcent pour artistes", "20 pourcent pour logistique", "10 pourcent pour marketing"],
+        ressources_demandees: ["1 scène principale", "2 groupes électrogènes", "500 chaises", "300 m2 de tapis"],
+        type_evenements_autorises: ["Concerts", "Spectacles", "Événements privés", "Festivals"],
+        zones_accessibles: ["Esplanade centrale", "Salle intérieure", "Toit panoramique", "Jardins"],
+    };
 
     useEffect(() => {
-        const fetchDisponibilites = async () => {
-            try {
-                const disponibilitesData = await MonumentDisponibilite.fetchByMonumentId(monumentId);
-                if (disponibilitesData) {
-                    setDisponibilites(disponibilitesData);
-                } else {
-                    setDisponibilites([]); // Définit une liste vide si null ou undefined
-                }
-            } catch (error) {
-                console.error("Erreur lors de la récupération des disponibilités :", error);
-                setDisponibilites([]); // Définit une liste vide en cas d'erreur
-            }
-        };
-
         const fetchMonumentDetails = async () => {
             try {
                 const detailsData = await MonumentDetail.fetchByMonumentId(monumentId);
-                if (detailsData) {
-                    setMonumentDetails(detailsData);
-                } else {
-                    setMonumentDetails(null); // Définit null si aucune donnée
-                }
+                setMonumentDetails(detailsData || null);
             } catch (error) {
                 console.error("Erreur lors de la récupération des détails du monument :", error);
-                setMonumentDetails(null); // Définit null en cas d'erreur
+                setMonumentDetails(null);
             }
         };
 
-        fetchDisponibilites();
         fetchMonumentDetails();
     }, [monumentId]);
-
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -52,39 +39,71 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monume
         }));
     };
 
-    const renderTabContent = () => {
-        if (activeTab === "general") {
+    const handleCheckboxChange = (field, option) => {
+        const currentValues = String(formData[field] || "").split(",").map((val) => val.trim()); // Nettoyage des espaces
+        const newValues = currentValues.includes(option)
+            ? currentValues.filter((val) => val !== option)
+            : [...currentValues, option];
+
+        setFormData((prevData) => ({
+            ...prevData,
+            [field]: newValues.join(", "),
+        }));
+    };
+
+    const renderField = (key, value) => {
+        if (multipleChoiceFields[key]) {
+            // Champs non atomiques avec choix multiples
+            const currentValues = String(value || "").split(",").map((val) => val.trim()); // Nettoyage des espaces
             return (
-                <div className="tab-content">
-                    {monumentDetails &&
-                        Object.keys(monumentDetails)
-                            .filter(
-                                (key) =>
-                                    key !== "monument_id" &&
-                                    key !== "id" &&
-                                    key !== "utilisateur_id" // Exclusion du champ utilisateur_id
-                            )
-                            .map((key, index) => (
-                                <label key={index}>
-                                    {key.replace(/_/g, " ").toUpperCase()} :
-                                    <input
-                                        type={typeof monumentDetails[key] === "number" ? "number" : "text"}
-                                        name={key}
-                                        value={formData[key] || monumentDetails[key] || ""}
-                                        onChange={handleInputChange}
-                                    />
-                                </label>
-                            ))}
+                <div key={key}>
+                    <label>{key.replace(/_/g, " ").toUpperCase()} :</label>
+                    <div className="checkbox-group">
+                        {multipleChoiceFields[key].map((option) => (
+                            <label key={option}>
+                                <input
+                                    type="checkbox"
+                                    checked={currentValues.includes(option)}
+                                    onChange={() => handleCheckboxChange(key, option)}
+                                />
+                                {option}
+                            </label>
+                        ))}
+                    </div>
                 </div>
             );
-        } else if (activeTab === "availability") {
+        } else {
+            // Champs standard
             return (
-                <div className="tab-content">
-                    {disponibilites.map((dispo) => (
-                        <DisponibiliteCard key={dispo.id} disponibilite={dispo} />
-                    ))}
-                </div>
+                <label key={key}>
+                    {key.replace(/_/g, " ").toUpperCase()} :
+                    <input
+                        type={typeof value === "number" ? "number" : "text"}
+                        name={key}
+                        value={formData[key] || value || ""}
+                        onChange={handleInputChange}
+                    />
+                </label>
             );
+        }
+    };
+
+    const keys = monumentDetails
+        ? Object.keys(monumentDetails).filter(
+            (key) =>
+                !["monument_id", "id", "cree_le", "mis_a_jour_le", "utilisateur_id"].includes(key)
+        )
+        : [];
+
+    const handleNext = () => {
+        if (activeFieldIndex < keys.length - 1) {
+            setActiveFieldIndex(activeFieldIndex + 1);
+        }
+    };
+
+    const handlePrevious = () => {
+        if (activeFieldIndex > 0) {
+            setActiveFieldIndex(activeFieldIndex - 1);
         }
     };
 
@@ -94,15 +113,22 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monume
             <div className="popup-form">
                 <div className="popup-form-content">
                     <h3>Modifier les détails du monument</h3>
-                    <div className="tabs">
-                        <button className={activeTab === "general" ? "active" : ""} onClick={() => setActiveTab("general")}>
-                            Informations Générales
-                        </button>
-                        <button className={activeTab === "availability" ? "active" : ""} onClick={() => setActiveTab("availability")}>
-                            Disponibilités
-                        </button>
-                    </div>
-                    {renderTabContent()}
+                    {monumentDetails && keys.length > 0 && (
+                        <div className="field-container">
+                            {renderField(keys[activeFieldIndex], monumentDetails[keys[activeFieldIndex]])}
+                            <div className="navigation-buttons">
+                                <button onClick={handlePrevious} disabled={activeFieldIndex === 0}>
+                                    Précédent
+                                </button>
+                                <button
+                                    onClick={handleNext}
+                                    disabled={activeFieldIndex === keys.length - 1}
+                                >
+                                    Suivant
+                                </button>
+                            </div>
+                        </div>
+                    )}
                     <div className="popup-form-footer">
                         <button onClick={onClose}>Annuler</button>
                         <button>Enregistrer</button>
@@ -112,7 +138,6 @@ const PopupForm = ({ onClose, formData, setFormData, predefinedResources, monume
         </>
     );
 };
-
 
 PopupForm.propTypes = {
     onClose: PropTypes.func.isRequired,

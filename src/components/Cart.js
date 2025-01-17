@@ -54,6 +54,10 @@ const Cart = () => {
     localStorage.setItem("cartItems", JSON.stringify(updatedItems)); // Update local storage.
   };
 
+  const handleCheckout = () => {
+    setCartItems();
+  };
+
   return (
     <div className="cart-page">
       <div className="cart-main-content">
@@ -68,6 +72,9 @@ const Cart = () => {
         {/* Render CartItems */}
         <CartItems items={cartItems} onRemove={handleRemoveItem} />
       </div>
+      <div className="checkout-section">
+          <button className="checkout-button" onClick={handleCheckout}>Passer la commande</button>
+        </div>
 
       <div className="cart-suggestions-section">
         <h3>Suggestions</h3>

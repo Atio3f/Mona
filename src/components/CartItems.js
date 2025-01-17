@@ -31,8 +31,10 @@ const CartItemsList = ({ items, onRemove }) => {
                 />
               </div>
               <div className="item-details">
+                <div classname="horizontal-details">
                 <h3 className="item-type">{item.type + " • "}</h3>
                 <p className="item-price">{modifiedPrice}€</p>
+                </div>
                 <h4 className="item-name">{item.name}</h4>
               </div>
               <p>Quantité : </p>

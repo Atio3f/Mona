@@ -5,7 +5,7 @@
 
   justify-content: space-between;
   align-items: center;
-  background-color: #f8e4c3; /* Beige clair */
+  background-color: var(--generic-tab); /* Beige clair */
   padding: 1vh 2vh;
   border-radius: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -24,14 +24,14 @@
   align-items: center;
   flex: 1;
   max-width: 50%; /* Réduisez pour laisser plus d’espace aux autres éléments */
-  background-color: #f6e9d8; /* Beige légèrement plus foncé */
+  background-color: var(--generic-light-beige); /* Beige légèrement plus foncé */
   padding: 1vh;
   border-radius: 20px;
 }
 
 .search-icon,
 .filter-icon {
-  color: #5a5a5a; /* Gris foncé */
+  color: var(--medium-grey); /* Gris foncé */
   margin-right: 10px;
 }
 
@@ -42,11 +42,11 @@
 }
 
 .icon:hover {
-  color: #e67e22; /* Orange clair */
+  color: var(--icon-hover); /* Orange clair */
 }
 
 .icon {
-  color: #5a5a5a; /* Gris foncé */
+  color: var(--medium-grey); /* Gris foncé */
   font-size: 1.5em;
   cursor: pointer;
   transition: color 0.2s ease;
@@ -61,7 +61,7 @@
   position: absolute;
   top: -20%;
   right: -20%;
-  background-color: #e74c3c; /* Rouge vif */
+  background-color: var(--generic-red); /* Rouge vif */
   color: white;
   font-size: 0.6em;
   font-weight: bold;
@@ -73,7 +73,7 @@
   display: flex;
   align-items: center;
   gap: 10px; /* Espacement entre les éléments */
-  background-color: #f6e9d8; /* Beige légèrement plus foncé */
+  background-color: var(--generic-light-beige); /* Beige légèrement plus foncé */
   padding: 1.1vh 2vh; /* Augmentez les marges internes */
   border-radius: 20px;
   font-size: 1em; /* Augmentez la taille de la police */
@@ -81,18 +81,18 @@
 }
 
 .header-user span {
-  color: #5a5a5a; /* Gris foncé */
+  color: var(--medium-grey); /* Gris foncé */
   font-weight: bold;
 }
 
 .user-icon {
   font-size: 1.5em; /* Agrandit l'icône utilisateur */
-  color: #5a5a5a; /* Gris foncé */
+  color: var(--medium-grey); /* Gris foncé */
 }
 
 .settings-icon {
   font-size: 1.3em; /* Taille légèrement plus petite pour l'icône de paramètres */
-  color: #5a5a5a; /* Gris foncé */
+  color: var(--medium-grey); /* Gris foncé */
   transition: transform 0.4s ease, color 0.2s ease;
 }
 
@@ -105,7 +105,7 @@
 }
 
 .logout-icon:hover {
-  color: #e74c3c;
+  color: var(--generic-red);
   transform: translateX(3px);
 }
 
@@ -124,7 +124,7 @@
 }
 
 .search-input::placeholder {
-  color: #7a7a7a; /* Placeholder en gris clair */
+  color: var(--placeholder); /* Placeholder en gris clair */
 }
 
 /* Popup de déconnexion */
@@ -176,10 +176,11 @@
   display: none;
   gap: 5px;
   position: absolute;
-  background-color: #f5e1c0;
+  background-color: var(--generic-tab);
   /*top: 100%;*/
   right: 35%;
   border-radius: 10px;
+  border: solid;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   padding: 6px;
   height: 48px;
@@ -197,8 +198,8 @@
 }
 
 .filter-choose > button {
-  background-color: #b22222;
-  color: #fff;
+  background-color: var(--button-red);
+  color: var(--light-button);
   font-weight: bold;
   width: 75px;
   height: 35px;
@@ -208,7 +209,7 @@
 }
 
 .filter-choose > button:hover {
-  background: #8b0000;
+  background: var(--button-hover);
 }
 
 .notifications-box {

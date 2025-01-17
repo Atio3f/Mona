@@ -29,16 +29,19 @@ IMPORTANT -- A FAIRE :
 
     --generic-tab: #f8e4c3;         /* Couleur des cartes et de la nav-bar */
 
-    --icon-static: #5a5a5a;         /* Couleurs des icônes de la nav-bar */
+    --medium-grey: #5a5a5a;         /* Couleurs des icônes de la nav-bar */
     --icon-hover: #e67e22;
-    --logout-hover: #e74c3c;
+    --generic-red: #e74c3c;
 
     --bold-title: #760500;          /* Couleurs des titres et textes */
     --text-color: #333;
+    --placeholder: #7a7a7a;
     /* light-orange */
+    /* medium-grey */
 
     --button-red: #b22222;          /* Couleurs des bouttons */
     --button-hover: #8b0000;
+    --bright-red: #ff0000;
     /* light-button */
 
     --generic-dark-red: #8b4513;    /* Couleurs génériques */
@@ -46,6 +49,5 @@ IMPORTANT -- A FAIRE :
 
     --icon-blue: #0077ff;           /* Couleurs bleues utilisées */
     --text-blue: royalblue;
-
 
 }

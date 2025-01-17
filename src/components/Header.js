@@ -1,6 +1,7 @@
 import React, { useState, useContext, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import "../css/Header.css";
+import "../css/VariablesDeCouleurs.css";
 import {
   FaSearch,
   FaFilter,

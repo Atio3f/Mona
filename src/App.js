@@ -40,7 +40,7 @@ function App() {
   return (
     <div className="App">
       {location.pathname !== "/login" && location.pathname !== "/register" && (
-        <Header />
+        <Header currentPath={location.pathname}/>
       )}
       <div className="app-content">
         <Routes>

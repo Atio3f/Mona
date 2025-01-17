@@ -28,13 +28,14 @@ const EventsManagerView = () => {
     }, []); // Exécuté une seule fois au montage du composant
 
     return (
-        <div className="events-manager-view">
-            <div className="crud-container">
-                <h1>Gestion des événements</h1>
-                <EventsManagerCRUD evenements={evenementsUtil} />
-            </div>
-            <ToastContainer />
+      <div className="events-manager-view">
+        <div className="crud-container">
+          <h1>Gestion des événements</h1>
+          <Link to="/createEvent">Créer un événement</Link>
+          <EventsManagerCRUD evenements={evenementsUtil} />
         </div>
+        <ToastContainer />
+      </div>
     );
 };
 

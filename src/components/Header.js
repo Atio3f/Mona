@@ -206,12 +206,14 @@ const Header = ({ onSearch , currentPath}) => {
       )}
 
       {user ? (
-        <div className="header-user">
-          <FaUserCircle
-            className="icon user-icon"
-            onClick={handleProfileClick}
-          />
-          <span className="username">{user?.prenom || "Invité"}</span>
+        <div className="header-user-no-search">
+          <div>
+            <FaUserCircle
+              className="icon user-icon"
+              onClick={handleProfileClick}
+            /> &nbsp;
+            <span className="username">{user?.prenom || "Invité"}</span>
+          </div>
           <div className="settings-div icon" onClick={handleSettingsClick}>
             <FaCog className="settings-icon icon" /> Gestion
           </div>

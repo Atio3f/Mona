@@ -108,6 +108,22 @@
   font-weight: bold;
 }
 
+.header-user-no-search {
+  display: flex;
+  align-items: center;
+  gap: 50px; /* Espacement entre les éléments */
+  background-color: var(--generic-light-beige); /* Beige légèrement plus foncé */
+  padding: 1.1vh 2vh; /* Augmentez les marges internes */
+  border-radius: 20px;
+  font-size: 1em; /* Augmentez la taille de la police */
+  flex-shrink: 0; /* Empêche de réduire l'élément utilisateur */
+}
+
+.header-user-no-search span {
+  color: var(--medium-grey); /* Gris foncé */
+  font-weight: bold;
+}
+
 .user-icon {
   font-size: 1.5em; /* Agrandit l'icône utilisateur */
   color: var(--medium-grey); /* Gris foncé */
@@ -211,7 +227,21 @@
 .filter-choose {
   display: none;
   gap: 5px;
-  position: absolute;
+  position: absolute;.header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacement entre les éléments */
+    background-color: var(--generic-light-beige); /* Beige légèrement plus foncé */
+    padding: 1.1vh 2vh; /* Augmentez les marges internes */
+    border-radius: 20px;
+    font-size: 1em; /* Augmentez la taille de la police */
+    flex-shrink: 0; /* Empêche de réduire l'élément utilisateur */
+  }
+  
+  .header-user span {
+    color: var(--medium-grey); /* Gris foncé */
+    font-weight: bold;
+  }
   background-color: var(--generic-tab);
   /*top: 100%;*/
   right: 35%;
@@ -264,7 +294,7 @@
 .notifications-box-no-search {
   position: absolute;
   top: 80px;
-  right: 495px;
+  right: 645px;
   background-color: #f5e1c0;
   border: 1px solid #ccc;
   border-radius: 5px;

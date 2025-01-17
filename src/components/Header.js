@@ -101,14 +101,13 @@ const Header = ({ onSearch , currentPath}) => {
 
       {!cacheRecherche && (
 
-        <div className="header-search">
+        <><div className="header-search">
           <FaSearch className="icon search-icon" />
           <input
             type="text"
             placeholder="Rechercher un lieu"
             className="search-input"
-            onChange={(e) => onSearch(e.target.value)}
-          />
+            onChange={(e) => onSearch(e.target.value)} />
 
           <FaFilter className="icon filter-icon" />
 
@@ -119,20 +118,39 @@ const Header = ({ onSearch , currentPath}) => {
 
             <button className="Name-filter">nom</button>
           </div>
+        </div><div className="header-icons">
+            <FaShoppingBag className="icon" onClick={handleCartClick} />
+            <div className="notification-wrapper">
+              <FaBell
+                className="icon notification-icon"
+                onClick={toggleNotifications} />
+              <span className="notification-badge">{notifications.length}</span>
+            </div>
+          </div></>
+
+      )}
+
+      {cacheRecherche && (
+
+        <div className="header-icon">
+
+          <div className="icon" onClick={handleCartClick}>
+            <FaShoppingBag /> Boutique
+          </div>
+
+          <div className="notification-wrapper">
+            <div className="icon notification-icon" onClick={toggleNotifications}>
+              <FaBell /> Notifications
+              <span className="notification-badge">{notifications.length}</span>
+            </div>
+          </div>
+
+
         </div>
 
       )}
 
-      <div className="header-icons">
-        <FaShoppingBag className="icon" onClick={handleCartClick} />
-        <div className="notification-wrapper">
-          <FaBell
-            className="icon notification-icon"
-            onClick={toggleNotifications}
-          />
-          <span className="notification-badge">{notifications.length}</span>
-        </div>
-      </div>
+
 
       {showNotifications && (
         <div className="notifications-box" ref={notificationsRef}>

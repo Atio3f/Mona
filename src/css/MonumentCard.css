@@ -19,6 +19,7 @@
   /*background-color: #e0e0e0;*/
   animation: load 0.75s infinite;
   color: transparent;
+  background: linear-gradient(145deg, #fdf1db, #f9e2c7);
 
 }
 

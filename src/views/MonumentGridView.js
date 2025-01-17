@@ -138,6 +138,8 @@ const MonumentGrid = () => {
               <div className="flCard"></div>
               <div className="flCard"></div>
               <div className="flCard"></div>
+              <div className="flCard"></div>
+              <div className="flCard"></div>
               <p className="no-monuments-message no-display">Aucun monument trouvé.</p></>
             )}
           </div>

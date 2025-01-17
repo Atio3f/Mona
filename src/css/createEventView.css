@@ -1,18 +1,18 @@
-#formEvent{
+.formEvent{
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-gap: 25px;
     justify-content: center;
  
 }
-#formEvent > button, #attributBonus{
+.formEvent button, #attributBonus{
     grid-column: span 2;
     justify-self: center; /* Centre le bouton horizontalement */
     width: 35%;
     height: auto;
 }
 
-#formEvent > input, #formEvent > textarea{
+.formEvent input, .formEvent textarea{
     text-align: center;
 }
 

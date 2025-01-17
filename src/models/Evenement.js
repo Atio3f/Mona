@@ -2,17 +2,61 @@ import MonumentDisponibilite from "./MonumentDisponibilite";
 import CONFIG from "../config/config";
 
 class Evenement {
-    constructor(id, title, date, startTime, endTime, id_monument, description, responsible_user_id, stateId, attributsBonus) {
-        this.id = id;
-        this.title = title;
-        this.date = date;
-        this.startTime = startTime;
-        this.endTime = endTime;
-        this.id_monument = id_monument;
-        this.description = description;
-        this.responsible_user_id = responsible_user_id;
-        this.stateId = stateId;
-        this.attributsBonus = attributsBonus;   //Liste de tous les attributs bonus négociés entre le prestataire et le proprio
+    constructor(
+        id, titre,
+        date_debut,
+        date_fin,
+        heure,
+        exterieur,
+        nb_places,
+        prix,
+        description,
+        objet_requis,
+        statut,
+        type,
+        note,
+        date_ajout,
+        derniere_maj,
+        nb_tickets_vendus,
+        id_monument,
+        id_entreprise,
+        statut_approbation,
+        type_evenement,
+        besoins_logistiques,
+        conditions_annulation,
+        niveau_sonore_prev,
+        besoin_parking,
+        equipements_specifiques,
+        exigences_sanitaires,
+        budget_detaille
+    ) {
+        this.id = id;                               
+        this.titre = titre;                         
+        this.date_debut = date_debut;               
+        this.date_fin = date_fin;                   
+        this.heure = heure;                         
+        this.exterieur = exterieur;                
+        this.nb_places = nb_places;                 
+        this.prix = prix;                           
+        this.description = description;            
+        this.objet_requis = objet_requis;        
+        this.statut = statut;                     
+        this.type = type;                          
+        this.note = note;                          
+        this.date_ajout = date_ajout;             
+        this.derniere_maj = derniere_maj;           
+        this.nb_tickets_vendus = nb_tickets_vendus;
+        this.id_monument = id_monument;             
+        this.id_entreprise = id_entreprise;         
+        this.statut_approbation = statut_approbation; 
+        this.type_evenement = type_evenement;      
+        this.besoins_logistiques = besoins_logistiques;
+        this.conditions_annulation = conditions_annulation; 
+        this.niveau_sonore_prev = niveau_sonore_prev;
+        this.besoin_parking = besoin_parking;      
+        this.equipements_specifiques = equipements_specifiques; 
+        this.exigences_sanitaires = exigences_sanitaires;
+        this.budget_detaille = budget_detaille;
     }
 
     //Retire pas les données si la BDD marche un jour sur 2 et que tu me demandes de faire des données fictives
@@ -29,8 +73,42 @@ class Evenement {
     static async fetchAll() {
         //return this.falseData();
         
-        /*try {
-            const response = await fetch("http://82.165.56.139/MonaApi/data/backPSQL/api.php/evenements");
+        try {
+            const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        "id": this.id,                             
+                        "titre": this.titre,                      
+                        "date_debut": this.date_debut,             
+                        "date_fin": this.date_fin,                 
+                        "heure": this.heure,                       
+                        "exterieur": this.exterieur,              
+                        "nb_places": this.nb_places,              
+                        "prix": this.prix,                        
+                        "description": this.description,          
+                        "objet_requis": this.objet_requis,        
+                        "statut": this.statut,                    
+                        "type": this.type,                        
+                        "note": this.note,                       
+                        "date_ajout": this.date_ajout,            
+                        "derniere_maj": this.derniere_maj,        
+                        "nb_tickets_vendus": this.nb_tickets_vendus,
+                        "id_monument": this.id_monument,          
+                        "id_entreprise": this.id_entreprise,      
+                        "statut_approbation": this.statut_approbation,
+                        "type_evenement": this.type_evenement,    
+                        "besoins_logistiques": this.besoins_logistiques, 
+                        "conditions_annulation": this.conditions_annulation,
+                        "niveau_sonore_prev": this.niveau_sonore_prev, 
+                        "besoin_parking": this.besoin_parking,    
+                        "equipements_specifiques": this.equipements_specifiques, 
+                        "exigences_sanitaires": this.exigences_sanitaires, 
+                        "budget_detaille": this.budget_detaille  
+                    })
+                });
             const data = await response.json();
 
             if (!response.ok) {
@@ -40,28 +118,45 @@ class Evenement {
             return data.map(
                 (event) =>
                     new Evenement(
-                        event.id,
-                        event.title,
-                        event.date,
-                        event.start_time,
-                        event.end_time,
-                        event.id_monument,
-                        event.description,
-                        event.responsible_user_id,
-                        event.stateId,
-                        event.attributsBonus
+                        event.id,                               
+                        event.titre,                         
+                        event.date_debut,               
+                        event.date_fin,                   
+                        event.heure,                         
+                        event.exterieur,                
+                        event.nb_places,                 
+                        event.prix,                           
+                        event.description,            
+                        event.objet_requis,        
+                        event.statut,                     
+                        event.type,                          
+                        event.note,                          
+                        event.date_ajout,             
+                        event.derniere_maj,           
+                        event.nb_tickets_vendus,
+                        event.id_monument,             
+                        event.id_entreprise,         
+                        event.statut_approbation, 
+                        event.type_evenement,      
+                        event.besoins_logistiques,
+                        event.conditions_annulation, 
+                        event.niveau_sonore_prev,
+                        event.besoin_parking,      
+                        event.equipements_specifiques, 
+                        event.exigences_sanitaires,
+                        event.budget_detaille,
                     )
             );
         } catch (error) {
             console.error("Erreur lors de la récupération des événements :", error);
             throw error;
-        }*/
+        }
     }
 
     // Récupérer les événements par utilisateur
     static async fetchByUserId(userId) {
-        return this.falseData().filter((event) => true);
-        /*
+        //return this.falseData().filter((event) => true);
+        
         try {
             const url = `http://82.165.56.139/MonaApi/data/backJP/api.php/evenements?responsible_user_id=${userId}`;
             const response = await fetch(url);
@@ -74,55 +169,42 @@ class Evenement {
             return data.map(
                 (event) =>
                     new Evenement(
-                        event.id,
-                        event.title,
-                        event.date,
-                        event.start_time,
-                        event.end_time,
-                        event.id_monument,
-                        event.description,
-                        event.responsible_user_id,
-                        event.stateId,
-                        event.attributsBonus
+                        event.id,                               
+                        event.titre,                         
+                        event.date_debut,               
+                        event.date_fin,                   
+                        event.heure,                         
+                        event.exterieur,                
+                        event.nb_places,                 
+                        event.prix,                           
+                        event.description,            
+                        event.objet_requis,        
+                        event.statut,                     
+                        event.type,                          
+                        event.note,                          
+                        event.date_ajout,             
+                        event.derniere_maj,           
+                        event.nb_tickets_vendus,
+                        event.id_monument,             
+                        event.id_entreprise,         
+                        event.statut_approbation, 
+                        event.type_evenement,      
+                        event.besoins_logistiques,
+                        event.conditions_annulation, 
+                        event.niveau_sonore_prev,
+                        event.besoin_parking,      
+                        event.equipements_specifiques, 
+                        event.exigences_sanitaires,
+                        event.budget_detaille,
                     )
             );
         } catch (error) {
             console.error("Erreur lors de la récupération des événements par utilisateur :", error);
             throw error;
-        }*/
+        }
     }
 
     async addEvent(){
-        
-        /*try {
-            const url = `http://82.165.56.139/MonaApi/data/backJP/api.php/evenements?responsible_user_id=${userId}`;
-            const response = await fetch(url);
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Erreur lors de la récupération des événements par utilisateur");
-            }
-
-            return data.map(
-                (event) =>
-                    new Evenement(
-                        event.id,
-                        event.title,
-                        event.date,
-                        event.start_time,
-                        event.end_time,
-                        event.id_monument,
-                        event.description,
-                        event.responsible_user_id,
-                        event.stateId,
-                        event.attributsBonus
-                    )
-            );
-        } catch (error) {
-            console.error("Erreur lors de la récupération des événements par utilisateur :", error);
-            throw error;
-        }*/
-       const dateAjout = new Date()//pour envoyer la date d'ajout
             try {
                 const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
                     method: "POST",
@@ -130,19 +212,36 @@ class Evenement {
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        "titre": this.title,
-                        "date": this.date,
-                        "heureDebut": this.heureDebut,
-                        "heureFin": this.heureFin,
-                        "lieu": this.lieu,
-                        "description": this.description,
-                        "responsable": this.responsible_user_id,
-                        "etat": this.stateId,
-                        "date_ajout" : dateAjout
-                    } 
-                    )
+                        "id": this.id,                             
+                        "titre": this.titre,                      
+                        "date_debut": this.date_debut,             
+                        "date_fin": this.date_fin,                 
+                        "heure": this.heure,                       
+                        "exterieur": this.exterieur,              
+                        "nb_places": this.nb_places,              
+                        "prix": this.prix,                        
+                        "description": this.description,          
+                        "objet_requis": this.objet_requis,        
+                        "statut": this.statut,                    
+                        "type": this.type,                        
+                        "note": this.note,                       
+                        "date_ajout": this.date_ajout,            
+                        "derniere_maj": this.derniere_maj,        
+                        "nb_tickets_vendus": this.nb_tickets_vendus,
+                        "id_monument": this.id_monument,          
+                        "id_entreprise": this.id_entreprise,      
+                        "statut_approbation": this.statut_approbation,
+                        "type_evenement": this.type_evenement,    
+                        "besoins_logistiques": this.besoins_logistiques, 
+                        "conditions_annulation": this.conditions_annulation,
+                        "niveau_sonore_prev": this.niveau_sonore_prev, 
+                        "besoin_parking": this.besoin_parking,    
+                        "equipements_specifiques": this.equipements_specifiques, 
+                        "exigences_sanitaires": this.exigences_sanitaires, 
+                        "budget_detaille": this.budget_detaille  
+                    })
                 });
-    
+  
                 const data = await response.json();
     
                 if (!response.ok || !data) {

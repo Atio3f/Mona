@@ -8,6 +8,7 @@ import Monument from "../models/Monument";
 import MonumentDetails from "./MonumentDetails";
 import MonumentCard from "../components/MonumentCard";
 import { RxReload } from "react-icons/rx";
+import { ToastContainer, toast } from "react-toastify";
 
 const  CreateEventView = () => {
     
@@ -51,9 +52,17 @@ const  CreateEventView = () => {
     const dateToText = (event) => {
         setDate(document.querySelector('.date').value);
         const input = document.querySelector('.date');
-  
         input.type = "text";
-        input.value = document.querySelector('.date').value != "" ? document.querySelector('.date').value.split('-').reverse().join('/') : "Date de l'évènement" ; //On met l'apercu de la date dans l'ordre JJ/MM/AAAA pour garder la cohérence avec celui de l'input(et la lisibilité)
+        const ajd = new Date();
+        const strAjd = `${ajd.getFullYear()}-${String(ajd.getMonth() + 1).padStart(2, '0')}-${String(ajd.getDate()).padStart(2, '0')}`;
+        if (input.value < strAjd) { //On vérifie si la date rentrée n'est pas antérieure à la date du jour
+            console.log("ERROR");
+            toast.error("Date rentrée déjà passée");
+            input.value = '';
+            setDate(strAjd); //On met la date du jour si jamais la date inscrite est antérieure à la date d'aujourd'hui
+          } else {
+            input.value = document.querySelector('.date').value != "" ? document.querySelector('.date').value.split('-').reverse().join('/') : "Date de l'évènement" ; //On met l'apercu de la date dans l'ordre JJ/MM/AAAA pour garder la cohérence avec celui de l'input(et la lisibilité)
+          }
         console.log();
   
     }
@@ -162,47 +171,52 @@ const  CreateEventView = () => {
     return (
     <div className="creationEventCadre" >
         <div>
-            
+            <ToastContainer autoClose={3000} />
            
             
                 <form id="formCreateEvent" onSubmit={createEvent}>
                     <h2>Créer un Événement</h2>
                     <div id="formEvent">
-                        <select id="eventType" className="eventType" name="eventType"  onChange={eventTypeChange}>
-                            <option value="aucun" hidden>Choississez un type d'évènement</option>
-                            <option value="EscapeGame">Escape Game</option>
-                            <option value="ChasseTresor">Chasse au Trésor</option>
-                            <option value="Theatre">Pièce de théâtre</option>
-                            <option value="Autre">Autre</option>
-                        </select>
-                        <div id="attributBonus">
-                            {eventType =="EscapeGame" ? (
-                                <select id="difficulteEscape"name="difficulteEscape"  value={difficEscape} onChange={difficEscapeChange}>
-                                    <option value="débutant" defaultValue={true}>Débutant</option>
-                                    <option value="intermédiaire">Intermédiaire</option>
-                                    <option value="difficile">Difficile</option>
-                                </select>
-                            )
-                            :(eventType =="ChasseTresor" ? (<></>) 
-                            :(eventType =="Theatre" ? (<></>)
-                            :eventType =="Autre" ? (<></>) 
-                            : <></>) )
-                            }
-                        </div>
-                        <input type="text" id="titleCreate" className="titleCreate" placeholder="Entrez le titre de l'événement" required  />
+                        <p1 className="formEvent">
+                            <select id="eventType" className='eventType'  name="eventType"  onChange={eventTypeChange}>
+                                <option value="aucun" hidden>Choississez un type d'évènement</option>
+                                <option value="EscapeGame">Escape Game</option>
+                                <option value="ChasseTresor">Chasse au Trésor</option>
+                                <option value="Theatre">Pièce de théâtre</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                            <div id="attributBonus">
+                                {eventType =="EscapeGame" ? (
+                                    <select id="difficulteEscape"name="difficulteEscape"  value={difficEscape} onChange={difficEscapeChange}>
+                                        <option value="débutant" defaultValue={true}>Débutant</option>
+                                        <option value="intermédiaire">Intermédiaire</option>
+                                        <option value="difficile">Difficile</option>
+                                    </select>
+                                )
+                                :(eventType =="ChasseTresor" ? (<></>) 
+                                :(eventType =="Theatre" ? (<></>)
+                                :eventType =="Autre" ? (<></>) 
+                                : <></>) )
+                                }
+                            </div>
+                            <input type="text" id="titleCreate" className="titleCreate" placeholder="Entrez le titre de l'événement" required  />
 
-                        <textarea id="descriptionEvent" className="descriptionEvent" placeholder="Ajoutez une description" rows="4" required ></textarea>
+                            <textarea id="descriptionEvent" className="descriptionEvent" placeholder="Ajoutez une description" rows="4" required ></textarea>
 
-                        <input type="text" onFocus={textToDate} onBlur={dateToText} id="date" className="date" placeholder="Date de l'évènement" required />
+                            <input type="text" onFocus={textToDate} onBlur={dateToText} id="date" className="date" placeholder="Date de l'évènement" required />
 
-                        <input type="time" id="start-time" className="start_time" required />
+                            <input type="time" id="start-time" className="start_time" required />
 
-                        <input type="time" id="end-time" className="end_time" required  />
+                            <input type="time" id="end-time" className="end_time" required  />
 
-                        <input type="number" id="placesEvent" className="placesEvent" min="1" placeholder="Entrez le nombre maximum de places" required />
+                            <input type="number" id="placesEvent" className="placesEvent" min="1" placeholder="Entrez le nombre maximum de places" required />
 
-                        <input type="number" id="price" className="price" min="0" step="0.01" placeholder="Entrez le prix par personne" required />
-                        <br></br>
+                            <input type="number" id="price" className="price" min="0" step="0.01" placeholder="Entrez le prix par personne" required />
+                            <br></br>
+                        </p1>
+                        <p2 className="formEvent hidden">
+                            
+                        </p2>
                         <button type="submit" >
                             Soumettre
                         </button>

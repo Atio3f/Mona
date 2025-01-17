@@ -59,7 +59,7 @@ class Evenement {
         this.budget_detaille = budget_detaille;
     }
 
-    //Retire pas les données si la BDD marche un jour sur 2 et que tu me demandes de faire des données fictives
+    //Fausses données en attendant que la Base de données ne marche pas
     static falseData(){
         const event1 = new Evenement(14, "Balade", "2025-05-05", "20:00:00", "22:00:00", 3, "Petite balade", 14, 1, []);
         const event2 = new Evenement(15, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1, []);
@@ -232,13 +232,13 @@ class Evenement {
                         "id_entreprise": this.id_entreprise,      
                         "statut_approbation": this.statut_approbation,
                         "type_evenement": this.type_evenement,    
-                        "besoins_logistiques": this.besoins_logistiques, 
-                        "conditions_annulation": this.conditions_annulation,
-                        "niveau_sonore_prev": this.niveau_sonore_prev, 
-                        "besoin_parking": this.besoin_parking,    
-                        "equipements_specifiques": this.equipements_specifiques, 
-                        "exigences_sanitaires": this.exigences_sanitaires, 
-                        "budget_detaille": this.budget_detaille  
+                        "besoins_logistiques": "", 
+                        "conditions_annulation": "",
+                        "niveau_sonore_prev": "50 db", 
+                        "besoin_parking": false,
+                        "equipements_specifiques": null, 
+                        "exigences_sanitaires": "", 
+                        "budget_detaille": ""
                     })
                 });
   

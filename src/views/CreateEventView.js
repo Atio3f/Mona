@@ -177,7 +177,7 @@ const  CreateEventView = () => {
                 <form id="formCreateEvent" onSubmit={createEvent}>
                     <h2>Créer un Événement</h2>
                     <div id="formEvent">
-                        <p1 className="formEvent">
+                        <div className="formEvent p1">
                             <select id="eventType" className='eventType'  name="eventType"  onChange={eventTypeChange}>
                                 <option value="aucun" hidden>Choississez un type d'évènement</option>
                                 <option value="EscapeGame">Escape Game</option>
@@ -213,10 +213,10 @@ const  CreateEventView = () => {
 
                             <input type="number" id="price" className="price" min="0" step="0.01" placeholder="Entrez le prix par personne" required />
                             <br></br>
-                        </p1>
-                        <p2 className="formEvent hidden">
+                        </div>
+                        <div className="formEvent hidden p2">
                             
-                        </p2>
+                        </div>
                         <button type="submit" >
                             Soumettre
                         </button>

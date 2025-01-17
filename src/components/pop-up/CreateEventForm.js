@@ -27,11 +27,22 @@ const CreateEventForm = ({ onClose, onSave }) => {
     const currentAttribute = attributes[currentIndex];
 
     const handleInputChange = (e) => {
-        const { name, value } = e.target;
-        setFormData((prevData) => ({
-            ...prevData,
-            [name]: value,
-        }));
+        console.log(e.target.value);
+
+        if(attributes[currentAttribute.type] != "select"){
+            const { name, value } = e.target;
+            setFormData((prevData) => ({
+                ...prevData,
+                [name]: value,
+            }));
+        }else{
+            const { name } = e.target;
+            setFormData((prevData) => ({
+                ...prevData,
+                [name]: e.target.value,
+            }));
+        }
+       
     };
 
     const handleNext = () => {

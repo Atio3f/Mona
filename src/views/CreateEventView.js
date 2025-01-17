@@ -10,7 +10,7 @@ import MonumentCard from "../components/MonumentCard";
 import { RxReload } from "react-icons/rx";
 import { ToastContainer, toast } from "react-toastify";
 import CreateEventForm from "../components/pop-up/CreateEventForm";
-
+import { IoAddCircleOutline } from "react-icons/io5";
 
 const  CreateEventView = () => {
     
@@ -21,7 +21,7 @@ const  CreateEventView = () => {
     const [date, setDate] = useState("");
     const [selectedMonument, setSelectedMonument] = useState(null);
     const [filteredMonuments, setFilteredMonuments] = useState([]); // Monuments filtrés pour la recherche
-
+    const [formulaireOpen, setFormOpen] = useState(false);
     const dicoRegionDepart = {
         "Auvergne-Rhône-Alpes": ["Ain", "Allier", "Ardèche", "Cantal", "Drôme", "Isère", "Loire", "Haute-Loire", "Puy-de-Dôme", "Rhône", "Savoie", "Haute-Savoie"],
         "Bourgogne-Franche-Comté": ["Côte-d'Or", "Doubs", "Jura", "Nièvre", "Haute-Saône", "Saône-et-Loire", "Yonne", "Territoire de Belfort"],
@@ -171,16 +171,22 @@ const  CreateEventView = () => {
 
     const handleSaveNewEvent = (dataEvent) => {
         console.log("");
+        setFormOpen();
     }
 
     return (
     <div className="creationEventCadre" >
         <div>
             <ToastContainer autoClose={3000} />
-           
-                <CreateEventForm onSave={handleSaveNewEvent} onClose={() => (true)}/>
+            {!formulaireOpen && 
+                <IoAddCircleOutline className="addEvent" onClick={() => setFormOpen(true)}
+                />}
+                {formulaireOpen && <CreateEventForm
+                                onSave={handleSaveNewEvent} 
+                                onClose={() => setFormOpen(false)}
+                                />}
                 <form id="formCreateEvent" onSubmit={createEvent}>
-                    <h2>Créer un Événement</h2>
+                   {/* <h2>Créer un Événement</h2>
                     <div id="formEvent">
                         <div className="formEvent p1">
                             <select id="eventType" className='eventType'  name="eventType"  onChange={eventTypeChange}>
@@ -226,7 +232,7 @@ const  CreateEventView = () => {
                             Soumettre
                         </button>
                     
-                </div>
+                </div>*/}
                 <div>
                     <h4>Recommandation de monument correspondant aux critères : </h4>
                     <div>

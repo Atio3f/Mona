@@ -127,6 +127,7 @@
   white-space: wrap;
   height: 3.125rem; /* 50px = 3.125rem */
   overflow: hidden;
+  align-content: center;
 }
 
 .rating {

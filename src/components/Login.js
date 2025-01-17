@@ -44,92 +44,92 @@ const Login = () => {
 
   const handleRegisterClick = () => {
     navigate("/register");
-  }
+  };
 
   const disconnected = (e) => {
     e.preventDefault();
     navigate("/home");
   };
-  
+
   const clearError = () => setErrorMessage(""); // Réinitialise le message d'erreur
   const clearInfo = () => setInfoMessage(""); // Réinitialise le message d'information
 
   return (
-      <div className="login-wrapper">
-        <div className="login-container">
-          {/* Logo et texte */}
-          <div className="logo-and-text">
-            <img src={logo} alt="Logo" className="login-logo" />
-            <img src={texte} alt="Mona" className="app-title-text" />
-          </div>
-
-          <p className="login-context">
-            Connectez-vous pour accéder à votre espace personnel ou continuer en tant qu'invité.
-          </p>
-
-          {/* Formulaire de connexion */}
-          <form onSubmit={handleSubmit} noValidate>
-            <div className="input-group">
-              <input
-                  type="text"
-                  placeholder="Nom d'utilisateur"
-                  value={username}
-                  onChange={(e) => {
-                    setUsername(e.target.value);
-                    clearError(); // Supprime l'erreur dès qu'une modification est effectuée
-                  }}
-                  className={errorMessage ? "input-error" : ""}
-                  aria-invalid={!!errorMessage}
-                  required
-              />
-            </div>
-            <div className="input-group">
-              <input
-                  type="password"
-                  placeholder="Mot de passe"
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    clearError(); // Supprime l'erreur dès qu'une modification est effectuée
-                  }}
-                  className={errorMessage ? "input-error" : ""}
-                  aria-invalid={!!errorMessage}
-                  required
-              />
-            </div>
-
-            {/* Message d'erreur */}
-            {errorMessage && <p className="message error">{errorMessage}</p>}
-
-            {/* Bouton de connexion */}
-            <button type="submit" className="boutton-pas-discret">
-              Se connecter
-            </button>
-          </form>
-          
-          <button className="boutton-pas-discret" onClick={handleRegisterClick}>
-            S'inscrire
-            </button>
-
-            <button className="boutton-discret" onClick={disconnected}>
-              Continuer sans se connecter
-            </button>
-          
-     
-          {/* Icône de profil */}
-          <div className="profile-icon" onClick={handleProfileClick}>
-            <i className="fas fa-user-circle"></i>
-          </div>
-
-          {/* Message d'information */}
-          {infoMessage && (
-              <div className="info-popup">
-                <p>{infoMessage}</p>
-                <button onClick={clearInfo}>OK</button>
-              </div>
-          )}
+    <div className="login-wrapper">
+      <div className="login-container">
+        {/* Logo et texte */}
+        <div className="logo-and-text">
+          <img src={logo} alt="Logo" className="login-logo" />
+          <img src={texte} alt="Mona" className="app-title-text" />
         </div>
+
+        <p className="login-context">
+          Connectez-vous pour accéder à votre espace personnel ou continuer en
+          tant qu'invité.
+        </p>
+
+        {/* Formulaire de connexion */}
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="input-group">
+            <input
+              type="text"
+              placeholder="Adresse e-mail"
+              value={username}
+              onChange={(e) => {
+                setUsername(e.target.value);
+                clearError(); // Supprime l'erreur dès qu'une modification est effectuée
+              }}
+              className={errorMessage ? "input-error" : ""}
+              aria-invalid={!!errorMessage}
+              required
+            />
+          </div>
+          <div className="input-group">
+            <input
+              type="password"
+              placeholder="Mot de passe"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                clearError(); // Supprime l'erreur dès qu'une modification est effectuée
+              }}
+              className={errorMessage ? "input-error" : ""}
+              aria-invalid={!!errorMessage}
+              required
+            />
+          </div>
+
+          {/* Message d'erreur */}
+          {errorMessage && <p className="message error">{errorMessage}</p>}
+
+          {/* Bouton de connexion */}
+          <button type="submit" className="boutton-pas-discret">
+            Se connecter
+          </button>
+        </form>
+
+        <button className="boutton-pas-discret" onClick={handleRegisterClick}>
+          S'inscrire
+        </button>
+
+        <button className="boutton-discret" onClick={disconnected}>
+          Continuer sans se connecter
+        </button>
+
+        {/* Icône de profil */}
+        <div className="profile-icon" onClick={handleProfileClick}>
+          <i className="fas fa-user-circle"></i>
+        </div>
+
+        {/* Message d'information */}
+        {infoMessage && (
+          <div className="info-popup">
+            <p>{infoMessage}</p>
+            <button onClick={clearInfo}>OK</button>
+          </div>
+        )}
       </div>
+    </div>
   );
 };
 

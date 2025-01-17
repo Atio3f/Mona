@@ -9,6 +9,8 @@ import MonumentDetails from "./MonumentDetails";
 import MonumentCard from "../components/MonumentCard";
 import { RxReload } from "react-icons/rx";
 import { ToastContainer, toast } from "react-toastify";
+import CreateEventForm from "../components/pop-up/CreateEventForm";
+
 
 const  CreateEventView = () => {
     
@@ -167,13 +169,16 @@ const  CreateEventView = () => {
         
       }
 
+    const handleSaveNewEvent = (dataEvent) => {
+        console.log("");
+    }
 
     return (
     <div className="creationEventCadre" >
         <div>
             <ToastContainer autoClose={3000} />
            
-            
+                <CreateEventForm onSave={handleSaveNewEvent} onClose={() => (true)}/>
                 <form id="formCreateEvent" onSubmit={createEvent}>
                     <h2>Créer un Événement</h2>
                     <div id="formEvent">

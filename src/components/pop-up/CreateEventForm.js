@@ -1,19 +1,22 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import "../../css/CreateMonumentDetailsForm.css";
+import { ToastContainer, toast } from "react-toastify";
 
-const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
+const CreateEventForm = ({ onClose, onSave }) => {
     const attributes = [
         { key: "titre", label: "Titre de l'évènement", type: "text" },
         { key: "date_debut", label: "Date de début", type: "date" },
         { key: "date_fin", label: "Date de fin", type: "date" },
-        { key: "heure de début", label: "Heure de début", type: "time" },
-        { key: "heure de fin", label: "Heure de fin", type: "time" },
-        { key: "type_evenement", label: "Type d'évènement", type: "text" },
-        { key: "exterieur", label: "Activité extérieure?", type: "checkbox" },
+        { key: "heure_debut", label: "Heure de début", type: "time" },
+        { key: "heure_fin", label: "Heure de fin", type: "time" },
+        { key: "type_evenement", label: "Type d'évènement", type: "select" },
         { key: "description", label: "Description", type: "text" },
         { key: "prix", label: "Prix", type: "number" },
         { key: "nb_places", label: "Nombre de places max", type: "number" },
+        { key: "exterieur", label: "Activité extérieure?", type: "checkbox" },
+        { key: "finalise", label: "Finaliser  la création?", type: "checkbox"}
+
 
         // Champs restants
     ];
@@ -32,8 +35,12 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     };
 
     const handleNext = () => {
-        if (currentIndex < attributes.length - 1) {
-            setCurrentIndex(currentIndex + 1);
+        if(formData[currentAttribute.key]){
+            if (currentIndex < attributes.length - 1) {
+                setCurrentIndex(currentIndex + 1);
+            }}
+        else{
+            toast.error("Veuillez rentrer une valeur");
         }
     };
 
@@ -44,43 +51,50 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     };
 
     const handleSave = () => {
-        onSave(formData); // Envoi les données au parent
+        console.log(currentAttribute);
+        if(currentAttribute){
+            onSave(formData); // Envoi les données au parent
+        }else{
+            toast.error("");
+        }
     };
 
     const renderField = () => {
-        {currentAttribute.type === "select" ? (
-            <select
-                id="eventType"
-                className="eventType"
-                name="eventType"
-                onChange={eventTypeChange}
-            >
-                <option value="aucun" hidden>
-                    Choisissez un type d'évènement
-                </option>
-                <option value="EscapeGame">Escape Game</option>
-                <option value="ChasseTresor">Chasse au Trésor</option>
-                <option value="Theatre">Pièce de théâtre</option>
-                <option value="Autre">Autre</option>
-            </select>
-        ) : (
-            <input
-                type={currentAttribute.type}
-                name={currentAttribute.key}
-                value={formData[currentAttribute.key] || ""}
-                onChange={handleInputChange}
-                {...(currentAttribute.type === "number" ? { min: 1 } : {})}
-                required
-            />
-        )}
+        if(currentAttribute.type === "select"){
+            return (<select
+                        id="eventType"
+                        className="eventType"
+                        name="eventType"
+                        onChange={handleInputChange}
+                    >
+                        <option value="aucun" hidden>
+                            Choisissez un type d'évènement
+                        </option>
+                        <option value="EscapeGame">Escape Game</option>
+                        <option value="ChasseTresor">Chasse au Trésor</option>
+                        <option value="Theatre">Pièce de théâtre</option>
+                        <option value="Autre">Autre</option>
+                    </select>)
+        }else{
+            return(
+                <input
+                    type={currentAttribute.type}
+                    name={currentAttribute.key}
+                    value={formData[currentAttribute.key] || ""}
+                    onChange={handleInputChange}
+                    {...(currentAttribute.type === "number" ? { min: 1 } : {})}
+                    required
+            />)
+        }
     };
 
     return (
         <div className="overlay">
+            <ToastContainer autoClose={2000} limit={2}/>
             <div className="create-form-overlay">
                 <div className="popup-form">
                     <div className="popup-form-content">
-                        <h3>Ajouter un nouveau monument</h3>
+                        <h3>Ajouter un nouveau évènement</h3>
                         <div className="field-container">
                             <label>{currentAttribute.label} :</label>
                             {renderField()}
@@ -105,9 +119,9 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             );
             };
 
-            CreateMonumentDetailsForm.propTypes = {
+            CreateEventForm.propTypes = {
             onClose: PropTypes.func.isRequired,
             onSave: PropTypes.func.isRequired,
         };
 
-            export default CreateMonumentDetailsForm;
+            export default CreateEventForm;

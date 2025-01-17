@@ -18,12 +18,14 @@ import ParcheminPopup from "./ParcheminPopup";
 import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";
 
-const Header = ({ onSearch }) => {
+const Header = ({ onSearch , currentPath}) => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
   const [showLogoutPopup, setShowLogoutPopup] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showDevelopmentPopup, setShowDevelopmentPopup] = useState(false);
+
+  const cacheRecherche = currentPath === "/profile";
 
   const [notifications, setNotifications] = useState([
     "Bienvenue sur Mona !",
@@ -96,25 +98,30 @@ const Header = ({ onSearch }) => {
       <Link to="/home" className="logo-container">
         <img src={logo} alt="Logo du projet" className="project-logo" />
       </Link>
-      <div className="header-search">
-        <FaSearch className="icon search-icon" />
-        <input
-          type="text"
-          placeholder="Rechercher un lieu"
-          className="search-input"
-          onChange={(e) => onSearch(e.target.value)}
-        />
 
-        <FaFilter className="icon filter-icon" />
+      {!cacheRecherche && (
 
-        <div className="filter-choose">
-          <p>Trier par :</p>
+        <div className="header-search">
+          <FaSearch className="icon search-icon" />
+          <input
+            type="text"
+            placeholder="Rechercher un lieu"
+            className="search-input"
+            onChange={(e) => onSearch(e.target.value)}
+          />
 
-          <button className="Date-filter">date</button>
+          <FaFilter className="icon filter-icon" />
 
-          <button className="Name-filter">nom</button>
+          <div className="filter-choose">
+            <p>Trier par :</p>
+
+            <button className="Date-filter">date</button>
+
+            <button className="Name-filter">nom</button>
+          </div>
         </div>
-      </div>
+
+      )}
 
       <div className="header-icons">
         <FaShoppingBag className="icon" onClick={handleCartClick} />

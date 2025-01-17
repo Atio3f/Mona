@@ -41,6 +41,12 @@
   gap: 20px;
 }
 
+.logo-container + .header-icons {
+
+  padding-left: 62%;
+
+}
+
 .icon:hover {
   color: var(--icon-hover); /* Orange clair */
 }

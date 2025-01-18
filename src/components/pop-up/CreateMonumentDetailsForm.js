@@ -91,14 +91,19 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const [searchQuery, setSearchQuery] = useState("");
     const [isSearching, setIsSearching] = useState(false);
 
+    // Initialiser les champs avec des valeurs vides
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
+        const initialData = {};
+        attributes.forEach((attr) => {
+            initialData[attr.key] = ""; // Initialise tous les champs à une valeur vide
+        });
+
         if (user && user.id) {
-            setFormData((prevData) => ({
-                ...prevData,
-                utilisateur_id: user.id,
-            }));
+            initialData.utilisateur_id = user.id;
         }
+
+        setFormData(initialData);
     }, []);
 
     const currentAttribute = attributes[currentIndex];
@@ -134,7 +139,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         if (query.length > 2) {
             setIsSearching(true);
             try {
-                const results = await Monument.fetchByName(query);
+                const results = await Monument.fetchByName(query.toLowerCase()); // Envoi insensible à la casse
                 setSearchResults(results);
             } catch (error) {
                 console.error("Erreur lors de la recherche des monuments :", error);

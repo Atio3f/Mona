@@ -71,7 +71,7 @@ const CreateEventForm = ({ onClose, onSave }) => {
         if(formData[currentAttribute] == true){
             onSave(formData); // Envoi les données au parent
         }else{
-            toast.error("");
+            toast.error("Veuillez cocher pour finaliser");
         }
     };
 

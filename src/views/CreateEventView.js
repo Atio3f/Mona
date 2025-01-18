@@ -14,7 +14,7 @@ import { IoAddCircleOutline } from "react-icons/io5";
 
 const  CreateEventView = () => {
     
-    const [eventType, setEventType] = useState("aucun");
+    const [type_evenement, setEventType] = useState("aucun");
     const [difficEscape, setDifficEscape] = useState("");
     const [region, setRegion] = useState("aucun");
     const [departement, setDepartement] = useState("aucun");
@@ -90,7 +90,7 @@ const  CreateEventView = () => {
         const responsible_user_id = 2; // Exemple : utilisateur connecté
         const stateId = 1; // Exemple : état initial de l'événement (ex: brouillon)
         let attBonus = {};
-        if(eventType == "EscapeGame"){
+        if(type_evenement == "EscapeGame"){
             attBonus["difficEscape"] = difficEscape;
         }
 
@@ -109,8 +109,8 @@ const  CreateEventView = () => {
     
         console.log("Événement créé :", newEvent);
     }
-    const eventTypeChange = () => {
-        setEventType( document.getElementById("eventType").value);
+    const type_evenementChange = () => {
+        setEventType( document.getElementById("type_evenement").value);
     }
     const difficEscapeChange = () => {    
         setDifficEscape( document.getElementById("difficulteEscape").value);
@@ -136,8 +136,8 @@ const  CreateEventView = () => {
         
     }
     const eventDepartementChange = () => {
-        setDepartement( document.getElementById("eventType").value);
-        if(document.getElementById("eventType").value == "aucun"){
+        setDepartement( document.getElementById("type_evenement").value);
+        if(document.getElementById("type_evenement").value == "aucun"){
             showListMonuReco();
         }
     }
@@ -189,7 +189,7 @@ const  CreateEventView = () => {
                    {/* <h2>Créer un Événement</h2>
                     <div id="formEvent">
                         <div className="formEvent p1">
-                            <select id="eventType" className='eventType'  name="eventType"  onChange={eventTypeChange}>
+                            <select id="type_evenement" className='type_evenement'  name="type_evenement"  onChange={type_evenementChange}>
                                 <option value="aucun" hidden>Choississez un type d'évènement</option>
                                 <option value="EscapeGame">Escape Game</option>
                                 <option value="ChasseTresor">Chasse au Trésor</option>
@@ -197,16 +197,16 @@ const  CreateEventView = () => {
                                 <option value="Autre">Autre</option>
                             </select>
                             <div id="attributBonus">
-                                {eventType =="EscapeGame" ? (
+                                {type_evenement =="EscapeGame" ? (
                                     <select id="difficulteEscape"name="difficulteEscape"  value={difficEscape} onChange={difficEscapeChange}>
                                         <option value="débutant" defaultValue={true}>Débutant</option>
                                         <option value="intermédiaire">Intermédiaire</option>
                                         <option value="difficile">Difficile</option>
                                     </select>
                                 )
-                                :(eventType =="ChasseTresor" ? (<></>) 
-                                :(eventType =="Theatre" ? (<></>)
-                                :eventType =="Autre" ? (<></>) 
+                                :(type_evenement =="ChasseTresor" ? (<></>) 
+                                :(type_evenement =="Theatre" ? (<></>)
+                                :type_evenement =="Autre" ? (<></>) 
                                 : <></>) )
                                 }
                             </div>
@@ -233,9 +233,9 @@ const  CreateEventView = () => {
                         </button>
                     
                 </div>*/}
-                <div>
+                <div >
                     <h4>Recommandation de monument correspondant aux critères : </h4>
-                    <div>
+                    <div className="createEventDepartement">
                         
                         <select id="eventRegion" className="eventRegion" name="eventRegion"  onChange={eventRegionChange}>
                             <option value="aucun" hidden>Région</option>

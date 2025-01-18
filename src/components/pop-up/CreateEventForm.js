@@ -26,29 +26,33 @@ const CreateEventForm = ({ onClose, onSave }) => {
 
     const currentAttribute = attributes[currentIndex];
 
+    
     const handleInputChange = (e) => {
-        console.log(e.target.value);
+        
+        const { name } = e.target;
+        setFormData((prevData) => ({
+            ...prevData,
+            [name]: e.target.value,
+        }));
+       
+    };
 
-        if(attributes[currentAttribute.type] != "select"){
-            const { name, value } = e.target;
-            setFormData((prevData) => ({
-                ...prevData,
-                [name]: value,
-            }));
-        }else{
-            const { name } = e.target;
+    const handleSelectChange = (e) => {
+        const { name } = e.target;
             setFormData((prevData) => ({
                 ...prevData,
                 [name]: e.target.value,
             }));
-        }
-       
-    };
-
+    }
     const handleNext = () => {
+        console.log("TEST " + currentAttribute.key);
+        console.log(formData);
         if(formData[currentAttribute.key]){
             if (currentIndex < attributes.length - 1) {
                 setCurrentIndex(currentIndex + 1);
+                if(currentAttribute.type=="checkbox" && !formData[currentAttribute]){
+                    formData[currentAttribute] = false;
+                }
             }}
         else{
             toast.error("Veuillez rentrer une valeur");
@@ -63,6 +67,7 @@ const CreateEventForm = ({ onClose, onSave }) => {
 
     const handleSave = () => {
         console.log(currentAttribute);
+        
         if(currentAttribute){
             onSave(formData); // Envoi les données au parent
         }else{
@@ -73,10 +78,10 @@ const CreateEventForm = ({ onClose, onSave }) => {
     const renderField = () => {
         if(currentAttribute.type === "select"){
             return (<select
-                        id="eventType"
-                        className="eventType"
-                        name="eventType"
-                        onChange={handleInputChange}
+                        id="type_evenement"
+                        className="type_evenement"
+                        name="type_evenement"
+                        onChange={handleSelectChange}
                     >
                         <option value="aucun" hidden>
                             Choisissez un type d'évènement

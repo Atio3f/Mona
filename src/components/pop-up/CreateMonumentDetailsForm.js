@@ -6,20 +6,83 @@ import "../../css/CreateMonumentDetailsForm.css";
 const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const attributes = [
         { key: "monument_id", label: "ID du Monument", type: "search" },
-        { key: "materiel_disponible", label: "Matériel Disponible", type: "text" },
+        {
+            key: "materiel_disponible",
+            label: "Matériel Disponible",
+            type: "checkbox",
+            options: [
+                "Scène",
+                "Écran géant",
+                "Éclairage",
+                "Chaises",
+                "Sonorisation",
+                "Espace extérieur",
+            ],
+        },
+        {
+            key: "ressources_demandees",
+            label: "Ressources Demandées",
+            type: "checkbox",
+            options: [
+                "Groupes électrogènes",
+                "Techniciens",
+                "Vidéoprojecteurs",
+                "Stands alimentaires",
+                "WiFi",
+                "Sécurité",
+            ],
+        },
+        {
+            key: "type_evenements_autorises",
+            label: "Types d'Évènements Autorisés",
+            type: "checkbox",
+            options: [
+                "Concerts",
+                "Conférences",
+                "Spectacles",
+                "Foires",
+                "Expositions",
+                "Ateliers",
+            ],
+        },
+        {
+            key: "zones_accessibles",
+            label: "Zones Accessibles",
+            type: "checkbox",
+            options: [
+                "Esplanade centrale",
+                "Jardins",
+                "Terrasses",
+                "Salles intérieures",
+                "Parking",
+                "Entrées principales",
+            ],
+        },
+        {
+            key: "connectivite_internet",
+            label: "Connectivité Internet",
+            type: "checkbox",
+            options: ["WiFi", "Ethernet", "4G", "Pas de connexion"],
+        },
+        {
+            key: "risque_environnemental",
+            label: "Risque Environnemental",
+            type: "checkbox",
+            options: [
+                "Risque météo",
+                "Déchets plastiques",
+                "Pollution sonore",
+                "Émissions CO2",
+                "Dégradation des sols",
+            ],
+        },
         { key: "repartition_budget", label: "Répartition du Budget", type: "text" },
-        { key: "ressources_demandees", label: "Ressources Demandées", type: "text" },
         { key: "plan_activites", label: "Plan des Activités", type: "text" },
-        { key: "impact_environnemental", label: "Impact Environnemental", type: "text" },
-        { key: "type_evenements_autorises", label: "Types d'Évènements Autorisés", type: "text" },
-        { key: "zones_accessibles", label: "Zones Accessibles", type: "text" },
         { key: "contraintes_acoustiques", label: "Contraintes Acoustiques", type: "text" },
         { key: "capacite_maximale", label: "Capacité Maximale", type: "number" },
         { key: "disponibilite_stationnement", label: "Disponibilité du Stationnement", type: "number" },
-        { key: "connectivite_internet", label: "Connectivité Internet", type: "text" },
         { key: "cout_par_heure", label: "Coût par Heure (€)", type: "number" },
         { key: "niveau_acces_infrastructures", label: "Niveau d'Accès aux Infrastructures", type: "text" },
-        { key: "risque_environnemental", label: "Risque Environnemental", type: "text" },
     ];
 
     const [formData, setFormData] = useState({});
@@ -28,7 +91,6 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const [searchQuery, setSearchQuery] = useState("");
     const [isSearching, setIsSearching] = useState(false);
 
-    // Récupère l'utilisateur depuis sessionStorage
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
         if (user && user.id) {
@@ -51,6 +113,19 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         if (name === "monument_id") {
             handleSearch(value);
         }
+    };
+
+    const handleCheckboxChange = (key, option) => {
+        setFormData((prevData) => {
+            const currentValues = prevData[key] ? prevData[key].split(",") : [];
+            const updatedValues = currentValues.includes(option)
+                ? currentValues.filter((v) => v !== option)
+                : [...currentValues, option];
+            return {
+                ...prevData,
+                [key]: updatedValues.join(","),
+            };
+        });
     };
 
     const handleSearch = async (query) => {
@@ -97,7 +172,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     };
 
     const renderField = () => {
-        if (currentAttribute.key === "monument_id") {
+        if (currentAttribute.type === "search") {
             return (
                 <div className="search-container" style={{ width: "100%" }}>
                     <input
@@ -121,6 +196,25 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                             ))}
                         </ul>
                     )}
+                </div>
+            );
+        } else if (currentAttribute.type === "checkbox") {
+            return (
+                <div className="checkbox-group">
+                    {currentAttribute.options.map((option) => (
+                        <label key={option}>
+                            <input
+                                type="checkbox"
+                                name={currentAttribute.key}
+                                checked={
+                                    formData[currentAttribute.key]?.split(",").includes(option) ||
+                                    false
+                                }
+                                onChange={() => handleCheckboxChange(currentAttribute.key, option)}
+                            />
+                            {option}
+                        </label>
+                    ))}
                 </div>
             );
         }

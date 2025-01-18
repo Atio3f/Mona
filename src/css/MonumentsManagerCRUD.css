@@ -10,14 +10,7 @@
   width: 100%; /* Prend toute la largeur disponible */
 }
 
-.monuments-list {
-  width: 30%; /* La liste des monuments occupe 30% de la largeur */
-  max-width: 600px; /* Limite maximale pour la colonne des monuments */
-  padding-right: 10px; /* Espace entre la liste et la carte */
-  overflow-y: auto; /* Active le défilement vertical si nécessaire */
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ajoute une légère ombre */
-  background-color: white; /* Assure un fond propre */
-}
+
 
 .monuments-list h3 {
   font-size: 1.5rem;

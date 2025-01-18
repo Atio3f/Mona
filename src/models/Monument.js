@@ -110,6 +110,30 @@ class Monument {
             throw error;
         }
     }
+
+    // Méthode pour récupérer les monuments par nom
+    static async fetchByName(name) {
+        try {
+            const response = await fetch(`${CONFIG.BASE_URL}monuments?nom=${encodeURIComponent(name)}`);
+            const contentType = response.headers.get("content-type");
+
+            if (!contentType || !contentType.includes("application/json")) {
+                throw new Error(`La réponse n'est pas en JSON. Type reçu : ${contentType || "inconnu"}.`);
+            }
+
+            const data = await response.json();
+
+            if (!response.ok || !data) {
+                throw new Error(data.message || "Erreur lors de la récupération des monuments par nom.");
+            }
+
+            return data.map((monument) => new Monument(monument));
+        } catch (error) {
+            console.error("Erreur lors de la récupération des monuments par nom :", error);
+            throw error;
+        }
+    }
+
 }
 
 export default Monument;

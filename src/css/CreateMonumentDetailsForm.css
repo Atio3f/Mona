@@ -15,25 +15,24 @@
     background-color: #fef4e5;
     border: 2px solid #dca986;
     border-radius: 10px;
-    width: 400px;
+    width: 70vw; /* Plus large */
+    height: 80vh; /* Plus haut */
     max-width: 90%; /* Adapte la taille sur les petits écrans */
-    padding: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 40px; /* Plus de padding pour mieux espacer les contenus */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Plus de profondeur pour l'ombre */
     position: relative;
-    text-align: center;
-    transform: translate(-50%, -50%);
-    top: 50%;
-    left: 50%;
+    text-align: left; /* Alignement gauche pour une meilleure lisibilité */
+    overflow-y: auto; /* Permet le défilement si le contenu dépasse */
 }
 
 .popup-form-content h3 {
     margin-bottom: 20px;
-    font-size: 1.5rem;
+    font-size: 2rem; /* Augmente la taille de la police */
     color: #4a2f21;
 }
 
 .field-container {
-    margin-bottom: 20px;
+    margin-bottom: 30px; /* Plus d'espace entre les champs */
 }
 
 .field-container label {
@@ -41,36 +40,27 @@
     margin-bottom: 10px;
     font-weight: bold;
     color: #4a2f21;
+    font-size: 1.2rem; /* Texte plus grand */
 }
 
-.field-container input {
+.field-container input,
+.field-container select {
     width: 100%;
-    padding: 8px;
+    padding: 12px; /* Plus de padding pour les champs */
     border: 1px solid #dca986;
     border-radius: 5px;
-    font-size: 1rem;
-}
-
-.checkbox-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-size: 0.9rem;
-    color: #4a2f21;
-}
-
-.checkbox-group input {
-    margin-right: 10px;
+    font-size: 1.1rem; /* Taille de police légèrement augmentée */
 }
 
 .navigation-buttons {
     display: flex;
     justify-content: space-between;
-    margin-top: 20px;
+    margin-top: 30px; /* Espace plus grand au-dessus des boutons */
 }
 
 .navigation-buttons button {
-    padding: 10px 15px;
-    font-size: 1rem;
+    padding: 15px 20px; /* Boutons plus grands */
+    font-size: 1.2rem; /* Taille de texte augmentée */
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -90,35 +80,47 @@
 
 .close-button {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 15px;
+    right: 15px;
     background: none;
     border: none;
-    font-size: 1.2rem;
+    font-size: 1.5rem; /* Icône plus grande */
     cursor: pointer;
     color: #dca986;
 }
 
-.create-form-overlay {
-    display: flex;
-    justify-content: center; /* Centre horizontalement */
-    align-items: center; /* Centre verticalement */
-    z-index: 1000; /* Au-dessus de tout autre élément */
-    height: 25vh;
-    width: auto;
+.search-container {
+    position: relative;
 }
 
-.popup-form {
-    background-color: #fef4e5;
-    border: 2px solid #dca986;
-    border-radius: 10px;
-    height: 45vh;
-    max-width: 90%; /* Pour écrans plus petits */
-    padding: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    text-align: center;
+.search-results {
+    position: absolute;
+    background: white;
+    border: 1px solid #dca986;
+    border-radius: 5px;
+    max-height: 200px; /* Limite la hauteur de la liste */
+    overflow-y: auto; /* Permet le défilement si trop de résultats */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    z-index: 1000;
 }
 
-.popup-form-content select{
-    width: 90%;
+.search-results li {
+    padding: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #4a2f21;
+}
+
+.search-results li:hover {
+    background: #fef4e5;
+}
+
+.loading {
+    font-size: 1rem;
+    color: #4a2f21;
+    margin-top: 10px;
+    text-align: left;
 }

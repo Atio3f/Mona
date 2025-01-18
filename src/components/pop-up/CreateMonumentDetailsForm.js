@@ -5,7 +5,7 @@ import "../../css/CreateMonumentDetailsForm.css";
 
 const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const attributes = [
-        { key: "monument_id", label: "ID du Monument", type: "search" },
+        { key: "monument_id", label: "Nom du Monument", type: "search" },
         {
             key: "materiel_disponible",
             label: "Matériel Disponible",

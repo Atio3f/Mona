@@ -177,7 +177,7 @@ const  CreateEventView = () => {
     return (
     <div className="creationEventCadre" >
         <div>
-            <ToastContainer autoClose={3000} />
+            <ToastContainer autoClose={3000} limit={1}/>
             {!formulaireOpen && 
                 <IoAddCircleOutline className="addEvent" onClick={() => setFormOpen(true)}
                 />}

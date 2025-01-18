@@ -77,7 +77,7 @@ const MonumentsManagerCRUD = () => {
 
     return (
         <div className="monuments-manager-container">
-            <ToastContainer autoClose={3000} />
+            <ToastContainer autoClose={3000} limit={1} />
             <div className="main-content">
                 <div className="monuments-list">
                     <div className="list-header">

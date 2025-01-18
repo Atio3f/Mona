@@ -19,7 +19,7 @@
     max-width: 90%; /* Adapte la taille sur les petits écrans */
     padding: 20px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    position: relative;
+    position: absolute;
     text-align: center;
     transform: translate(-50%, -50%);
     top: 50%;

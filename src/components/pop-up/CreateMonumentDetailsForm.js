@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import Monument from "../../models/Monument"; // Assurez-vous que le chemin est correct
 import "../../css/CreateMonumentDetailsForm.css";
+import ParcheminPopup from "../ParcheminPopup";
 
 const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const attributes = [
@@ -93,8 +94,8 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const [searchResults, setSearchResults] = useState([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [isSearching, setIsSearching] = useState(false);
+    const [isPopupOpen, setIsPopupOpen] = useState(false); // État pour afficher la popup
 
-    // Initialiser les champs avec des valeurs vides
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
         const initialData = {};
@@ -108,8 +109,6 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
 
         setFormData(initialData);
     }, []);
-
-    const currentAttribute = attributes[currentIndex];
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -125,9 +124,8 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
 
     const handleFileChange = (e) => {
         const file = e.target.files[0];
-        setFileData(file); // Stocke le fichier dans le state
+        setFileData(file);
 
-        // Crée un URL pour prévisualiser le fichier
         if (file) {
             const fileUrl = URL.createObjectURL(file);
             setPdfPreviewUrl(fileUrl);
@@ -155,7 +153,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         if (query.length > 2) {
             setIsSearching(true);
             try {
-                const results = await Monument.fetchByName(query.toLowerCase()); // Envoi insensible à la casse
+                const results = await Monument.fetchByName(query.toLowerCase());
                 setSearchResults(results);
             } catch (error) {
                 console.error("Erreur lors de la recherche des monuments :", error);
@@ -176,24 +174,19 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         setSearchResults([]);
     };
 
-    const handleNext = () => {
-        if (currentIndex < attributes.length - 1) {
-            setCurrentIndex(currentIndex + 1);
-        }
-    };
-
-    const handlePrevious = () => {
-        if (currentIndex > 0) {
-            setCurrentIndex(currentIndex - 1);
-        }
-    };
-
     const handleSave = () => {
         const completeData = { ...formData, facture_pdf: fileData };
         onSave(completeData); // Envoi des données au parent
+        setIsPopupOpen(true); // Affiche la popup
+    };
+
+    const handleClosePopup = () => {
+        setIsPopupOpen(false); // Ferme la popup
+        onClose(); // Ferme le formulaire
     };
 
     const renderField = () => {
+        const currentAttribute = attributes[currentIndex];
         return (
             <div className="field-container">
                 <label htmlFor={currentAttribute.key}>{currentAttribute.label}</label>
@@ -283,31 +276,36 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         );
     };
 
-
-
     return (
         <div className="overlay">
-            <div className="create-form-overlay">
-                <div className="popup-form">
-                    <div className="popup-form-content">
-                        <h3>Ajouter un nouveau monument</h3>
-                        <div className="field-container">{renderField()}</div>
-                    </div>
-                    <div className="navigation-buttons bottom-navigation">
-                        <button onClick={handlePrevious} disabled={currentIndex === 0}>
-                            Précédent
-                        </button>
-                        {currentIndex < attributes.length - 1 ? (
-                            <button onClick={handleNext}>Suivant</button>
-                        ) : (
-                            <button onClick={handleSave}>Enregistrer</button>
-                        )}
-                    </div>
-                    <button className="close-button" onClick={onClose}>
-                        X
-                    </button>
+            <div className="popup-form">
+                <div className="popup-form-content">
+                    <h3>Ajouter un nouveau monument</h3>
+                    <div className="field-container">{renderField()}</div>
                 </div>
+                <div className="navigation-buttons bottom-navigation">
+                    <button onClick={() => setCurrentIndex(currentIndex - 1)} disabled={currentIndex === 0}>
+                        Précédent
+                    </button>
+                    {currentIndex < attributes.length - 1 ? (
+                        <button onClick={() => setCurrentIndex(currentIndex + 1)}>
+                            Suivant
+                        </button>
+                    ) : (
+                        <button onClick={handleSave}>Enregistrer</button>
+                    )}
+                </div>
+                <button className="close-button" onClick={onClose}>
+                    X
+                </button>
             </div>
+            {/* Popup de confirmation */}
+            <ParcheminPopup
+                isOpen={isPopupOpen}
+                title="Confirmation"
+                content="Votre demande a bien été enregistrée. Vous recevrez une réponse dans les plus brefs délais."
+                onClose={handleClosePopup}
+            />
         </div>
     );
 };

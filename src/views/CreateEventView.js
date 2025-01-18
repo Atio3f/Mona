@@ -170,7 +170,7 @@ const  CreateEventView = () => {
       }
 
     const handleSaveNewEvent = (dataEvent) => {
-        console.log("");
+        console.log(dataEvent);
         setFormOpen();
     }
 

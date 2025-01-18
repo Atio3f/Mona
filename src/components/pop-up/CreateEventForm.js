@@ -29,11 +29,20 @@ const CreateEventForm = ({ onClose, onSave }) => {
     
     const handleInputChange = (e) => {
         
-        const { name } = e.target;
-        setFormData((prevData) => ({
-            ...prevData,
-            [name]: e.target.value,
-        }));
+        if(e.target.type == "checkbox"){
+            const { name } = e.target;
+            setFormData((prevData) => ({
+                ...prevData,
+                [name]: e.target.checked,
+            }));
+        }else{
+            const { name } = e.target;
+            setFormData((prevData) => ({
+                ...prevData,
+                [name]: e.target.value,
+            }));
+        }
+        
        
     };
 
@@ -45,15 +54,17 @@ const CreateEventForm = ({ onClose, onSave }) => {
             }));
     }
     const handleNext = () => {
-        console.log("TEST " + currentAttribute.key);
-        console.log(formData);
+        //console.log("TEST " + currentAttribute.key);
+        //console.log(formData);
         if(formData[currentAttribute.key]){
             if (currentIndex < attributes.length - 1) {
                 setCurrentIndex(currentIndex + 1);
                 if(currentAttribute.type=="checkbox" && !formData[currentAttribute]){
                     formData[currentAttribute] = false;
                 }
-            }}
+            }
+            console.log(formData);}
+            
         else{
             toast.error("Veuillez rentrer une valeur");
         }
@@ -66,9 +77,7 @@ const CreateEventForm = ({ onClose, onSave }) => {
     };
 
     const handleSave = () => {
-        console.log(currentAttribute);
-        
-        if(formData[currentAttribute] == true){
+        if(formData["finalise"] == true){
             onSave(formData); // Envoi les données au parent
         }else{
             toast.error("Veuillez cocher pour finaliser");
@@ -96,7 +105,8 @@ const CreateEventForm = ({ onClose, onSave }) => {
                 <input
                     type={currentAttribute.type}
                     name={currentAttribute.key}
-                    value={formData[currentAttribute.key] || (currentAttribute.type=="checkbox" ? false : "")}
+                    value={formData[currentAttribute.key] || ""}
+                    checked={(currentAttribute.type=="checkbox" ? formData[currentAttribute.key] || false : false)}
                     onChange={handleInputChange}
                     {...(currentAttribute.type === "number" ? { min: 1 } : {})}
                     required

@@ -105,7 +105,7 @@
     background-color: #fef4e5;
     border: 2px solid #dca986;
     border-radius: 10px;
-    width: 400px;
+    min-width: 10vh;
     max-width: 90%; /* Pour s'adapter aux écrans plus petits */
     padding: 20px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);

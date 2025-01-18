@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import Monument from "../../models/Monument"; // Assurez-vous que le chemin est correct
 import "../../css/CreateMonumentDetailsForm.css";
@@ -6,8 +6,20 @@ import "../../css/CreateMonumentDetailsForm.css";
 const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const attributes = [
         { key: "monument_id", label: "ID du Monument", type: "search" },
-        { key: "utilisateur_id", label: "ID de l'Utilisateur", type: "number" },
-        // Ajoutez les champs restants ici
+        { key: "materiel_disponible", label: "Matériel Disponible", type: "text" },
+        { key: "repartition_budget", label: "Répartition du Budget", type: "text" },
+        { key: "ressources_demandees", label: "Ressources Demandées", type: "text" },
+        { key: "plan_activites", label: "Plan des Activités", type: "text" },
+        { key: "impact_environnemental", label: "Impact Environnemental", type: "text" },
+        { key: "type_evenements_autorises", label: "Types d'Évènements Autorisés", type: "text" },
+        { key: "zones_accessibles", label: "Zones Accessibles", type: "text" },
+        { key: "contraintes_acoustiques", label: "Contraintes Acoustiques", type: "text" },
+        { key: "capacite_maximale", label: "Capacité Maximale", type: "number" },
+        { key: "disponibilite_stationnement", label: "Disponibilité du Stationnement", type: "number" },
+        { key: "connectivite_internet", label: "Connectivité Internet", type: "text" },
+        { key: "cout_par_heure", label: "Coût par Heure (€)", type: "number" },
+        { key: "niveau_acces_infrastructures", label: "Niveau d'Accès aux Infrastructures", type: "text" },
+        { key: "risque_environnemental", label: "Risque Environnemental", type: "text" },
     ];
 
     const [formData, setFormData] = useState({});
@@ -15,6 +27,17 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const [searchResults, setSearchResults] = useState([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [isSearching, setIsSearching] = useState(false);
+
+    // Récupère l'utilisateur depuis sessionStorage
+    useEffect(() => {
+        const user = JSON.parse(sessionStorage.getItem("user"));
+        if (user && user.id) {
+            setFormData((prevData) => ({
+                ...prevData,
+                utilisateur_id: user.id,
+            }));
+        }
+    }, []);
 
     const currentAttribute = attributes[currentIndex];
 
@@ -33,7 +56,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const handleSearch = async (query) => {
         setSearchQuery(query);
 
-        if (query.length > 2) { // Recherche uniquement si la requête est longue
+        if (query.length > 2) {
             setIsSearching(true);
             try {
                 const results = await Monument.fetchByName(query);
@@ -54,7 +77,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             monument_id: monument.id,
         }));
         setSearchQuery(monument.name);
-        setSearchResults([]); // Masquer les résultats une fois sélectionné
+        setSearchResults([]);
     };
 
     const handleNext = () => {
@@ -70,19 +93,20 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     };
 
     const handleSave = () => {
-        onSave(formData); // Envoi les données au parent
+        onSave(formData); // Envoi des données au parent
     };
 
     const renderField = () => {
         if (currentAttribute.key === "monument_id") {
             return (
-                <div className="search-container">
+                <div className="search-container" style={{ width: "100%" }}>
                     <input
                         type="search"
                         name={currentAttribute.key}
                         value={searchQuery}
                         placeholder="Rechercher un monument"
                         onChange={(e) => handleInputChange(e)}
+                        style={{ width: "100%" }}
                     />
                     {isSearching && <div className="loading">Recherche...</div>}
                     {searchResults.length > 0 && (
@@ -120,16 +144,16 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                             <label>{currentAttribute.label} :</label>
                             {renderField()}
                         </div>
-                        <div className="navigation-buttons">
-                            <button onClick={handlePrevious} disabled={currentIndex === 0}>
-                                Précédent
-                            </button>
-                            {currentIndex < attributes.length - 1 ? (
-                                <button onClick={handleNext}>Suivant</button>
-                            ) : (
-                                <button onClick={handleSave}>Enregistrer</button>
-                            )}
-                        </div>
+                    </div>
+                    <div className="navigation-buttons bottom-navigation">
+                        <button onClick={handlePrevious} disabled={currentIndex === 0}>
+                            Précédent
+                        </button>
+                        {currentIndex < attributes.length - 1 ? (
+                            <button onClick={handleNext}>Suivant</button>
+                        ) : (
+                            <button onClick={handleSave}>Enregistrer</button>
+                        )}
                     </div>
                     <button className="close-button" onClick={onClose}>
                         X

@@ -87,19 +87,29 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     ];
 
     const [formData, setFormData] = useState({});
-    const [fileData, setFileData] = useState(null);
-    const [pdfPreviewUrl, setPdfPreviewUrl] = useState("");
+    const [fileData, setFileData] = useState(null); // Stocke le fichier sélectionné
+    const [pdfPreviewUrl, setPdfPreviewUrl] = useState(""); // URL pour afficher le PDF
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [searchResults, setSearchResults] = useState([]);
     const [searchQuery, setSearchQuery] = useState("");
+    const [isSearching, setIsSearching] = useState(false);
 
+    // Initialiser les champs avec des valeurs vides
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
         const initialData = {};
+        attributes.forEach((attr) => {
+            initialData[attr.key] = ""; // Initialise tous les champs à une valeur vide
+        });
+
         if (user && user.id) {
             initialData.utilisateur_id = user.id;
         }
+
         setFormData(initialData);
     }, []);
+
+    const currentAttribute = attributes[currentIndex];
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -107,11 +117,17 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             ...prevData,
             [name]: value,
         }));
+
+        if (name === "monument_id") {
+            handleSearch(value);
+        }
     };
 
     const handleFileChange = (e) => {
         const file = e.target.files[0];
-        setFileData(file);
+        setFileData(file); // Stocke le fichier dans le state
+
+        // Crée un URL pour prévisualiser le fichier
         if (file) {
             const fileUrl = URL.createObjectURL(file);
             setPdfPreviewUrl(fileUrl);
@@ -120,10 +136,154 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         }
     };
 
+    const handleCheckboxChange = (key, option) => {
+        setFormData((prevData) => {
+            const currentValues = prevData[key] ? prevData[key].split(",") : [];
+            const updatedValues = currentValues.includes(option)
+                ? currentValues.filter((v) => v !== option)
+                : [...currentValues, option];
+            return {
+                ...prevData,
+                [key]: updatedValues.join(","),
+            };
+        });
+    };
+
+    const handleSearch = async (query) => {
+        setSearchQuery(query);
+
+        if (query.length > 2) {
+            setIsSearching(true);
+            try {
+                const results = await Monument.fetchByName(query.toLowerCase()); // Envoi insensible à la casse
+                setSearchResults(results);
+            } catch (error) {
+                console.error("Erreur lors de la recherche des monuments :", error);
+            } finally {
+                setIsSearching(false);
+            }
+        } else {
+            setSearchResults([]);
+        }
+    };
+
+    const handleSelectMonument = (monument) => {
+        setFormData((prevData) => ({
+            ...prevData,
+            monument_id: monument.id,
+        }));
+        setSearchQuery(monument.name);
+        setSearchResults([]);
+    };
+
+    const handleNext = () => {
+        if (currentIndex < attributes.length - 1) {
+            setCurrentIndex(currentIndex + 1);
+        }
+    };
+
+    const handlePrevious = () => {
+        if (currentIndex > 0) {
+            setCurrentIndex(currentIndex - 1);
+        }
+    };
+
     const handleSave = () => {
         const completeData = { ...formData, facture_pdf: fileData };
-        onSave(completeData);
+        onSave(completeData); // Envoi des données au parent
     };
+
+    const renderField = () => {
+        return (
+            <div className="field-container">
+                <label htmlFor={currentAttribute.key}>{currentAttribute.label}</label>
+                {currentAttribute.type === "search" && (
+                    <div className="search-container">
+                        <input
+                            id={currentAttribute.key}
+                            type="search"
+                            name={currentAttribute.key}
+                            value={searchQuery}
+                            placeholder="Rechercher un monument"
+                            onChange={(e) => handleInputChange(e)}
+                        />
+                        {isSearching && <div className="loading">Recherche...</div>}
+                        {searchResults.length > 0 && (
+                            <ul className="search-results">
+                                {searchResults.map((monument) => (
+                                    <li
+                                        key={monument.id}
+                                        onClick={() => handleSelectMonument(monument)}
+                                    >
+                                        {monument.name}
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                )}
+                {currentAttribute.type === "checkbox" && (
+                    <div className="checkbox-group">
+                        {currentAttribute.options.map((option) => (
+                            <label key={option}>
+                                <input
+                                    type="checkbox"
+                                    name={currentAttribute.key}
+                                    checked={
+                                        formData[currentAttribute.key]?.split(",").includes(option) ||
+                                        false
+                                    }
+                                    onChange={() => handleCheckboxChange(currentAttribute.key, option)}
+                                />
+                                {option}
+                            </label>
+                        ))}
+                    </div>
+                )}
+                {currentAttribute.type === "file" && (
+                    <div className="file-section">
+                        <div className="file-upload">
+                            <label htmlFor={currentAttribute.key}>
+                                Choisir un fichier PDF
+                            </label>
+                            <input
+                                id={currentAttribute.key}
+                                type="file"
+                                name={currentAttribute.key}
+                                accept="application/pdf"
+                                onChange={handleFileChange}
+                            />
+                            {fileData && (
+                                <div className="file-name">
+                                    <p>{fileData.name}</p>
+                                </div>
+                            )}
+                        </div>
+                        {pdfPreviewUrl && (
+                            <iframe
+                                src={pdfPreviewUrl}
+                                title="Aperçu du PDF"
+                                className="pdf-preview"
+                            />
+                        )}
+                    </div>
+                )}
+                {currentAttribute.type !== "search" &&
+                    currentAttribute.type !== "checkbox" &&
+                    currentAttribute.type !== "file" && (
+                        <input
+                            id={currentAttribute.key}
+                            type={currentAttribute.type}
+                            name={currentAttribute.key}
+                            value={formData[currentAttribute.key] || ""}
+                            onChange={handleInputChange}
+                        />
+                    )}
+            </div>
+        );
+    };
+
+
 
     return (
         <div className="overlay">
@@ -131,38 +291,21 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                 <div className="popup-form">
                     <div className="popup-form-content">
                         <h3>Ajouter un nouveau monument</h3>
-                        <div className="file-section">
-                            <div className="file-upload">
-                                <label htmlFor="facture-pdf">Choisir un fichier PDF</label>
-                                <input
-                                    type="file"
-                                    id="facture-pdf"
-                                    name="facture_pdf"
-                                    accept="application/pdf"
-                                    onChange={handleFileChange}
-                                />
-                                {fileData && <p>{fileData.name}</p>}
-                            </div>
-                            {pdfPreviewUrl && (
-                                <div className="pdf-preview">
-                                    <iframe
-                                        src={pdfPreviewUrl}
-                                        title="Aperçu du PDF"
-                                        style={{
-                                            width: "100%",
-                                            height: "400px",
-                                            border: "1px solid #dca986",
-                                            borderRadius: "5px",
-                                        }}
-                                    />
-                                </div>
-                            )}
-                        </div>
+                        <div className="field-container">{renderField()}</div>
                     </div>
-                    <div className="navigation-buttons">
-                        <button onClick={onClose}>Précédent</button>
-                        <button onClick={handleSave}>Enregistrer</button>
+                    <div className="navigation-buttons bottom-navigation">
+                        <button onClick={handlePrevious} disabled={currentIndex === 0}>
+                            Précédent
+                        </button>
+                        {currentIndex < attributes.length - 1 ? (
+                            <button onClick={handleNext}>Suivant</button>
+                        ) : (
+                            <button onClick={handleSave}>Enregistrer</button>
+                        )}
                     </div>
+                    <button className="close-button" onClick={onClose}>
+                        X
+                    </button>
                 </div>
             </div>
         </div>

@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
-import Monument from "../models/Monument";
+import { fetchMonumentsAndDetails } from "../models/MonumentAndDetails";
 import MonumentListItem from "./MonumentListItem";
-import CreateMonumentDetailsForm from "./pop-up/CreateMonumentDetailsForm"; // Import du formulaire de création
+import CreateMonumentDetailsForm from "./pop-up/CreateMonumentDetailsForm";
 import { ToastContainer, toast } from "react-toastify";
-import { TbBuildingStore, TbPlus } from "react-icons/tb"; // Icone "Ajouter"
+import { MdOutlineAddHome } from "react-icons/md";
 import "react-toastify/dist/ReactToastify.css";
 import "leaflet/dist/leaflet.css";
 import "../css/MonumentsManagerCRUD.css";
 import L from "leaflet";
 import ReactDOMServer from "react-dom/server";
-import { MdOutlineAddHome } from "react-icons/md";
+import { TbBuildingStore } from "react-icons/tb";
 
 const chateauIcon = new L.DivIcon({
     html: ReactDOMServer.renderToString(<TbBuildingStore style={{ color: "#0077FF", fontSize: "48px" }} />),
@@ -23,14 +23,23 @@ const chateauIcon = new L.DivIcon({
 const MonumentsManagerCRUD = () => {
     const [monumentsWithDetails, setMonumentsWithDetails] = useState([]);
     const [selectedMonument, setSelectedMonument] = useState(null);
-    const [showCreateForm, setShowCreateForm] = useState(false); // État pour afficher/masquer le formulaire de création
+    const [showCreateForm, setShowCreateForm] = useState(false);
 
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
-        if (user && user.role == 2) {
-            console.log("User connected :", user);
-            Monument.fetchByUserId(user.id)
-                .then((data) => setMonumentsWithDetails(data))
+        if (user && user.role === 2) {
+            fetchMonumentsAndDetails(user.id)
+                .then(({ monuments, monumentDetails }) => {
+                    console.log("Monuments :", monuments);
+                    console.log("MonumentDetails :", monumentDetails);
+
+                    setMonumentsWithDetails(
+                        monuments.map((monument) => ({
+                            monument,
+                            details: monumentDetails.find((detail) => detail.monument_id === monument.id),
+                        }))
+                    );
+                })
                 .catch((error) => {
                     console.error("Erreur lors du chargement des monuments :", error);
                     toast.error("Erreur lors du chargement des monuments.");
@@ -39,6 +48,22 @@ const MonumentsManagerCRUD = () => {
             toast.warn("Accès refusé. Vous n'êtes pas autorisé à gérer les monuments.");
         }
     }, []);
+
+
+    const handleSaveNewMonument = () => {
+        setShowCreateForm(false);
+        const user = JSON.parse(sessionStorage.getItem("user"));
+        fetchMonumentsAndDetails(user.id)
+            .then(({ monuments, monumentDetails }) =>
+                setMonumentsWithDetails(
+                    monuments.map((monument) => ({
+                        monument,
+                        details: monumentDetails.find((detail) => detail.monument_id === monument.id),
+                    }))
+                )
+            )
+            .catch((error) => console.error("Erreur lors du rafraîchissement des monuments :", error));
+    };
 
     const CenterMapOnMonument = ({ monument }) => {
         const map = useMap();
@@ -50,32 +75,25 @@ const MonumentsManagerCRUD = () => {
         return null;
     };
 
-    const handleSaveNewMonument = () => {
-        setShowCreateForm(false);
-        Monument.fetchByUserId(JSON.parse(sessionStorage.getItem("user")).id) // Rafraîchir la liste après ajout
-            .then((data) => setMonumentsWithDetails(data))
-            .catch((error) => console.error("Erreur lors du rafraîchissement des monuments :", error));
-    };
-
     return (
         <div className="monuments-manager-container">
             <ToastContainer autoClose={3000} />
             <div className="main-content">
-                {/* Partie gauche : Liste des monuments */}
                 <div className="monuments-list">
                     <div className="list-header">
                         <h3>Mes monuments</h3>
-
-                        <MdOutlineAddHome className="add-monument-button"
-                                          onClick={() => setShowCreateForm(true)}
-                                          title="Ajouter un monument" />
+                        <MdOutlineAddHome
+                            className="add-monument-button"
+                            onClick={() => setShowCreateForm(true)}
+                            title="Ajouter un monument"
+                        />
                     </div>
                     <ul>
                         {monumentsWithDetails.map(({ monument, details }) => (
                             <MonumentListItem
                                 key={monument.id}
                                 monument={monument}
-                                details={details}
+                                details={details || {}} // Passer un objet vide si les détails sont manquants
                                 isActive={selectedMonument?.monument?.id === monument.id}
                                 onSelect={() => setSelectedMonument({ monument, details })}
                             />
@@ -83,10 +101,9 @@ const MonumentsManagerCRUD = () => {
                     </ul>
                 </div>
 
-                {/* Partie droite : Carte OpenStreetMap */}
                 <div className="map-container">
                     <MapContainer
-                        center={[46.603354, 1.888334]} // Centre par défaut (France)
+                        center={[46.603354, 1.888334]}
                         zoom={6}
                         style={{ height: "100%", width: "100%" }}
                     >
@@ -107,14 +124,11 @@ const MonumentsManagerCRUD = () => {
                                 </Popup>
                             </Marker>
                         ))}
-                        {selectedMonument && (
-                            <CenterMapOnMonument monument={selectedMonument.monument} />
-                        )}
+                        {selectedMonument && <CenterMapOnMonument monument={selectedMonument.monument} />}
                     </MapContainer>
                 </div>
             </div>
 
-            {/* Affichage du formulaire de création */}
             {showCreateForm && (
                 <CreateMonumentDetailsForm
                     onClose={() => setShowCreateForm(false)}

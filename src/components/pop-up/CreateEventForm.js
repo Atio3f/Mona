@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
-import "../../css/CreateMonumentDetailsForm.css";
+import "../../css/CreateEventForm.css";
 import { ToastContainer, toast } from "react-toastify";
 
 const CreateEventForm = ({ onClose, onSave }) => {
@@ -68,7 +68,7 @@ const CreateEventForm = ({ onClose, onSave }) => {
     const handleSave = () => {
         console.log(currentAttribute);
         
-        if(currentAttribute){
+        if(formData[currentAttribute] == true){
             onSave(formData); // Envoi les données au parent
         }else{
             toast.error("");
@@ -96,7 +96,7 @@ const CreateEventForm = ({ onClose, onSave }) => {
                 <input
                     type={currentAttribute.type}
                     name={currentAttribute.key}
-                    value={formData[currentAttribute.key] || ""}
+                    value={formData[currentAttribute.key] || (currentAttribute.type=="checkbox" ? false : "")}
                     onChange={handleInputChange}
                     {...(currentAttribute.type === "number" ? { min: 1 } : {})}
                     required
@@ -105,17 +105,17 @@ const CreateEventForm = ({ onClose, onSave }) => {
     };
 
     return (
-        <div className="overlay">
+        <div className="overlay-event">
             <ToastContainer autoClose={2000} limit={2}/>
-            <div className="create-form-overlay">
-                <div className="popup-form">
-                    <div className="popup-form-content">
+            <div className="create-form-overlay-event">
+                <div className="popup-form-event">
+                    <div className="popup-form-content-event">
                         <h3>Ajouter un nouveau évènement</h3>
-                        <div className="field-container">
+                        <div className="field-container-event">
                             <label>{currentAttribute.label} :</label>
                             {renderField()}
                         </div>
-                        <div className="navigation-buttons">
+                        <div className="navigation-buttons-event">
                             <button onClick={handlePrevious} disabled={currentIndex === 0}>
                                 Précédent
                             </button>
@@ -126,7 +126,7 @@ const CreateEventForm = ({ onClose, onSave }) => {
                             )}
                         </div>
                     </div>
-                    <button className="close-button" onClick={onClose}>
+                    <button className="close-button-event" onClick={onClose}>
                         X
                     </button>
                 </div>

@@ -22,6 +22,7 @@ const  CreateEventView = () => {
     const [selectedMonument, setSelectedMonument] = useState(null);
     const [filteredMonuments, setFilteredMonuments] = useState([]); // Monuments filtrés pour la recherche
     const [formulaireOpen, setFormOpen] = useState(false);
+    const [dataForm, setDataForm] = useState({});
     const dicoRegionDepart = {
         "Auvergne-Rhône-Alpes": ["Ain", "Allier", "Ardèche", "Cantal", "Drôme", "Isère", "Loire", "Haute-Loire", "Puy-de-Dôme", "Rhône", "Savoie", "Haute-Savoie"],
         "Bourgogne-Franche-Comté": ["Côte-d'Or", "Doubs", "Jura", "Nièvre", "Haute-Saône", "Saône-et-Loire", "Yonne", "Territoire de Belfort"],
@@ -143,7 +144,7 @@ const  CreateEventView = () => {
     const handleSaveNewEvent = (dataEvent) => {
         console.log(dataEvent);
         //setFormOpen(false); jsp si c'est nécessaire
-        
+        setDataForm(dataEvent);
         Evenement.addEvent(dataEvent, user.id);
         
     }
@@ -159,6 +160,7 @@ const  CreateEventView = () => {
                                 onSave={handleSaveNewEvent} 
                                 onClose={() => setFormOpen(false)}
                                 />}
+                {dataForm != {} && <></>}
                 <form id="formCreateEvent" >
                    {/* <h2>Créer un Événement</h2>
                     <div id="formEvent">

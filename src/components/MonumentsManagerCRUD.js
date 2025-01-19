@@ -11,13 +11,14 @@ import "../css/MonumentsManagerCRUD.css";
 import L from "leaflet";
 import ReactDOMServer from "react-dom/server";
 import { TbBuildingStore } from "react-icons/tb";
+import {PiCastleTurret} from "react-icons/pi";
 
 const chateauIcon = new L.DivIcon({
-    html: ReactDOMServer.renderToString(<TbBuildingStore style={{ color: "#0077FF", fontSize: "48px" }} />),
+    html: ReactDOMServer.renderToString(<PiCastleTurret  style={{ color: "var(--icon-hover)" , fontSize: "32px" }} />),
     className: "custom-chateau-icon",
-    iconSize: [48, 48],
-    iconAnchor: [24, 48],
-    popupAnchor: [0, -48],
+    iconSize: [32, 32],
+    iconAnchor: [16, 32],
+    popupAnchor: [0, -32],
 });
 
 const MonumentsManagerCRUD = () => {
@@ -30,9 +31,6 @@ const MonumentsManagerCRUD = () => {
         if (user && user.role === 2) {
             fetchMonumentsAndDetails(user.id)
                 .then(({ monuments, monumentDetails }) => {
-                    console.log("Monuments :", monuments);
-                    console.log("MonumentDetails :", monumentDetails);
-
                     setMonumentsWithDetails(
                         monuments.map((monument) => ({
                             monument,
@@ -40,15 +38,13 @@ const MonumentsManagerCRUD = () => {
                         }))
                     );
                 })
-                .catch((error) => {
-                    console.error("Erreur lors du chargement des monuments :", error);
+                .catch(() => {
                     toast.error("Erreur lors du chargement des monuments.");
                 });
         } else {
             toast.warn("Accès refusé. Vous n'êtes pas autorisé à gérer les monuments.");
         }
     }, []);
-
 
     const handleSaveNewMonument = () => {
         setShowCreateForm(false);
@@ -62,7 +58,7 @@ const MonumentsManagerCRUD = () => {
                     }))
                 )
             )
-            .catch((error) => console.error("Erreur lors du rafraîchissement des monuments :", error));
+            .catch(() => console.error("Erreur lors du rafraîchissement des monuments"));
     };
 
     const CenterMapOnMonument = ({ monument }) => {
@@ -81,7 +77,7 @@ const MonumentsManagerCRUD = () => {
             <div className="main-content">
                 <div className="monuments-list">
                     <div className="list-header">
-                        <h3>Mes monuments</h3>
+                        <h3 className="titreMon">Mes Monuments</h3>
                         <MdOutlineAddHome
                             className="add-monument-button"
                             onClick={() => setShowCreateForm(true)}
@@ -93,7 +89,7 @@ const MonumentsManagerCRUD = () => {
                             <MonumentListItem
                                 key={monument.id}
                                 monument={monument}
-                                details={details || {}} // Passer un objet vide si les détails sont manquants
+                                details={details || {}}
                                 isActive={selectedMonument?.monument?.id === monument.id}
                                 onSelect={() => setSelectedMonument({ monument, details })}
                             />

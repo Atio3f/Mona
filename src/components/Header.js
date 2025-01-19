@@ -53,7 +53,9 @@ const Header = ({ onSearch , currentPath}) => {
       navigate("/myMonuments");
     } else if (user?.role == 3) {
       navigate("/myEvents");
-    } else {
+    }else if (user?.role == 1) {
+        navigate("/admin");
+      }else {
       // Optionnel : afficher une alerte ou rediriger vers une page par défaut
       console.warn("Role inconnu. Redirection par défaut.");
     }

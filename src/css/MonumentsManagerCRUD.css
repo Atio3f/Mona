@@ -1,65 +1,86 @@
 .monuments-manager-container {
-  display: flex;
-  height: 80vh;
-  background-color: #f4f5f7;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f4f5f7;
+    font-family: 'Roboto', sans-serif;
 }
 
 .main-content {
-  display: flex; /* Organise les colonnes horizontalement */
-  height: 100%; /* Prend toute la hauteur disponible */
-  width: 100%; /* Prend toute la largeur disponible */
+    display: flex;
+    flex: 1;
+    gap: 20px;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-
-
-.monuments-list h3 {
-  font-size: 1.5rem;
-  color: #ff6f61;
-  margin-bottom: 10px;
-  border-bottom: 2px solid #ff6f61;
-  padding-bottom: 5px;
+.monuments-list {
+    flex: 0 0 40%;
+    background-color: #ffffff;
+    border-right: 1px solid #ddd;
+    padding: 15px;
+    overflow-y: auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 .monuments-list ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .monument-item {
-  padding: 15px;
-  margin-bottom: 15px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  cursor: pointer;
-  background: linear-gradient(145deg, #fdf1db, #f9e2c7);
-  transition: transform 0.2s, box-shadow 0.2s;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: var(--generic-tab);
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+    cursor: pointer;
 }
 
+
+.monument-item:nth-child(even) {
+    background-color: #f7f9fc; /* Gris très clair */
+}
+
+/* Effet au survol */
 .monument-item:hover {
-  transform: scale(1.02);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: scale(1.02);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    background-color: #dfeffc; /* Bleu clair plus intense */
 }
 
+/* État actif */
 .monument-item.active {
-  background-color: #e6f7ff;
-  border-color: #ff6f61;
+    background-color: #0077ff; /* Couleur primaire */
+    border-color: #0056cc; /* Couleur primaire foncée */
+    color: #ffffff; /* Texte en blanc */
+}
+
+/* Texte pour l'élément actif */
+.monument-item.active h3,
+.monument-item.active p {
+    color: #ffffff;
 }
 
 .monument-details li {
-  margin: 5px 0; /* Espacement entre les lignes */
-  padding: 0;
+    margin: 5px 0;
+    padding: 0;
 }
 
 .map-container {
-  flex: 1; /* La carte occupe tout l'espace restant */
-  height: 100%; /* La carte prend toute la hauteur */
-  background-color: white; /* Assure un fond propre */
+    flex: 0 0 60%;
+    height: 100%;
+    background-color: #fff;
 }
 
 .map-container > div {
-  height: 100%; /* La carte prend toute la hauteur interne */
-  width: 100%; /* La carte prend toute la largeur interne */
+    height: 100%;
+    width: 100%;
 }
 
 .list-header {
@@ -70,23 +91,30 @@
 }
 
 .add-monument-button {
-    background-color: white;
-    color: black;
-    border: none;
-    border-radius: 50%;
-    width: 60px;
-    height: 60px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #0077ff;
+    color: white;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: transform 0.2s, background-color 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .add-monument-button:hover {
-    background: linear-gradient(145deg, #fdf1db, #f9e2c7);
+    background-color: #0056cc;
+    transform: scale(1.1);
 }
 
+.titreMon {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
 
 .overlay {
     position: fixed;
@@ -96,7 +124,7 @@
     height: 100vh;
     background: rgba(0, 0, 0, 0.5);
     z-index: 1000;
-    display: flex; /* Utilisation de flexbox pour centrer */
+    display: flex;
     justify-content: center;
     align-items: center;
 }
@@ -105,11 +133,10 @@
     background-color: #fef4e5;
     border: 2px solid #dca986;
     border-radius: 10px;
-    min-width: 10vh;
-    max-width: 90%; /* Pour s'adapter aux écrans plus petits */
+    min-width: 300px;
+    max-width: 90%;
     padding: 20px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    position: absolute; /* Nécessaire pour positionner le bouton de fermeture au centre */
     text-align: center;
 }
 
@@ -120,12 +147,12 @@
 }
 
 .field-container {
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .field-container label {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
     font-weight: bold;
     color: #4a2f21;
 }
@@ -136,41 +163,4 @@
     border: 1px solid #dca986;
     border-radius: 5px;
     font-size: 1rem;
-}
-
-.navigation-buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-}
-
-.navigation-buttons button {
-    padding: 10px 15px;
-    font-size: 1rem;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    background-color: #dca986;
-    color: white;
-    transition: background-color 0.3s ease;
-}
-
-.navigation-buttons button:hover {
-    background-color: #b3795e;
-}
-
-.navigation-buttons button:disabled {
-    background-color: #ccc;
-    cursor: not-allowed;
-}
-
-.close-button {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: none;
-    border: none;
-    font-size: 1.2rem;
-    cursor: pointer;
-    color: #dca986;
 }

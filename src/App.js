@@ -17,6 +17,7 @@ import CreateEventView from "./views/CreateEventView";
 import EventList from "./views/EventList";
 import Cart from "./views/CartView";
 import AchatView from "./views/AchatView";
+import AdminView from "./views/AdminView.jsx";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -29,41 +30,45 @@ function App() {
       setUser(JSON.parse(storedUser));
     }
     const eventId =
-      location.pathname == "negociation"
-        ? sessionStorage.getItem("eventId")
-        : -1;
+        location.pathname === "/negociation"
+            ? sessionStorage.getItem("eventId")
+            : -1;
     if (eventId) {
-      setUser(JSON.parse(storedUser));
+      setEventId(eventId);
     }
-  }, []);
+  }, [location]);
 
   return (
-    <div className="App">
-      {location.pathname !== "/login" && location.pathname !== "/register" && (
-        <Header currentPath={location.pathname}/>
-      )}
-      <div className="app-content">
-        <Routes>
-          <Route path="/*" element={<Navigate to="/home" />} />
-          <Route path="/" element={<Navigate to="/home" />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/home" element={<MonumentGridView />} />
-          <Route path="/event" element={<EventList />} />
-          <Route path="/timeline" element={<TimelineView />} />
-          <Route path="/calendar" element={<Calendar />} />
-          <Route path="/monuments/:id" element={<MonumentDetails />} />
-          <Route path="/profile" element={<UserProfile />} />
-          <Route path="/politique" element={<PrivacyPolicy />} />
-          <Route path="/myMonuments" element={<MonumentsManagerView />} />
-          <Route path="/createEvent" element={<CreateEventView />} />
-          <Route path="/myEvents" element={<EventsManagerView />} />
-          <Route path="/negociation" element={<NegotiationEventView />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/achat" element={<AchatView />} />
-        </Routes>
+      <div className="App">
+        {/* Header visible sauf pour certaines pages */}
+        {location.pathname !== "/login" && location.pathname !== "/register" && (
+            <Header currentPath={location.pathname} />
+        )}
+
+        {/* Contenu principal */}
+        <div className="app-content">
+          <Routes>
+            <Route path="/*" element={<Navigate to="/home" />} />
+            <Route path="/" element={<Navigate to="/home" />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/home" element={<MonumentGridView />} />
+            <Route path="/event" element={<EventList />} />
+            <Route path="/timeline" element={<TimelineView />} />
+            <Route path="/calendar" element={<Calendar />} />
+            <Route path="/monuments/:id" element={<MonumentDetails />} />
+            <Route path="/profile" element={<UserProfile />} />
+            <Route path="/politique" element={<PrivacyPolicy />} />
+            <Route path="/myMonuments" element={<MonumentsManagerView />} />
+            <Route path="/createEvent" element={<CreateEventView />} />
+            <Route path="/myEvents" element={<EventsManagerView />} />
+            <Route path="/negociation" element={<NegotiationEventView />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/achat" element={<AchatView />} />
+            <Route path="/admin" element={<AdminView />} />
+          </Routes>
+        </div>
       </div>
-    </div>
   );
 }
 

@@ -9,9 +9,16 @@
   pointer-events: none;
 }
 
-.app-content {
-  padding-top: 4%; /* Ajustez cette valeur à la hauteur réelle de votre header */
+
+header {
+  flex-shrink: 0;
 }
+
+.app-content {
+  flex: 1;
+  padding: 20px;
+}
+
 
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {

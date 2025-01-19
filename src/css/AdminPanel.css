@@ -1,0 +1,81 @@
+.admin-panel-container {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px; /* Réduction de l'espacement */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-size: calc(0.9rem + 0.4vw); /* Responsive */
+}
+
+.admin-panel-tabs {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 15px;
+    gap: 10px; /* Espacement entre les onglets */
+}
+
+.admin-tab {
+    padding: 8px 15px; /* Réduction des dimensions */
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #fff;
+    color: #333;
+    transition: all 0.3s;
+    font-size: calc(0.8rem + 0.3vw); /* Responsive */
+}
+
+.admin-tab:hover {
+    background-color: #eee;
+}
+
+.admin-tab.active {
+    background-color: #333;
+    color: #fff;
+    border-color: #333;
+}
+
+.admin-panel-content {
+    padding: 15px; /* Réduction de l'espacement */
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+/* Styles du contenu */
+.admin-panel {
+    padding: 15px;
+    background-color: #ffffff;
+    border: 1px solid #dca986;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.admin-panel h3 {
+    font-size: calc(1.2rem + 0.4vw); /* Responsive */
+    color: #4a2f21;
+    margin-bottom: 12px;
+}
+
+.admin-panel p {
+    font-size: calc(0.9rem + 0.2vw); /* Responsive */
+    color: #4a2f21;
+    line-height: 1.5;
+}
+
+/* Boutons d'action */
+.admin-panel-button {
+    padding: 8px 15px; /* Réduction de la taille des boutons */
+    font-size: calc(0.8rem + 0.3vw); /* Responsive */
+    font-weight: bold;
+    background-color: #dca986;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.admin-panel-button:hover {
+    background-color: #b3795e;
+}

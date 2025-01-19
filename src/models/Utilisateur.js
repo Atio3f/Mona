@@ -1,28 +1,41 @@
+import CONFIG from "../config/config";
+
 class Utilisateur {
-    constructor(id, login, nom, prenom, role, email) {
+    constructor({
+                    id,
+                    login,
+                    nom,
+                    prenom,
+                    role,
+                    email,
+                    mdp,
+                    date_limite_conservation,
+                }) {
         this.id = id;
         this.login = login;
         this.nom = nom;
         this.prenom = prenom;
         this.role = role;
         this.email = email;
+        this.mdp = mdp;
+        this.date_limite_conservation = date_limite_conservation;
     }
 
-    // Méthode statique pour récupérer l'utilisateur actuel depuis la session
-    static getCurrentUtilisateur() {
-        const storedUtilisateur = sessionStorage.getItem("user");
-        if (storedUtilisateur) {
-            const utilisateur = JSON.parse(storedUtilisateur);
-            return new Utilisateur(
-                utilisateur.id,
-                utilisateur.login,
-                utilisateur.nom,
-                utilisateur.prenom,
-                utilisateur.role,
-                utilisateur.email
-            );
+    // Méthode statique pour récupérer tous les utilisateurs
+    static async fetchAll() {
+        try {
+            const response = await fetch(`${CONFIG.BASE_URL}utilisateurs`);
+            const data = await response.json();
+
+            if (!response.ok || !data) {
+                throw new Error(data.message || "Erreur lors de la récupération des utilisateurs.");
+            }
+
+            return data.map((utilisateur) => new Utilisateur(utilisateur));
+        } catch (error) {
+            console.error("Erreur lors de la récupération des utilisateurs :", error);
+            throw error;
         }
-        return null;
     }
 
     // Méthode pour se connecter (utilise le AuthContext)

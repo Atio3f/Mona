@@ -1,55 +1,54 @@
 .admin-view-container {
     display: flex;
     flex-direction: column;
-    min-height: 550vh;
+    min-height: 100vh;
     background-color: #f5f5f5;
     font-family: Arial, sans-serif;
+    font-size: 0.9rem; /* Police plus petite */
 }
 
 .admin-view-header {
     background-color: #333;
     color: #fff;
-    padding: 20px;
+    padding: 15px; /* Espacement réduit */
     text-align: center;
 }
 
 .admin-view-main {
     flex: 1;
-    padding: 20px;
+    padding: 15px; /* Espacement réduit */
 }
 
 .admin-view-footer {
     background-color: #333;
     color: #fff;
     text-align: center;
-    padding: 10px;
+    padding: 8px; /* Espacement réduit */
 }
 
 /* Conteneur principal */
 .admin-view {
     display: flex;
-    height: 80vh; /* AdminView occupe 80% de la hauteur de la fenêtre */
-    width: 75vw; /* AdminView occupe 75% de la largeur de la fenêtre */
-    margin: 20px auto; /* Centré horizontalement et espacement vertical */
-    margin-top: 40px; /* Ajout d'une marge supplémentaire en haut */
-    border: 1px solid #dca986; /* Bordure dorée */
-    border-radius: 8px; /* Coins légèrement arrondis */
-    background-color: #fef4e5; /* Couleur de fond beige */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre subtile */
+    height: 75vh; /* Taille plus compacte */
+    width: 85vw; /* Augmente la largeur à 85% de la fenêtre */
+    margin: 20px auto; /* Centré horizontalement avec plus de marge */
+    border: 1px solid #dca986;
+    border-radius: 8px;
+    background-color: #fef4e5;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
     overflow: hidden;
-    font-size: calc(0.9rem + 0.5vw); /* Responsive */
+    font-size: 0.85rem; /* Police plus petite */
 }
-
 
 /* Barre de navigation latérale */
 .admin-sidebar {
-    width: 18%; /* Barre latérale légèrement réduite */
-    background-color: #dca986; /* Couleur dorée */
+    width: 18%; /* Augmente légèrement la largeur de la barre latérale */
+    background-color: #dca986;
     color: white;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding: 15px 10px; /* Réduction de l'espacement */
+    padding: 10px 8px; /* Réduction de l'espacement */
 }
 
 .admin-sidebar ul {
@@ -59,36 +58,36 @@
 }
 
 .admin-sidebar li {
-    padding: 12px 15px; /* Boutons plus petits */
+    padding: 8px 12px; /* Boutons plus petits */
     cursor: pointer;
-    font-size: calc(0.8rem + 0.3vw); /* Responsive pour les tailles d'écran */
+    font-size: 0.85rem;
     font-weight: bold;
     border-radius: 5px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .admin-sidebar li:hover {
-    background-color: #b3795e; /* Survol */
+    background-color: #b3795e;
     color: #fef4e5;
 }
 
 .admin-sidebar li.active {
-    background-color: #4a2f21; /* Actif */
+    background-color: #4a2f21;
     color: #fef4e5;
 }
 
 /* Contenu principal */
 .admin-content {
     flex: 1;
-    padding: 15px; /* Réduction de l'espacement */
+    padding: 10px;
     overflow-y: auto;
 }
 
 .admin-title {
-    font-size: calc(1.5rem + 0.5vw); /* Responsive */
+    font-size: 1.4rem; /* Augmente légèrement la taille du titre */
     color: #4a2f21;
     font-weight: bold;
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 10px; /* Espacement réduit */
 }

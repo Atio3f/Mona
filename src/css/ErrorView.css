@@ -1,0 +1,50 @@
+/* Conteneur principal */
+.error-view {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fef4e5; /* Beige clair */
+    color: #4a2f21; /* Marron foncé */
+    font-family: Arial, sans-serif;
+}
+
+/* Conteneur de contenu */
+.error-view-container {
+    text-align: center;
+    max-width: 600px; /* Largeur maximale */
+    padding: 20px;
+    border: 1px solid #dca986; /* Bordure dorée */
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombre */
+}
+
+/* Titre */
+.error-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Message d'erreur */
+.error-message {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* Bouton d'action */
+.error-action-button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #dca986; /* Couleur dorée */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.error-action-button:hover {
+    background-color: #b3795e; /* Couleur plus foncée */
+}

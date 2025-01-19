@@ -42,7 +42,15 @@ const  CreateEventView = () => {
         "La Réunion": ["La Réunion"],
         "Mayotte": ["Mayotte"]
     };
-    
+    const [user, setUser] = useState(null);
+
+    useEffect(() => {
+        const storedUser = sessionStorage.getItem("user");
+        if (storedUser) {
+            setUser(JSON.parse(storedUser));
+        }
+    }, []);
+
     const textToDate = (event) => {
 
         const input = document.querySelector('.date');
@@ -71,44 +79,7 @@ const  CreateEventView = () => {
 
 
 
-    function createEvent(event) {
-        event.preventDefault(); // Empêche le rechargement de la page
-    
-        const form = document.getElementById("formCreateEvent");
-    
-        const title = form.querySelector(".titleCreate").value;
-        const description = form.querySelector(".descriptionEvent").value;
-        const date = form.querySelector(".date").value;
-        const startTime = form.querySelector(".start_time").value;
-        const endTime = form.querySelector(".end_time").value;
-        //const maxPlaces = parseInt(form.querySelector(".placesEvent").value, 10);
-        const price = parseFloat(form.querySelector(".price").value);
-    
-        // Ajout d'identifiants fictifs pour `id`, `id_monument`, `responsible_user_id`, et `stateId`
-        const id = 20; // Généralement assigné automatiquement par la base de données
-        const id_monument = 1; // Exemple : lier à un monument existant
-        const responsible_user_id = 2; // Exemple : utilisateur connecté
-        const stateId = 1; // Exemple : état initial de l'événement (ex: brouillon)
-        let attBonus = {};
-        if(type_evenement == "EscapeGame"){
-            attBonus["difficEscape"] = difficEscape;
-        }
-
-        const newEvent = new Evenement(
-            id,
-            title,
-            date,
-            startTime,
-            endTime,
-            id_monument,
-            description,
-            responsible_user_id,
-            stateId,
-            attBonus
-        );
-    
-        console.log("Événement créé :", newEvent);
-    }
+   
     const type_evenementChange = () => {
         setEventType( document.getElementById("type_evenement").value);
     }
@@ -171,7 +142,8 @@ const  CreateEventView = () => {
 
     const handleSaveNewEvent = (dataEvent) => {
         console.log(dataEvent);
-        setFormOpen();
+        //setFormOpen(false); jsp si c'est nécessaire
+        Evenement.addEvent(dataEvent, storedUser.id);
     }
 
     return (

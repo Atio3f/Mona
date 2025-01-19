@@ -204,34 +204,31 @@ class Evenement {
         }
     }
 
-    async addEvent(){
+    static async addEvent(dataCreate, prestaId){
             try {
                 const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({
-                        "id": this.id,                             
-                        "titre": this.titre,                      
-                        "date_debut": this.date_debut,             
-                        "date_fin": this.date_fin,                 
-                        "heure": this.heure,                       
-                        "exterieur": this.exterieur,              
-                        "nb_places": this.nb_places,              
-                        "prix": this.prix,                        
-                        "description": this.description,          
-                        "objet_requis": this.objet_requis,        
-                        "statut": this.statut,                    
-                        "type": this.type,                        
-                        "note": this.note,                       
-                        "date_ajout": this.date_ajout,            
-                        "derniere_maj": this.derniere_maj,        
-                        "nb_tickets_vendus": this.nb_tickets_vendus,
-                        "id_monument": this.id_monument,          
-                        "id_entreprise": this.id_entreprise,      
-                        "statut_approbation": this.statut_approbation,
-                        "type_evenement": this.type_evenement,    
+                    body: JSON.stringify({                             
+                        "titre": dataCreate[titre],                      
+                        "date_debut": dataCreate[date_debut],             
+                        "date_fin": dataCreate[date_fin],                 
+                        "heure_debut": dataCreate[heure_debut],     
+                        "heure_fin": dataCreate[heure_fin],                  
+                        "exterieur": dataCreate[exterieur],              
+                        "nb_places": dataCreate[nb_places],              
+                        "prix": dataCreate[prix],                        
+                        "description": dataCreate[description],          
+                        "objet_requis": dataCreate[objet_requis] ?? "",        
+                        "statut": dataCreate[statut],                    
+                        "type": dataCreate[type] ?? "",       //C'est quoi ça ?
+                        "nb_tickets_vendus": dataCreate[nb_tickets_vendus] ?? 0,
+                        "id_monument": dataCreate[id_monument] ?? -1,          
+                        "id_entreprise": prestaId ?? -1,      
+                        "statut_approbation": 0,
+                        "type_evenement": dataCreate[type_evenement],    
                         "besoins_logistiques": "", 
                         "conditions_annulation": "",
                         "niveau_sonore_prev": "50 db", 

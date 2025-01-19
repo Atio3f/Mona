@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import { Link } from "react-router-dom";
 import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";
@@ -143,7 +143,9 @@ const  CreateEventView = () => {
     const handleSaveNewEvent = (dataEvent) => {
         console.log(dataEvent);
         //setFormOpen(false); jsp si c'est nécessaire
-        Evenement.addEvent(dataEvent, storedUser.id);
+        
+        Evenement.addEvent(dataEvent, user.id);
+        
     }
 
     return (
@@ -157,7 +159,7 @@ const  CreateEventView = () => {
                                 onSave={handleSaveNewEvent} 
                                 onClose={() => setFormOpen(false)}
                                 />}
-                <form id="formCreateEvent" onSubmit={createEvent}>
+                <form id="formCreateEvent" >
                    {/* <h2>Créer un Événement</h2>
                     <div id="formEvent">
                         <div className="formEvent p1">

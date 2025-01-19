@@ -21,6 +21,8 @@ class MonumentDetail {
                     cout_par_heure,
                     niveau_acces_infrastructures,
                     risque_environnemental,
+                    facture_pdf,
+                    etat,
                 }) {
         this.id = id;
         this.monument_id = monument_id;
@@ -41,6 +43,8 @@ class MonumentDetail {
         this.cout_par_heure = cout_par_heure;
         this.niveau_acces_infrastructures = niveau_acces_infrastructures;
         this.risque_environnemental = risque_environnemental;
+        this.facture_pdf = facture_pdf;
+        this.etat = etat;
     }
 
     // Méthode statique pour récupérer tous les détails des monuments
@@ -77,6 +81,30 @@ class MonumentDetail {
         }
     }
 
+    // Méthode pour récupérer les détails par état
+    static async fetchByEtat(etat) {
+        try {
+            const response = await fetch(`${CONFIG.BASE_URL}monument_details`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ etat }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data) {
+                throw new Error(data.message || "Erreur lors de la récupération des détails pour l'état spécifié.");
+            }
+
+            return data.map((detail) => new MonumentDetail(detail));
+        } catch (error) {
+            console.error("Erreur lors de la récupération des détails par état :", error);
+            throw error;
+        }
+    }
+
     // Méthode d'instance pour mettre à jour un monument
     async update() {
         try {
@@ -102,6 +130,8 @@ class MonumentDetail {
                     cout_par_heure: this.cout_par_heure,
                     niveau_acces_infrastructures: this.niveau_acces_infrastructures,
                     risque_environnemental: this.risque_environnemental,
+                    facture_pdf: this.facture_pdf,
+                    etat: this.etat,
                 }),
             });
 
@@ -119,47 +149,6 @@ class MonumentDetail {
             console.error("Erreur lors de la mise à jour des détails du monument :", error);
             throw error;
         }
-    }
-
-    // Méthode statique pour récupérer les détails par utilisateur
-    static async fetchByUserId(utilisateurId) {
-        try {
-            const response = await fetch(`${CONFIG.BASE_URL}monument_details?utilisateur_id=${utilisateurId}`);
-            const data = await response.json();
-
-            if (!response.ok || !data) {
-                throw new Error(data.message || "Erreur lors de la récupération des détails liés à l'utilisateur.");
-            }
-
-            return data.map((detail) => new MonumentDetail(detail));
-        } catch (error) {
-            console.error("Erreur lors de la récupération des détails par utilisateur :", error);
-            throw error;
-        }
-    }
-
-    toString() {
-        return `MonumentDetail: {
-            id: ${this.id},
-            monument_id: ${this.monument_id},
-            utilisateur_id: ${this.utilisateur_id},
-            materiel_disponible: ${this.materiel_disponible},
-            repartition_budget: ${this.repartition_budget},
-            ressources_demandees: ${this.ressources_demandees},
-            plan_activites: ${this.plan_activites},
-            impact_environnemental: ${this.impact_environnemental},
-            cree_le: ${this.cree_le},
-            mis_a_jour_le: ${this.mis_a_jour_le},
-            type_evenements_autorises: ${this.type_evenements_autorises},
-            zones_accessibles: ${this.zones_accessibles},
-            contraintes_acoustiques: ${this.contraintes_acoustiques},
-            capacite_maximale: ${this.capacite_maximale},
-            disponibilite_stationnement: ${this.disponibilite_stationnement},
-            connectivite_internet: ${this.connectivite_internet},
-            cout_par_heure: ${this.cout_par_heure},
-            niveau_acces_infrastructures: ${this.niveau_acces_infrastructures},
-            risque_environnemental: ${this.risque_environnemental}
-        }`;
     }
 }
 

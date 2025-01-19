@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from "react";
-import "../css/AppropriationsTable.css"; // Assurez-vous d'avoir le CSS correspondant
+import MonumentDetail from "../../models/MonumentDetail"; // Assurez-vous que le modèle est correctement importé
+import Monument from "../../models/Monument"; // Importez le modèle Monument
+import { FaCheckCircle, FaTimesCircle } from "react-icons/fa"; // Import des icônes
+import "../../css/AppropriationsTable.css"; // CSS correspondant
 
 const AppropriationsTable = () => {
     const [requests, setRequests] = useState([]); // État pour stocker les demandes
@@ -9,8 +12,7 @@ const AppropriationsTable = () => {
     useEffect(() => {
         const fetchAppropriations = async () => {
             try {
-                const response = await fetch("/api/appropriations?etat=en attente de verification");
-                const data = await response.json();
+                const data = await MonumentDetail.fetchByEtat("en attente de verification");
                 setRequests(data);
             } catch (error) {
                 console.error("Erreur lors du chargement des demandes :", error);
@@ -20,28 +22,22 @@ const AppropriationsTable = () => {
         fetchAppropriations();
     }, []);
 
-    // Récupération de l'adresse d'un monument par son ID
-    const fetchMonumentAddress = async (monumentId) => {
-        try {
-            const response = await fetch(`/api/monuments/${monumentId}`);
-            const data = await response.json();
-            return data.adresse; // Supposons que l'API retourne l'adresse dans "data.adresse"
-        } catch (error) {
-            console.error("Erreur lors de la récupération de l'adresse du monument :", error);
-            return "Adresse introuvable";
-        }
-    };
-
-    // Charge les adresses des monuments
+    // Charge les adresses des monuments en utilisant Monument.fetchAdresseById
     useEffect(() => {
         const loadMonumentAddresses = async () => {
-            const addresses = {};
+            const addresses = { ...monumentAddresses }; // Copie pour éviter de réinitialiser à chaque rendu
             for (const request of requests) {
                 if (!addresses[request.monument_id]) {
-                    addresses[request.monument_id] = await fetchMonumentAddress(request.monument_id);
+                    try {
+                        const address = await Monument.fetchAdresseById(request.monument_id);
+                        addresses[request.monument_id] = address;
+                    } catch (error) {
+                        console.error("Erreur lors de la récupération de l'adresse :", error);
+                        addresses[request.monument_id] = "Adresse introuvable";
+                    }
                 }
             }
-            setMonumentAddresses(addresses);
+            setMonumentAddresses(addresses); // Mise à jour de l'état après la boucle
         };
 
         if (requests.length > 0) {
@@ -83,7 +79,7 @@ const AppropriationsTable = () => {
     // Affichage du tableau
     return (
         <div className="appropriations-table-container">
-            <h3>Demandes d'appropriation</h3>
+            <h3>Demandes en attente</h3>
             <table className="appropriations-table">
                 <thead>
                 <tr>
@@ -116,8 +112,16 @@ const AppropriationsTable = () => {
                             )}
                         </td>
                         <td>
-                            <button onClick={() => handleAccept(request.id)}>Accepter</button>
-                            <button onClick={() => handleReject(request.id)}>Refuser</button>
+                            <FaCheckCircle
+                                className="action-icon accept-icon"
+                                title="Accepter"
+                                onClick={() => handleAccept(request.id)}
+                            />
+                            <FaTimesCircle
+                                className="action-icon reject-icon"
+                                title="Refuser"
+                                onClick={() => handleReject(request.id)}
+                            />
                         </td>
                     </tr>
                 ))}

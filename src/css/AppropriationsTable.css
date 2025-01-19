@@ -55,3 +55,28 @@
 .appropriations-actions button:hover {
     opacity: 0.8;
 }
+
+
+.action-icon {
+    cursor: pointer;
+    font-size: 1.5rem;
+    margin: 0 0.5rem;
+}
+
+.accept-icon {
+    color: green;
+    transition: transform 0.2s ease;
+}
+
+.accept-icon:hover {
+    transform: scale(1.2);
+}
+
+.reject-icon {
+    color: red;
+    transition: transform 0.2s ease;
+}
+
+.reject-icon:hover {
+    transform: scale(1.2);
+}

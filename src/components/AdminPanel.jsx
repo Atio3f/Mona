@@ -17,7 +17,6 @@ const AdminPanel = ({ panelType }) => {
 
             {panelType === "appropriations" && (
                 <div>
-                    <h3>Demandes d'appropriation</h3>
                     <AppropriationsTable /> {/* Intégrer le composant AppropriationsTable */}
                 </div>
             )}

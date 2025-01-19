@@ -54,6 +54,31 @@ class Monument {
         }
     }
 
+    // Méthode pour récupérer le nom d'un monument par son ID
+    static async fetchAdresseById(id) {
+        try {
+            const response = await fetch(`${CONFIG.BASE_URL}monuments?id=${id}&adresse`);
+            const contentType = response.headers.get("content-type");
+
+            if (!contentType || !contentType.includes("application/json")) {
+                throw new Error(`La réponse n'est pas en JSON. Type reçu : ${contentType || "inconnu"}.`);
+            }
+
+            const data = await response.json();
+
+            if (!response.ok || !data) {
+                throw new Error(data.message || "Erreur lors de la récupération de l'adresse du monument.");
+            }
+
+            return data.adresse; // Retourne l'adresse au lieu du nom
+        } catch (error) {
+            console.error("Erreur lors de la récupération de l'adresse du monument :", error);
+            throw error;
+        }
+    }
+
+
+
     // Méthode pour récupérer les monuments liés à un utilisateur
     static async fetchHistMonumentByUserId(userId) {
         try {

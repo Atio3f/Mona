@@ -54,12 +54,6 @@
     background-color: #dfeffc; /* Bleu clair plus intense */
 }
 
-/* État actif */
-.monument-item.active {
-    background-color: #0077ff; /* Couleur primaire */
-    border-color: #0056cc; /* Couleur primaire foncée */
-    color: #ffffff; /* Texte en blanc */
-}
 
 /* Texte pour l'élément actif */
 .monument-item.active h3,
@@ -87,7 +81,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 10px;
 }
 
 .add-monument-button {
@@ -96,16 +90,14 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    border-radius: 50%;
-    background-color: #0077ff;
-    color: white;
+    color: rgba(57, 209, 57, 0.76);
     cursor: pointer;
     transition: transform 0.2s, background-color 0.3s;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .add-monument-button:hover {
-    background-color: #0056cc;
+    color: var(--icon-hover);
     transform: scale(1.1);
 }
 
@@ -117,17 +109,17 @@
 }
 
 .overlay {
-    position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
+    background: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente */
+    z-index: 1000; /* Assure que l'overlay est au-dessus de tout */
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: center; /* Centre verticalement */
 }
+
 
 .popup-form {
     background-color: #fef4e5;
@@ -138,6 +130,7 @@
     padding: 20px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     text-align: center;
+    overflow: auto; /* Ajout pour gérer les contenus qui débordent */
 }
 
 .popup-form-content h3 {

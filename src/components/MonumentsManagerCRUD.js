@@ -4,7 +4,7 @@ import { fetchMonumentsAndDetails } from "../models/MonumentAndDetails";
 import MonumentListItem from "./MonumentListItem";
 import CreateMonumentDetailsForm from "./pop-up/CreateMonumentDetailsForm";
 import { ToastContainer, toast } from "react-toastify";
-import { MdOutlineAddHome } from "react-icons/md";
+import {MdAddHomeWork, MdOutlineAddHome} from "react-icons/md";
 import "react-toastify/dist/ReactToastify.css";
 import "leaflet/dist/leaflet.css";
 import "../css/MonumentsManagerCRUD.css";
@@ -78,7 +78,7 @@ const MonumentsManagerCRUD = () => {
                 <div className="monuments-list">
                     <div className="list-header">
                         <h3 className="titreMon">Mes Monuments</h3>
-                        <MdOutlineAddHome
+                        <MdAddHomeWork
                             className="add-monument-button"
                             onClick={() => setShowCreateForm(true)}
                             title="Ajouter un monument"
@@ -126,11 +126,14 @@ const MonumentsManagerCRUD = () => {
             </div>
 
             {showCreateForm && (
-                <CreateMonumentDetailsForm
-                    onClose={() => setShowCreateForm(false)}
-                    onSave={handleSaveNewMonument}
-                />
+                <div className="overlay">
+                    <CreateMonumentDetailsForm
+                        onClose={() => setShowCreateForm(false)}
+                        onSave={handleSaveNewMonument}
+                    />
+                </div>
             )}
+
         </div>
     );
 };

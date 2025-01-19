@@ -278,7 +278,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
 
     return (
         <div className="overlay">
-            <div className="popup-form">
+            <div className="popup-form2">
                 <div className="popup-form-content">
                     <h3>Ajouter un nouveau monument</h3>
                     <div className="field-container">{renderField()}</div>

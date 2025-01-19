@@ -8,10 +8,8 @@
 }
 
 .monument-item.active {
-    background-color: #0077FF;
+    background-color: #e1c63a;
     color: white;
-    border-color: #005bb5;
-    box-shadow: 0px 4px 12px rgba(0, 119, 255, 0.2);
 }
 
 /* Style pour la liste des détails des monuments */

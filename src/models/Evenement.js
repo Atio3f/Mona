@@ -75,39 +75,7 @@ class Evenement {
         
         try {
             const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        "id": this.id,                             
-                        "titre": this.titre,                      
-                        "date_debut": this.date_debut,             
-                        "date_fin": this.date_fin,                 
-                        "heure": this.heure,                       
-                        "exterieur": this.exterieur,              
-                        "nb_places": this.nb_places,              
-                        "prix": this.prix,                        
-                        "description": this.description,          
-                        "objet_requis": this.objet_requis,        
-                        "statut": this.statut,                    
-                        "type": this.type,                        
-                        "note": this.note,                       
-                        "date_ajout": this.date_ajout,            
-                        "derniere_maj": this.derniere_maj,        
-                        "nb_tickets_vendus": this.nb_tickets_vendus,
-                        "id_monument": this.id_monument,          
-                        "id_entreprise": this.id_entreprise,      
-                        "statut_approbation": this.statut_approbation,
-                        "type_evenement": this.type_evenement,    
-                        "besoins_logistiques": this.besoins_logistiques, 
-                        "conditions_annulation": this.conditions_annulation,
-                        "niveau_sonore_prev": this.niveau_sonore_prev, 
-                        "besoin_parking": this.besoin_parking,    
-                        "equipements_specifiques": this.equipements_specifiques, 
-                        "exigences_sanitaires": this.exigences_sanitaires, 
-                        "budget_detaille": this.budget_detaille  
-                    })
+                    method: "GET"
                 });
             const data = await response.json();
 
@@ -158,7 +126,7 @@ class Evenement {
         //return this.falseData().filter((event) => true);
         
         try {
-            const url = `http://82.165.56.139/MonaApi/data/backJP/api.php/evenements?responsible_user_id=${userId}`;
+            const url = `${CONFIG.BASE_URL}evenements?responsible_user_id=${userId}`;
             const response = await fetch(url);
             const data = await response.json();
 

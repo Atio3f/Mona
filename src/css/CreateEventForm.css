@@ -23,8 +23,8 @@
     background-color: #fef4e5;
     border: 2px solid #dca986;
     border-radius: 10px;
-    width: 23.5vw; /* Définit la largeur à 50% de la fenêtre */
-    height: 45vh; /* Hauteur fixée à 80% de la fenêtre */
+    width: 43.5vw; /* Définit la largeur à 50% de la fenêtre */
+    height: 55vh; /* Hauteur fixée à 80% de la fenêtre */
     max-width: 90%; /* Adapte la taille sur les petits écrans */
     padding: 40px; /* Plus de padding pour mieux espacer les contenus */
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Plus de profondeur pour l'ombre */
@@ -40,8 +40,9 @@
     color: #4a2f21;
 }
 .popup-form-content-event {
-    
-    gap: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 9vh;
     color: #4a2f21;
 }
 .field-container-event {
@@ -75,7 +76,11 @@
     display: flex;
     justify-content: space-between;
 }
-
+.navigation-buttons-event{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
 
 .navigation-buttons-event button {
     
@@ -87,7 +92,7 @@
     background-color: #dca986;
     color: white;
     transition: background-color 0.3s ease;
-    margin-right: 2vw;
+    margin-right: 0.5vw;
 }
 
 .navigation-buttons-event button:hover {
@@ -98,6 +103,11 @@
     background-color: #ccc;
     cursor: not-allowed;
     
+}
+
+.navigation-buttons-event p {
+    text-align: left;
+    margin-right: 2vw;
 }
 
 .close-button-event {

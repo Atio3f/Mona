@@ -5,17 +5,17 @@ import { ToastContainer, toast } from "react-toastify";
 
 const CreateEventForm = ({ onClose, onSave, dataForm }) => {
     const attributes = [
-        { key: "titre", label: "Titre de l'évènement", type: "text" },
-        { key: "date_debut", label: "Date de début", type: "date" },
-        { key: "date_fin", label: "Date de fin", type: "date" },
-        { key: "heure_debut", label: "Heure de début", type: "time" },
-        { key: "heure_fin", label: "Heure de fin", type: "time" },
-        { key: "type_evenement", label: "Type d'évènement", type: "select" },
-        { key: "description", label: "Description", type: "text" },
-        { key: "prix", label: "Prix", type: "number" },
-        { key: "nb_places", label: "Nombre de places max", type: "number" },
-        { key: "exterieur", label: "Activité extérieure?", type: "checkbox" },
-        { key: "finalise", label: "Finaliser  la création?", type: "checkbox"}
+        { key: "titre", label: "Titre de l'évènement", type: "text", nom : "Titre"},
+        { key: "date_debut", label: "Date de début", type: "date", nom : "Date début"},
+        { key: "date_fin", label: "Date de fin", type: "date", nom : "Date fin"},
+        { key: "heure_debut", label: "Heure de début", type: "time" , nom : "Heure début"},
+        { key: "heure_fin", label: "Heure de fin", type: "time", nom : "Heure fin"},
+        { key: "type_evenement", label: "Type d'évènement", type: "select", nom : "Activité"},
+        { key: "description", label: "Description", type: "text", nom : "Description"},
+        { key: "prix", label: "Prix", type: "number", nom : "Prix"},
+        { key: "nb_places", label: "Nombre de places max", type: "number", nom : "Nbr places"},
+        { key: "exterieur", label: "Activité extérieure?", type: "checkbox", nom : "Espace extérieur?"},
+        { key: "finalise", label: "Finaliser  la création?", type: "checkbox", nom : ""}
 
 
         // Champs restants
@@ -122,7 +122,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
             <div className="create-form-overlay-event">
                 <div className="popup-form-event">
                     <div className="popup-form-content-event">
-                        <h3>Ajouter un nouveau évènement</h3>
+                        <h3>Ajouter un nouvel évènement</h3>
                         <div className="field-container-event">
                             <label>{currentAttribute.label} :</label>
                             {renderField()}
@@ -131,6 +131,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
                             <button onClick={handlePrevious} disabled={currentIndex === 0}>
                                 Précédent
                             </button>
+                            {currentIndex !== 0  && (<p>{attributes[currentIndex-1].nom} : {formData[attributes[currentIndex-1].key].slice(0,10)}{formData[attributes[currentIndex-1].key].length < 11 ? "" : ".."}</p>)}
                             {currentIndex < attributes.length - 1 ? (
                                 <button onClick={handleNext}>Suivant</button>
                             ) : (

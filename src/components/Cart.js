@@ -69,9 +69,60 @@ const Cart = () => {
     localStorage.setItem("cartItems", JSON.stringify(updatedItems)); // Update local storage.
   };
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     alert("Commande validée !");
     setCartItems([]);
+    try {
+      const response = await fetch("http://82.165.56.139/MonaApi/data/tmp/api.php/reservation/insert", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          date:"a",
+          id_evenement: this.id_evenement,
+          id_utilisateur: this.id_utilisateur,
+        }),
+      });
+      
+      const apiReservation = await response.json();
+
+
+    if (response.ok) {
+      alert("Données insérées avec succès !");
+    } else {
+      alert("Erreur : " + apiReservation.message);
+    }
+    } catch (error) {
+      console.error("Error during insertion:", error);
+    }
+
+
+
+    try {
+      const response = await fetch('http://82.165.56.139/MonaApi/data/tmp/api.php/cart/delete/${id}', {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          date:"a",
+          id_evenement: this.id_evenement,
+          id_utilisateur: this.id_utilisateur,
+        }),
+      });
+
+      const delCart = await response.json();
+
+    if (response.ok) {
+      alert("Données supprimées avec succès !");
+    } else {
+      alert("Erreur : ");
+    }
+    } catch (error) {
+      console.error("Error during deletion:", error);
+    }
+
     localStorage.removeItem("cartItems");
   };
 

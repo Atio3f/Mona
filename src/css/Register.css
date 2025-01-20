@@ -146,3 +146,98 @@ body {
   flex-direction: row;
   gap : 1em;
 }
+
+/* Style du cercle "i" */
+.info-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-color: #d2b48c;
+  color: white;
+  text-align: center;
+  line-height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: 10px;
+  position: relative;
+  font-weight: bold;
+  z-index: 1000;
+}
+
+/* Style du texte du tooltip */
+.info-icon[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: white;
+  padding: 5px;
+  border-radius: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 10;
+  width: max-content;
+}
+
+/* Conteneur du champ de saisie */
+.input-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Style du cercle "i" à l'intérieur du champ */
+.info-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-color: #d2b48c;
+  color: white;
+  text-align: center;
+  line-height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  
+}
+
+/* Affichage du tooltip au survol */
+.info-icon[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: white;
+  padding: 5px;
+  border-radius: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 10;
+  width: max-content;
+}
+
+
+
+.chkrbox-container {
+  display : flex;
+  flex-direction: column;
+}
+
+.chkrow {
+  display : flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+
+.chkrow:first-child {
+  max-width: 20%;
+}

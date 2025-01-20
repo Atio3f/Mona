@@ -13,6 +13,8 @@ const MonumentGrid = () => {
   const [searchTerm, setSearchTerm] = useState(""); // Terme de recherche
   const [selectedMonument, setSelectedMonument] = useState(null); // Monument sélectionné pour afficher les détails
   const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
+  const [currentPage, setCurrentPage] = useState(1); // Page actuelle
+  const [monumentsPerPage] = useState(100); // Nombre de monuments à afficher par page
   const navigate = useNavigate(); // Hook pour gérer la navigation
 
   useEffect(() => {
@@ -107,12 +109,6 @@ const MonumentGrid = () => {
         onSearch={handleSearch} // Passer la fonction de recherche
         onProfileClick={handleProfileClick}
       />
-
-      <div className="timeline-button-container">
-        <button className="timeline-button" onClick={handleTimelineClick}>
-          Afficher le Calendrier
-        </button>
-      </div>
 
       {selectedMonument ? (
         // Afficher les détails d'un monument si un monument est sélectionné

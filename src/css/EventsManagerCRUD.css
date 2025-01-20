@@ -31,6 +31,7 @@
     height: 2vw;
     border-radius: 5px;
     cursor: pointer;
+    margin-bottom: 2vh;
 }
 
 .toggle-event-button:hover{
@@ -44,4 +45,11 @@
         width: fit-content;
     }
     
+}
+
+
+.listEvents {
+    display: flex;
+    flex-wrap: wrap;      /* Permet de passer à la ligne si nécessaire */
+    gap: 1px;             /* Espacement entre les éléments */
 }

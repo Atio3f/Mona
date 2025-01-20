@@ -7,7 +7,7 @@ import { AiOutlineMessage } from "react-icons/ai";
 import { FaEdit } from "react-icons/fa";
 import MonumentDetails from "../views/MonumentDetails";
 import { useNavigate } from "react-router-dom";
-import EvenementCard from "./EvenementCard";
+import EvenementCardGestion from "./EvenementCardGestion";
 
 const EventsManagerCRUD = () => {
     const [evenementsUtil, setEvenementsUtil] = useState([]); // Événements de l'utilisateur connecté
@@ -61,12 +61,7 @@ const EventsManagerCRUD = () => {
         setSelectedMonument(null);
     };
 
-    function calcDiffDay(eventDate) {
-        const event = new Date(eventDate);
-        const current = new Date();
-        const diffInMs = event - current;
-        return Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
-    }
+    
 
     return (
         <div className="events-manager-container">
@@ -83,9 +78,19 @@ const EventsManagerCRUD = () => {
                         </button>
                         {historiqueEventsOpen && (
                             <div className="listEvents">
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+
                                 {evenementsHisto.length > 0 ? (
                                     evenementsHisto.map((evenement) => (
-                                        <EvenementCard event={new Evenement()} type={"histo"}/>
+                                        <EvenementCardGestion event={evenement} type={"histo"}/>
                                         /*<div key={evenement.id} className="eventHisto">
                                             <h3>{evenement.title}</h3>
                                             <p>
@@ -116,9 +121,11 @@ const EventsManagerCRUD = () => {
                         </button>
                         {aVenirEventsOpen && (
                             <div className="listEvents">
+                                <EvenementCardGestion event={new Evenement()} type={"aVenir"}/>
+
                                 {evenementsAVenir.length > 0 ? (
                                     evenementsAVenir.map((evenement) => (
-                                        <EvenementCard event={evenement} type={"aVenir"}/>
+                                        <EvenementCardGestion event={evenement} type={"aVenir"}/>
                                         /*
                                         <div key={evenement.id} className="eventAVenir">
                                             <h3>{evenement.title}</h3>

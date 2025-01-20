@@ -90,17 +90,15 @@
 }
 
 .scroll {
-  /*position: absolute;*/
-  top: 10%;
+  position: absolute;
+  bottom: 0px;
   display: flex;
   justify-content: center;
   width: 100vw;
-  /*left: 13.75%;*/
-  height: 80vh;
-  /*width: 100vw;*/
+  height: 90vh;
   overflow-y: scroll;
   margin-inline: 5px;
-  margin-bottom: 3vh;
+  margin-bottom: 5px;
 }
 
 .flCard {
@@ -128,4 +126,26 @@
   100% {
     background-position: 425px 0;
   }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.page-number {
+  padding: 5px 10px;
+  margin: 0 5px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+.page-number.active {
+  background-color: #007bff;
+  color: white;
+}
+
+.page-number:hover {
+  background-color: #ddd;
 }

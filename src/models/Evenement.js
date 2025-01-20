@@ -218,7 +218,7 @@ class Evenement {
         //return this.falseData().filter((event) => true);
         
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}evenement?responsible_user_id=${userId}`, {
+            const response = await fetch(`${CONFIG.BASE_URL}evenement?id_user=${userId}`, {
                 method: "GET"
             });
             const data = await response.json();

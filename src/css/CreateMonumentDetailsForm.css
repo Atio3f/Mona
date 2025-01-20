@@ -1,28 +1,28 @@
 .overlay {
-    position: fixed; /* Fixe la modale par rapport à la fenêtre */
+    position: fixed; /* Fixe la modale à la fenêtre */
     top: 0;
     left: 0;
     width: 100vw; /* Recouvre toute la largeur */
     height: 100vh; /* Recouvre toute la hauteur */
-    background: rgba(0, 0, 0, 0.5); /* Arrière-plan semi-transparent */
-    z-index: 1000; /* Assure que la modale est au-dessus des autres éléments */
-    display: flex; /* Utilisation de flexbox */
-    justify-content: center; /* Centre horizontalement */
-    align-items: center; /* Centre verticalement */
+    background: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+    z-index: 1000; /* Assure la priorité d'affichage */
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .popup-form2 {
     background-color: #fef4e5;
     border: 2px solid #dca986;
     border-radius: 10px;
-    width: 60vw; /* Définit la largeur à 50% de la fenêtre */
-    height: 80vh; /* Hauteur fixée à 80% de la fenêtre */
-    max-width: 90%; /* Adapte la taille sur les petits écrans */
-    padding: 40px; /* Plus de padding pour mieux espacer les contenus */
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Plus de profondeur pour l'ombre */
+    width: 60vw; /* Largeur relative à la fenêtre */
+    height: 90vh; /* Augmentation de la hauteur */
+    max-width: 900px; /* Largeur maximale */
+    max-height: 90vh; /* Limite la hauteur si nécessaire */
+    padding: 40px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
     position: relative;
-    text-align: left; /* Alignement à gauche pour une meilleure lisibilité */
-    overflow-y: auto; /* Permet le défilement si le contenu dépasse */
+    overflow-y: auto; /* Défilement pour le contenu excédentaire */
 }
 
 
@@ -30,10 +30,11 @@
     margin-bottom: 20px;
     font-size: 2rem; /* Augmente la taille de la police */
     color: #4a2f21;
+    text-align: center; /* Centre le titre */
 }
 
 .field-container {
-    margin-bottom: 30px; /* Plus d'espace entre les champs */
+    margin-bottom: 30px; /* Espacement entre les champs */
 }
 
 .field-container label {
@@ -47,7 +48,7 @@
 .field-container input,
 .field-container select {
     width: 100%;
-    padding: 12px; /* Plus de padding pour les champs */
+    padding: 12px; /* Padding supplémentaire pour confort visuel */
     border: 1px solid #dca986;
     border-radius: 5px;
     font-size: 1.1rem; /* Taille de police légèrement augmentée */
@@ -56,16 +57,17 @@
 .bottom-navigation {
     position: absolute;
     bottom: 20px;
-    left: 40px;
-    right: 40px;
+    left: 50%; /* Centrage horizontal */
+    transform: translateX(-50%); /* Centre les boutons */
     display: flex;
-    justify-content: space-between;
+    gap: 20px;
 }
 
 
+
 .navigation-buttons button {
-    padding: 15px 20px; /* Boutons plus grands */
-    font-size: 1.2rem; /* Taille de texte augmentée */
+    padding: 10px 15px; /* Réduit la taille des boutons */
+    font-size: 0.9rem; /* Diminue la taille du texte */
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -83,6 +85,7 @@
     cursor: not-allowed;
 }
 
+
 .close-button {
     position: absolute;
     top: 15px;
@@ -96,15 +99,18 @@
 
 .search-container {
     position: relative;
+    width: 100%; /* Assure que la largeur s'ajuste à celle du parent */
+    max-width: 600px; /* Définit une largeur maximale pour ne pas trop élargir */
+    margin: 0 auto; /* Centre horizontalement */
 }
 
 .search-container input {
-    width: 100%; /* Le champ prend toute la largeur du conteneur */
-    padding: 10px; /* Ajout d'un padding pour plus de confort visuel */
+    width: 100%; /* Prend toute la largeur disponible */
+    padding: 12px; /* Ajout de padding pour plus de confort visuel */
     border: 1px solid #dca986;
     border-radius: 5px;
     font-size: 1.1rem; /* Taille de texte légèrement augmentée */
-    box-sizing: border-box; /* Assure que padding n'affecte pas la largeur */
+    box-sizing: border-box;
 }
 
 .search-results {
@@ -112,8 +118,9 @@
     background: white;
     border: 1px solid #dca986;
     border-radius: 5px;
-    max-height: 300px; /* Augmente la hauteur maximale si nécessaire */
-    width: 100%; /* Adapte la largeur à celle du champ */
+    max-height: 300px;
+    width: 100%; /* La largeur correspond à celle du champ de recherche */
+    max-width: 600px; /* Définit une largeur maximale */
     overflow-y: auto; /* Permet le défilement vertical */
     list-style: none;
     padding: 0;
@@ -124,7 +131,7 @@
 .search-results li {
     padding: 10px;
     cursor: pointer;
-    font-size: 1.1rem; /* Texte plus grand pour une meilleure lisibilité */
+    font-size: 1.1rem;
     color: #4a2f21;
 }
 
@@ -132,14 +139,12 @@
     background: #fef4e5;
 }
 
-
 .loading {
     font-size: 1rem;
     color: #4a2f21;
     margin-top: 10px;
     text-align: left;
 }
-
 
 .checkbox-group {
     display: flex;
@@ -151,9 +156,9 @@
 .checkbox-group label {
     display: flex;
     align-items: center;
-    font-weight: normal; /* Supprime le gras */
+    font-weight: normal;
     color: #4a2f21;
-    font-size: 1rem; /* Style épuré */
+    font-size: 1rem;
     cursor: pointer;
     background-color: #f9f9f9;
     border: 1px solid #dca986;
@@ -168,8 +173,8 @@
 }
 
 .checkbox-group input {
-    margin-right: 10px; /* Espacement entre la case et le texte */
-    accent-color: #dca986; /* Couleur de la case cochée */
+    margin-right: 10px;
+    accent-color: #dca986;
 }
 
 .file-upload {
@@ -178,7 +183,7 @@
 }
 
 .file-upload input[type="file"] {
-    display: none; /* Masque le champ par défaut */
+    display: none;
 }
 
 .file-upload label {
@@ -204,7 +209,6 @@
     font-style: italic;
 }
 
-
 .file-section {
     display: flex;
     justify-content: space-between;
@@ -212,34 +216,6 @@
     gap: 20px;
 }
 
-.file-upload {
-    width: 40%;
-    text-align: left;
-}
-
 .pdf-preview {
     width: 55%;
 }
-
-.navigation-buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-    padding: 0 10px;
-}
-
-.navigation-buttons button {
-    padding: 10px 20px;
-    font-size: 1rem;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    background-color: #dca986;
-    color: white;
-    transition: background-color 0.3s ease;
-}
-
-.navigation-buttons button:hover {
-    background-color: #b3795e;
-}
-

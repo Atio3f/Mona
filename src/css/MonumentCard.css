@@ -10,25 +10,20 @@
   align-items: center;
   padding: 10px;
   width: 300px;
+  max-height: 350px;
 }
-
 
 /*Loading card*/
 .monument-card.loading {
-
   /*background-color: #e0e0e0;*/
   animation: load 0.75s infinite;
   color: transparent;
   background: linear-gradient(145deg, #fdf1db, #f9e2c7);
-
 }
 
 .monument-card.loading * {
-
-    opacity: 0;
-
+  opacity: 0;
 }
-
 
 .monument-card:hover {
   transform: scale(1.05);

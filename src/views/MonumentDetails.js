@@ -80,7 +80,7 @@ const MonumentDetails = ({ monument, onBack }) => {
           </div>
           <div className="monument-button-container">
             <button className="book-event-button" onClick={handleBookEvent}>
-              Réserver
+              Voir les Événements
             </button>
           </div>
         </div>

@@ -18,6 +18,8 @@ const Register = () => {
     const [siret, setSiret] = useState(""); // État pour le numéro de SIRET
 
     const [errorMessage, setErrorMessage] = useState("");
+    const [ageConfirmation, setAgeConfirmation] = useState(false);
+    const [privacyPolicy, setPrivacyPolicy] = useState(false);
 
 
     const login = (e) => {
@@ -55,6 +57,11 @@ const Register = () => {
 
     if (password !== confirmPassword) {
       setErrorMessage("Les mots de passe ne correspondent pas.");
+      return;
+    }
+
+    if (!ageConfirmation || !privacyPolicy) {
+      setErrorMessage("Vous devez accepter les conditions pour vous inscrire.");
       return;
     }
 
@@ -107,6 +114,7 @@ const Register = () => {
           <label htmlFor="prenom" style={{ display: "block", marginBottom: "0.3rem" }}>
             Prénom
           </label>
+          <div className="input-container">
           <input
             type="text"
             id="prenom"
@@ -114,6 +122,8 @@ const Register = () => {
             onChange={(e) => setprenom(e.target.value)}
             required
           />
+          <span className="info-icon" data-tooltip="Votre prénom est utilisé pour personnaliser vos interactions dans l'application.">?</span>
+          </div>
         </div>
 
         {/* Nom */}
@@ -121,6 +131,8 @@ const Register = () => {
           <label htmlFor="nom" style={{ display: "block", marginBottom: "0.3rem" }}>
             Nom
           </label>
+          <div className="input-container">
+
           <input
             type="text"
             id="nom"
@@ -128,6 +140,9 @@ const Register = () => {
             onChange={(e) => setLastName(e.target.value)}
             required
           />
+                          <span className="info-icon" data-tooltip="Votre nom de famille est utilisé pour personnaliser vos interractions dans l'application.">?</span>
+                          </div>
+
         </div>
         </div>
 
@@ -138,6 +153,8 @@ const Register = () => {
           <label htmlFor="email" style={{ display: "block", marginBottom: "0.3rem" }}>
             Adresse e-mail
           </label>
+          <div className="input-container">
+
           <input
             type="email"
             id="email"
@@ -145,6 +162,9 @@ const Register = () => {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
+                          <span className="info-icon" data-tooltip="Votre e-mail est utilisé pour vous identifier et pour toute communication liée à votre compte.">?</span>
+                          </div>
+
         </div>
 
         {/* Date de naissance */}
@@ -152,6 +172,8 @@ const Register = () => {
           <label htmlFor="birthDate" style={{ display: "block", marginBottom: "0.3rem" }}>
             Date de naissance
           </label>
+          <div className="input-container">
+
           <input
             type="text"
             id="birthDate"
@@ -162,6 +184,9 @@ const Register = () => {
             onChange={(e) => setBirthDate(e.target.value)}
             required
           />
+                          <span className="info-icon" data-tooltip="Votre date de naissance est utilisé pour personnaliser vos interractions dans l'application.">?</span>
+                          </div>
+
         </div>
         </div>
 
@@ -248,6 +273,43 @@ const Register = () => {
             />
           </div>
         )}
+
+        <div className="chkbox-container">
+
+          <div className="chkrow">
+          <input
+                                    type="checkbox"
+                                    checked={ageConfirmation}
+                                    onChange={(e) => setAgeConfirmation(e.target.checked)}
+                                    required
+                                />
+                                <label>
+                                Je confirme avoir plus de 15 ans
+                                </label>            
+          </div>
+
+          <div className="chkrow">
+          <input
+                                    type="checkbox"
+                                    checked={privacyPolicy}
+                                    onChange={(e) => setPrivacyPolicy(e.target.checked)}
+                                    required
+                                />
+                                <label>
+                                J'accepte que mes informations soient utilisées conformément à la <Link to="/politique">politique de confidentialité</Link>.
+                                </label>
+          </div>
+
+
+        </div>
+
+
+
+                        
+
+
+
+                                
 
         {errorMessage && <p className="message error">{errorMessage}</p>}
         <button type="submit" className="boutton-pas-discret">

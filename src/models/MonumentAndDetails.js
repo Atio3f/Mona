@@ -94,17 +94,24 @@ class MonumentDetail {
 
 async function fetchMonumentsAndDetails(userId) {
     try {
-        const monument = await fetch(`${CONFIG.BASE_URL}historic_monuments?user_id=${userId}`);
-        const monument_details = await fetch(`${CONFIG.BASE_URL}monuments_details?user_id=${userId}`);
-        const monument_data = await monument.json();
-        const monument_details_data = await monument_details.json();
-        const data = monument_data.concat(monument_details_data);
+        const response_md = await fetch(`${CONFIG.BASE_URL}monuments_details?utilisateur_id=${userId}`);
+        let contentType = response_md.headers.get("content-type");
+        if (!contentType || !contentType.includes("application/json"))
+            throw new Error(`La réponse n'est pas en JSON. Type reçu : ${contentType || "inconnu"}.`);
+        const data_md = await response_md.json();
+        if (!response_md.ok || !data_md)
+            throw new Error(data_md.message || "Erreur lors de la récupération des monuments liés à l'utilisateur.");
+        const response_m = await fetch(`${CONFIG.BASE_URL}historic_monuments?id=${data_md[0].monument_id}`);
+        contentType = response_m.headers.get("content-type");
+        if (!contentType || !contentType.includes("application/json"))
+            throw new Error(`La réponse n'est pas en JSON. Type reçu : ${contentType || "inconnu"}.`);
+        const data_m = await response_m.json();
+        // const data = data_md.concat(data_m);
 
-        if (!monument.ok || !monument_details.ok || !data) {
-            throw new Error("Erreur lors de la récupération des données des monuments.");
-        }
+        const monuments       = data_m .map(data_m  => new Monument(data_m));
+        const monumentDetails = data_md.map(data_md => new MonumentDetail(data_md));
 
-        const monuments = data.map(
+        /* const monuments = data.map(
             (item) =>
                 new Monument({
                     id: item.monument_id,
@@ -154,11 +161,7 @@ async function fetchMonumentsAndDetails(userId) {
                     niveau_acces_infrastructures: item.niveau_acces_infrastructures,
                     risque_environnemental: item.risque_environnemental
                 })
-        );
-
-        console.log(monumentDetails);
-        console.log(monuments);
-
+        );*/
         return { monuments, monumentDetails };
     } catch (error) {
         console.error("Erreur lors de la récupération des données :", error);

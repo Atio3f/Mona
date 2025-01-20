@@ -18,15 +18,15 @@ import ParcheminPopup from "./ParcheminPopup";
 import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";
 
-const Header = ({ onSearch , currentPath}) => {
+const Header = ({ onSearch, currentPath }) => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
   const [showLogoutPopup, setShowLogoutPopup] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showDevelopmentPopup, setShowDevelopmentPopup] = useState(false);
 
-  const cacheRecherche = currentPath === "/profile"
-                      || currentPath === "/myMonuments";
+  const cacheRecherche =
+    currentPath === "/profile" || currentPath === "/myMonuments";
 
   const [notifications, setNotifications] = useState([
     "Bienvenue sur Mona !",
@@ -53,9 +53,9 @@ const Header = ({ onSearch , currentPath}) => {
       navigate("/myMonuments");
     } else if (user?.role == 3) {
       navigate("/myEvents");
-    }else if (user?.role == 1) {
-        navigate("/admin");
-      }else {
+    } else if (user?.role == 1) {
+      navigate("/admin");
+    } else {
       // Optionnel : afficher une alerte ou rediriger vers une page par défaut
       console.warn("Role inconnu. Redirection par défaut.");
     }
@@ -98,153 +98,151 @@ const Header = ({ onSearch , currentPath}) => {
 
   return (
     <div className="header">
-      <Link to="/home" className="logo-container">
+      <Link to="/monuments" className="logo-container">
         <img src={logo} alt="Logo du projet" className="project-logo" />
       </Link>
 
       {!cacheRecherche && (
+        <>
+          <div className="header-search">
+            <FaSearch className="icon search-icon" />
+            <input
+              type="text"
+              placeholder="Rechercher un lieu"
+              className="search-input"
+              onChange={(e) => onSearch(e.target.value)}
+            />
 
-        <><div className="header-search">
-          <FaSearch className="icon search-icon" />
-          <input
-            type="text"
-            placeholder="Rechercher un lieu"
-            className="search-input"
-            onChange={(e) => onSearch(e.target.value)} />
+            <FaFilter className="icon filter-icon" />
 
-          <FaFilter className="icon filter-icon" />
+            <div className="filter-choose">
+              <p>Trier par :</p>
 
-          <div className="filter-choose">
-            <p>Trier par :</p>
+              <button className="Date-filter">date</button>
 
-            <button className="Date-filter">date</button>
-
-            <button className="Name-filter">nom</button>
+              <button className="Name-filter">nom</button>
+            </div>
           </div>
-        </div><div className="header-icons">
+          <div className="header-icons">
             <FaShoppingBag className="icon" onClick={handleCartClick} />
             <div className="notification-wrapper">
               <FaBell
                 className="icon notification-icon"
-                onClick={toggleNotifications} />
+                onClick={toggleNotifications}
+              />
               <span className="notification-badge">{notifications.length}</span>
             </div>
           </div>
-          
+
           {showNotifications && (
-        <div className="notifications-box" ref={notificationsRef}>
-          <h4>Notifications</h4>
-          <ul>
-            {notifications.map((notif, index) => (
-              <li key={index} className="notification-item">
-                <span>{notif}</span>
-                <FaTrash
-                  className="icon trash-icon"
-                  onClick={() => deleteNotification(index)}
-                  title="Supprimer"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+            <div className="notifications-box" ref={notificationsRef}>
+              <h4>Notifications</h4>
+              <ul>
+                {notifications.map((notif, index) => (
+                  <li key={index} className="notification-item">
+                    <span>{notif}</span>
+                    <FaTrash
+                      className="icon trash-icon"
+                      onClick={() => deleteNotification(index)}
+                      title="Supprimer"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-      {user ? (
-        <div className="header-user">
-          <FaUserCircle
-            className="icon user-icon"
-            onClick={handleProfileClick}
-          />
-          <span className="username">{user?.prenom || "Invité"}</span>
-          <FaCog className="icon settings-icon" onClick={handleSettingsClick} />
-          <FaSignOutAlt
-            className="icon logout-icon"
-            onClick={() => setShowLogoutPopup(true)}
-          />
-        </div>
-      ) : (
-        <div
-          className="connexion-button header-user"
-          onClick={() => navigate("/login")}
-        >
-          <span>Se connecter</span>
-        </div>
-      )}</>
-
+          {user ? (
+            <div className="header-user">
+              <FaUserCircle
+                className="icon user-icon"
+                onClick={handleProfileClick}
+              />
+              <span className="username">{user?.prenom || "Invité"}</span>
+              <FaCog
+                className="icon settings-icon"
+                onClick={handleSettingsClick}
+              />
+              <FaSignOutAlt
+                className="icon logout-icon"
+                onClick={() => setShowLogoutPopup(true)}
+              />
+            </div>
+          ) : (
+            <div
+              className="connexion-button header-user"
+              onClick={() => navigate("/login")}
+            >
+              <span>Se connecter</span>
+            </div>
+          )}
+        </>
       )}
 
       {cacheRecherche && (
+        <>
+          <div className="header-icons-no-search">
+            <div className="icon" onClick={handleCartClick}>
+              <FaShoppingBag /> Panier
+            </div>
 
-        <><div className="header-icons-no-search">
-
-          <div className="icon" onClick={handleCartClick}>
-            <FaShoppingBag /> Panier
-          </div>
-
-          <div className="notification-wrapper-no-search">
-            <div className="icon bell-div" onClick={toggleNotifications}>
-              <FaBell className="notification-icon" /> Notifications
-              <span className="notification-badge-no-search">{notifications.length}</span>
+            <div className="notification-wrapper-no-search">
+              <div className="icon bell-div" onClick={toggleNotifications}>
+                <FaBell className="notification-icon" /> Notifications
+                <span className="notification-badge-no-search">
+                  {notifications.length}
+                </span>
+              </div>
             </div>
           </div>
 
-        </div>
+          {showNotifications && (
+            <div className="notifications-box-no-search" ref={notificationsRef}>
+              <h4>Notifications</h4>
+              <ul>
+                {notifications.map((notif, index) => (
+                  <li key={index} className="notification-item">
+                    <span>{notif}</span>
+                    <FaTrash
+                      className="icon trash-icon"
+                      onClick={() => deleteNotification(index)}
+                      title="Supprimer"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-        {showNotifications && (
-        <div className="notifications-box-no-search" ref={notificationsRef}>
-          <h4>Notifications</h4>
-          <ul>
-            {notifications.map((notif, index) => (
-              <li key={index} className="notification-item">
-                <span>{notif}</span>
-                <FaTrash
-                  className="icon trash-icon"
-                  onClick={() => deleteNotification(index)}
-                  title="Supprimer"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+          {user ? (
+            <div className="header-user-no-search">
+              <div>
+                <FaUserCircle
+                  className="icon user-icon"
+                  onClick={handleProfileClick}
+                />{" "}
+                &nbsp;
+                <span className="username">{user?.prenom || "Invité"}</span>
+              </div>
+              <div className="settings-div icon" onClick={handleSettingsClick}>
+                <FaCog className="settings-icon icon" /> Gestion
+              </div>
 
-      {user ? (
-        <div className="header-user-no-search">
-          <div>
-            <FaUserCircle
-              className="icon user-icon"
-              onClick={handleProfileClick}
-            /> &nbsp;
-            <span className="username">{user?.prenom || "Invité"}</span>
-          </div>
-          <div className="settings-div icon" onClick={handleSettingsClick}>
-            <FaCog className="settings-icon icon" /> Gestion
-          </div>
-
-          <div className="logout-icon logout-div">
-            <FaSignOutAlt
-              
-              onClick={() => setShowLogoutPopup(true)}
-            /> Déconnexion
-          </div>
-        </div>
-        
-      ) : (
-        <div
-          className="connexion-button header-user"
-          onClick={() => navigate("/login")}
-        >
-          <span>Se connecter</span>
-        </div>
-      )}
-
+              <div className="logout-icon logout-div">
+                <FaSignOutAlt onClick={() => setShowLogoutPopup(true)} />{" "}
+                Déconnexion
+              </div>
+            </div>
+          ) : (
+            <div
+              className="connexion-button header-user"
+              onClick={() => navigate("/login")}
+            >
+              <span>Se connecter</span>
+            </div>
+          )}
         </>
-
       )}
-
-
-
-      
 
       <ParcheminPopup
         isOpen={showLogoutPopup}

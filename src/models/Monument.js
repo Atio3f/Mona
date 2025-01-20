@@ -82,14 +82,19 @@ class Monument {
     // Méthode pour récupérer les monuments liés à un utilisateur
     static async fetchHistMonumentByUserId(userId) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?user_id=${userId}`);
-            const contentType = response.headers.get("content-type");
+            const monument_details = await fetch(`${CONFIG.BASE_URL}monuments_details?utilisateur_id=${userId}`);
+            const monument_id = await fetch(`${CONFIG.BASE_URL}monuments_details?monument_id=${userId}`);
+            const monument = await fetch(`${CONFIG.BASE_URL}historic_monuments?id=${monument_id}`);
+
+            const contentType = monument_details.headers.get("content-type");
 
             if (!contentType || !contentType.includes("application/json")) {
                 throw new Error(`La réponse n'est pas en JSON. Type reçu : ${contentType || "inconnu"}.`);
             }
 
-            const data = await response.json();
+            const data_monument_details = await monument_details.json();
+            const data_monument = await monument.json();
+            const data = data_monument_details.concat(data_monument);
 
             if (!response.ok || !data) {
                 throw new Error(data.message || "Erreur lors de la récupération des monuments liés à l'utilisateur.");

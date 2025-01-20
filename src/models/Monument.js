@@ -96,7 +96,7 @@ class Monument {
             const data_monument = await monument.json();
             const data = data_monument_details.concat(data_monument);
 
-            if (!response.ok || !data) {
+            if (!monument_details.ok || !monument_id.ok || !monument.ok || !data) {
                 throw new Error(data.message || "Erreur lors de la récupération des monuments liés à l'utilisateur.");
             }
 

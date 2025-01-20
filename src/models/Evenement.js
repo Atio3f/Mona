@@ -6,7 +6,8 @@ class Evenement {
         id, titre,
         date_debut,
         date_fin,
-        heure,
+        heure_debut,
+        heure_fin,
         exterieur,
         nb_places,
         prix,
@@ -19,7 +20,7 @@ class Evenement {
         derniere_maj,
         nb_tickets_vendus,
         id_monument,
-        id_entreprise,
+        id_user,
         statut_approbation,
         type_evenement,
         besoins_logistiques,
@@ -34,7 +35,8 @@ class Evenement {
         this.titre = titre;                         
         this.date_debut = date_debut;               
         this.date_fin = date_fin;                   
-        this.heure = heure;                         
+        this.heure_debut = heure_debut;
+        this.heure_fin = heure_fin;                         
         this.exterieur = exterieur;                
         this.nb_places = nb_places;                 
         this.prix = prix;                           
@@ -47,7 +49,7 @@ class Evenement {
         this.derniere_maj = derniere_maj;           
         this.nb_tickets_vendus = nb_tickets_vendus;
         this.id_monument = id_monument;             
-        this.id_entreprise = id_entreprise;         
+        this.id_user = id_user;         
         this.statut_approbation = statut_approbation; 
         this.type_evenement = type_evenement;      
         this.besoins_logistiques = besoins_logistiques;
@@ -74,7 +76,7 @@ class Evenement {
         //return this.falseData();
         
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
+            const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
                     method: "GET"
                 });
             const data = await response.json();
@@ -90,7 +92,8 @@ class Evenement {
                         event.titre,                         
                         event.date_debut,               
                         event.date_fin,                   
-                        event.heure,                         
+                        event.heure_debut,                         
+                        event.heure_fin,                         
                         event.exterieur,                
                         event.nb_places,                 
                         event.prix,                           
@@ -103,7 +106,7 @@ class Evenement {
                         event.derniere_maj,           
                         event.nb_tickets_vendus,
                         event.id_monument,             
-                        event.id_entreprise,         
+                        event.id_user,         
                         event.statut_approbation, 
                         event.type_evenement,      
                         event.besoins_logistiques,
@@ -126,8 +129,9 @@ class Evenement {
         //return this.falseData().filter((event) => true);
         
         try {
-            const url = `${CONFIG.BASE_URL}evenement?responsible_user_id=${userId}`;
-            const response = await fetch(url);
+            const response = await fetch(`${CONFIG.BASE_URL}evenements?responsible_user_id=${userId}`, {
+                method: "GET"
+            });
             const data = await response.json();
 
             if (!response.ok) {
@@ -141,7 +145,8 @@ class Evenement {
                         event.titre,                         
                         event.date_debut,               
                         event.date_fin,                   
-                        event.heure,                         
+                        event.heure_debut,                         
+                        event.heure_fin,                         
                         event.exterieur,                
                         event.nb_places,                 
                         event.prix,                           
@@ -154,7 +159,7 @@ class Evenement {
                         event.derniere_maj,           
                         event.nb_tickets_vendus,
                         event.id_monument,             
-                        event.id_entreprise,         
+                        event.id_user,         
                         event.statut_approbation, 
                         event.type_evenement,      
                         event.besoins_logistiques,
@@ -174,7 +179,7 @@ class Evenement {
 
     static async addEvent(dataCreate, prestaId){
             try {
-                const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
+                const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -194,7 +199,7 @@ class Evenement {
                         "type": dataCreate["type"] ?? "",       //C'est quoi ça ?
                         "nb_tickets_vendus": dataCreate["nb_tickets_vendus"] ?? 0,
                         "id_monument": dataCreate["id_monument"] ?? -1,          
-                        "id_entreprise": prestaId ?? -1,      
+                        "id_user": prestaId ?? -1,      
                         "statut_approbation": 0,
                         "type_evenement": dataCreate["type_evenement"],    
                         "besoins_logistiques": "", 
@@ -207,15 +212,14 @@ class Evenement {
                     })
                 });
   
-                const data = await response.json();
+                /*const data = await response.json();
     
                 if (!response.ok || !data) {
-                    throw new Error(data.message || "Erreur lors de l'ajout de la disponibilité.");
-                }
+                    throw new Error(data.message || "Erreur lors de l'ajout d'un évènement.");
+                }*/
     
-                return new MonumentDisponibilite(data);
             } catch (error) {
-                console.error("Erreur lors de l'ajout de la disponibilité :", error);
+                console.error("Erreur lors de l'ajout d'un évènement.' :", error);
                 throw error;
             }
     }

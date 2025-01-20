@@ -332,3 +332,9 @@
 .logout-div {
   cursor: pointer;
 }
+
+.user-box {
+
+  display: flex;
+
+}

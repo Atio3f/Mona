@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import "../../css/CreateEventForm.css";
 import { ToastContainer, toast } from "react-toastify";
 
-const CreateEventForm = ({ onClose, onSave }) => {
+const CreateEventForm = ({ onClose, onSave, dataForm }) => {
     const attributes = [
         { key: "titre", label: "Titre de l'évènement", type: "text" },
         { key: "date_debut", label: "Date de début", type: "date" },
@@ -55,15 +55,16 @@ const CreateEventForm = ({ onClose, onSave }) => {
     }
     const handleNext = () => {
         //console.log("TEST " + currentAttribute.key);
-        //console.log(formData);
-        if(formData[currentAttribute.key]){
+        console.log(formData);
+        if (currentAttribute.type === "checkbox") {
+            formData[currentAttribute.key] = formData[currentAttribute.key] || false;   //Pour ne pas avoir à cocher la case d'une checkbox pour pouvoir continuer le formulaire
+        }
+        if(formData[currentAttribute.key] || formData[currentAttribute.key] === false){
             if (currentIndex < attributes.length - 1) {
                 setCurrentIndex(currentIndex + 1);
-                if(currentAttribute.type=="checkbox" && !formData[currentAttribute]){
-                    formData[currentAttribute] = false;
-                }
+                
             }
-            console.log(formData);}
+        }
             
         else{
             toast.error("Veuillez rentrer une valeur");
@@ -78,6 +79,7 @@ const CreateEventForm = ({ onClose, onSave }) => {
 
     const handleSave = () => {
         if(formData["finalise"] == true){
+            toast.dismiss();
             onSave(formData); // Envoi les données au parent
         }else{
             toast.error("Veuillez cocher pour finaliser");

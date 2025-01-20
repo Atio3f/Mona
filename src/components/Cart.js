@@ -11,13 +11,6 @@ const Cart = () => {
   const [cartItems, setCartItems] = useState([]); // State for cart items.
   const [currentUser, setCurrentUser] = useState(null);
   const navigate = useNavigate();
-  localStorage.setItem(
-    "cartItems",
-    JSON.stringify([
-      { id: 1, name: "Fort de la Bastille", date: "2025-01-17", type: "Visite Simple", image: "/images/placeholder-image.webp", price: 19.89 },
-      { id: 2, name: "Nom du lieu", date: "2025-01-17", type: "Chasse au trésor", image: "/images/placeholder-image.webp", price: 39.89 },
-    ])
-  );
 
   useEffect(() => {
     // Fetch all monuments for suggestions.
@@ -39,9 +32,31 @@ const Cart = () => {
       setCurrentUser(user);
     }
 
-    // Fetch cart items from local storage.
-    const storedCartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
-    setCartItems(storedCartItems);
+    // Fetch cart items from API and localStorage.
+    const fetchCartItems = async () => {
+      try {
+        const response = await fetch("http://82.165.56.139/MonaApi/data/tmp/api.php/panier");
+        if (!response.ok) {
+          throw new Error(`Erreur HTTP ! statut : ${response.status}`);
+        }
+        const apiCartItems = await response.json();
+
+        // Fetch cart items from localStorage.
+        const localCartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+        // Merge API cart items with localStorage items.
+        const mergedCartItems = [...apiCartItems, ...localCartItems];
+        setCartItems(mergedCartItems);
+
+        // Update localStorage with merged items.
+        localStorage.setItem("cartItems", JSON.stringify(mergedCartItems));
+      } catch (error) {
+        console.error("Erreur lors de la récupération des données du panier :", error);
+        alert("Une erreur est survenue lors du chargement du panier.");
+      }
+    };
+
+    fetchCartItems();
   }, []);
 
   const handleMonumentClick = (monument) => {
@@ -55,7 +70,9 @@ const Cart = () => {
   };
 
   const handleCheckout = () => {
-    setCartItems();
+    alert("Commande validée !");
+    setCartItems([]);
+    localStorage.removeItem("cartItems");
   };
 
   return (
@@ -65,7 +82,7 @@ const Cart = () => {
           <h1 className="cart-title">Panier</h1>
           <h2 className="cart-subtitle">
             {cartItems.length === 0
-              ? ""
+              ? "Votre panier est vide."
               : "Voici vos événements sélectionnés :"}
           </h2>
         </div>
@@ -73,8 +90,10 @@ const Cart = () => {
         <CartItems items={cartItems} onRemove={handleRemoveItem} />
       </div>
       <div className="checkout-section">
-          <button className="checkout-button" onClick={handleCheckout}>Passer la commande</button>
-        </div>
+        <button className="checkout-button" onClick={handleCheckout}>
+          Passer la commande
+        </button>
+      </div>
 
       <div className="cart-suggestions-section">
         <h3>Suggestions</h3>

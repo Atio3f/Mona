@@ -31,6 +31,7 @@ function CalendarView() {
           return acc;
         }, {});
         setEvents(eventsByDate);
+        console.log("Événements chargés avec succès :", eventsByDate);
       } catch (error) {
         console.error("Erreur lors de la récupération des événements :", error);
         alert(

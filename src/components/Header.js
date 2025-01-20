@@ -216,7 +216,7 @@ const Header = ({ onSearch, currentPath }) => {
 
           {user ? (
             <div className="header-user-no-search">
-              <div>
+              <div className="user-box">
                 <FaUserCircle
                   className="icon user-icon"
                   onClick={handleProfileClick}

@@ -9,7 +9,7 @@ class Role {
     // Méthode pour récupérer tous les rôles
     static async fetchAll() {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}role_utilisateurs`);
+            const response = await fetch(`${CONFIG.BASE_URL}role_utilisateur`);
             const data = await response.json();
 
             if (!response.ok || !data) {
@@ -26,7 +26,7 @@ class Role {
     // Méthode pour récupérer un rôle par ID
     static async fetchById(id) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}role_utilisateurs?${id}`);
+            const response = await fetch(`${CONFIG.BASE_URL}role_utilisateur?id=${id}`);
             const data = await response.json();
 
             if (!response.ok || !data) {
@@ -43,7 +43,7 @@ class Role {
     // Méthode pour ajouter un rôle
     static async insert(role) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}role_utilisateurs`, {
+            const response = await fetch(`${CONFIG.BASE_URL}role_utilisateur`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -67,7 +67,7 @@ class Role {
     // Méthode pour mettre à jour un rôle
     static async update(role) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}role_utilisateurs/${role.id}`, {
+            const response = await fetch(`${CONFIG.BASE_URL}role_utilisateur/role.id=${role.id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
@@ -91,7 +91,7 @@ class Role {
     // Méthode pour supprimer un rôle
     static async delete(id) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}role_utilisateurs/${id}`, {
+            const response = await fetch(`${CONFIG.BASE_URL}role_utilisateur/${id}`, {
                 method: "DELETE",
             });
 

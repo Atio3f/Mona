@@ -40,7 +40,7 @@ class Monument {
     // Méthode pour récupérer tous les monuments
     static async fetchAll() {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monuments`);
+            const response = await fetch(`${CONFIG.BASE_URL}historic_monuments`);
             const data = await response.json();
 
             if (!response.ok || !data) {
@@ -57,7 +57,7 @@ class Monument {
     // Méthode pour récupérer le nom d'un monument par son ID
     static async fetchAdresseById(id) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monuments?id=${id}&adresse`);
+            const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?id=${id}`);
             const contentType = response.headers.get("content-type");
 
             if (!contentType || !contentType.includes("application/json")) {
@@ -82,7 +82,7 @@ class Monument {
     // Méthode pour récupérer les monuments liés à un utilisateur
     static async fetchHistMonumentByUserId(userId) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monuments?user_id=${userId}`);
+            const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?user_id=${userId}`);
             const contentType = response.headers.get("content-type");
 
             if (!contentType || !contentType.includes("application/json")) {
@@ -139,7 +139,7 @@ class Monument {
     // Méthode pour récupérer les monuments par nom
     static async fetchByName(name) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monuments?nom=${encodeURIComponent(name)}`);
+            const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?nom=${encodeURIComponent(name)}`);
             const contentType = response.headers.get("content-type");
 
             if (!contentType || !contentType.includes("application/json")) {

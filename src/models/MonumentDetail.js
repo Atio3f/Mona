@@ -50,7 +50,7 @@ class MonumentDetail {
     // Méthode statique pour récupérer tous les détails des monuments
     static async fetchAll() {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monument_details`);
+            const response = await fetch(`${CONFIG.BASE_URL}monuments_details`);
             const data = await response.json();
 
             if (!response.ok || !data) {
@@ -67,7 +67,7 @@ class MonumentDetail {
     // Méthode statique pour récupérer les détails d'un monument spécifique
     static async fetchByMonumentId(monumentId) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monument_details?monument_id=${monumentId}`);
+            const response = await fetch(`${CONFIG.BASE_URL}monuments_details?monument_id=${monumentId}`);
             const data = await response.json();
 
             if (!response.ok || !data) {
@@ -84,7 +84,7 @@ class MonumentDetail {
     // Méthode pour récupérer les détails par état
     static async fetchByEtat(etat) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monument_details`, {
+            const response = await fetch(`${CONFIG.BASE_URL}monuments_details`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -108,7 +108,7 @@ class MonumentDetail {
     // Méthode d'instance pour mettre à jour un monument
     async update() {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monument_details/${this.id}`, {
+            const response = await fetch(`${CONFIG.BASE_URL}monuments_details/${this.id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

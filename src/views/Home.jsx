@@ -7,6 +7,9 @@ import {FaSearch} from "react-icons/fa";
 import Monument from "../models/Monument";
 import {Link, useNavigate} from "react-router-dom";
 import Login from "../components/Login";
+import MonumentDetail from "../models/MonumentDetail";
+import MonumentDetails from "./MonumentDetails";
+import MonumentCard from "../components/MonumentCard";
 
 const SearchBar = ({ onSearch, placeholder = "Rechercher..." }) => {
     const [inputValue, setInputValue] = useState('');
@@ -32,6 +35,7 @@ const SearchBar = ({ onSearch, placeholder = "Rechercher..." }) => {
 
 const Home = () => {
     const [searchTerm, setSearchTerm] = useState('');
+    const [selectedItem, setSelectedItem] = useState(null);
     const [items, setItems] = useState([]);
     const navigate = useNavigate();
     const [images, setImages] = useState([]);
@@ -91,39 +95,48 @@ const Home = () => {
     );
 
     const handleItemClick = (item) => {
-
+        setSelectedItem(item);
     };
 
     return (
         <>
-            <main>
-                <div id="search-container">
-                    <SearchBar onSearch={handleSearch} placeholder="Rechercher un lieu"/>
-                    {searchTerm && (
-                        <ul>
-                            {filteredItems.map((item, index) => (
-                                <li key={index} onClick={() => handleItemClick(item)}>
-                                    <p>{item.name}</p>
-                                </li>
-                            ))}
+            {!selectedItem && (
+                <>
+                    <main>
+                        <div id="search-container">
+                            <SearchBar onSearch={handleSearch} placeholder="Rechercher un lieu"/>
+                            {searchTerm && (
+                                <ul>
+                                    {filteredItems.map((item, index) => (
+                                        <li key={index} onClick={() => handleItemClick(item)}>
+                                            <p>{item.name}</p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                        <ul id="connect-section">
+                            <Link to="/login"   > Se connecter </Link>
+                            <Link to="/register"> S'enregister </Link>
                         </ul>
-                    )}
+                    </main>
+                    <div id="images-container">
+                    {images.map((item, index) => (
+                        <AnimatedImage
+                            key={index}
+                            src={item.src}
+                            start={item.start}
+                            end={item.end}
+                        />
+                    ))}
+                    </div>
+                </>
+            )}
+            {selectedItem && (
+                <div id="monument-card-container">
+                    <MonumentDetails monument={selectedItem} onBack={() => navigate(`/monum`)} />
                 </div>
-                <ul id="connect-section">
-                    <Link to="/login"> Se connecter </Link>
-                    <Link to="/register"> S'enregister </Link>
-                </ul>
-            </main>
-            <div id="images-container">
-                {images.map((item, index) => (
-                    <AnimatedImage
-                        key={index}
-                        src={item.src}
-                        start={item.start}
-                        end={item.end}
-                    />
-                ))}
-            </div>
+            )}
         </>
     );
 }

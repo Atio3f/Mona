@@ -24,7 +24,7 @@ class Utilisateur {
     // Méthode statique pour récupérer tous les utilisateurs
     static async fetchAll() {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}utilisateurs`);
+            const response = await fetch(`${CONFIG.BASE_URL}utilisateur`);
             const data = await response.json();
 
             if (!response.ok || !data) {
@@ -67,15 +67,12 @@ class Utilisateur {
     // Méthode pour créer un nouvel utilisateur
     static async insert(utilisateur) {
         try {
-            const response = await fetch("http://82.165.56.139/Mona/user.php", {
+            const response = await fetch(`${CONFIG.BASE_URL}utilisateur`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({
-                    action: "insert",
-                    ...utilisateur,
-                }),
+                body: JSON.stringify(utilisateur),
             });
 
             const data = await response.json();
@@ -94,15 +91,12 @@ class Utilisateur {
     // Méthode pour mettre à jour un utilisateur
     static async update(utilisateur) {
         try {
-            const response = await fetch("http://82.165.56.139/Mona/user.php", {
-                method: "POST",
+            const response = await fetch(`${CONFIG.BASE_URL}utilisateur`, {
+                method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({
-                    action: "update",
-                    ...utilisateur,
-                }),
+                body: JSON.stringify(utilisateur),
             });
 
             const data = await response.json();

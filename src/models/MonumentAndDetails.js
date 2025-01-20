@@ -94,10 +94,13 @@ class MonumentDetail {
 
 async function fetchMonumentsAndDetails(userId) {
     try {
-        const response = await fetch(`${CONFIG.BASE_URL}monuments?user_id=${userId}`);
-        const data = await response.json();
+        const monument = await fetch(`${CONFIG.BASE_URL}historic_monuments?user_id=${userId}`);
+        const monument_details = await fetch(`${CONFIG.BASE_URL}monuments_details?user_id=${userId}`);
+        const monument_data = await monument.json();
+        const monument_details_data = await monument_details.json();
+        const data = monument_data.concat(monument_details_data);
 
-        if (!response.ok || !data) {
+        if (!monument.ok || !monument_details.ok || !data) {
             throw new Error("Erreur lors de la récupération des données des monuments.");
         }
 

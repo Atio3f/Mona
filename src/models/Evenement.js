@@ -74,7 +74,7 @@ class Evenement {
         //return this.falseData();
         
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
+            const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
                     method: "GET"
                 });
             const data = await response.json();
@@ -126,7 +126,7 @@ class Evenement {
         //return this.falseData().filter((event) => true);
         
         try {
-            const url = `${CONFIG.BASE_URL}evenements?responsible_user_id=${userId}`;
+            const url = `${CONFIG.BASE_URL}evenement?responsible_user_id=${userId}`;
             const response = await fetch(url);
             const data = await response.json();
 
@@ -174,7 +174,7 @@ class Evenement {
 
     static async addEvent(dataCreate, prestaId){
             try {
-                const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
+                const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"

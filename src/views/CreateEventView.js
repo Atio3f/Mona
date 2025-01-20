@@ -139,6 +139,8 @@ const  CreateEventView = () => {
             }
             };
             fetchMonuments(document.getElementById("eventDepartement").value, document.getElementById("placesEvent").value, date);
+        }else{
+            toast.error("Veuillez remplir le formulaire avant.");
         }
         
       }
@@ -147,7 +149,11 @@ const  CreateEventView = () => {
         console.log(dataEvent);
         //setFormOpen(false); jsp si c'est nécessaire
         setDataForm(dataEvent);
-        Evenement.addEvent(dataEvent, user.id);
+        try{
+            Evenement.addEvent(dataEvent, user.id);
+        }catch{
+            toast.error("Erreur lors de la tentative d'ajout de l'évènement");
+        }
         
     }
 
@@ -162,7 +168,7 @@ const  CreateEventView = () => {
                                 onSave={handleSaveNewEvent} 
                                 onClose={() => setFormOpen(false)}
                                 />}
-                {dataForm != {} && <></>}
+                {Object.keys(dataForm).length !== 0 && (<p>BLALBLB</p>)}
                 <form id="formCreateEvent" >
                    {/* <h2>Créer un Événement</h2>
                     <div id="formEvent">

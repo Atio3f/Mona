@@ -20,7 +20,7 @@ class Evenement {
         derniere_maj,
         nb_tickets_vendus,
         id_monument,
-        id_entreprise,
+        id_user,
         statut_approbation,
         type_evenement,
         besoins_logistiques,
@@ -49,7 +49,7 @@ class Evenement {
         this.derniere_maj = derniere_maj;           
         this.nb_tickets_vendus = nb_tickets_vendus;
         this.id_monument = id_monument;             
-        this.id_entreprise = id_entreprise;         
+        this.id_user = id_user;         
         this.statut_approbation = statut_approbation; 
         this.type_evenement = type_evenement;      
         this.besoins_logistiques = besoins_logistiques;
@@ -106,7 +106,7 @@ class Evenement {
                         event.derniere_maj,           
                         event.nb_tickets_vendus,
                         event.id_monument,             
-                        event.id_entreprise,         
+                        event.id_user,         
                         event.statut_approbation, 
                         event.type_evenement,      
                         event.besoins_logistiques,
@@ -159,7 +159,7 @@ class Evenement {
                         event.derniere_maj,           
                         event.nb_tickets_vendus,
                         event.id_monument,             
-                        event.id_entreprise,         
+                        event.id_user,         
                         event.statut_approbation, 
                         event.type_evenement,      
                         event.besoins_logistiques,
@@ -199,7 +199,7 @@ class Evenement {
                         "type": dataCreate["type"] ?? "",       //C'est quoi ça ?
                         "nb_tickets_vendus": dataCreate["nb_tickets_vendus"] ?? 0,
                         "id_monument": dataCreate["id_monument"] ?? -1,          
-                        "id_entreprise": prestaId ?? -1,      
+                        "id_user": prestaId ?? -1,      
                         "statut_approbation": 0,
                         "type_evenement": dataCreate["type_evenement"],    
                         "besoins_logistiques": "", 
@@ -212,15 +212,14 @@ class Evenement {
                     })
                 });
   
-                const data = await response.json();
+                /*const data = await response.json();
     
                 if (!response.ok || !data) {
-                    throw new Error(data.message || "Erreur lors de l'ajout de la disponibilité.");
-                }
+                    throw new Error(data.message || "Erreur lors de l'ajout d'un évènement.");
+                }*/
     
-                return new MonumentDisponibilite(data);
             } catch (error) {
-                console.error("Erreur lors de l'ajout de la disponibilité :", error);
+                console.error("Erreur lors de l'ajout d'un évènement.' :", error);
                 throw error;
             }
     }

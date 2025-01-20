@@ -55,15 +55,16 @@ const CreateEventForm = ({ onClose, onSave }) => {
     }
     const handleNext = () => {
         //console.log("TEST " + currentAttribute.key);
-        //console.log(formData);
-        if(formData[currentAttribute.key]){
+        console.log(formData);
+        if (currentAttribute.type === "checkbox") {
+            formData[currentAttribute.key] = formData[currentAttribute.key] || false;   //Pour ne pas avoir à cocher la case d'une checkbox pour pouvoir continuer le formulaire
+        }
+        if(formData[currentAttribute.key] || formData[currentAttribute.key] === false){
             if (currentIndex < attributes.length - 1) {
                 setCurrentIndex(currentIndex + 1);
-                if(currentAttribute.type=="checkbox" && !formData[currentAttribute]){
-                    formData[currentAttribute] = false;
-                }
+                
             }
-            console.log(formData);}
+        }
             
         else{
             toast.error("Veuillez rentrer une valeur");

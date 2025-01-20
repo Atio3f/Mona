@@ -76,7 +76,7 @@ const Register = () => {
         }
 
         // Envoi de la requête POST pour créer un utilisateur
-        const response = await fetch("http://82.165.56.139/MonaApi/data/tmp/api.php/register", {
+        const response = await fetch(`${CONFIG.BASE_URL}utilisateur`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

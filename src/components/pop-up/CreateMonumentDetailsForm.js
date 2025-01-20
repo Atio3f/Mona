@@ -1,115 +1,81 @@
-import CONFIG from "../../config/config";
 import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import Monument from "../../models/Monument"; // Assurez-vous que le chemin est correct
 import "../../css/CreateMonumentDetailsForm.css";
 import ParcheminPopup from "../ParcheminPopup";
+import monumentAttributes from "../../data/monumentAttributes"; // Import des attributs
 
 const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
-    const attributes = [
-        { key: "monument_id", label: "Nom du Monument", type: "search" },
-        {
-            key: "materiel_disponible",
-            label: "Matériel Disponible",
-            type: "checkbox",
-            options: [
-                "Scène",
-                "Écran géant",
-                "Éclairage",
-                "Chaises",
-                "Sonorisation",
-                "Espace extérieur",
-            ],
-        },
-        {
-            key: "ressources_demandees",
-            label: "Ressources Demandées",
-            type: "checkbox",
-            options: [
-                "Groupes électrogènes",
-                "Techniciens",
-                "Vidéoprojecteurs",
-                "Stands alimentaires",
-                "WiFi",
-                "Sécurité",
-            ],
-        },
-        {
-            key: "type_evenements_autorises",
-            label: "Types d'Évènements Autorisés",
-            type: "checkbox",
-            options: [
-                "Concerts",
-                "Conférences",
-                "Spectacles",
-                "Foires",
-                "Expositions",
-                "Ateliers",
-            ],
-        },
-        {
-            key: "zones_accessibles",
-            label: "Zones Accessibles",
-            type: "checkbox",
-            options: [
-                "Esplanade centrale",
-                "Jardins",
-                "Terrasses",
-                "Salles intérieures",
-                "Parking",
-                "Entrées principales",
-            ],
-        },
-        {
-            key: "connectivite_internet",
-            label: "Connectivité Internet",
-            type: "checkbox",
-            options: ["WiFi", "Ethernet", "4G", "Pas de connexion"],
-        },
-        {
-            key: "risque_environnemental",
-            label: "Risque Environnemental",
-            type: "checkbox",
-            options: [
-                "Risque météo",
-                "Déchets plastiques",
-                "Pollution sonore",
-                "Émissions CO2",
-                "Dégradation des sols",
-            ],
-        },
-        { key: "repartition_budget", label: "Répartition du Budget", type: "text" },
-        { key: "plan_activites", label: "Plan des Activités", type: "text" },
-        { key: "contraintes_acoustiques", label: "Contraintes Acoustiques", type: "text" },
-        { key: "capacite_maximale", label: "Capacité Maximale", type: "number" },
-        { key: "disponibilite_stationnement", label: "Disponibilité du Stationnement", type: "number" },
-        { key: "cout_par_heure", label: "Coût par Heure (€)", type: "number" },
-        { key: "niveau_acces_infrastructures", label: "Niveau d'Accès aux Infrastructures", type: "text" },
-        { key: "facture_pdf", label: "Facture d'eau ou d'électricité", type: "file" },
-    ];
+    const attributes = monumentAttributes;
 
     const [formData, setFormData] = useState({});
-    const [fileData, setFileData] = useState(null); // Stocke le fichier sélectionné
-    const [pdfPreviewUrl, setPdfPreviewUrl] = useState(""); // URL pour afficher le PDF
+    const [fileData, setFileData] = useState(null); // Pour gérer le fichier PDF
+    const [pdfPreviewUrl, setPdfPreviewUrl] = useState(""); // URL pour afficher la prévisualisation du PDF
     const [currentIndex, setCurrentIndex] = useState(0);
     const [searchResults, setSearchResults] = useState([]);
     const [searchQuery, setSearchQuery] = useState("");
-    const [isSearching, setIsSearching] = useState(false);
-    const [isPopupOpen, setIsPopupOpen] = useState(false); // État pour afficher la popup
-
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
+    const [responseMessage, setResponseMessage] = useState(""); // Pour afficher le message du serveur
+    const [isLoading, setIsLoading] = useState(false); // Pour indiquer le chargement
 
     useEffect(() => {
+        const user = JSON.parse(sessionStorage.getItem("user"));
+        const utilisateurId = user?.id;
+        if (!utilisateurId) {
+            setResponseMessage("Utilisateur non authentifié. Veuillez vous connecter.");
+            return;
+        }
+
         const initialData = {};
         attributes.forEach((attr) => {
             initialData[attr.key] = ""; // Initialise tous les champs à une valeur vide
         });
-        setFormData(initialData);
-    }, []);
+        setFormData({ ...initialData, utilisateur_id: utilisateurId }); // Inclure utilisateur_id dans le formData
+    }, [attributes]);
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setFormData((prevData) => ({ ...prevData, [name]: value }));
         if (name === "monument_id") handleSearch(value);
+    };
+
+    const handleFileChange = (e) => {
+        const file = e.target.files[0]; // Récupère le fichier sélectionné
+        setFileData(file); // Met à jour l'état local pour le fichier
+
+        if (file) {
+            const fileUrl = URL.createObjectURL(file); // Génère une URL pour la prévisualisation
+            setPdfPreviewUrl(fileUrl);
+
+            // Mettre à jour formData pour inclure le fichier sélectionné
+            setFormData((prevData) => ({
+                ...prevData,
+                facture_pdf: file.name, // Stocke uniquement le nom du fichier pour visualisation
+            }));
+        } else {
+            // Supprime la prévisualisation et le fichier si aucun fichier n'est sélectionné
+            setPdfPreviewUrl("");
+            setFileData(null);
+            setFormData((prevData) => ({
+                ...prevData,
+                facture_pdf: "",
+            }));
+        }
+    };
+
+
+
+    const handleCheckboxChange = (key, option) => {
+        setFormData((prevData) => {
+            const currentValues = prevData[key] ? prevData[key].split(",") : [];
+            const updatedValues = currentValues.includes(option)
+                ? currentValues.filter((v) => v !== option)
+                : [...currentValues, option];
+            return {
+                ...prevData,
+                [key]: updatedValues.join(","),
+            };
+        });
     };
 
     const handleSearch = async (query) => {
@@ -126,109 +92,45 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         }
     };
 
-    const handleSubmit = async () => {
-        const formDataToSend = new FormData();
+    const handleSave = async () => {
+        if (!formData.monument_id || !formData.utilisateur_id) {
+            setResponseMessage("Les champs 'Nom du Monument' et 'Utilisateur' sont obligatoires.");
+            return;
+        }
 
-        // Ajout des champs texte et des données structurées
-        console.log("Préparation des données du formulaire...");
+        const formDataToSend = new FormData();
         Object.keys(formData).forEach((key) => {
-            formDataToSend.append(key, formData[key] || "");
-            console.log(`Ajouté au formulaire : ${key} = ${formData[key]}`);
+            formDataToSend.append(key, formData[key]);
         });
 
-        // Ajout du fichier PDF
         if (fileData) {
-            console.log(`Ajout du fichier PDF : ${fileData.name}`);
-            formDataToSend.append("facture_pdf", fileData);
-        } else {
-            console.error("Aucun fichier PDF sélectionné.");
-            return;
+            formDataToSend.append("facture_pdf", fileData); // Ajouter le fichier ici
         }
 
-        // Validation des données avant envoi
-        if (!formData.monument_id || !formData.utilisateur_id) {
-            console.error("Les champs monument_id et utilisateur_id sont obligatoires.");
-            return;
-        }
-
-        console.log("Données prêtes à être envoyées au serveur.");
-
-        // Envoi des données au serveur
+        setIsLoading(true);
         try {
             const response = await fetch("http://82.165.56.139/MonaApi/data/tmp/add_details.php", {
                 method: "POST",
-                body: formDataToSend, // Contient les champs et le fichier
+                body: formDataToSend,
             });
 
-            if (response.ok) {
-                const result = await response.json();
-                console.log("Données soumises avec succès :", result);
+            const result = await response.json();
+            setIsLoading(false);
 
-                if (result.success) {
-                    console.log("Fichier transféré et données insérées dans la base.");
-                    setIsPopupOpen(true); // Affiche la popup de confirmation
-                } else {
-                    console.error("Erreur retournée par le serveur :", result.message);
-                }
+            if (response.ok && result.success) {
+                setResponseMessage(result.message || "Données insérées avec succès.");
+                setIsPopupOpen(true);
             } else {
-                console.error(
-                    `Erreur HTTP ${response.status}: ${response.statusText}. Veuillez vérifier l'API.`
-                );
+                setResponseMessage(result.message || "Erreur lors de l'enregistrement des données.");
             }
         } catch (error) {
+            setIsLoading(false);
             console.error("Erreur réseau ou autre problème :", error);
+            setResponseMessage("Une erreur s'est produite lors de la soumission des données.");
         }
     };
 
 
-
-
-
-    const handleFileChange = (e) => {
-        const file = e.target.files[0];
-        setFileData(file);
-
-        if (file) {
-            const fileUrl = URL.createObjectURL(file);
-            setPdfPreviewUrl(fileUrl);
-        } else {
-            setPdfPreviewUrl("");
-        }
-    };
-
-    const handleCheckboxChange = (key, option) => {
-        setFormData((prevData) => {
-            const currentValues = prevData[key] ? prevData[key].split(",") : [];
-            const updatedValues = currentValues.includes(option)
-                ? currentValues.filter((v) => v !== option)
-                : [...currentValues, option];
-            return {
-                ...prevData,
-                [key]: updatedValues.join(","),
-            };
-        });
-    };
-
-
-    const handleSelectMonument = (monument) => {
-        setFormData((prevData) => ({
-            ...prevData,
-            monument_id: monument.id,
-        }));
-        setSearchQuery(monument.name);
-        setSearchResults([]);
-    };
-
-    const handleSave = () => {
-        const completeData = { ...formData, facture_pdf: fileData };
-        onSave(completeData); // Envoi des données au parent
-        setIsPopupOpen(true); // Affiche la popup
-    };
-
-    const handleClosePopup = () => {
-        setIsPopupOpen(false); // Ferme la popup
-        onClose(); // Ferme le formulaire
-    };
 
     const renderField = () => {
         const currentAttribute = attributes[currentIndex];
@@ -250,15 +152,37 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                             {searchResults.map((monument) => (
                                 <li
                                     key={monument.id}
-                                    onClick={() =>
-                                        setFormData((prev) => ({ ...prev, monument_id: monument.id }))
-                                    }
+                                    onClick={() => {
+                                        setFormData((prev) => ({ ...prev, monument_id: monument.id }));
+                                        setSearchQuery(monument.name);
+                                        setSearchResults([]);
+                                    }}
                                 >
                                     {monument.name}
                                 </li>
                             ))}
                         </ul>
                     </div>
+                )}
+                {(currentAttribute.type === "text" || currentAttribute.type === "number") && (
+                    <input
+                        id={currentAttribute.key}
+                        type={currentAttribute.type}
+                        name={currentAttribute.key}
+                        value={formData[currentAttribute.key]}
+                        placeholder={currentAttribute.label}
+                        onChange={handleInputChange}
+                        required
+                    />
+                )}
+                {currentAttribute.type === "file" && (
+                    <input
+                        id={currentAttribute.key}
+                        type="file"
+                        name={currentAttribute.key}
+                        onChange={handleFileChange} // Gère uniquement l'événement de changement
+                        required
+                    />
                 )}
                 {currentAttribute.type === "checkbox" && (
                     <div className="checkbox-group">
@@ -268,8 +192,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                                     type="checkbox"
                                     name={currentAttribute.key}
                                     checked={
-                                        formData[currentAttribute.key]?.split(",").includes(option) ||
-                                        false
+                                        formData[currentAttribute.key]?.split(",").includes(option) || false
                                     }
                                     onChange={() => handleCheckboxChange(currentAttribute.key, option)}
                                 />
@@ -282,11 +205,18 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         );
     };
 
+
     return (
         <div className="overlay">
             <div className="popup-form2">
                 <h3>Ajouter un nouveau monument</h3>
                 {renderField()}
+                {pdfPreviewUrl && (
+                    <div>
+                        <p>Prévisualisation du fichier PDF :</p>
+                        <iframe src={pdfPreviewUrl} width="100%" height="300px"></iframe>
+                    </div>
+                )}
                 <div className="navigation-buttons">
                     <button
                         onClick={() => setCurrentIndex((prev) => Math.max(prev - 1, 0))}
@@ -297,10 +227,21 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                     {currentIndex < attributes.length - 1 ? (
                         <button onClick={() => setCurrentIndex((prev) => prev + 1)}>Suivant</button>
                     ) : (
-                        <button onClick={() => onSave(formData)}>Enregistrer</button>
+                        <button onClick={handleSave} disabled={isLoading}>
+                            {isLoading ? "Enregistrement..." : "Enregistrer"}
+                        </button>
                     )}
                 </div>
-                <button className="close-button" onClick={onClose}>X</button>
+                <p>{responseMessage}</p>
+                <button className="close-button" onClick={onClose}>
+                    X
+                </button>
+                {isPopupOpen && (
+                    <ParcheminPopup
+                        message="Données enregistrées avec succès !"
+                        onClose={() => setIsPopupOpen(false)}
+                    />
+                )}
             </div>
         </div>
     );

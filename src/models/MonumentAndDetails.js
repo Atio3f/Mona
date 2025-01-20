@@ -94,28 +94,20 @@ class MonumentDetail {
 
 async function fetchMonumentsAndDetails(userId) {
     try {
-        const monument_details = await fetch(`${CONFIG.BASE_URL}monuments_details?utilisateur_id=${userId}`);
-        const monument_id = await fetch(`${CONFIG.BASE_URL}monuments_details?monument_id=${userId}`);
-        const monument = await fetch(`${CONFIG.BASE_URL}historic_monuments?id=${monument_id}`);
+        const monument = await fetch(`${CONFIG.BASE_URL}historic_monuments?user_id=${userId}`);
+        const monument_details = await fetch(`${CONFIG.BASE_URL}monuments_details?user_id=${userId}`);
+        const monument_data = await monument.json();
+        const monument_details_data = await monument_details.json();
+        const data = monument_data.concat(monument_details_data);
 
-        const contentType = monument_details.headers.get("content-type");
-
-        if (!contentType || !contentType.includes("application/json")) {
-            throw new Error(`La réponse n'est pas en JSON. Type reçu : ${contentType || "inconnu"}.`);
-        }
-
-        const data_monument_details = await monument_details.json();
-        const data_monument = await monument.json();
-        const data = data_monument_details.concat(data_monument);
-
-        if (!monument_details.ok || !monument_id.ok || !monument.ok || !data) {
-            throw new Error(data.message || "Erreur lors de la récupération des monuments liés à l'utilisateur.");
+        if (!monument.ok || !monument_details.ok || !data) {
+            throw new Error("Erreur lors de la récupération des données des monuments.");
         }
 
         const monuments = data.map(
             (item) =>
                 new Monument({
-                    id: item.id,
+                    id: item.monument_id,
                     nom: item.nom,
                     reference: item.reference,
                     type: item.type,

@@ -19,7 +19,7 @@ import Cart from "./views/CartView";
 import AchatView from "./views/AchatView";
 import AdminView from "./views/AdminView.jsx";
 import Home from "./views/Home";
-import EvenementDetail from "./views/EvenementDetails";
+import EvenementDetail from "./views/EvenementDetailsView";
 
 function App() {
   const [user, setUser] = useState(null);

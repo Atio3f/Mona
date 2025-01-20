@@ -127,13 +127,19 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         const formDataToSend = new FormData();
 
         // Ajout des champs texte et des données structurées
+        console.log("Préparation des données du formulaire...");
         Object.keys(formData).forEach((key) => {
-            formDataToSend.append(key, formData[key]);
+            formDataToSend.append(key, formData[key] || "");
+            console.log(`Ajouté au formulaire : ${key} = ${formData[key]}`);
         });
 
         // Ajout du fichier PDF
         if (fileData) {
+            console.log(`Ajout du fichier PDF : ${fileData.name}`);
             formDataToSend.append("facture_pdf", fileData);
+        } else {
+            console.error("Aucun fichier PDF sélectionné.");
+            return;
         }
 
         // Validation des données avant envoi
@@ -142,16 +148,9 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             return;
         }
 
-        if (!fileData) {
-            console.error("Aucun fichier PDF sélectionné.");
-            return;
-        }
+        console.log("Données prêtes à être envoyées au serveur.");
 
-        console.log("Contenu du formulaire à soumettre :");
-        for (let [key, value] of formDataToSend.entries()) {
-            console.log(`${key}:`, value instanceof File ? value.name : value);
-        }
-
+        // Envoi des données au serveur
         try {
             const response = await fetch("http://82.165.56.139/MonaApi/data/tmp/add_details.php", {
                 method: "POST",
@@ -161,15 +160,23 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             if (response.ok) {
                 const result = await response.json();
                 console.log("Données soumises avec succès :", result);
-                setIsPopupOpen(true); // Affiche la popup de confirmation
+
+                if (result.success) {
+                    console.log("Fichier transféré et données insérées dans la base.");
+                    setIsPopupOpen(true); // Affiche la popup de confirmation
+                } else {
+                    console.error("Erreur retournée par le serveur :", result.message);
+                }
             } else {
-                console.error("Erreur lors de la soumission du formulaire :", response.statusText);
+                console.error(
+                    `Erreur HTTP ${response.status}: ${response.statusText}. Veuillez vérifier l'API.`
+                );
             }
         } catch (error) {
-            console.error("Erreur réseau :", error);
+            console.error("Erreur réseau ou autre problème :", error);
         }
-
     };
+
 
 
 

@@ -90,17 +90,15 @@
 }
 
 .scroll {
-  /*position: absolute;*/
-  top: 10%;
+  position: absolute;
+  bottom: 0px;
   display: flex;
   justify-content: center;
   width: 100vw;
-  /*left: 13.75%;*/
-  height: 80vh;
-  /*width: 100vw;*/
+  height: 90vh;
   overflow-y: scroll;
   margin-inline: 5px;
-  margin-bottom: 3vh;
+  margin-bottom: 5px;
 }
 
 .flCard {
@@ -151,4 +149,3 @@
 .page-number:hover {
   background-color: #ddd;
 }
-

@@ -125,19 +125,21 @@ const  CreateEventView = () => {
     };
 
     const showListMonuReco = () => {
-        const fetchMonuments = async (places) => {
-          try {
-            const monuments = await Monument.fetchReco(departement, places, date);
-            //setMonumentList(monuments);
-            //setFilteredMonuments(monuments);
-            //On va ensuite ajouter les différents aperçus des monuments proposés
-          } catch (error) {
-            console.error("Erreur lors du chargement des monuments :", error);
-            alert("Une erreur est survenue lors du chargement des monuments.");
-          }
-        };
-        fetchMonuments(document.getElementById("eventDepartement").value, document.getElementById("placesEvent").value, date);
-    
+        console.log(dataForm);
+        if(Object.keys(dataForm).length !== 0){
+            const fetchMonuments = async (places) => {
+            try {
+                const monuments = await Monument.fetchReco(departement, places, date);
+                //setMonumentList(monuments);
+                //setFilteredMonuments(monuments);
+                //On va ensuite ajouter les différents aperçus des monuments proposés
+            } catch (error) {
+                console.error("Erreur lors du chargement des monuments :", error);
+                alert("Une erreur est survenue lors du chargement des monuments.");
+            }
+            };
+            fetchMonuments(document.getElementById("eventDepartement").value, document.getElementById("placesEvent").value, date);
+        }
         
       }
 

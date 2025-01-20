@@ -6,7 +6,8 @@ class Evenement {
         id, titre,
         date_debut,
         date_fin,
-        heure,
+        heure_debut,
+        heure_fin,
         exterieur,
         nb_places,
         prix,
@@ -34,7 +35,8 @@ class Evenement {
         this.titre = titre;                         
         this.date_debut = date_debut;               
         this.date_fin = date_fin;                   
-        this.heure = heure;                         
+        this.heure_debut = heure_debut;
+        this.heure_fin = heure_fin;                         
         this.exterieur = exterieur;                
         this.nb_places = nb_places;                 
         this.prix = prix;                           
@@ -90,7 +92,8 @@ class Evenement {
                         event.titre,                         
                         event.date_debut,               
                         event.date_fin,                   
-                        event.heure,                         
+                        event.heure_debut,                         
+                        event.heure_fin,                         
                         event.exterieur,                
                         event.nb_places,                 
                         event.prix,                           
@@ -126,8 +129,9 @@ class Evenement {
         //return this.falseData().filter((event) => true);
         
         try {
-            const url = `${CONFIG.BASE_URL}evenements?responsible_user_id=${userId}`;
-            const response = await fetch(url);
+            const response = await fetch(`${CONFIG.BASE_URL}evenements?responsible_user_id=${userId}`, {
+                method: "GET"
+            });
             const data = await response.json();
 
             if (!response.ok) {
@@ -141,7 +145,8 @@ class Evenement {
                         event.titre,                         
                         event.date_debut,               
                         event.date_fin,                   
-                        event.heure,                         
+                        event.heure_debut,                         
+                        event.heure_fin,                         
                         event.exterieur,                
                         event.nb_places,                 
                         event.prix,                           

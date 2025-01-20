@@ -20,6 +20,7 @@ import AchatView from "./views/AchatView";
 import AdminView from "./views/AdminView.jsx";
 import Home from "./views/Home";
 import EvenementDetail from "./views/EvenementDetailsView";
+import AProposView from "./views/AProposView";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -69,6 +70,8 @@ function App() {
           <Route path="/achat" element={<AchatView />} />
           <Route path="/admin" element={<AdminView />} />
           <Route path="/evenement/:evenementId" element={<EvenementDetail/>} />
+          <Route path="/aPropos" element={<AProposView/>} />
+
         </Routes>
       </div>
     </div>

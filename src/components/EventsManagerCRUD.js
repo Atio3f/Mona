@@ -76,9 +76,18 @@ const EventsManagerCRUD = () => {
                         >
                             Historique
                         </button>
-                        <EvenementCardGestion event={new Evenement()} type={"histo"}/>
                         {historiqueEventsOpen && (
                             <div className="listEvents">
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
+
                                 {evenementsHisto.length > 0 ? (
                                     evenementsHisto.map((evenement) => (
                                         <EvenementCardGestion event={evenement} type={"histo"}/>
@@ -110,9 +119,10 @@ const EventsManagerCRUD = () => {
                         >
                             À Venir
                         </button>
-                        <EvenementCardGestion event={new Evenement()} type={"aVenir"}/>
                         {aVenirEventsOpen && (
                             <div className="listEvents">
+                                <EvenementCardGestion event={new Evenement()} type={"aVenir"}/>
+
                                 {evenementsAVenir.length > 0 ? (
                                     evenementsAVenir.map((evenement) => (
                                         <EvenementCardGestion event={evenement} type={"aVenir"}/>

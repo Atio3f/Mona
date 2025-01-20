@@ -171,12 +171,12 @@ const  CreateEventView = () => {
             {formulaireOpen && <CreateEventForm
                             onSave={handleSaveNewEvent} 
                             onClose={() => setFormOpen(false)}
-                            {...dataForm}
+                            dataForm={dataForm}
                             />}
             {Object.keys(dataForm).length !== 0 && (
                 
                 <div>
-                    <FaEdit onClick={handleChangeForm}/>
+                    <FaEdit className="reloadSearchMonument" onClick={handleChangeForm}/>
                 </div>
             )}
 

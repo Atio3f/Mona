@@ -97,29 +97,32 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const [isSearching, setIsSearching] = useState(false);
     const [isPopupOpen, setIsPopupOpen] = useState(false); // État pour afficher la popup
 
+
     useEffect(() => {
-        const user = JSON.parse(sessionStorage.getItem("user"));
         const initialData = {};
         attributes.forEach((attr) => {
             initialData[attr.key] = ""; // Initialise tous les champs à une valeur vide
         });
-
-        if (user && user.id) {
-            initialData.utilisateur_id = user.id;
-        }
-
         setFormData(initialData);
     }, []);
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
-        setFormData((prevData) => ({
-            ...prevData,
-            [name]: value,
-        }));
+        setFormData((prevData) => ({ ...prevData, [name]: value }));
+        if (name === "monument_id") handleSearch(value);
+    };
 
-        if (name === "monument_id") {
-            handleSearch(value);
+    const handleSearch = async (query) => {
+        setSearchQuery(query);
+        if (query.length > 2) {
+            try {
+                const results = await Monument.fetchByName(query.toLowerCase());
+                setSearchResults(results);
+            } catch (error) {
+                console.error("Erreur lors de la recherche des monuments :", error);
+            }
+        } else {
+            setSearchResults([]);
         }
     };
 
@@ -206,23 +209,6 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         });
     };
 
-    const handleSearch = async (query) => {
-        setSearchQuery(query);
-
-        if (query.length > 2) {
-            setIsSearching(true);
-            try {
-                const results = await Monument.fetchByName(query.toLowerCase());
-                setSearchResults(results);
-            } catch (error) {
-                console.error("Erreur lors de la recherche des monuments :", error);
-            } finally {
-                setIsSearching(false);
-            }
-        } else {
-            setSearchResults([]);
-        }
-    };
 
     const handleSelectMonument = (monument) => {
         setFormData((prevData) => ({
@@ -257,21 +243,21 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                             name={currentAttribute.key}
                             value={searchQuery}
                             placeholder="Rechercher un monument"
-                            onChange={(e) => handleInputChange(e)}
+                            onChange={handleInputChange}
+                            required
                         />
-                        {isSearching && <div className="loading">Recherche...</div>}
-                        {searchResults.length > 0 && (
-                            <ul className="search-results">
-                                {searchResults.map((monument) => (
-                                    <li
-                                        key={monument.id}
-                                        onClick={() => handleSelectMonument(monument)}
-                                    >
-                                        {monument.name}
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
+                        <ul className="search-results">
+                            {searchResults.map((monument) => (
+                                <li
+                                    key={monument.id}
+                                    onClick={() =>
+                                        setFormData((prev) => ({ ...prev, monument_id: monument.id }))
+                                    }
+                                >
+                                    {monument.name}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 )}
                 {currentAttribute.type === "checkbox" && (
@@ -292,45 +278,6 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                         ))}
                     </div>
                 )}
-                {currentAttribute.type === "file" && (
-                    <div className="file-section">
-                        <div className="file-upload">
-                            <label htmlFor={currentAttribute.key}>
-                                Choisir un fichier PDF
-                            </label>
-                            <input
-                                id={currentAttribute.key}
-                                type="file"
-                                name={currentAttribute.key}
-                                accept="application/pdf"
-                                onChange={handleFileChange}
-                            />
-                            {fileData && (
-                                <div className="file-name">
-                                    <p>{fileData.name}</p>
-                                </div>
-                            )}
-                        </div>
-                        {pdfPreviewUrl && (
-                            <iframe
-                                src={pdfPreviewUrl}
-                                title="Aperçu du PDF"
-                                className="pdf-preview"
-                            />
-                        )}
-                    </div>
-                )}
-                {currentAttribute.type !== "search" &&
-                    currentAttribute.type !== "checkbox" &&
-                    currentAttribute.type !== "file" && (
-                        <input
-                            id={currentAttribute.key}
-                            type={currentAttribute.type}
-                            name={currentAttribute.key}
-                            value={formData[currentAttribute.key] || ""}
-                            onChange={handleInputChange}
-                        />
-                    )}
             </div>
         );
     };
@@ -338,32 +285,23 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     return (
         <div className="overlay">
             <div className="popup-form2">
-                <div className="popup-form-content">
-                    <h3>Ajouter un nouveau monument</h3>
-                    <div className="field-container">{renderField()}</div>
-                </div>
-                <div className="navigation-buttons bottom-navigation">
-                    <button onClick={() => setCurrentIndex(currentIndex - 1)} disabled={currentIndex === 0}>
+                <h3>Ajouter un nouveau monument</h3>
+                {renderField()}
+                <div className="navigation-buttons">
+                    <button
+                        onClick={() => setCurrentIndex((prev) => Math.max(prev - 1, 0))}
+                        disabled={currentIndex === 0}
+                    >
                         Précédent
                     </button>
                     {currentIndex < attributes.length - 1 ? (
-                        <button onClick={() => setCurrentIndex(currentIndex + 1)}>Suivant</button>
+                        <button onClick={() => setCurrentIndex((prev) => prev + 1)}>Suivant</button>
                     ) : (
-                        <button onClick={handleSubmit}>Enregistrer</button>
+                        <button onClick={() => onSave(formData)}>Enregistrer</button>
                     )}
-
                 </div>
-                <button className="close-button" onClick={onClose}>
-                    X
-                </button>
+                <button className="close-button" onClick={onClose}>X</button>
             </div>
-            {/* Popup de confirmation */}
-            <ParcheminPopup
-                isOpen={isPopupOpen}
-                title="Confirmation"
-                content="Votre demande a bien été enregistrée. Vous recevrez une réponse dans les plus brefs délais."
-                onClose={handleClosePopup}
-            />
         </div>
     );
 };

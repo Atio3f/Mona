@@ -62,7 +62,6 @@ body {
 
 /* Champ de formulaire */
 .register-container input {
-  width: 100%;
   padding: 10px;
   margin: 10px 0;
   border: 1px solid #d2b48c; /* Brun clair */
@@ -226,18 +225,11 @@ body {
 
 
 
-.chkrbox-container {
-  display : flex;
-  flex-direction: column;
-}
-
 .chkrow {
-  display : flex;
+  display: flex;
   flex-direction: row;
-  align-items: flex-start;
 }
 
 
-.chkrow:first-child {
-  max-width: 20%;
-}
+
+

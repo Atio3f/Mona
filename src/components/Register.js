@@ -273,37 +273,31 @@ const Register = () => {
             />
           </div>
         )}
-
-        <div className="chkbox-container">
-
-          <div className="chkrow">
-          <input
-                                    type="checkbox"
-                                    checked={ageConfirmation}
-                                    onChange={(e) => setAgeConfirmation(e.target.checked)}
-                                    required
-                                />
-                                <label>
-                                Je confirme avoir plus de 15 ans
-                                </label>            
+        
+        <div className="chkrow">
+            <input
+              type="checkbox"
+              checked={ageConfirmation}
+              onChange={(e) => setAgeConfirmation(e.target.checked)}
+              required
+              />
+              <label>
+                Je confirme avoir plus de 15 ans
+              </label>            
           </div>
 
-          <div className="chkrow">
-          <input
-                                    type="checkbox"
-                                    checked={privacyPolicy}
-                                    onChange={(e) => setPrivacyPolicy(e.target.checked)}
-                                    required
-                                />
-                                <label>
-                                J'accepte que mes informations soient utilisées conformément à la <Link to="/politique">politique de confidentialité</Link>.
-                                </label>
+<div className="chkrow">
+            <input
+              type="checkbox"
+              checked={privacyPolicy}
+              onChange={(e) => setPrivacyPolicy(e.target.checked)}
+              required
+            />
+            <label className="label">
+              J'accepte que mes informations soient utilisées conformément à la <Link to="/politique">politique de confidentialité</Link>.
+            </label>
           </div>
-
-
-        </div>
-
-
+        
 
                         
 

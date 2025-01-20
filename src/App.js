@@ -18,7 +18,7 @@ import EventList from "./views/EventList";
 import Cart from "./views/CartView";
 import AchatView from "./views/AchatView";
 import AdminView from "./views/AdminView.jsx";
-import Home from "./views/Home2";
+import Home from "./views/Home";
 import EvenementDetail from "./views/EvenementDetailsView";
 import AProposView from "./views/AProposView";
 

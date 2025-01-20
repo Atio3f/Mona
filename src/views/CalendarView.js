@@ -25,7 +25,7 @@ function CalendarView() {
           }
           acc[dateKey].push({
             time: `${event.heure_debut} - ${event.heure_fin}`,
-            title: event.title,
+            title: event.titre,
             description: event.description,
           });
           return acc;

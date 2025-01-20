@@ -10,15 +10,15 @@ const EvenementDetails = ({ onBack }) => {
   const [evenement, setEvenement] = useState(null);
   const [error, setError] = useState(null);
 
-//   useEffect(() => {
-//     const fetchEvenementDetails = async () => {
-//       try {
-//         const eventDetail = await EvenementDetail.fetchByEvenementId(evenementId);
-//         setEvenement(eventDetail);
-//       } catch (err) {
-//         setError(err.message);
-//       }
-//     };
+  // useEffect(() => {
+  //   const fetchEvenementDetails = async () => {
+  //     try {
+  //       const eventDetail = await EvenementDetail.fetchByEvenementId(evenementId);
+  //       setEvenement(eventDetail);
+  //     } catch (err) {
+  //       setError(err.message);
+  //     }
+  //   };
     useEffect(() => {
         const fetchEvenementDetails = async () => {
           // Mock the fetch method for testing
@@ -28,7 +28,7 @@ const EvenementDetails = ({ onBack }) => {
               titre: "Événement Test",
               description: "C'est un événement de test pour simuler un affichage.",
               adresse: "123 Rue Exemple, Paris",
-              type_evenement: "Concert, Exposition, a, b, c",
+              type_evenement: "Concert, Exposition",
               heure: "18:00 - 22:00",
               note: 4.5,
             };
@@ -70,7 +70,7 @@ const EvenementDetails = ({ onBack }) => {
         <div className="evenement-images-section">
           <div className="evenement-main-image-container">
             <img
-              src="./images/placeholder-image.webp"
+              src="../../public/images/placeholder-image.webp"
               alt="Événement"
               className="evenement-main-image"
             />
@@ -79,7 +79,7 @@ const EvenementDetails = ({ onBack }) => {
             {[...Array(4)].map((_, index) => (
               <img
                 key={index}
-                src="./images/placeholder-image.webp"
+                src="../../public/images/placeholder-image.webp"
                 alt={`Thumbnail ${index + 1}`}
                 className="evenement-thumbnail"
               />

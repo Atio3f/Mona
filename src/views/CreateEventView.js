@@ -11,7 +11,7 @@ import { RxReload } from "react-icons/rx";
 import { ToastContainer, toast } from "react-toastify";
 import CreateEventForm from "../components/pop-up/CreateEventForm";
 import { IoAddCircleOutline } from "react-icons/io5";
-
+import {FaEdit} from "react-icons/fa";
 const  CreateEventView = () => {
     
     const [type_evenement, setEventType] = useState("aucun");
@@ -79,7 +79,10 @@ const  CreateEventView = () => {
     }
 
 
-
+    const handleChangeForm = () => {
+        
+        setFormOpen(true);
+    }
    
     const type_evenementChange = () => {
         setEventType( document.getElementById("type_evenement").value);
@@ -104,14 +107,13 @@ const  CreateEventView = () => {
                 option.text = departement;
                 departSelect.add(option);
             });
+            setDepartement(dicoRegionDepart[event.target.value][0]);//On affecte le 1er département par défaut
         
         
     }
     const eventDepartementChange = () => {
-        setDepartement( document.getElementById("type_evenement").value);
-        if(document.getElementById("type_evenement").value == "aucun"){
-            showListMonuReco();
-        }
+        setDepartement( document.getElementById("eventDepartement").value);
+        showListMonuReco();
     }
     
     const handleBack = () => {
@@ -123,7 +125,7 @@ const  CreateEventView = () => {
         // Gérer le clic sur un monument pour afficher les détails
         setSelectedMonument(monument);
     };
-
+    
     const showListMonuReco = () => {
         console.log(dataForm);
         if(Object.keys(dataForm).length !== 0){
@@ -149,6 +151,7 @@ const  CreateEventView = () => {
         console.log(dataEvent);
         //setFormOpen(false); jsp si c'est nécessaire
         setDataForm(dataEvent);
+        setFormOpen(false);
         try{
             Evenement.addEvent(dataEvent, user.id);
         }catch{
@@ -167,8 +170,9 @@ const  CreateEventView = () => {
                 {formulaireOpen && <CreateEventForm
                                 onSave={handleSaveNewEvent} 
                                 onClose={() => setFormOpen(false)}
+                                {...dataForm}
                                 />}
-                {Object.keys(dataForm).length !== 0 && (<p>BLALBLB</p>)}
+                {Object.keys(dataForm).length !== 0 && (<div><FaEdit onClick={handleChangeForm}/></div>)}
                 <form id="formCreateEvent" >
                    {/* <h2>Créer un Événement</h2>
                     <div id="formEvent">

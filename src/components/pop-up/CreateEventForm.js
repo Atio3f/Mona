@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import "../../css/CreateEventForm.css";
 import { ToastContainer, toast } from "react-toastify";
 
-const CreateEventForm = ({ onClose, onSave }) => {
+const CreateEventForm = ({ onClose, onSave, dataForm }) => {
     const attributes = [
         { key: "titre", label: "Titre de l'évènement", type: "text" },
         { key: "date_debut", label: "Date de début", type: "date" },
@@ -79,6 +79,7 @@ const CreateEventForm = ({ onClose, onSave }) => {
 
     const handleSave = () => {
         if(formData["finalise"] == true){
+            toast.dismiss();
             onSave(formData); // Envoi les données au parent
         }else{
             toast.error("Veuillez cocher pour finaliser");

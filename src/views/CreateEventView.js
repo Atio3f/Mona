@@ -12,6 +12,7 @@ import { ToastContainer, toast } from "react-toastify";
 import CreateEventForm from "../components/pop-up/CreateEventForm";
 import { IoAddCircleOutline } from "react-icons/io5";
 import {FaEdit} from "react-icons/fa";
+import EvenementCard from "../components/EvenementCard";
 const  CreateEventView = () => {
     
     const [type_evenement, setEventType] = useState("aucun");
@@ -196,6 +197,7 @@ const  CreateEventView = () => {
                         <RxReload className="reloadSearchMonument" onClick={showListMonuReco}/>
                     </div>
                     <div id="GridMonument">
+                        
                         {/*selectedMonument ? (
                             // Afficher les détails d'un monument si un monument est sélectionné
                             <MonumentDetails monument={selectedMonument} onBack={handleBack} />

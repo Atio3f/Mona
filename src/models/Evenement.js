@@ -97,7 +97,7 @@ class Evenement {
             true, 
             "Chaises, Scène", 
             "Gel hydroalcoolique disponible", 
-            5000
+            "5000"
         );
         
         const event2 = new Evenement(
@@ -128,7 +128,7 @@ class Evenement {
             false, 
             "Microphones, tables", 
             "Distanciation sociale requise", 
-            2000
+            "2000"
         );
         
         const event3 = new Evenement(
@@ -159,7 +159,7 @@ class Evenement {
             true, 
             "Éclairage, chauffage", 
             "Contrôle sanitaire renforcé", 
-            10000
+            "10000"
         );
         return [event1, event2, event3/* , event4 , event5*/];
     }

@@ -21,7 +21,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
         // Champs restants
     ];
 
-    const [formData, setFormData] = useState({});
+    const [formData, setFormData] = useState(() => dataForm || {});
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const currentAttribute = attributes[currentIndex];
@@ -131,7 +131,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
                             <button onClick={handlePrevious} disabled={currentIndex === 0}>
                                 Précédent
                             </button>
-                            {currentIndex !== 0  && (<p>{attributes[currentIndex-1].nom} : {formData[attributes[currentIndex-1].key].slice(0,10)}{formData[attributes[currentIndex-1].key].length < 11 ? "" : ".."}</p>)}
+                            {currentIndex !== 0  && (<p>{attributes[currentIndex-1].nom} : {attributes[currentIndex-1].type !== "checkbox" ? formData[attributes[currentIndex-1].key].slice(0,10) : formData[attributes[currentIndex-1].key]}{formData[attributes[currentIndex-1].key].length < 11 ? "" : ".."}</p>)}
                             {currentIndex < attributes.length - 1 ? (
                                 <button onClick={handleNext}>Suivant</button>
                             ) : (

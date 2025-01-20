@@ -165,68 +165,69 @@ const  CreateEventView = () => {
     <div className="creationEventCadre" >
         <div>
             <ToastContainer autoClose={3000} limit={1}/>
-            {!formulaireOpen && 
+            {!formulaireOpen && Object.keys(dataForm).length === 0 && 
                 <IoAddCircleOutline className="addEvent" onClick={() => setFormOpen(true)}
                 />}
-                {formulaireOpen && <CreateEventForm
-                                onSave={handleSaveNewEvent} 
-                                onClose={() => setFormOpen(false)}
-                                {...dataForm}
-                                />}
-                {Object.keys(dataForm).length !== 0 && (
-                    <div>
-                        <FaEdit onClick={handleChangeForm}/>
-                    </div>
-                )}
+            {formulaireOpen && <CreateEventForm
+                            onSave={handleSaveNewEvent} 
+                            onClose={() => setFormOpen(false)}
+                            {...dataForm}
+                            />}
+            {Object.keys(dataForm).length !== 0 && (
+                
+                <div>
+                    <FaEdit onClick={handleChangeForm}/>
+                </div>
+            )}
 
-                <form id="formCreateEvent" >
-                   
-                <div >
-                    <h4>Recommandation de monument correspondant aux critères : </h4>
-                    <div className="createEventDepartement">
-                        
-                        <select id="eventRegion" className="eventRegion" name="eventRegion"  onChange={eventRegionChange}>
-                            <option value="aucun" hidden>Région</option>
-                            {Object.keys(dicoRegionDepart).map((region) => {
-                                return <option key={region} value={region}>{region}</option>
-                                })}
-                        </select>
-                        <select id="eventDepartement" className={region == "aucun" ? "hidden" : "visible"} name="eventDepartement"  onChange={eventDepartementChange}>
-                            <option value="aucun" >Département</option>
-                        </select>
-                        <RxReload className="reloadSearchMonument" onClick={showListMonuReco}/>
-                    </div>
-                    <div id="GridMonument">
-                        
-                        {/*selectedMonument ? (
-                            // Afficher les détails d'un monument si un monument est sélectionné
-                            <MonumentDetails monument={selectedMonument} onBack={handleBack} />
+            <form id="formCreateEvent" >
+                
+            <div >
+                <h4>Recommandation de monument correspondant aux critères : </h4>
+                <div className="createEventDepartement">
+                    
+                    <select id="eventRegion" className="eventRegion" name="eventRegion"  onChange={eventRegionChange}>
+                        <option value="aucun" hidden>Région</option>
+                        {Object.keys(dicoRegionDepart).map((region) => {
+                            return <option key={region} value={region}>{region}</option>
+                            })}
+                    </select>
+                    <select id="eventDepartement" className={region == "aucun" ? "hidden" : "visible"} name="eventDepartement"  onChange={eventDepartementChange}>
+                        <option value="aucun" >Département</option>
+                    </select>
+                    <RxReload className="reloadSearchMonument" onClick={showListMonuReco}/>
+                </div>
+                <div id="GridMonument">
+                    
+                    {/*selectedMonument ? (
+                        // Afficher les détails d'un monument si un monument est sélectionné
+                        <MonumentDetails monument={selectedMonument} onBack={handleBack} />
+                        ) : (
+                        <div className="scroll">
+                            <div className="monument-grid">
+                            {filteredMonuments.length > 0 ? (
+                                filteredMonuments.map((monument) => (
+                                <MonumentCard
+                                    key={monument.id}
+                                    monument={monument}
+                                    onClick={() => handleMonumentClick(monument)}
+                                />
+                                ))
                             ) : (
-                            <div className="scroll">
-                                <div className="monument-grid">
-                                {filteredMonuments.length > 0 ? (
-                                    filteredMonuments.map((monument) => (
-                                    <MonumentCard
-                                        key={monument.id}
-                                        monument={monument}
-                                        onClick={() => handleMonumentClick(monument)}
-                                    />
-                                    ))
-                                ) : (
-                                    <>
-                                    <div className="flCard"></div>
-                                    <div className="flCard"></div>
-                                    <div className="flCard"></div>
-                                    <div className="flCard"></div>
-                                    <div className="flCard"></div>
-                                    <div className="flCard"></div>
-                                    <div className="flCard"></div>
-                                    <div className="flCard"></div>
-                                    <p className="no-monuments-message no-display">Aucun monument trouvé.</p></>
-                                )}
-                                </div>
+                                <>
+                                <div className="flCard"></div>
+                                <div className="flCard"></div>
+                                <div className="flCard"></div>
+                                <div className="flCard"></div>
+                                <div className="flCard"></div>
+                                <div className="flCard"></div>
+                                <div className="flCard"></div>
+                                <div className="flCard"></div>
+                                <p className="no-monuments-message no-display">Aucun monument trouvé.</p></>
+                            )}
                             </div>
-                            )*/}
+                        </div>
+                        )*/}
                     </div>
                 </div>
                 </form>

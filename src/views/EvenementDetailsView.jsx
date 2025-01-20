@@ -1,47 +1,56 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom"; // Import useParams
 import "../css/EvenementDetails.css";  // Assuming the same styles can be applied
 import { GiPositionMarker } from "react-icons/gi";
 import { FaHeart } from "react-icons/fa";
 import EvenementDetail from "../models/EvenementDetail"; // Import EvenementDetail class
+import CONFIG from "../config/config";
+
+import { Monument } from "../models/MonumentAndDetails";
+import { AuthContext } from "../components/AuthContext";
+import { useNavigate } from "react-router-dom";
+import ParcheminPopup from "../components/ParcheminPopup";
 
 const EvenementDetailsView = ({ onBack }) => {
-  const {evenementId} = useParams();  // Simulate evenementId to be 12 directly
+  const { evenementId } = useParams();  // Simulate evenementId to be 12 directly
   const [evenement, setEvenement] = useState(null);
   const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
-  // useEffect(() => {
-  //   const fetchEvenementDetails = async () => {
-  //     try {
-  //       const eventDetail = await EvenementDetail.fetchByEvenementId(evenementId);
-  //       setEvenement(eventDetail);
-  //     } catch (err) {
-  //       setError(err.message);
-  //     }
-  //   };
-    useEffect(() => {
-        const fetchEvenementDetails = async () => {
-          // Mock the fetch method for testing
-          EvenementDetail.fetchByEvenementId = async (evenementId) => {
-            const mockEvent = {
-              id: evenementId,
-              titre: "Événement Test",
-              description: "C'est un événement de test pour simuler un affichage.",
-              adresse: "123 Rue Exemple, Paris",
-              type_evenement: "Concert, Exposition",
-              heure: "18:00 - 22:00",
-              note: 4.5,
-            };
-            return new EvenementDetail(mockEvent);
-          };
-      
-          try {
-            const eventDetail = await EvenementDetail.fetchByEvenementId(evenementId);
-            setEvenement(eventDetail);
-          } catch (err) {
-            setError(err.message);
-          }
-        };
+  const login = () => {
+    navigate("/login");
+  };
+
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const handleOpenPopup = () => setIsPopupOpen(true);
+  const handleClosePopup = () => setIsPopupOpen(false);
+
+  useEffect(() => {
+    const fetchEvenementDetails = async () => {
+      try {
+        // Récupérer les détails de l'événement
+        const eventDetail = await EvenementDetail.fetchByEvenementId(evenementId);
+
+        // Récupérer les détails des monuments
+        const response = await fetch(`${CONFIG.BASE_URL}monuments_details`);
+        if (!response.ok) {
+          throw new Error("Erreur lors de la récupération des détails des monuments.");
+        }
+        const monumentDetailsData = await response.json();
+
+        // Trouver le monument associé et récupérer son adresse (texte)
+        const monumentDetail = monumentDetailsData.find(
+          (md) => md.monument_id === eventDetail.monument_id
+        );
+        const adresse = monumentDetail?.adresse || "Adresse non disponible";
+
+        // Ajouter l'adresse (texte) à l'objet événement
+        setEvenement({ ...eventDetail, adresse });
+      } catch (err) {
+        setError(err.message);
+      }
+    };
+
     fetchEvenementDetails();
   }, [evenementId]);
 
@@ -55,8 +64,33 @@ const EvenementDetailsView = ({ onBack }) => {
 
   const eventTypes = evenement.type_evenement ? evenement.type_evenement.split(", ") : [];
 
-  const handleBookEvent = () => {
-    window.location.href = `/achat?reference=${evenement.id}`;
+  const handleBookEvent = async () => {
+    if(sessionStorage.getItem("user")) {
+      try {
+        const response = await fetch("http://82.165.56.139/MonaApi/data/tmp/api.php/panier/insert", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            id_evenement: this.id_evenement,
+            id_monument: this.id_monument,
+            nb_tickets: 1,
+          }),
+        });
+      if (response.ok) {
+        alert("Données insérées avec succès !");
+      } else {
+        alert("Erreur : ");
+      }
+    } catch (error) {
+      console.error("Error during insertion:", error);
+    }
+      window.location.href = `/cart?reference=${evenement.id}`;
+  }
+    else {
+      handleOpenPopup();
+    }
   };
 
   return (
@@ -129,6 +163,31 @@ const EvenementDetailsView = ({ onBack }) => {
           </p>
         </div>
       </div>
+
+      {/* Popup when "Veuillez vous connecter" is clicked */}
+      {isPopupOpen && (
+        <ParcheminPopup
+          isOpen={isPopupOpen}
+          title="Veuillez Vous connecter."
+          content={
+            <div>
+              <p>Vous devez être connecté afin de faire une réservation</p>
+              <div className="popup-buttons">
+                <button className="confirm-button" onClick={login}>
+                  Oui
+                </button>
+                <button
+                  className="cancel-button"
+                  onClick={handleClosePopup}
+                >
+                  Non
+                </button>
+              </div>
+            </div>
+          }
+          onClose={handleClosePopup}
+        />
+      )}
     </div>
   );
 };

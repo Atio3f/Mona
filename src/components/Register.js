@@ -14,10 +14,11 @@ const Register = () => {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const navigate = useNavigate();
-    const [selectedRole, setSelectedRole] = useState("");
+    const [selectedRole, setSelectedRole] = useState("1");
     const [siret, setSiret] = useState(""); // État pour le numéro de SIRET
 
     const [errorMessage, setErrorMessage] = useState("");
+
 
     const login = (e) => {
       e.preventDefault();

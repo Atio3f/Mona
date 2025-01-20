@@ -34,7 +34,7 @@ const EventsManagerView = () => {
           <Link to="/createEvent">Créer un événement</Link>
           <EventsManagerCRUD evenements={evenementsUtil} />
         </div>
-        <ToastContainer limit={1}/>
+        <ToastContainer autoClose={2000} limit={1}/>
       </div>
     );
 };

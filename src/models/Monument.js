@@ -60,17 +60,16 @@ class Monument {
             const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?id=${id}`);
             const contentType = response.headers.get("content-type");
 
-            if (!contentType || !contentType.includes("application/json")) {
+            if (!contentType || !contentType.includes("application/json"))
                 throw new Error(`La réponse n'est pas en JSON. Type reçu : ${contentType || "inconnu"}.`);
-            }
-
             const data = await response.json();
+            console.log(data);
 
             if (!response.ok || !data) {
                 throw new Error(data.message || "Erreur lors de la récupération de l'adresse du monument.");
             }
 
-            return data.adresse; // Retourne l'adresse au lieu du nom
+            return data.map((monument) => monument.adresse); // Retourne l'adresse de chaque monuments
         } catch (error) {
             console.error("Erreur lors de la récupération de l'adresse du monument :", error);
             throw error;

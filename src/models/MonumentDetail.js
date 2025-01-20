@@ -84,12 +84,12 @@ class MonumentDetail {
     // Méthode pour récupérer les détails par état
     static async fetchByEtat(etat) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monuments_details`, {
-                method: "POST",
+            etat.replaceAll(" ", "+"); // remplace les espace par des + pour l'url
+            const response = await fetch(`${CONFIG.BASE_URL}monuments_details?etat=${etat}`, {
+                method: "GET",
                 headers: {
                     "Content-Type": "application/json",
-                },
-                body: JSON.stringify({ etat }),
+                }
             });
 
             const data = await response.json();

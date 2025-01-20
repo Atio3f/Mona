@@ -38,6 +38,22 @@ class Utilisateur {
         }
     }
 
+    // Méthode statique pour récupérer un utilisateur par son id
+    static async fetchById(id) {
+        try {
+            const response = await fetch(`${CONFIG.BASE_URL}utilisateur?id=${id}`);
+            const data = await response.json();
+
+            if (!response.ok || !data)
+                throw new Error(data.message || "Erreur lors de la récupération de l'utilisateur.");
+
+            return data.map((utilisateur) => new Utilisateur(utilisateur));
+        } catch (error) {
+            console.error("Erreur lors de la récupération des utilisateurs :", error);
+            throw error;
+        }
+    }
+
     // Méthode pour se connecter (utilise le AuthContext)
     static async login(login, password, authLogin) {
         try {

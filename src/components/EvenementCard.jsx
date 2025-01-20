@@ -2,12 +2,13 @@ import { useNavigate } from "react-router-dom";
 import "../css/event.css"
 import React from "react";
 
-const EvenementCard = ({ event }) => {
+const EvenementCard = ({ event, user }) => {
     const navigate = useNavigate();
 
+    console.log(user);
     return (
         <div className="event">
-            <span> { event.responsible_user_id } organise </span>
+            <span> { event.id_user } organise </span>
             <strong> { event.title } </strong>
             <div className="creator">
                 <img // photo profile du créateur

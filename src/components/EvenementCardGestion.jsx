@@ -7,13 +7,21 @@ import { AiOutlineMessage } from "react-icons/ai";
 const EvenementCardGestion = ({ event, moment }) => {
     const navigate = useNavigate();
 
+    function calcDiffDay(eventDate) {
+        const event = new Date(eventDate);
+        const current = new Date();
+        const diffInMs = event - current;
+        const y = moment === "histo" ? -1 : 1;
+        return  y * Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
+    }
+
     console.log(moment);
     return (
         <div className="eventListe">
             <div className="event-image-container"><div className={"badgeEvent " + event.type_evenement ?? ""}>{event.type_evenement ?? "type non défini"}</div></div>
             {moment === "histo" ? 
                 <span> { event.date_debut } (il y a) </span> 
-            : <span> { event.date_debut } (dans {}jours) </span> }
+            : <span> { event.date_debut } (dans {calcDiffDay(event.date_debut ?? 0)}jours) </span> }
             <strong> { event.title ?? "TITRE"} </strong>
 
             <div className="description">

@@ -61,12 +61,7 @@ const EventsManagerCRUD = () => {
         setSelectedMonument(null);
     };
 
-    function calcDiffDay(eventDate) {
-        const event = new Date(eventDate);
-        const current = new Date();
-        const diffInMs = event - current;
-        return Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
-    }
+    
 
     return (
         <div className="events-manager-container">

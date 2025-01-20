@@ -86,7 +86,7 @@ const UserProfile = () => {
       Manager: "Manager",
       2: "Gestionnaire de Monuments",
       3: "Prestataire d'Événements",
-      4: "Utilisateur",
+      4: "Visiteur",
       Guest: "Invité",
     };
 

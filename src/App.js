@@ -18,7 +18,6 @@ import EventList from "./views/EventList";
 import Cart from "./views/CartView";
 import AchatView from "./views/AchatView";
 import AdminView from "./views/AdminView.jsx";
-import AProposView from "./views/AProposView.js";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -46,31 +45,30 @@ function App() {
         <Header currentPath={location.pathname} />
       )}
 
-      {/* Contenu principal */}
-      <div className="app-content">
-        <Routes>
-          <Route path="/*" element={<Navigate to="/home" />} />
-          <Route path="/" element={<Navigate to="/home" />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/home" element={<MonumentGridView />} />
-          <Route path="/event" element={<EventList />} />
-          <Route path="/timeline" element={<TimelineView />} />
-          <Route path="/calendar" element={<Calendar />} />
-          <Route path="/monuments/:id" element={<MonumentDetails />} />
-          <Route path="/profile" element={<UserProfile />} />
-          <Route path="/politique" element={<PrivacyPolicy />} />
-          <Route path="/myMonuments" element={<MonumentsManagerView />} />
-          <Route path="/createEvent" element={<CreateEventView />} />
-          <Route path="/myEvents" element={<EventsManagerView />} />
-          <Route path="/negociation" element={<NegotiationEventView />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/achat" element={<AchatView />} />
-          <Route path="/admin" element={<AdminView />} />
-          <Route path="/aPropos" element={<AProposView />} />
-        </Routes>
+        {/* Contenu principal */}
+        <div className="app-content">
+          <Routes>
+            <Route path="/*" element={<Navigate to="/home" />} />
+            <Route path="/" element={<Navigate to="/home" />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/home" element={<MonumentGridView />} />
+            <Route path="/event" element={<EventList />} />
+            <Route path="/timeline" element={<TimelineView />} />
+            <Route path="/calendar" element={<Calendar />} />
+            <Route path="/monuments/:id" element={<MonumentDetails />} />
+            <Route path="/profile" element={<UserProfile />} />
+            <Route path="/politique" element={<PrivacyPolicy />} />
+            <Route path="/myMonuments" element={<MonumentsManagerView />} />
+            <Route path="/createEvent" element={<CreateEventView />} />
+            <Route path="/myEvents" element={<EventsManagerView />} />
+            <Route path="/negociation" element={<NegotiationEventView />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/achat" element={<AchatView />} />
+            <Route path="/admin" element={<AdminView />} />
+          </Routes>
+        </div>
       </div>
-    </div>
   );
 }
 

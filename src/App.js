@@ -18,7 +18,7 @@ import EventList from "./views/EventList";
 import Cart from "./views/CartView";
 import AchatView from "./views/AchatView";
 import AdminView from "./views/AdminView.jsx";
-import Home from "./views/Home";
+import Home from "./views/Home2";
 import EvenementDetail from "./views/EvenementDetailsView";
 
 function App() {
@@ -43,14 +43,13 @@ function App() {
   return (
     <div className="App">
       {/* Header visible sauf pour certaines pages */}
-      {location.pathname !== "/login" && location.pathname !== "/register" && (
+      {location.pathname !== "/login" && location.pathname !== "/register" && location.pathname !== "/" && (
         <Header currentPath={location.pathname} />
       )}
 
       {/* Contenu principal */}
       <div className="app-content">
         <Routes>
-          <Route path="/*" element={<Home />} />
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/event" element={<EventList />} />

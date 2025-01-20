@@ -6,20 +6,21 @@ import Utilisateur from "../models/Utilisateur";
 
 const EventList = () => {
     const [events, setEvents] = useState([]);
-    const [creators, setCreators] = useState([]);
+    const [creators, setCreators] = useState({});
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         async function fetchEvents() {
             const data = await Evenement.fetchAll();
-            console.log(data);
             setEvents(data);
-            console.log(events);
+
             const creators = {};
-            await Promise.all(events.map(async (event) => {
-                console.log(event.id_user);
-                creators[event.id] = await Utilisateur.fetchById(event.id_user);
+            await Promise.all(data.map(async (event) => {
+                const user = await Utilisateur.fetchById(event.id_user);
+                creators[event.id] = user[0];
             }));
             setCreators(creators);
+            setLoading(false);
         }
         fetchEvents();
     }, []);
@@ -32,6 +33,8 @@ const EventList = () => {
         return acc;
     }, {});
 
+    if (loading)
+        return <div>Chargement des événements...</div>;
     return (
         <div>
             {Object.keys(groupedEvents).map(category => (
@@ -39,7 +42,11 @@ const EventList = () => {
                     <h2>{category}</h2>
                     <div className="event-list">
                         {groupedEvents[category].map(event => (
-                            <EvenementCard key={event.id} event={event} user={creators[event.id]} />
+                            <EvenementCard
+                                key={event.id}
+                                event={event}
+                                user={creators[event.id] || null}
+                            />
                         ))}
                     </div>
                 </div>

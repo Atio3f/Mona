@@ -1,7 +1,14 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import "../css/APropos.css";
 
 const AProposView = () => {
+  const navigate = useNavigate();
+
+  const handleRegisterClick = () => {
+    navigate("/register");
+  };
+
   return (
     <div className="apropos-container">
       <section className="intro">
@@ -52,6 +59,11 @@ const AProposView = () => {
           </p>
         </div>
       </section>
+      <div className="call-to-action">
+        <button className="boutton-pas-discret" onClick={handleRegisterClick}>
+          Rejoignez-nous dès maintenant !
+        </button>
+      </div>
     </div>
   );
 };

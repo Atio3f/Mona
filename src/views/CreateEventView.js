@@ -172,55 +172,14 @@ const  CreateEventView = () => {
                                 onClose={() => setFormOpen(false)}
                                 {...dataForm}
                                 />}
-                {Object.keys(dataForm).length !== 0 && (<div><FaEdit onClick={handleChangeForm}/></div>)}
+                {Object.keys(dataForm).length !== 0 && (
+                    <div>
+                        <FaEdit onClick={handleChangeForm}/>
+                    </div>
+                )}
+
                 <form id="formCreateEvent" >
-                   {/* <h2>Créer un Événement</h2>
-                    <div id="formEvent">
-                        <div className="formEvent p1">
-                            <select id="type_evenement" className='type_evenement'  name="type_evenement"  onChange={type_evenementChange}>
-                                <option value="aucun" hidden>Choississez un type d'évènement</option>
-                                <option value="EscapeGame">Escape Game</option>
-                                <option value="ChasseTresor">Chasse au Trésor</option>
-                                <option value="Theatre">Pièce de théâtre</option>
-                                <option value="Autre">Autre</option>
-                            </select>
-                            <div id="attributBonus">
-                                {type_evenement =="EscapeGame" ? (
-                                    <select id="difficulteEscape"name="difficulteEscape"  value={difficEscape} onChange={difficEscapeChange}>
-                                        <option value="débutant" defaultValue={true}>Débutant</option>
-                                        <option value="intermédiaire">Intermédiaire</option>
-                                        <option value="difficile">Difficile</option>
-                                    </select>
-                                )
-                                :(type_evenement =="ChasseTresor" ? (<></>) 
-                                :(type_evenement =="Theatre" ? (<></>)
-                                :type_evenement =="Autre" ? (<></>) 
-                                : <></>) )
-                                }
-                            </div>
-                            <input type="text" id="titleCreate" className="titleCreate" placeholder="Entrez le titre de l'événement" required  />
-
-                            <textarea id="descriptionEvent" className="descriptionEvent" placeholder="Ajoutez une description" rows="4" required ></textarea>
-
-                            <input type="text" onFocus={textToDate} onBlur={dateToText} id="date" className="date" placeholder="Date de l'évènement" required />
-
-                            <input type="time" id="start-time" className="start_time" required />
-
-                            <input type="time" id="end-time" className="end_time" required  />
-
-                            <input type="number" id="placesEvent" className="placesEvent" min="1" placeholder="Entrez le nombre maximum de places" required />
-
-                            <input type="number" id="price" className="price" min="0" step="0.01" placeholder="Entrez le prix par personne" required />
-                            <br></br>
-                        </div>
-                        <div className="formEvent hidden p2">
-                            
-                        </div>
-                        <button type="submit" >
-                            Soumettre
-                        </button>
-                    
-                </div>*/}
+                   
                 <div >
                     <h4>Recommandation de monument correspondant aux critères : </h4>
                     <div className="createEventDepartement">

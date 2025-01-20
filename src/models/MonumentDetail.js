@@ -93,6 +93,7 @@ class MonumentDetail {
             });
 
             const data = await response.json();
+            console.log(data);
 
             if (!response.ok || !data) {
                 throw new Error(data.message || "Erreur lors de la récupération des détails pour l'état spécifié.");

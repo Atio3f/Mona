@@ -1,3 +1,4 @@
+import CONFIG from "../../config/config";
 import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import Monument from "../../models/Monument"; // Assurez-vous que le chemin est correct
@@ -121,6 +122,57 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             handleSearch(value);
         }
     };
+
+    const handleSubmit = async () => {
+        const formDataToSend = new FormData();
+
+        // Ajout des champs texte et des données structurées
+        Object.keys(formData).forEach((key) => {
+            formDataToSend.append(key, formData[key]);
+        });
+
+        // Ajout du fichier PDF
+        if (fileData) {
+            formDataToSend.append("facture_pdf", fileData);
+        }
+
+        // Validation des données avant envoi
+        if (!formData.monument_id || !formData.utilisateur_id) {
+            console.error("Les champs monument_id et utilisateur_id sont obligatoires.");
+            return;
+        }
+
+        if (!fileData) {
+            console.error("Aucun fichier PDF sélectionné.");
+            return;
+        }
+
+        console.log("Contenu du formulaire à soumettre :");
+        for (let [key, value] of formDataToSend.entries()) {
+            console.log(`${key}:`, value instanceof File ? value.name : value);
+        }
+
+        try {
+            const response = await fetch("http://82.165.56.139/MonaApi/data/tmp/add_details.php", {
+                method: "POST",
+                body: formDataToSend, // Contient les champs et le fichier
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                console.log("Données soumises avec succès :", result);
+                setIsPopupOpen(true); // Affiche la popup de confirmation
+            } else {
+                console.error("Erreur lors de la soumission du formulaire :", response.statusText);
+            }
+        } catch (error) {
+            console.error("Erreur réseau :", error);
+        }
+
+    };
+
+
+
 
     const handleFileChange = (e) => {
         const file = e.target.files[0];
@@ -288,12 +340,11 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                         Précédent
                     </button>
                     {currentIndex < attributes.length - 1 ? (
-                        <button onClick={() => setCurrentIndex(currentIndex + 1)}>
-                            Suivant
-                        </button>
+                        <button onClick={() => setCurrentIndex(currentIndex + 1)}>Suivant</button>
                     ) : (
-                        <button onClick={handleSave}>Enregistrer</button>
+                        <button onClick={handleSubmit}>Enregistrer</button>
                     )}
+
                 </div>
                 <button className="close-button" onClick={onClose}>
                     X

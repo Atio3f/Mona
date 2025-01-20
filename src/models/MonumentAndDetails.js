@@ -94,7 +94,6 @@ class MonumentDetail {
 
 async function fetchMonumentsAndDetails(userId) {
     try {
-        console.log("aaaaa")
         const response_md = await fetch(`${CONFIG.BASE_URL}monuments_details?utilisateur_id=${userId}`);
         let contentType = response_md.headers.get("content-type");
         if (!contentType || !contentType.includes("application/json"))

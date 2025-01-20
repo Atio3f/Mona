@@ -101,7 +101,7 @@ const AppropriationsTable = () => {
                         <td>
                             {request.facture_pdf ? (
                                 <a
-                                    href={`data:application/pdf;base64,${request.facture_pdf}`}
+                                    href={`http://82.165.56.139/MonaApi/data/tmp/${request.facture_pdf}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >

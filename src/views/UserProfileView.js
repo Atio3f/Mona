@@ -6,7 +6,6 @@ import {
   FaKey,
   FaEdit,
   FaUserTag,
-  FaMonument,
   FaLock,
 } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
@@ -15,6 +14,7 @@ import logo from "../data/logo.png";
 import ParcheminPopup from "../components/ParcheminPopup"; // Importez la popup
 import { MdEvent } from "react-icons/md";
 import texte from "../data/TexteMonaClair.png";
+import CreateMonumentDetailsForm from "../components/pop-up/CreateMonumentDetailsForm"; // Assurez-vous que ce composant existe
 
 const UserProfile = () => {
   const { user, logout } = useContext(AuthContext);
@@ -27,6 +27,14 @@ const UserProfile = () => {
     email: "",
   });
   const [passwordPopupOpen, setPasswordPopupOpen] = useState(false);
+  const [passwordData, setPasswordData] = useState({
+    oldPassword: "",
+    newPassword: "",
+  });
+
+  const [userHasMonument, setUserHasMonument] = useState(false);
+  const [monumentDetails, setMonumentDetails] = useState([]);
+  const [showMonumentForm, setShowMonumentForm] = useState(false); // État pour gérer le formulaire
 
   useEffect(() => {
     console.log(user);
@@ -38,10 +46,30 @@ const UserProfile = () => {
         nom: user.nom,
         email: user.email,
       });
+      checkUserMonument(user.id);
     }
   }, [user, navigate]);
 
-  if (!user) return null;
+ if (!user) return null;
+
+  const checkUserMonument = async (userId) => {
+    try {
+      const response = await fetch(
+        "http://82.165.56.139/MonaApi/data/backPSQL/api.php/monuments_details"
+      );
+      if (response.ok) {
+        const monuments = await response.json();
+        const userMonument = monuments.some(
+          (monument) => monument.userId === userId
+        );
+        setUserHasMonument(userMonument);
+      } else {
+        console.error("Erreur lors de la récupération des monuments.");
+      }
+    } catch (error) {
+      console.error("Erreur :", error);
+    }
+  };
 
   const renderRole = (role) => {
     const roleStyles = {
@@ -56,9 +84,9 @@ const UserProfile = () => {
     const roleLabels = {
       1: "Administrateur",
       Manager: "Manager",
-      2: "Gestionnaire de Monuments",
+      2: "Propriétaire de Monuments",
       3: "Prestataire d'Événements",
-      4: "Utilisateur",
+      4: "Visiteur",
       Guest: "Invité",
     };
 
@@ -130,9 +158,44 @@ const UserProfile = () => {
     setPasswordPopupOpen(true);
   };
 
-  const handleBecomePrestataire = () => {
-    navigate('/devenirPrestataire');
-  }
+  const handlePasswordInputChange = (e) => {
+    const { name, value } = e.target;
+    setPasswordData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleConfirmPasswordChange = async () => {
+    try {
+      const response = await fetch(
+        "http://82.165.56.139/MonaApi/data/backPSQL/api.php/utilisateurs/password",
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(passwordData),
+        }
+      );
+
+      if (response.ok) {
+        alert("Mot de passe modifié avec succès !");
+        setPasswordPopupOpen(false);
+        setPasswordData({ oldPassword: "", newPassword: "" });
+      } else {
+        alert("Une erreur est survenue lors du changement de mot de passe.");
+      }
+    } catch (error) {
+      console.error("Erreur :", error);
+      alert("Erreur de connexion au serveur.");
+    }
+  };
+
+  const handleAddMonument = () => {
+    setShowMonumentForm(true);
+  };
+
+  const handleCloseMonumentForm = () => {
+    setShowMonumentForm(false);
+  };
 
   return (
     <div className="user-profile-container">
@@ -234,15 +297,26 @@ const UserProfile = () => {
             </button>
           </div>
         )}
-
-        <div className="additional-actions">
-          <h3>Actions supplémentaires</h3>
-          <Link to="/security" className="security-settings-link">
-            <FaLock className="link-icon" />
-            &nbsp; Paramètres de sécurité
-          </Link>
-        </div>
       </div>
+
+      {/* Bouton d'ajout de monument */}
+      {user.role === 2 && !userHasMonument && (
+        <div className="add-monument-container">
+          <h3>Aucun monument possédés trouvés. Commencez :</h3>
+          <button className="logout-button" onClick={handleAddMonument}>
+            Ajouter un monument
+          </button>
+        </div>
+      )}
+
+      {/* Affichage du formulaire d'ajout de monument */}
+      {showMonumentForm && (
+        <div className="monument-form-container">
+          <CreateMonumentDetailsForm
+            onClose={handleCloseMonumentForm} // Fonction pour fermer le formulaire
+          />
+        </div>
+      )}
 
       <div className="privacy-policy-link">
         <p>
@@ -288,14 +362,14 @@ const UserProfile = () => {
           <div>
             <div className="password-field">
               <label>Ancien mot de passe :</label>
-              <input type="password" className="password-input" />
+              <input type="password" className="password-input" name="oldPassword" onChange={handlePasswordInputChange}/>
             </div>
             <div className="password-field">
               <label>Nouveau mot de passe :</label>
-              <input type="password" className="password-input" />
+              <input type="password" className="password-input" name="newPassword" onChange={handlePasswordInputChange}/>
             </div>
             <div className="popup-buttons">
-              <button className="confirm-button">OK</button>
+              <button className="confirm-button" onClick={handleConfirmPasswordChange}>OK</button>
               <button
                 className="cancel-button"
                 onClick={() => setPasswordPopupOpen(false)}

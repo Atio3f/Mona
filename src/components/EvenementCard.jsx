@@ -8,7 +8,7 @@ const EvenementCard = ({ event, user }) => {
     console.log(user);
     return (
         <div className="event">
-            <span> { user.nom } organise </span>
+            <span> { event.id_user } organise </span>
             <strong> { event.title } </strong>
             <div className="creator">
                 <img // photo profile du créateur

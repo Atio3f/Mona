@@ -7,6 +7,7 @@ import { AiOutlineMessage } from "react-icons/ai";
 import { FaEdit } from "react-icons/fa";
 import MonumentDetails from "../views/MonumentDetails";
 import { useNavigate } from "react-router-dom";
+import EvenementCard from "./EvenementCard";
 
 const EventsManagerCRUD = () => {
     const [evenementsUtil, setEvenementsUtil] = useState([]); // Événements de l'utilisateur connecté
@@ -84,7 +85,8 @@ const EventsManagerCRUD = () => {
                             <div className="listEvents">
                                 {evenementsHisto.length > 0 ? (
                                     evenementsHisto.map((evenement) => (
-                                        <div key={evenement.id} className="eventHisto">
+                                        <EvenementCard event={new Evenement()} type={"histo"}/>
+                                        /*<div key={evenement.id} className="eventHisto">
                                             <h3>{evenement.title}</h3>
                                             <p>
                                                 {evenement.date} (il y a {calcDiffDay(evenement.date) * -1} jours).
@@ -96,7 +98,7 @@ const EventsManagerCRUD = () => {
                                             >
                                                 {evenement.location}
                                             </a>
-                                        </div>
+                                        </div>*/
                                     ))
                                 ) : (
                                     <p className="no-monuments-message">Aucun événement passé trouvé.</p>
@@ -116,6 +118,8 @@ const EventsManagerCRUD = () => {
                             <div className="listEvents">
                                 {evenementsAVenir.length > 0 ? (
                                     evenementsAVenir.map((evenement) => (
+                                        <EvenementCard event={evenement} type={"aVenir"}/>
+                                        /*
                                         <div key={evenement.id} className="eventAVenir">
                                             <h3>{evenement.title}</h3>
                                             <p>
@@ -132,7 +136,7 @@ const EventsManagerCRUD = () => {
                                                 />
                                             </div>
                                         </div>
-                                    ))
+                                    */))
                                 ) : (
                                     <p className="no-monuments-message">Aucun événement futur trouvé.</p>
                                 )}

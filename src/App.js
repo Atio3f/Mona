@@ -18,6 +18,7 @@ import EventList from "./views/EventList";
 import Cart from "./views/CartView";
 import AchatView from "./views/AchatView";
 import AdminView from "./views/AdminView.jsx";
+import TestEventView from "./views/TestEventView";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -66,6 +67,7 @@ function App() {
             <Route path="/cart" element={<Cart />} />
             <Route path="/achat" element={<AchatView />} />
             <Route path="/admin" element={<AdminView />} />
+            <Route path="/testEvent" element={<TestEventView />} />
           </Routes>
         </div>
       </div>

@@ -39,7 +39,7 @@ const UserProfile = () => {
   useEffect(() => {
     console.log(user);
     if (!user) {
-      navigate("/");
+      navigate("/login");
     } else {
       setEditData({
         prenom: user.prenom,

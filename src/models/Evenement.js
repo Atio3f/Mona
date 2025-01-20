@@ -63,57 +63,146 @@ class Evenement {
 
     //Fausses données en attendant que la Base de données ne marche pas
     static falseData(){
-        const event1 = new Evenement(14, "Balade", "2025-05-05", "20:00:00", "22:00:00", 3, "Petite balade", 14, 1, []);
+        /*const event1 = new Evenement(14, "Balade", "2025-05-05", "20:00:00", "22:00:00", 3, "Petite balade", 14, 1, []);
         const event2 = new Evenement(15, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1, []);
         const event3 = new Evenement(16, "Balade en Foret", "2025-01-01", "13:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1, []);
         const event4 = new Evenement(17, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1, []);
         const event5 = new Evenement(18, "Balade de forain", "2025-02-02", "16:00:00", "20:00:00", 1, "Petite balade à Verdun", 14, 1, []);
-        return [event1, event2, event3 , event4 , event5];
+        */
+        const event1 = new Evenement(
+            1, 
+            "Concert de Jazz", 
+            "2024-06-15", 
+            "2024-06-15", 
+            "19:00", 
+            "22:00", 
+            true, 
+            200, 
+            25, 
+            "Un concert de jazz en plein air avec des musiciens renommés.", 
+            "Billet électronique", 
+            "Ouvert", 
+            "Concert", 
+            4.5, 
+            "2024-05-10", 
+            "2024-05-20", 
+            150, 
+            3, 
+            36, 
+            "Approuvé", 
+            "Culturel", 
+            "Sonorisation, éclairage", 
+            "Remboursement possible jusqu'à 48h avant", 
+            "Modéré", 
+            true, 
+            "Chaises, Scène", 
+            "Gel hydroalcoolique disponible", 
+            5000
+        );
+        
+        const event2 = new Evenement(
+            2, 
+            "Conférence sur l'Histoire de l'Art", 
+            "2024-07-01", 
+            "2024-07-01", 
+            "14:00", 
+            "17:00", 
+            false, 
+            100, 
+            10, 
+            "Une conférence éducative sur l'histoire de l'art à travers les siècles.", 
+            "Carnet de notes recommandé", 
+            "Fermé", 
+            "Conférence", 
+            4.8, 
+            "2024-06-01", 
+            "2024-06-10", 
+            80, 
+            5, 
+            8, 
+            "En attente", 
+            "Éducatif", 
+            "Micro, projecteur", 
+            "Pas de remboursement", 
+            "Faible", 
+            false, 
+            "Microphones, tables", 
+            "Distanciation sociale requise", 
+            2000
+        );
+        
+        const event3 = new Evenement(
+            3, 
+            "Marché de Noël", 
+            "2024-12-10", 
+            "2024-12-24", 
+            "10:00", 
+            "20:00", 
+            true, 
+            500, 
+            0, 
+            "Un marché traditionnel de Noël avec stands artisanaux et animations.", 
+            "Aucun requis", 
+            "Ouvert", 
+            "Festival", 
+            4.7, 
+            "2024-11-01", 
+            "2024-11-20", 
+            400, 
+            2, 
+            15, 
+            "Approuvé", 
+            "Commercial", 
+            "Stands, sécurité", 
+            "Non remboursable", 
+            "Élevé", 
+            true, 
+            "Éclairage, chauffage", 
+            "Contrôle sanitaire renforcé", 
+            10000
+        );
+        return [event1, event2, event3/* , event4 , event5*/];
     }
 
     // Récupérer tous les événements
     static async fetchAll() {
-        //return this.falseData();
-        
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
+            const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
                     method: "GET"
                 });
             const data = await response.json();
-
-            if (!response.ok) {
+            if (!response.ok || !data) {
                 throw new Error(data.message || "Erreur lors de la récupération des événements");
             }
-            console.log(data);
             return data.map(
                 (event) =>
                     new Evenement(
-                        event.id,                               
-                        event.titre,                         
-                        event.date_debut,               
-                        event.date_fin,                   
-                        event.heure_debut,                         
-                        event.heure_fin,                         
-                        event.exterieur,                
-                        event.nb_places,                 
-                        event.prix,                           
-                        event.description,            
-                        event.objet_requis,        
-                        event.statut,                     
-                        event.type,                          
-                        event.note,                          
-                        event.date_ajout,             
-                        event.derniere_maj,           
+                        event.id,
+                        event.titre,
+                        event.date_debut,
+                        event.date_fin,
+                        event.heure_debut,
+                        event.heure_fin,
+                        event.exterieur,
+                        event.nb_places,
+                        event.prix,
+                        event.description,
+                        event.objet_requis,
+                        event.statut,
+                        event.type,
+                        event.note,
+                        event.date_ajout,
+                        event.derniere_maj,
                         event.nb_tickets_vendus,
-                        event.id_monument,             
-                        event.id_user,         
-                        event.statut_approbation, 
-                        event.type_evenement,      
+                        event.id_monument,
+                        event.id_user,
+                        event.statut_approbation,
+                        event.type_evenement,
                         event.besoins_logistiques,
-                        event.conditions_annulation, 
+                        event.conditions_annulation,
                         event.niveau_sonore_prev,
-                        event.besoin_parking,      
-                        event.equipements_specifiques, 
+                        event.besoin_parking,
+                        event.equipements_specifiques,
                         event.exigences_sanitaires,
                         event.budget_detaille,
                     )
@@ -129,7 +218,7 @@ class Evenement {
         //return this.falseData().filter((event) => true);
         
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}evenements?responsible_user_id=${userId}`, {
+            const response = await fetch(`${CONFIG.BASE_URL}evenement?responsible_user_id=${userId}`, {
                 method: "GET"
             });
             const data = await response.json();
@@ -179,7 +268,7 @@ class Evenement {
 
     static async addEvent(dataCreate, prestaId){
             try {
-                const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
+                const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"

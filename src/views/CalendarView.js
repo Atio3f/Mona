@@ -19,12 +19,12 @@ function CalendarView() {
         const allEvents = await Evenement.fetchAll();
         const eventsByDate = allEvents.reduce((acc, event) => {
           // Utilisation du fuseau horaire local pour créer la clé de date
-          const dateKey = new Date(event.date).toLocaleDateString("fr-CA"); // Format YYYY-MM-DD
+          const dateKey = new Date(event.date_debut).toLocaleDateString("fr-CA"); // Format YYYY-MM-DD
           if (!acc[dateKey]) {
             acc[dateKey] = [];
           }
           acc[dateKey].push({
-            time: `${event.startTime} - ${event.endTime}`,
+            time: `${event.heure_debut} - ${event.heure_fin}`,
             title: event.title,
             description: event.description,
           });

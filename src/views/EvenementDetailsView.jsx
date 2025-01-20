@@ -5,7 +5,7 @@ import { GiPositionMarker } from "react-icons/gi";
 import { FaHeart } from "react-icons/fa";
 import EvenementDetail from "../models/EvenementDetail"; // Import EvenementDetail class
 
-const EvenementDetails = ({ onBack }) => {
+const EvenementDetailsView = ({ onBack }) => {
   const {evenementId} = useParams();  // Simulate evenementId to be 12 directly
   const [evenement, setEvenement] = useState(null);
   const [error, setError] = useState(null);
@@ -133,4 +133,4 @@ const EvenementDetails = ({ onBack }) => {
   );
 };
 
-export default EvenementDetails;
+export default EvenementDetailsView;

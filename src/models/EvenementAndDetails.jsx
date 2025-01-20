@@ -1,54 +1,68 @@
 import CONFIG from "../config/config";
 
-class Monument {
+// Evenement Class with unchanged attribute names
+class Evenement {
     constructor({
                     id,
-                    nom,
-                    reference,
-                    type,
-                    region,
-                    departement,
-                    commune,
-                    adresse,
-                    latitude,
-                    longitude,
-                    statut_juridique,
-                    auteur,
-                    datation,
-                    siecle,
-                    histoire,
-                    photo_url,
-                    dernieremaj,
-                    dateajout,
+                    date_debut,
+                    date_fin,
+                    heure,
+                    exterieur,
+                    nb_places,
+                    prix,
+                    note,
+                    date_ajout,
+                    derniere_ajout,
+                    derniere_maj,
+                    nb_tickets_vendus,
+                    statut_approbation,
+                    besoin_parking,
+                    niveau_sonore_prev,
+                    titre,
+                    budget_detaille,
+                    equipements_specifiques,
+                    id_monument,
+                    exigences_sanitaires,
+                    type_evenement,
+                    besoins_logistiques,
                     description,
-                    etablissement_affectataire,
-                    copyright
+                    objet_requis,
+                    statut,
+                    type,
+                    conditions_annulation
                 }) {
         this.id = id;
-        this.nom = nom;
-        this.reference = reference;
-        this.type = type;
-        this.region = region;
-        this.departement = departement;
-        this.commune = commune;
-        this.adresse = adresse;
-        this.latitude = latitude;
-        this.longitude = longitude;
-        this.statut_juridique = statut_juridique;
-        this.auteur = auteur;
-        this.datation = datation;
-        this.siecle = siecle;
-        this.histoire = histoire;
-        this.photo_url = photo_url;
-        this.dernieremaj = dernieremaj;
-        this.dateajout = dateajout;
+        this.date_debut = date_debut;
+        this.date_fin = date_fin;
+        this.heure = heure;
+        this.exterieur = exterieur;
+        this.nb_places = nb_places;
+        this.prix = prix;
+        this.note = note;
+        this.date_ajout = date_ajout;
+        this.derniere_ajout = derniere_ajout;
+        this.derniere_maj = derniere_maj;
+        this.nb_tickets_vendus = nb_tickets_vendus;
+        this.statut_approbation = statut_approbation;
+        this.besoin_parking = besoin_parking;
+        this.niveau_sonore_prev = niveau_sonore_prev;
+        this.titre = titre;
+        this.budget_detaille = budget_detaille;
+        this.equipements_specifiques = equipements_specifiques;
+        this.id_monument = id_monument;
+        this.exigences_sanitaires = exigences_sanitaires;
+        this.type_evenement = type_evenement;
+        this.besoins_logistiques = besoins_logistiques;
         this.description = description;
-        this.etablissement_affectataire = etablissement_affectataire;
-        this.copyright = copyright;
+        this.objet_requis = objet_requis;
+        this.statut = statut;
+        this.type = type;
+        this.conditions_annulation = conditions_annulation;
     }
 }
 
-class MonumentDetail {
+// EvenementDetail Class with unchanged attribute names
+class EvenementDetail {
     constructor({
                     id,
                     monument_id,
@@ -92,45 +106,52 @@ class MonumentDetail {
     }
 }
 
-async function fetchMonumentsAndDetails(userId) {
+// Fetch function adapted for the new attributes with unchanged names
+async function fetchEvenementAndDetails(userId) {
     try {
-        const response = await fetch(`${CONFIG.BASE_URL}monuments?user_id=${userId}`);
+        const response = await fetch(`${CONFIG.BASE_URL}evenements?user_id=${userId}`);
         const data = await response.json();
 
         if (!response.ok || !data) {
-            throw new Error("Erreur lors de la récupération des données des monuments.");
+            throw new Error("Erreur lors de la récupération des données des événements.");
         }
 
-        const monuments = data.map(
+        const evenements = data.map(
             (item) =>
-                new Monument({
-                    id: item.monument_id,
-                    nom: item.nom,
-                    reference: item.reference,
-                    type: item.type,
-                    region: item.region,
-                    departement: item.departement,
-                    commune: item.commune,
-                    adresse: item.adresse,
-                    latitude: item.latitude,
-                    longitude: item.longitude,
-                    statut_juridique: item.statut_juridique,
-                    auteur: item.auteur,
-                    datation: item.datation,
-                    siecle: item.siecle,
-                    histoire: item.histoire,
-                    photo_url: item.photo_url,
-                    dernieremaj: item.dernieremaj,
-                    dateajout: item.dateajout,
+                new Evenement({
+                    id: item.id,
+                    date_debut: item.date_debut,
+                    date_fin: item.date_fin,
+                    heure: item.heure,
+                    exterieur: item.exterieur,
+                    nb_places: item.nb_places,
+                    prix: item.prix,
+                    note: item.note,
+                    date_ajout: item.date_ajout,
+                    derniere_ajout: item.derniere_ajout,
+                    derniere_maj: item.derniere_maj,
+                    nb_tickets_vendus: item.nb_tickets_vendus,
+                    statut_approbation: item.statut_approbation,
+                    besoin_parking: item.besoin_parking,
+                    niveau_sonore_prev: item.niveau_sonore_prev,
+                    titre: item.titre,
+                    budget_detaille: item.budget_detaille,
+                    equipements_specifiques: item.equipements_specifiques,
+                    id_monument: item.id_monument,
+                    exigences_sanitaires: item.exigences_sanitaires,
+                    type_evenement: item.type_evenement,
+                    besoins_logistiques: item.besoins_logistiques,
                     description: item.description,
-                    etablissement_affectataire: item.etablissement_affectataire,
-                    copyright: item.copyright
+                    objet_requis: item.objet_requis,
+                    statut: item.statut,
+                    type: item.type,
+                    conditions_annulation: item.conditions_annulation
                 })
         );
 
-        const monumentDetails = data.map(
+        const evenementDetails = data.map(
             (item) =>
-                new MonumentDetail({
+                new EvenementDetail({
                     id: item.id,
                     monument_id: item.monument_id,
                     utilisateur_id: item.utilisateur_id,
@@ -153,14 +174,14 @@ async function fetchMonumentsAndDetails(userId) {
                 })
         );
 
-        console.log(monumentDetails);
-        console.log(monuments);
+        console.log(evenementDetails);
+        console.log(evenements);
 
-        return { monuments, monumentDetails };
+        return { evenements, evenementDetails };
     } catch (error) {
         console.error("Erreur lors de la récupération des données :", error);
         throw error;
     }
 }
 
-export { Monument, MonumentDetail, fetchMonumentsAndDetails };
+export { Evenement, EvenementDetail, fetchEvenementAndDetails };

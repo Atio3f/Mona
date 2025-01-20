@@ -93,30 +93,6 @@ class EvenementDetail {
         }
     }
 
-    // Méthode pour récupérer les détails par état
-    static async fetchByEtat(etat) {
-        try {
-            const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({ etat }),
-            });
-
-            const data = await response.json();
-
-            if (!response.ok || !data) {
-                throw new Error(data.message || "Erreur lors de la récupération des détails pour l'état spécifié.");
-            }
-
-            return data.map((detail) => new EvenementDetail(detail));
-        } catch (error) {
-            console.error("Erreur lors de la récupération des détails par état :", error);
-            throw error;
-        }
-    }
-
     // Méthode d'instance pour mettre à jour un événement
     async update() {
         try {

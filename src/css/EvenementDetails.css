@@ -1,0 +1,247 @@
+.evenement-details {
+  padding: 20px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  max-width: 1200px;
+  margin: 5vh auto 0; /* Assure un espacement sous le header */
+  color: #5a5a5a;
+  list-style-type: none; /* Supprime les puces */
+  padding: 15px; /* Ajoute un espace intérieur */
+  margin: 10px 0; /* Ajoute un espace entre les cartes */
+}
+
+.evenement-details-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #5a5a5a;
+  cursor: pointer;
+  padding: 10px;
+  align-self: flex-start; /* Positionne la flèche au début */
+  font-size: 32px; /* Augmente la taille pour plus d'épaisseur */
+  font-weight: bold; /* Rend la flèche plus épaisse */
+  color: #ff0000; /* Rouge vif par défaut */
+  transition: color 0.3s ease;
+}
+
+.back-button:hover {
+  color: #5a5a5a; /* Gris au survol */
+}
+
+.evenement-images-section {
+  display: flex;
+  gap: 1vw;
+  margin-bottom: 1.2vw;
+  width: 100%; /* Prend toute la largeur disponible */
+}
+
+.evenement-main-image-container {
+  flex: 3; /* Augmente la largeur relative de l'image principale */
+}
+
+.evenement-main-image {
+  width: 100%;
+  height: 42vh; /* Augmente la hauteur pour un meilleur équilibre */
+  border-radius: 10px;
+  border: 2px solid #e5eeef;
+  object-fit: cover;
+}
+
+.evenement-thumbnails-container {
+  flex: 2; /* La section des miniatures occupe moins d'espace que l'image principale */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
+  grid-gap: 10px; /* Espacement entre les miniatures */
+  align-content: center; /* Centre les miniatures verticalement */
+  height: 100%; /* S'adapte à la hauteur de la section */
+}
+
+.evenement-thumbnail {
+  width: 100%; /* Ajuste à la largeur de la colonne */
+  height: 20.35vh;
+  border-radius: 5px;
+  border: 1px solid #e5eeef;
+  object-fit: cover;
+}
+
+.evenement-main-image:hover {
+  border: 2px solid #879698;
+}
+
+.evenement-thumbnail:hover {
+  border: 1px solid #879698;
+}
+
+.evenement-divider {
+  border: 0;
+  height: 2px;
+  background: #ccc;
+  margin: 1vw 0;
+}
+
+.evenement-details-description {
+  display: flex;
+  gap: 1vw;
+}
+
+.evenement-left-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  text-align: left; /* Assure que tout le texte est aligné à gauche */
+  align-items: flex-start; /* Aligne les éléments à gauche */
+}
+
+.evenement-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.evenement-title {
+  margin: 0;
+  font-size: 1.5em;
+  color: #8b0000; /* Rouge foncé */
+}
+
+.evenement-address,
+.evenement-ratings,
+.evenement-schedule {
+  margin: 0;
+  font-size: 1em;
+  color: #5a5a5a;
+}
+
+.evenement-right-column {
+  flex: 1;
+  background-color: #f6e9d8; /* Fond clair pour contraster */
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.evenement-right-column h2 {
+  font-size: 20px;
+  color: #8b0000; /* Rouge foncé */
+  margin-bottom: 1vh;
+}
+
+.evenement-right-column p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #5a5a5a;
+}
+
+.evenement-section {
+  display: flex;
+  align-items: center;
+  margin-top: 1vh;
+}
+
+.evenement-label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-right: 1vw;
+  color: #5a5a5a;
+}
+
+.evenement-tags-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.evenement-tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+}
+
+.evenement-tag-0 {
+  background-color: #9b59b6; /* Violet */
+}
+
+.evenement-tag-1 {
+  background-color: #34495e; /* Gris foncé */
+}
+
+.evenement-tag-2 {
+  background-color: #d4af37; /* Doré */
+}
+
+.evenement-tag-3 {
+  background-color: #e67e22; /* Orange */
+}
+
+.evenement-tag-4 {
+  background-color: #1abc9c; /* Vert clair */
+}
+
+.evenement-opening-hours {
+  display: flex;
+  align-items: center;
+  margin-top: 1vh;
+  font-size: 16px;
+  color: #5a5a5a;
+}
+
+.evenement-hours-label {
+  font-weight: bold;
+  margin-right: 0.6vh;
+}
+
+.evenement-status-dot {
+  width: 0.5vw;
+  height: 10px;
+  background-color: green;
+  border-radius: 50%;
+  margin-right: 0.8vh;
+}
+
+.evenement-hours-text {
+  color: #5a5a5a;
+  font-weight: bold;
+}
+
+.evenement-button-container {
+  width: 100%;
+}
+
+.evenement-book-event-button {
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  padding: 12px;
+  width: 100%;
+  background: #b22222; /* Rouge profond */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  color: #fff; /* Blanc */
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.evenement-book-event-button:hover {
+  background: #8b0000; /* Rouge foncé */
+  transform: scale(1.05);
+}
+
+.evenement-like {
+  color: #ff0000;
+}
+
+.evenement-ratings {
+  padding-top: 5px;
+}

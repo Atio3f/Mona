@@ -166,47 +166,43 @@ class Evenement {
 
     // Récupérer tous les événements
     static async fetchAll() {
-        //return this.falseData();
-        
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
+            const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
                     method: "GET"
                 });
             const data = await response.json();
-
-            if (!response.ok) {
+            if (!response.ok || !data) {
                 throw new Error(data.message || "Erreur lors de la récupération des événements");
             }
-            console.log(data);
             return data.map(
                 (event) =>
                     new Evenement(
-                        event.id,                               
-                        event.titre,                         
-                        event.date_debut,               
-                        event.date_fin,                   
-                        event.heure_debut,                         
-                        event.heure_fin,                         
-                        event.exterieur,                
-                        event.nb_places,                 
-                        event.prix,                           
-                        event.description,            
-                        event.objet_requis,        
-                        event.statut,                     
-                        event.type,                          
-                        event.note,                          
-                        event.date_ajout,             
-                        event.derniere_maj,           
+                        event.id,
+                        event.titre,
+                        event.date_debut,
+                        event.date_fin,
+                        event.heure_debut,
+                        event.heure_fin,
+                        event.exterieur,
+                        event.nb_places,
+                        event.prix,
+                        event.description,
+                        event.objet_requis,
+                        event.statut,
+                        event.type,
+                        event.note,
+                        event.date_ajout,
+                        event.derniere_maj,
                         event.nb_tickets_vendus,
-                        event.id_monument,             
-                        event.id_user,         
-                        event.statut_approbation, 
-                        event.type_evenement,      
+                        event.id_monument,
+                        event.id_user,
+                        event.statut_approbation,
+                        event.type_evenement,
                         event.besoins_logistiques,
-                        event.conditions_annulation, 
+                        event.conditions_annulation,
                         event.niveau_sonore_prev,
-                        event.besoin_parking,      
-                        event.equipements_specifiques, 
+                        event.besoin_parking,
+                        event.equipements_specifiques,
                         event.exigences_sanitaires,
                         event.budget_detaille,
                     )
@@ -222,7 +218,7 @@ class Evenement {
         //return this.falseData().filter((event) => true);
         
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}evenements?responsible_user_id=${userId}`, {
+            const response = await fetch(`${CONFIG.BASE_URL}evenement?responsible_user_id=${userId}`, {
                 method: "GET"
             });
             const data = await response.json();
@@ -272,7 +268,7 @@ class Evenement {
 
     static async addEvent(dataCreate, prestaId){
             try {
-                const response = await fetch(`${CONFIG.BASE_URL}evenements`, {
+                const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"

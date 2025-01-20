@@ -2,9 +2,10 @@ import { useNavigate } from "react-router-dom";
 import "../css/event.css"
 import React from "react";
 
-const EvenementCard = ({ event }) => {
+const EvenementCard = ({ event, user }) => {
     const navigate = useNavigate();
 
+    console.log(user);
     return (
         <div className="event">
             <span> { event.id_user } organise </span>

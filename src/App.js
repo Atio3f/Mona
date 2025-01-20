@@ -50,10 +50,10 @@ function App() {
       {/* Contenu principal */}
       <div className="app-content">
         <Routes>
-          <Route path="/*" element={<Navigate to="/home" />} />
-          <Route path="/" element={<Navigate to="/home" />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/*" element={<Home />} />
+          <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/event" element={<EventList />} />
           <Route path="/timeline" element={<TimelineView />} />
           <Route path="/calendar" element={<Calendar />} />

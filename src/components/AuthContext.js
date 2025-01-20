@@ -23,8 +23,9 @@ export const AuthProvider = ({ children }) => {
                 body: JSON.stringify({ login, mdp: password }),
             });
 
+            console.log(response);
             const data = await response.json();
-
+            console.log(data);
             if (!response.ok) {
                 return { success: false, message: data.erreur || "Nom d'utilisateur ou mot de passe incorrect." };
             }

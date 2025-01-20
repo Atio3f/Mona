@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "../css/Register.css";
 import logo from "../data/logo.png"; // Importer le logo
 import texte from "../data/TexteMona.png";
+import CONFIG from "../config/config";
 
 const Register = () => {
   const [prenom, setprenom] = useState("");

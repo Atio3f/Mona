@@ -11,6 +11,7 @@ import {
   FaCog,
   FaSignOutAlt,
   FaTrash,
+  FaCalendarAlt,
 } from "react-icons/fa";
 import { AuthContext } from "./AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -46,6 +47,10 @@ const Header = ({ onSearch, currentPath }) => {
   const handleCartClick = () => {
     navigate("/cart");
   };
+
+  const handleCalendarClick = () => {
+    navigate("/calendar");
+  }
 
   const handleSettingsClick = () => {
     console.log(user.role);
@@ -123,12 +128,15 @@ const Header = ({ onSearch, currentPath }) => {
               <button className="Name-filter">nom</button>
             </div>
           </div>
+
           <div className="header-icons">
-            <FaShoppingBag className="icon" onClick={handleCartClick} />
+            <FaCalendarAlt className="icon" onClick={handleCalendarClick} title="Afficher le calendrier" />
+            <FaShoppingBag className="icon" onClick={handleCartClick} title ="Afficher le panier"/>
             <div className="notification-wrapper">
               <FaBell
                 className="icon notification-icon"
                 onClick={toggleNotifications}
+                title="Afficher les notifications"
               />
               <span className="notification-badge">{notifications.length}</span>
             </div>
@@ -157,15 +165,18 @@ const Header = ({ onSearch, currentPath }) => {
               <FaUserCircle
                 className="icon user-icon"
                 onClick={handleProfileClick}
+                title="Afficher la page utilisateur"
               />
               <span className="username">{user?.prenom || "Invité"}</span>
               <FaCog
                 className="icon settings-icon"
                 onClick={handleSettingsClick}
+                title="Afficher la page de gestion des monuments"
               />
               <FaSignOutAlt
                 className="icon logout-icon"
                 onClick={() => setShowLogoutPopup(true)}
+                title="Se déconnecter"
               />
             </div>
           ) : (

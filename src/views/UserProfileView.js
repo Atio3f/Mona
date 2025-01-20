@@ -206,7 +206,7 @@ const UserProfile = () => {
           </div>
           <div className="user-details">
             <div className="user-name-role">
-              <h2>{`${editData.nom} ${editData.prenom}`}</h2>
+              <h2>{`${editData.prenom} ${editData.nom}`}</h2>
               {renderRole(user.role)}
             </div>
             {!isEditing && (

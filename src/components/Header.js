@@ -195,7 +195,7 @@ const Header = ({ onSearch, currentPath }) => {
           <div className="header-icons-no-search" style={{fontSize: "80%"}}>
 
             <div className="icon" onClick={handleCalendarClick}>
-              <FaCalendarAlt /> Caldendrier
+              <FaCalendarAlt /> Calendrier
             </div>
 
 

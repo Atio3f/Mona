@@ -13,6 +13,7 @@ import {
   FaTrash,
   FaCalendarAlt,
 } from "react-icons/fa";
+import { MdGridOn } from "react-icons/md";
 import { AuthContext } from "./AuthContext";
 import { useNavigate } from "react-router-dom";
 import ParcheminPopup from "./ParcheminPopup";
@@ -50,6 +51,10 @@ const Header = ({ onSearch, currentPath }) => {
 
   const handleCalendarClick = () => {
     navigate("/calendar");
+  }
+
+  const handleGridClick = () => {
+    navigate("/monuments");
   }
 
   const handleSettingsClick = () => {
@@ -194,8 +199,8 @@ const Header = ({ onSearch, currentPath }) => {
         <>
           <div className="header-icons-no-search" style={{fontSize: "80%"}}>
 
-            <div className="icon" onClick={handleCalendarClick}>
-              <FaCalendarAlt /> Calendrier
+            <div className="icon" onClick={handleGridClick}>
+              <MdGridOn /> Monuments
             </div>
 
 

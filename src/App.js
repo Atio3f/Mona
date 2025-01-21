@@ -18,9 +18,10 @@ import EventList from "./views/EventList";
 import Cart from "./views/CartView";
 import AchatView from "./views/AchatView";
 import AdminView from "./views/AdminView.jsx";
-import Home from "./views/Home";
+import Home from "./views/HomeView";
 import EvenementDetail from "./views/EvenementDetailsView";
 import AProposView from "./views/AProposView";
+import HomeView from "./views/HomeView";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -51,7 +52,7 @@ function App() {
       {/* Contenu principal */}
       <div className="app-content">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<HomeView />} />
           <Route path="/login" element={<Login />} />
           <Route path="/event" element={<EventList />} />
           <Route path="/timeline" element={<TimelineView />} />

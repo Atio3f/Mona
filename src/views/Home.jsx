@@ -2,7 +2,7 @@ import React, {useState} from "react";
 import monument1 from '../assets/monument1.jpg';
 import logo from "../data/logo.png";
 import logo_text from "../data/TexteMona.png";
-import "../css/home2.css"
+import "../css/home.css"
 import {Link, useNavigate} from "react-router-dom";
 import {FaSearch} from "react-icons/fa";
 import Monument from "../models/Monument";

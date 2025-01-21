@@ -228,8 +228,16 @@ body {
 .chkrow {
   display: flex;
   flex-direction: row;
+  align-items: center;
 }
 
+.chkrow > input {
+  margin-right: 5px;
+}
+
+.date-input {
+  width:325px;
+}
 
 
 

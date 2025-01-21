@@ -107,7 +107,7 @@ const Register = () => {
   <div className="register-container">
     <h2>Inscription</h2>
     <form onSubmit={handleRegister}>
-      <div style={{ display: "flex", gap: "1rem", flexDirection: "column" }}>
+      <div style={{ display: "flex", gap: "1rem", flexDirection: "column", alignItems: "center" }}>
         <div className="register-line">
         {/* Prénom */}
         <div className="label-input">

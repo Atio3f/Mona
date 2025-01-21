@@ -3,62 +3,62 @@ import CONFIG from "../config/config";
 class EvenementDetail {
     constructor({
                     id,
+                    titre,
                     date_debut,
                     date_fin,
                     heure_debut,
-                    heure_fin,
                     exterieur,
                     nb_places,
                     prix,
-                    note,
-                    date_ajout,
-                    derniere_ajout,
-                    derniere_maj,
-                    nb_tickets_vendus,
-                    statut_approbation,
-                    besoin_parking,
-                    niveau_sonore_prev,
-                    titre,
-                    budget_detaille,
-                    equipements_specifiques,
-                    id_monument,
-                    exigences_sanitaires,
-                    type_evenement,
-                    besoins_logistiques,
                     description,
                     objet_requis,
                     statut,
                     type,
+                    note,
+                    date_ajout,
+                    derniere_maj,
+                    nb_tickets_vendus,
+                    id_monument,
+                    statut_approbation,
+                    type_evenement,
+                    besoins_logistiques,
                     conditions_annulation,
-                }) {
-                    this.id = id;
-                    this.date_debut = date_debut;
-                    this.date_fin = date_fin;
-                    this.heure_debut = heure_debut;
-                    this.heure_fin = heure_fin;
-                    this.exterieur = exterieur;
-                    this.nb_places = nb_places;
-                    this.prix = prix;
-                    this.note = note;
-                    this.date_ajout = date_ajout;
-                    this.derniere_ajout = derniere_ajout;
-                    this.derniere_maj = derniere_maj;
-                    this.nb_tickets_vendus = nb_tickets_vendus;
-                    this.statut_approbation = statut_approbation;
-                    this.besoin_parking = besoin_parking;
-                    this.niveau_sonore_prev = niveau_sonore_prev;
-                    this.titre = titre;
-                    this.budget_detaille = budget_detaille;
-                    this.equipements_specifiques = equipements_specifiques;
-                    this.id_monument = id_monument;
-                    this.exigences_sanitaires = exigences_sanitaires;
-                    this.type_evenement = type_evenement;
-                    this.besoins_logistiques = besoins_logistiques;
-                    this.description = description;
-                    this.objet_requis = objet_requis;
-                    this.statut = statut;
-                    this.type = type;
-                    this.conditions_annulation = conditions_annulation;
+                    niveau_sonore_prev,
+                    besoin_parking,
+                    equipements_specifiques,
+                    exigences_sanitaires,
+                    budget_detaille,
+                    heure_fin,
+                    id_user
+                } = {}) {
+        this.id = id;
+        this.id_user = id_user;
+        this.date_debut = date_debut;
+        this.date_fin = date_fin;
+        this.heure_debut = heure_debut;
+        this.heure_fin = heure_fin;
+        this.prix = prix;
+        this.note = note;
+        this.nb_places = nb_places;
+        this.exterieur = exterieur;
+        this.date_ajout = date_ajout;
+        this.derniere_maj = derniere_maj;
+        this.nb_tickets_vendus = nb_tickets_vendus;
+        this.statut_approbation = statut_approbation;
+        this.besoin_parking = besoin_parking;
+        this.titre = titre;
+        this.budget_detaille = budget_detaille;
+        this.equipements_specifiques = equipements_specifiques;
+        this.id_monument = id_monument;
+        this.exigences_sanitaires = exigences_sanitaires;
+        this.type_evenement = type_evenement;
+        this.besoins_logistiques = besoins_logistiques;
+        this.description = description;
+        this.objet_requis = objet_requis;
+        this.statut = statut;
+        this.type = type;
+        this.conditions_annulation = conditions_annulation;
+        this.niveau_sonore_prev = niveau_sonore_prev;
     }
 
     // Méthode statique pour récupérer tous les détails des événements
@@ -66,11 +66,8 @@ class EvenementDetail {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}evenement`);
             const data = await response.json();
-
-            if (!response.ok || !data) {
+            if (!response.ok || !data)
                 throw new Error(data.message || "Erreur lors de la récupération des détails des événements.");
-            }
-
             return data.map((detail) => new EvenementDetail(detail));
         } catch (error) {
             console.error("Erreur lors de la récupération des détails des événements :", error);
@@ -85,44 +82,9 @@ class EvenementDetail {
                 method: "GET"
             });
             const data = await response.json();
-    
-            if (!response.ok || !data) {
+            if (!response.ok || !data)
                 throw new Error(data.message || "Erreur lors de la récupération des détails de l'événement.");
-            }
-
-    
-            return data.map((data) =>
-                console.log(data)
-                /*new EvenementDetail(
-                    data.id,
-                    data.date_debut,
-                    data.date_fin,
-                    data.heure,
-                    data.exterieur,
-                    data.nb_places,
-                    data.prix,
-                    data.note,
-                    data.date_ajout,
-                    data.derniere_ajout,
-                    data.derniere_maj,
-                    data.nb_tickets_vendus,
-                    data.statut_approbation,
-                    data.besoin_parking,
-                    data.niveau_sonore_prev,
-                    data.titre,
-                    data.budget_detaille,
-                    data.equipements_specifiques,
-                    data.id_monument,
-                    data.exigences_sanitaires,
-                    data.type_evenement,
-                    data.besoins_logistiques,
-                    data.description,
-                    data.objet_requis,
-                    data.statut,
-                    data.type,
-                    data.conditions_annulation
-                )*/
-            );
+            return new EvenementDetail({...data[0]});
         } catch (error) {
             console.error("Erreur lors de la récupération des détails de l'événement :", error);
             throw error;

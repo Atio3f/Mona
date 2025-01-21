@@ -15,7 +15,7 @@ const Register = () => {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const navigate = useNavigate();
-    const [selectedRole, setSelectedRole] = useState("4");
+    const [selectedRole, setSelectedRole] = useState("1");
     const [siret, setSiret] = useState(""); // État pour le numéro de SIRET
 
     const [errorMessage, setErrorMessage] = useState("");
@@ -68,7 +68,7 @@ const Register = () => {
 
     try {
       // Envoi de la requête POST pour créer un utilisateur
-      const response = await fetch(`${CONFIG.BASE_URL}utilisateur`, {
+      const response = await fetch(`${CONFIG.BASE_URL}/utilisateur`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -49,12 +49,25 @@ const EventSearchPopup = ({
 
         // Filtrage dynamique des suggestions
         if (name === "adresse") {
-            const filteredSuggestions = regionsFrance.filter((region) =>
-                region.toLowerCase().includes(value.toLowerCase())
-            );
-            setSuggestions(filteredSuggestions);
+            const searchValue = value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); // Normalise pour ignorer les accents
+            if (searchValue === "") {
+                // Si le champ est vide, on vide les suggestions
+                setSuggestions([]);
+            } else {
+                // Sinon, on filtre les suggestions sans sensibilité à la casse et aux accents
+                const filteredSuggestions = regionsFrance.filter((region) =>
+                    region
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .includes(searchValue)
+                );
+                setSuggestions(filteredSuggestions);
+            }
         }
     };
+
+
 
     const handleSelectSuggestion = (region) => {
         setFilters((prev) => ({ ...prev, adresse: region }));
@@ -82,9 +95,9 @@ const EventSearchPopup = ({
 
     return (
         <div className="event-search-popup">
-            <h2>Trouvez des événements</h2>
+            <h2>Trouvez votre prochaine aventure</h2>
             <p>
-                Découvrez des événements culturels uniques pour tous types de voyages.
+                Explorez des événements dans toute la France, adaptés à vos envies.
             </p>
             <form onSubmit={handleSubmit}>
                 <div className="form-group">
@@ -146,7 +159,7 @@ const EventSearchPopup = ({
                     />
                 </div>
                 <button type="submit" className="search-button">
-                    <FaSearch /> Rechercher
+                    <FaSearch /> Trouver des événements
                 </button>
             </form>
         </div>

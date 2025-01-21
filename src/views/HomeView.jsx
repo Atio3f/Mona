@@ -1,32 +1,38 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import monument1 from "../assets/monument1.jpg";
 import escape1 from "../assets/escape.jpg";
 import logo from "../data/logo.png";
 import logo_text from "../data/TexteMona.png";
-import EventSearchPopup from "../components/pop-up/EventSearchPopup"; // Import du composant
+import EventSearchPopup from "../components/pop-up/EventSearchPopup";
 import "../css/HomeView.css";
 
 const HomeView = () => {
-    const [events, setEvents] = useState([]); // Stocker les résultats
-    const [showResults, setShowResults] = useState(false); // Gérer l'affichage des résultats
+    const [events, setEvents] = useState([]);
+    const [showResults, setShowResults] = useState(false);
+    const [showPopup, setShowPopup] = useState(false);
 
     const fetchEvents = async (filters) => {
         try {
             const response = await fetch("http://localhost:8ss000/api/evenements", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(filters),
             });
             const data = await response.json();
             setEvents(data);
-            setShowResults(true); // Afficher les résultats une fois la recherche effectuée
+            setShowResults(true);
         } catch (error) {
             console.error("Erreur lors de la recherche :", error);
         }
     };
+
+    useEffect(() => {
+        // Affiche le popup après 500 ms
+        const timeout = setTimeout(() => setShowPopup(true), 500);
+        return () => clearTimeout(timeout);
+    }, []);
 
     return (
         <div className="home-view">
@@ -44,21 +50,34 @@ const HomeView = () => {
 
             {/* Main Content */}
             <main className="main-content">
-                {/* Section Recherche d'événements et images */}
                 <section className="search-and-image-section">
                     {/* Image à gauche */}
                     <div className="left-image">
-                        <img src={escape1} alt="Escape Event" className="escape-image" />
+                        <img src={escape1} alt="Escape Event" className="escape-image"/>
                     </div>
 
                     {/* Formulaire de recherche */}
                     <div className="search-container">
-                        <EventSearchPopup onSearch={fetchEvents} />
+                        {showPopup && (
+                            <motion.div
+                                className="popup-container"
+                                initial={{ scale: 0.8, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                transition={{
+                                    duration: 0.8, // Rendre l'animation plus rapide (en secondes)
+                                    ease: "easeInOut", // Utiliser une courbe d'accélération/décélération standard
+                                }}
+                            >
+                                <EventSearchPopup onSearch={fetchEvents} />
+                            </motion.div>
+                        )}
+
                     </div>
+
 
                     {/* Image à droite */}
                     <div className="right-image">
-                        <img src={monument1} alt="Monument" className="monument-image" />
+                        <img src={monument1} alt="Monument" className="monument-image"/>
                     </div>
                 </section>
 

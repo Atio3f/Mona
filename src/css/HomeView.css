@@ -1,12 +1,20 @@
-/* Général */
-.home-view {
-    font-family: Arial, sans-serif;
-    color: #333;
+/* Global Styles */
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Root Container */
+.home-view {
+    padding: 1vh 8vw;
+}
 
 /* Header */
 .home-header {
@@ -17,7 +25,7 @@
     z-index: 1000;
     background-color: var(--generic-tab);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    padding: 10px 20px;
+    padding: 1vh 10vw; /* Horizontal and vertical paddings */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -54,84 +62,72 @@
     color: var(--button-red);
 }
 
-/* Image et Pop-up */
-.image-container {
-    position: absolute;
-    margin-top: 0; /* Évite l'espacement entre le header et l'image */
-    height: 70vh; /* Ajuste la hauteur de la section image */
-    width: 55%; /* Adjust the width as needed */
-    overflow: hidden;
-    left: 45%;
-    bottom: 5%;
-    float: right; /* Align the image to the right */
+/* Main Content */
+.main-content {
+    padding: 1vh 2vw;
 }
 
+/* Section: Search and Images */
+.search-and-image-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5vh 0;
+}
+
+/* Left Image */
+.left-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.escape-image {
+    width: 250%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.right-image {
+    flex: 1; /* Préserve l'espace pour l'image à droite */
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.monument-image {
+    width: 200%; /* Ajustez la taille si nécessaire */
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-left: 25vw; /* Déplace l'image vers la droite */ /* Déplace l'image vers la droite */
+}
+/* Search Popup */
+
+
 .background-image {
-    width: 120vh; /* Ajuste l'image à la taille de la section */
-    height: 70vh; /* Garde les proportions de l'image */
-    object-fit: cover; /* Assure un bon ajustement si la taille de l'image dépasse les limites */
-    border-radius: 10px; /* Ajoute un léger arrondi (optionnel) */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ajoute une ombre (optionnel) */
+    width: 120vh;
+    height: 70vh;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
 .image-section {
     position: absolute;
-    top: 60%; /* Centre verticalement */
-    right: 25%; /* Place complètement à droite */
-    transform: translateY(-50%); /* Ajuste pour centrer l'image verticalement */
-    width: 25%; /* Réduit la taille de la section pour que l'image soit 50% plus petite */
-}
-
-.event-search-popup {
-    position: absolute;
-    margin: auto;
-    max-width: 400px;
-    padding: 30px 40px;
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 10px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 10;
-    top: 50%;
-    left: 30%;
+    top: 60%;
+    right: 25%;
     transform: translateY(-50%);
-    text-align: center;
+    width: 25%;
 }
 
-/* Résultats */
+/* Results Section */
 .results {
     padding: 20px;
     background-color: #f9f9f9;
     text-align: center;
-}
-
-.event-item {
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    padding: 15px;
-    margin-bottom: 10px;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-    text-align: left;
-}
-
-.event-item h3 {
-    margin: 0 0 10px;
-    color: #333;
-}
-
-.event-item p {
-    margin: 0;
-    color: #555;
-}
-
-
-.search-section {
-    margin: 20px;
-    text-align: center;
-}
-
-.results {
-    margin: 20px;
 }
 
 .events-list {
@@ -141,17 +137,16 @@
 }
 
 .event-item {
-    background: #f9f9f9;
-    padding: 15px;
+    background: white;
     border: 1px solid #ddd;
     border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
     text-align: left;
 }
 
-
-
 .event-item h3 {
-    margin: 0;
+    margin: 0 0 10px;
     font-size: 1.2rem;
     color: #333;
 }
@@ -161,56 +156,32 @@
     color: #555;
 }
 
-/* Section contenant l'image et la recherche */
-/* Section contenant les images et la recherche */
-.search-and-image-section {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px;
-}
-
-/* Image à gauche */
-.left-image {
-    flex: 1;
-    display: flex;
-    justify-content: flex-start; /* Place l'image à gauche */
-    align-items: center;
-}
-
-
-
-
-
-/* Formulaire de recherche */
-.search-container {
-    flex: 2;
+/* Utility Classes */
+.text-center {
     text-align: center;
-    padding: 0 20px;
 }
 
-/* Image à gauche */
-.escape-image {
-    width: 108%; /* Augmente de 20 % par rapport à 90 % */
-    height: auto;
-    border-radius: 10px; /* Ajoute un arrondi esthétique */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ajoute une ombre pour un effet visuel */
+.mt-20 {
+    margin-top: 20px;
 }
 
-/* Image à droite */
-.right-image {
-    flex: 1;
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.search-container {
+    position: relative; /* Assurez-vous que le conteneur est positionné */
     display: flex;
-    justify-content: flex-end; /* Place l'image à droite */
-    align-items: center;
+    justify-content: center; /* Centrer le contenu horizontalement */
+    align-items: center; /* Centrer le contenu verticalement */
+    height: 100%; /* Ajustez la hauteur si nécessaire */
 }
 
-/* Image à droite */
-.monument-image {
-    display: flex;
-    right: 100%;
-    width: 150%; /* Augmente de 20 % par rapport à 90 % */
-    height: auto;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+.popup-container {
+    position: relative; /* Assurez-vous qu'il ne bouge pas après l'animation */
+    top: 0;
+    left: 0;
+    width: 100%; /* Occupe tout l'espace disponible */
+    z-index: 10; /* S'assurer qu'il est au-dessus des autres éléments */
+    transition: opacity 2s ease-in-out, transform 2s ease-in-out;
 }

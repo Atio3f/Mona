@@ -1,9 +1,23 @@
 /* EventSearchPopup Styles */
+
 .event-search-popup {
-    text-align: center;
-    color: #333;
-    margin-top: 2000px; /* Ajoute de l'espace avant le composant */
+    position: absolute; /* Position absolue pour être indépendant */
+    top: 50%; /* Centre verticalement */
+    left: 110%; /* Déplace légèrement vers la gauche */
+    transform: translate(-120%, -50%); /* Ajuste pour centrer */
+    z-index: 3; /* Priorité sur les autres éléments */
+    background: rgba(255, 255, 255, 0.95); /* Fond blanc semi-transparent pour lisibilité */
+    color: #333; /* Couleur du texte */
+    border-radius: 10px; /* Arrondi pour l'esthétique */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombre pour la mise en valeur */
+    display: block; /* Forcer l'affichage */
+    visibility: visible; /* S'assurer qu'il est visible */
+    width: 70%; /* Ajuster la largeur */
+    height: auto; /* Ajuster la hauteur */
+    padding: 20px; /* Ajouter des marges internes */
+    overflow: visible; /* S'assurer que rien n'est coupé */
 }
+
 
 .event-search-popup h2 {
     font-size: 22px;

@@ -1,15 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import AnimatedImage from "../components/AnimatedImage";
+import React, {useState} from "react";
 import monument1 from '../assets/monument1.jpg';
-import monument2 from '../assets/monument2.jpg';
-import monument3 from '../assets/monument3.jpg';
+import logo from "../data/logo.png";
+import logo_text from "../data/TexteMona.png";
+import "../css/home2.css"
+import {Link, useNavigate} from "react-router-dom";
 import {FaSearch} from "react-icons/fa";
 import Monument from "../models/Monument";
-import {Link, useNavigate} from "react-router-dom";
-import Login from "../components/Login";
-import MonumentDetail from "../models/MonumentDetail";
-import MonumentDetails from "./MonumentDetails";
-import MonumentCard from "../components/MonumentCard";
 
 const SearchBar = ({ onSearch, placeholder = "Rechercher..." }) => {
     const [inputValue, setInputValue] = useState('');
@@ -34,111 +30,59 @@ const SearchBar = ({ onSearch, placeholder = "Rechercher..." }) => {
 };
 
 const Home = () => {
-    const [searchTerm, setSearchTerm] = useState('');
     const [selectedItem, setSelectedItem] = useState(null);
     const [items, setItems] = useState([]);
     const navigate = useNavigate();
-    const [images, setImages] = useState([]);
 
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                setItems(await Monument.fetchAll());
-            } catch (err) { console.error('Erreur de récupération des données:', err) }
-        }
-        fetchData();
-    }, []);
-
-    useEffect(() => {
-        const handleResize = () => {
-            const wwidth  = window.innerWidth;
-            const wheight = window.innerHeight;
-
-            setImages([
-                {
-                    src  : monument1,
-                    start: {x: -200, y: 300},
-                    end  : {x: -170, y: 290}
-                },
-                {
-                    src  : monument2,
-                    start: {x: wwidth / 2 - 200, y: wheight - 300},
-                    end  : {x: wwidth / 2 - 200, y: wheight - 340}
-                },
-                {
-                    src  : monument3,
-                    start: {x: wwidth - 300, y: 100},
-                    end  : {x: wwidth - 340, y: 120}
-                },
-            ]);
-        };
-        handleResize();
-        window.addEventListener('resize', handleResize);
-        return () => {
-            window.removeEventListener('resize', handleResize);
-        };
-    }, []);
-
-    const handleSearch = (term) => {
-        setSearchTerm(term);
+    const handleSearch    = async (term) => {
+        if (term) {
+            const data = await Monument.fetchByName(term);
+            console.log(data);
+            setItems(data);
+        } else setItems(null);
     };
-
-    items.forEach((item) => {
-        console.log('Item:', item);
-    })
-
-    const filteredItems = items.filter((item) =>
-        item.name                  .toLowerCase().includes(searchTerm.toLowerCase()) // ||
-        // item.commune               .toLowerCase().includes(searchTerm.toLowerCase()) ||
-        // item.type                  .toLowerCase().includes(searchTerm.toLowerCase()) ||
-        // item.adresse               .toLowerCase().includes(searchTerm.toLowerCase())
-    );
-
-    const handleItemClick = (item) => {
+    const handleItemClick =       (item)         => {
         setSelectedItem(item);
     };
 
     return (
         <>
-            {!selectedItem && (
-                <>
-                    <main>
-                        <div id="search-container">
-                            <SearchBar onSearch={handleSearch} placeholder="Rechercher un lieu"/>
-                            {searchTerm && (
+            <div className="home-header">
+                <Link to="/monuments" className="logo-container">
+                    <img src={logo}      alt="logo"      className="logo" />
+                    <img src={logo_text} alt="logo-text" className="logo" />
+                </Link>
+                <div className="actions">
+                    <Link to="/login"  > Se connecter </Link>
+                    <Link to="/regiser"> S'inscrire   </Link>
+                </div>
+            </div>
+            <main>
+                <div id="main-top">
+                    <div className="search-container">
+                        <strong> Découvrez les monuments de votre région </strong>
+                        <SearchBar onSearch={handleSearch} placeholder="Rechercher un lieu"/>
+                        {items && (
+                            <div className="results-container">
                                 <ul>
-                                    {filteredItems.map((item, index) => (
+                                    {items.map((item, index) => (
                                         <li key={index} onClick={() => handleItemClick(item)}>
                                             <p>{item.name}</p>
                                         </li>
                                     ))}
                                 </ul>
-                            )}
-                        </div>
-                        <ul id="connect-section">
-                            <Link to="/login"   > Se connecter </Link>
-                            <Link to="/register"> S'enregister </Link>
-                        </ul>
-                    </main>
-                    <div id="images-container">
-                    {images.map((item, index) => (
-                        <AnimatedImage
-                            key={index}
-                            src={item.src}
-                            start={item.start}
-                            end={item.end}
-                        />
-                    ))}
+                            </div>
+                        )}
                     </div>
-                </>
-            )}
-            {selectedItem && (
-                <div id="monument-card-container">
-                    <MonumentDetails monument={selectedItem} onBack={() => navigate(`/monum`)} />
+                    <img
+                        src={monument1}
+                        alt="bastille"
+                        className="bastille"
+                    />
                 </div>
-            )}
+            </main>
         </>
-    );
+    )
 }
 
 export default Home;

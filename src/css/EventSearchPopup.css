@@ -2,6 +2,7 @@
 .event-search-popup {
     text-align: center;
     color: #333;
+    margin-top: 2000px; /* Ajoute de l'espace avant le composant */
 }
 
 .event-search-popup h2 {

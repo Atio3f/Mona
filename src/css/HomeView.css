@@ -1,4 +1,4 @@
-/* HomeView Styles */
+/* Général */
 .home-view {
     font-family: Arial, sans-serif;
     color: #333;
@@ -7,13 +7,20 @@
     box-sizing: border-box;
 }
 
+
+/* Header */
 .home-header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 50px;
-    background-color: white;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .logo-container {
@@ -31,43 +38,61 @@
     height: 25px;
 }
 
+.actions {
+    display: flex;
+    gap: 20px;
+}
+
 .actions a {
-    margin-left: 20px;
     text-decoration: none;
     color: #ff385c;
     font-weight: bold;
+    transition: color 0.3s ease;
 }
 
+.actions a:hover {
+    color: #e63950;
+}
+
+/* Image et Pop-up */
 .image-container {
-    position: relative;
-    height: 70vh; /* Ajuster la hauteur de l'image */
-    width: 100%;
+    position: absolute;
+    margin-top: 0; /* Évite l'espacement entre le header et l'image */
+    height: 70vh; /* Ajuste la hauteur de la section image */
+    width: 55%; /* Adjust the width as needed */
     overflow: hidden;
+    left: 45%;
+    float: right; /* Align the image to the right */
 }
 
 .background-image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* Assure que l'image est bien ajustée */
+    position: absolute;
+    top: 0;
+    left: 0;
 }
 
-/* EventSearchPopup centré sous le header */
 .event-search-popup {
-    position: relative;
-    z-index: 2;
-    margin: -50px auto 30px;
-    background: rgba(255, 255, 255, 0.95);
+    position: absolute;
+    margin: auto;
+    max-width: 400px;
     padding: 30px 40px;
-    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-    width: 35%; /* Correspond au design Airbnb */
+    z-index: 10;
+    top: 50%;
+    left: 30%;
+    transform: translateY(-50%);
     text-align: center;
 }
 
+/* Résultats */
 .results {
     padding: 20px;
     background-color: #f9f9f9;
-    min-height: 200px;
     text-align: center;
 }
 

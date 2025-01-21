@@ -1,22 +1,32 @@
-.App {
-  text-align: center;
-  justify-content: center;
-  display: flex;
-}
+
 
 .App-logo {
   height: 40vmin;
   pointer-events: none;
 }
 
-
-header {
-  flex-shrink: 0;
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f5f5;
 }
 
 .app-content {
   flex: 1;
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header global */
+header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 

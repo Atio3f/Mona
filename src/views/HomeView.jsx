@@ -6,10 +6,9 @@ import logo_text from "../data/TexteMona.png";
 import EventSearchPopup from "../components/pop-up/EventSearchPopup"; // Import du composant
 import "../css/HomeView.css";
 
-
-
 const HomeView = () => {
-    const [events, setEvents] = useState([]);
+    const [events, setEvents] = useState([]); // Stocker les résultats
+    const [showResults, setShowResults] = useState(false); // Gérer l'affichage des résultats
 
     const fetchEvents = async (filters) => {
         try {
@@ -22,6 +21,7 @@ const HomeView = () => {
             });
             const data = await response.json();
             setEvents(data);
+            setShowResults(true); // Afficher les résultats une fois la recherche effectuée
         } catch (error) {
             console.error("Erreur lors de la recherche :", error);
         }
@@ -29,6 +29,7 @@ const HomeView = () => {
 
     return (
         <div className="home-view">
+            {/* Header */}
             <header className="home-header">
                 <Link to="/monuments" className="logo-container">
                     <img src={logo} alt="logo" className="logo" />
@@ -39,30 +40,35 @@ const HomeView = () => {
                     <Link to="/register">S'inscrire</Link>
                 </div>
             </header>
-            <main>
 
+            {/* Main Content */}
+            <main className="main-content">
+                {/* Section Image et Formulaire */}
                 <div className="image-container">
                     <img src={monument1} alt="Monument" className="background-image" />
+
                 </div>
 
-                {/* EventSearchPopup centré sous le header */}
                 <EventSearchPopup onSearch={fetchEvents} />
 
-                <section className="results">
-                    {events.length > 0 ? (
-                        events.map((event) => (
-                            <div key={event.id} className="event-item">
-                                <h3>{event.titre}</h3>
-                                <p>{event.description}</p>
-                                <p>
-                                    {event.prix}€ - {event.nb_places} places disponibles
-                                </p>
-                            </div>
-                        ))
-                    ) : (
-                        <p>Aucun événement trouvé</p>
-                    )}
-                </section>
+                {/* Résultats affichés uniquement après la recherche */}
+                {showResults && (
+                    <section className="results">
+                        {events.length > 0 ? (
+                            events.map((event) => (
+                                <div key={event.id} className="event-item">
+                                    <h3>{event.titre}</h3>
+                                    <p>{event.description}</p>
+                                    <p>
+                                        {event.prix}€ - {event.nb_places} places disponibles
+                                    </p>
+                                </div>
+                            ))
+                        ) : (
+                            <p>Aucun événement trouvé</p>
+                        )}
+                    </section>
+                )}
             </main>
         </div>
     );

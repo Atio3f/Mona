@@ -285,7 +285,7 @@ class Evenement {
                         "description": dataCreate["description"],          
                         "objet_requis": dataCreate["objet_requis"] ?? "",        
                         "statut": dataCreate["statut"],                    
-                        "type": dataCreate["type"] ?? "",       //C'est quoi ça ?
+                        "type": dataCreate["type"] ?? "",       
                         "nb_tickets_vendus": dataCreate["nb_tickets_vendus"] ?? 0,
                         "id_monument": idMonument ?? -1,          
                         "id_user": prestaId ?? -1,      

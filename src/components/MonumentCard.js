@@ -3,7 +3,7 @@ import "../css/MonumentCard.css";
 import { useNavigate } from "react-router-dom";
 import { FaHeart } from "react-icons/fa";
 
-const MonumentCard = ({ monument, onClick }) => {
+const MonumentCard = ({ monument, onClick, onSelect }) => {
   const navigate = useNavigate();
   const userRating = monument.user_rating || 0;
 
@@ -32,44 +32,56 @@ const MonumentCard = ({ monument, onClick }) => {
           className="monument-image"
           ref={imageRef}
         />
-        <div className="badge">événement</div>
+        <div className={(onSelect != "") ? "badge hidden" : "badge"} >événement</div>
       </div>
 
       {/* Action Buttons */}
       <div className="actions">
-        <button
-          className="icon-button"
-          onClick={(e) => {
-            e.stopPropagation(); // Empêche le clic d'activer onClick
-            console.log("Partager l'événement");
-          }}
-        >
-          📤
-        </button>
-        <button
-          className="icon-button"
-          onClick={(e) => {
-            e.stopPropagation();
-            console.log("Ajouter à la liste des favoris");
-          }}
-        >
-          ➕
-        </button>
-        <button
-          className="icon-button"
-          onClick={(e) => {
-            e.stopPropagation();
-            console.log("Favori marqué");
-          }}
-        >
-          <FaHeart className="like" />
-        </button>
+        
+        {onSelect ? <>
+            <button
+              className="icon-button"
+              onClick={onSelect}
+            >
+              ➕
+            </button>
+          </> :
+          <>
+            <button
+            className="icon-button"
+            onClick={(e) => {
+              e.stopPropagation(); // Empêche le clic d'activer onClick
+              console.log("Partager l'événement");
+            }}
+            >
+              📤
+            </button>
+            <button
+              className="icon-button"
+              onClick={(e) => {
+                e.stopPropagation();
+                console.log("Ajouter à la liste des favoris");
+              }}
+            >
+              ➕
+            </button>
+            <button
+              className="icon-button"
+              onClick={(e) => {
+                e.stopPropagation();
+                console.log("Favori marqué");
+              }}
+            >
+              <FaHeart className="like" />
+            </button>
+           </> 
+          }
       </div>
 
       {/* Footer Section */}
       <div className="monument-footer">
         <span className="monument-name">{monument.name}</span>
-        <div className="rating">
+        <div className={(onSelect != "") ? "rating hidden" : "rating"}>
           <span className="star">
             <FaHeart className="like" />
           </span>

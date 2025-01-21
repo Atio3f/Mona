@@ -109,7 +109,7 @@ class Monument {
     // Méthode pour récupérer les détails d'un monument spécifique
     static async fetchDetailsByMonumentId(monumentId) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monument_details?monument_id=${monumentId}`);
+            const response = await fetch(`${CONFIG.BASE_URL}monuments_details?monument_id=${monumentId}`);
             const data = await response.json();
 
             if (!response.ok || !data) {
@@ -126,7 +126,7 @@ class Monument {
     // Méthode pour récupérer les monuments disponibles à un certain horaire et correspondant aux demandes pour un évènement
     static async fetchReco(departement, places, date_debut, heure_debut, exterieur) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monument_details?departement=${departement}`, {
+            const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?departement=${departement}`, {
                 method: "GET"
             });;
             const data = await response.json();

@@ -1,7 +1,4 @@
 import React, {useState, useEffect} from "react";
-import { Link } from "react-router-dom";
-import logo from "../data/logo.png";
-import texte from "../data/TexteMonaClair.png";
 import Evenement from "../models/Evenement";
 import '../css/createEventView.css';
 import Monument from "../models/Monument";
@@ -12,7 +9,6 @@ import { ToastContainer, toast } from "react-toastify";
 import CreateEventForm from "../components/pop-up/CreateEventForm";
 import { IoAddCircleOutline } from "react-icons/io5";
 import {FaEdit} from "react-icons/fa";
-import EvenementCard from "../components/EvenementCard";
 const  CreateEventView = () => {
     
     const [type_evenement, setEventType] = useState("aucun");
@@ -136,6 +132,8 @@ const  CreateEventView = () => {
 
                 //setFilteredMonuments(await Monument.fetchReco(departement, places, date_debut, heure_debut, exterieur));
                 setFilteredMonuments(await Monument.fetchAll());
+                console.log(filteredMonuments);
+                console.log(filteredMonuments);
             } catch (error) {
                 console.error("Erreur lors du chargement des monuments :", error);
                 alert("Une erreur est survenue lors du chargement des monuments.");
@@ -162,6 +160,12 @@ const  CreateEventView = () => {
         */
         
     }
+    const handleSelectMonument = () => {
+        console.log("fdfbs");
+        console.log(selectedMonument);
+        handleBack();
+    }
+
 
     return (
     <div className="creationEventCadre" >
@@ -185,20 +189,21 @@ const  CreateEventView = () => {
             <form id="formCreateEvent" >
                 
             <div >
-                {!selectedMonument && (<><h4>Recommandation de monument correspondant aux critères : </h4>
-                <div className={"createEventDepartement "+ Object.keys(dataForm).length }>
-                    
-                    <select id="eventRegion" className="eventRegion" name="eventRegion"  onChange={eventRegionChange}>
-                        <option value="aucun" hidden>Région</option>
-                        {Object.keys(dicoRegionDepart).map((region) => {
-                            return <option key={region} value={region}>{region}</option>
-                            })}
-                    </select>
-                    <select id="eventDepartement" className={region == "aucun" ? "hidden" : "visible"} name="eventDepartement"  onChange={eventDepartementChange}>
-                        <option value="aucun" >Département</option>
-                    </select>
-                    <RxReload className="reloadSearchMonument" onClick={showListMonuReco}/>
-                </div></>)}
+                <h4 className={Object.keys(dataForm).length !== 0 && !selectedMonument ? "" : "hidden"}>Recommandation de monument correspondant aux critères : </h4>
+                
+                <div className={`createEventDepartement ${Object.keys(dataForm).length !== 0 && !selectedMonument ? "" : "hidden"}`}>
+                        <select id="eventRegion" className="eventRegion" name="eventRegion"  onChange={eventRegionChange}>
+                            <option value="aucun" hidden>Région</option>
+                            {Object.keys(dicoRegionDepart).map((region) => {
+                                return <option key={region} value={region}>{region}</option>
+                                })}
+                        </select>
+                        <select id="eventDepartement" className={region == "aucun" ? "hidden" : "visible"} name="eventDepartement"  onChange={eventDepartementChange}>
+                            <option value="aucun" >Département</option>
+                        </select>
+                        <RxReload className="reloadSearchMonument" onClick={showListMonuReco}/>
+                    </div>
+                
                 <div id="GridMonument">
                     { filteredMonuments && selectedMonument ? 
                         (<MonumentDetails monument={selectedMonument} onBack={handleBack} />) : (<></>)}
@@ -211,19 +216,23 @@ const  CreateEventView = () => {
                                     key={monument.id}
                                     monument={monument}
                                     onClick={() => handleMonumentClick(monument)}
+                                    onSelect={() => handleSelectMonument}
                                 />
                                 ))
                             ) : (
                                 <>
-                                <div className="flCard"></div>
-                                <div className="flCard"></div>
-                                <div className="flCard"></div>
-                                <div className="flCard"></div>
-                                <div className="flCard"></div>
-                                <div className="flCard"></div>
-                                <div className="flCard"></div>
-                                <div className="flCard"></div>
-                                <p className="no-monuments-message no-display">Aucun monument trouvé.</p></>
+                                    <div className={(region != "") ? "hidden" : ""}>
+                                        <div className="flCard"></div>
+                                        <div className="flCard"></div>
+                                        <div className="flCard"></div>
+                                        <div className="flCard"></div>
+                                        <div className="flCard"></div>
+                                        <div className="flCard"></div>
+                                        <div className="flCard"></div>
+                                        <div className="flCard"></div>
+                                        <p className="no-monuments-message no-display">Aucun monument trouvé.</p>
+                                    </div>
+                                </>
                             )}
                             </div>
                         </div>

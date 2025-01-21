@@ -15,6 +15,7 @@ import ParcheminPopup from "../components/ParcheminPopup"; // Importez la popup
 import { MdEvent } from "react-icons/md";
 import texte from "../data/TexteMonaClair.png";
 import CreateMonumentDetailsForm from "../components/pop-up/CreateMonumentDetailsForm"; // Assurez-vous que ce composant existe
+import CONFIG from "../config/config";
 
 const UserProfile = () => {
   const { user, logout } = useContext(AuthContext);
@@ -47,7 +48,7 @@ const UserProfile = () => {
   const checkUserMonument = async (userId) => {
     try {
       const response = await fetch(
-        "http://82.165.56.139/MonaApi/data/backPSQL/api.php/monuments_details"
+        `${CONFIG.BASE_URL}/monuments_details`
       );
       if (response.ok) {
         const monuments = await response.json();
@@ -157,7 +158,7 @@ const UserProfile = () => {
   const handleConfirmPasswordChange = async () => {
     try {
       const response = await fetch(
-        "http://82.165.56.139/MonaApi/data/backPSQL/api.php/utilisateurs/password",
+        `${CONFIG.BASE_URL}/utilisateurs/password`,
         {
           method: "PUT",
           headers: {

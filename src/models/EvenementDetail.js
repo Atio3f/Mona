@@ -79,19 +79,22 @@ class EvenementDetail {
     // Méthode statique pour récupérer les détails d'un événement spécifique
     static async fetchByEvenementId(evenementId) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}evenement?evenement_id=${evenementId}`);
+            const requestUrl = `${CONFIG.BASE_URL}evenement?id=${evenementId}`;
+            const response = await fetch(requestUrl);
             const data = await response.json();
-
+    
             if (!response.ok || !data) {
                 throw new Error(data.message || "Erreur lors de la récupération des détails de l'événement.");
             }
-
+    
             return new EvenementDetail(data);
         } catch (error) {
             console.error("Erreur lors de la récupération des détails de l'événement :", error);
             throw error;
         }
     }
+    
+    
 
     // Méthode d'instance pour mettre à jour un événement
     async update() {

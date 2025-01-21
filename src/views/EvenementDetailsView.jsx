@@ -10,6 +10,7 @@ import { Monument } from "../models/MonumentAndDetails";
 import { AuthContext } from "../components/AuthContext";
 import { useNavigate } from "react-router-dom";
 import ParcheminPopup from "../components/ParcheminPopup";
+import Panier from "../models/Panier"
 
 const EvenementDetailsView = ({ onBack }) => {
   const { evenementId } = useParams();  // Simulate evenementId to be 12 directly
@@ -67,26 +68,21 @@ const EvenementDetailsView = ({ onBack }) => {
   const handleBookEvent = async () => {
     if(sessionStorage.getItem("user")) {
       try {
-        const response = await fetch("http://82.165.56.139/MonaApi/data/tmp/api.php/panier/insert", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            id_evenement: this.id_evenement,
-            id_monument: this.id_monument,
-            nb_tickets: 1,
-          }),
-        });
-      if (response.ok) {
-        alert("Données insérées avec succès !");
-      } else {
-        alert("Erreur : ");
-      }
+        const panierData = {
+          id_evenement: 12,
+          id_monument: 3940,
+          id_utilisateur: 28,
+          nb_tickets: 1,
+        };
+      // Appel de la méthode insertPanier
+      const successMessage = await Panier.insertPanier(panierData);
+
+      alert(successMessage); // Afficher le message de succès retourné
+      window.location.href = `/cart?reference=${panierData.id_evenement}`;
     } catch (error) {
-      console.error("Error during insertion:", error);
+      console.error("Erreur lors de l'ajout au panier :", error);
+      alert("Erreur : " + (error.message || "Une erreur est survenue."));
     }
-      window.location.href = `/cart?reference=${evenement.id}`;
   }
     else {
       handleOpenPopup();

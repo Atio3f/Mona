@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import monument1 from "../assets/monument1.jpg";
+import escape1 from "../assets/escape.jpg";
 import logo from "../data/logo.png";
 import logo_text from "../data/TexteMona.png";
 import EventSearchPopup from "../components/pop-up/EventSearchPopup"; // Import du composant
@@ -43,15 +44,22 @@ const HomeView = () => {
 
             {/* Main Content */}
             <main className="main-content">
-                {/* Section Image */}
-                <section className="image-section">
-                    <img src={monument1} alt="Monument" className="background-image" />
-                </section>
+                {/* Section Recherche d'événements et images */}
+                <section className="search-and-image-section">
+                    {/* Image à gauche */}
+                    <div className="left-image">
+                        <img src={escape1} alt="Escape Event" className="escape-image" />
+                    </div>
 
-                {/* Section Recherche d'événements */}
-                <section className="search-section">
-                    <h2>Rechercher des événements</h2>
-                    <EventSearchPopup onSearch={fetchEvents} />
+                    {/* Formulaire de recherche */}
+                    <div className="search-container">
+                        <EventSearchPopup onSearch={fetchEvents} />
+                    </div>
+
+                    {/* Image à droite */}
+                    <div className="right-image">
+                        <img src={monument1} alt="Monument" className="monument-image" />
+                    </div>
                 </section>
 
                 {/* Résultats affichés uniquement après la recherche */}

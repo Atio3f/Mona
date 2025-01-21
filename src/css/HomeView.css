@@ -161,3 +161,56 @@
     color: #555;
 }
 
+/* Section contenant l'image et la recherche */
+/* Section contenant les images et la recherche */
+.search-and-image-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+/* Image à gauche */
+.left-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start; /* Place l'image à gauche */
+    align-items: center;
+}
+
+
+
+
+
+/* Formulaire de recherche */
+.search-container {
+    flex: 2;
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* Image à gauche */
+.escape-image {
+    width: 108%; /* Augmente de 20 % par rapport à 90 % */
+    height: auto;
+    border-radius: 10px; /* Ajoute un arrondi esthétique */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ajoute une ombre pour un effet visuel */
+}
+
+/* Image à droite */
+.right-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end; /* Place l'image à droite */
+    align-items: center;
+}
+
+/* Image à droite */
+.monument-image {
+    display: flex;
+    right: 100%;
+    width: 150%; /* Augmente de 20 % par rapport à 90 % */
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}

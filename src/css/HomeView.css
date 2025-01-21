@@ -45,13 +45,13 @@
 
 .actions a {
     text-decoration: none;
-    color: #ff385c;
+    color: var(--button-hover);
     font-weight: bold;
     transition: color 0.3s ease;
 }
 
 .actions a:hover {
-    color: #e63950;
+    color: var(--button-red);
 }
 
 /* Image et Pop-up */

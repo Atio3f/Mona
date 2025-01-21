@@ -20,7 +20,7 @@ export const AuthProvider = ({ children }) => {
             const response = await fetch(`${CONFIG.BASE_URL}login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ login, mdp: password }),
+                body: JSON.stringify({ email : login, mdp: password }),
             });
 
             console.log(response);

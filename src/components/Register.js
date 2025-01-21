@@ -140,7 +140,7 @@ const Register = () => {
             onChange={(e) => setLastName(e.target.value)}
             required
           />
-                          <span className="info-icon" data-tooltip="Votre nom de famille est utilisé pour personnaliser vos interractions dans l'application.">?</span>
+                          <span className="info-icon" data-tooltip="Votre nom de famille est utilisé pour personnaliser vos interactions dans l'application.">?</span>
                           </div>
 
         </div>
@@ -184,7 +184,7 @@ const Register = () => {
             onChange={(e) => setBirthDate(e.target.value)}
             required
           />
-                          <span className="info-icon" data-tooltip="Votre date de naissance est utilisé pour personnaliser vos interractions dans l'application.">?</span>
+                          <span className="info-icon" data-tooltip="Votre date de naissance est utilisé pour personnaliser vos interactions dans l'application.">?</span>
                           </div>
 
         </div>
@@ -228,11 +228,11 @@ const Register = () => {
               <input
                 type="radio"
                 name="role"
-                value="1"
-                checked={selectedRole === "1"}
+                value="4"
+                checked={selectedRole === "4"}
                 onChange={(e) => setSelectedRole(e.target.value)}
               />
-              Client
+              Visiteur
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <input

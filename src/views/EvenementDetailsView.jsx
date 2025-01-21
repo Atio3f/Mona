@@ -1,19 +1,18 @@
 import React, { useState, useEffect, useContext } from "react";
-import { useParams } from "react-router-dom"; // Import useParams
-import "../css/EvenementDetails.css";  // Assuming the same styles can be applied
+import { useParams } from "react-router-dom";
+import "../css/EvenementDetails.css";
 import { GiPositionMarker } from "react-icons/gi";
 import { FaHeart } from "react-icons/fa";
-import EvenementDetail from "../models/EvenementDetail"; // Import EvenementDetail class
+import EvenementDetail from "../models/EvenementDetail";
 import CONFIG from "../config/config";
-
-import { Monument } from "../models/MonumentAndDetails";
 import { AuthContext } from "../components/AuthContext";
 import { useNavigate } from "react-router-dom";
 import ParcheminPopup from "../components/ParcheminPopup";
-import Panier from "../models/Panier"
+import Panier from "../models/Panier";
+import Monument from "../models/Monument";
 
 const EvenementDetailsView = ({ onBack }) => {
-  const { evenementId } = useParams();  // Simulate evenementId to be 12 directly
+  const { evenementId } = useParams(); // Récupérer l'événementId depuis l'URL
   const [evenement, setEvenement] = useState(null);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -27,33 +26,43 @@ const EvenementDetailsView = ({ onBack }) => {
   const handleClosePopup = () => setIsPopupOpen(false);
 
   useEffect(() => {
+    // Modify this part where you fetch event details
     const fetchEvenementDetails = async () => {
       try {
-        // Récupérer les détails de l'événement
+        console.log(`Fetching details for evenementId: ${evenementId}`);
         const eventDetail = await EvenementDetail.fetchByEvenementId(evenementId);
 
-        // Récupérer les détails des monuments
-        const response = await fetch(`${CONFIG.BASE_URL}monuments_details`);
-        if (!response.ok) {
-          throw new Error("Erreur lors de la récupération des détails des monuments.");
+        // Log the eventDetail object to see what's returned
+        console.log('Event details response:', eventDetail);
+
+        // Check if the event details are not valid
+        if (!eventDetail || !eventDetail.id_monument) {
+          throw new Error("Event details or monument ID is missing.");
         }
-        const monumentDetailsData = await response.json();
 
-        // Trouver le monument associé et récupérer son adresse (texte)
-        const monumentDetail = monumentDetailsData.find(
-          (md) => md.monument_id === eventDetail.monument_id
-        );
-        const adresse = monumentDetail?.adresse || "Adresse non disponible";
+        const monumentId = eventDetail.id_monument;
+        const adresseData = await Monument.fetchAdresseById(monumentId);
 
-        // Ajouter l'adresse (texte) à l'objet événement
+        // Log monument address data for debugging
+        console.log('Adresse Data:', adresseData);
+
+        if (!adresseData || adresseData.length === 0) {
+          throw new Error("Adresse du monument non disponible.");
+        }
+
+        const adresse = adresseData[0] || "Adresse non disponible";
         setEvenement({ ...eventDetail, adresse });
       } catch (err) {
         setError(err.message);
+        console.error("Erreur lors de la récupération des détails de l'événement :", err);
       }
     };
 
+  
     fetchEvenementDetails();
   }, [evenementId]);
+  
+  
 
   if (error) {
     return <p>Erreur : {error}</p>;
@@ -66,25 +75,28 @@ const EvenementDetailsView = ({ onBack }) => {
   const eventTypes = evenement.type_evenement ? evenement.type_evenement.split(", ") : [];
 
   const handleBookEvent = async () => {
-    if(sessionStorage.getItem("user")) {
-      try {
-        const panierData = {
-          id_evenement: 12,
-          id_monument: 3940,
-          id_utilisateur: 28,
-          nb_tickets: 1,
-        };
-      // Appel de la méthode insertPanier
-      const successMessage = await Panier.insertPanier(panierData);
+    const user = sessionStorage.getItem("user");
 
-      alert(successMessage); // Afficher le message de succès retourné
-      window.location.href = `/cart?reference=${panierData.id_evenement}`;
-    } catch (error) {
-      console.error("Erreur lors de l'ajout au panier :", error);
-      alert("Erreur : " + (error.message || "Une erreur est survenue."));
-    }
-  }
-    else {
+    if (user) {
+      try {
+        // Construire l'objet panierData à partir des données dynamiques
+        const panierData = {
+          id_evenement: evenement.id,
+          id_monument: evenement.id_monument,
+          id_utilisateur: user, // ID de l'utilisateur depuis sessionStorage
+          nb_tickets: 1, // Exemple: nombre de tickets, peut être dynamique
+        };
+
+        // Appel de la méthode insertPanier
+        const successMessage = await Panier.insertPanier(panierData);
+
+        alert(successMessage); // Afficher le message de succès retourné
+        window.location.href = `/cart?reference=${panierData.id_evenement}`;
+      } catch (error) {
+        console.error("Erreur lors de l'ajout au panier :", error);
+        alert("Erreur : " + (error.message || "Une erreur est survenue."));
+      }
+    } else {
       handleOpenPopup();
     }
   };
@@ -92,11 +104,9 @@ const EvenementDetailsView = ({ onBack }) => {
   return (
     <div className="evenement-details">
       <div className="evenement-details-header">
-        {/* Retour */}
         <button className="back-button" onClick={onBack}>
           ←
         </button>
-        {/* Section des images */}
         <div className="evenement-images-section">
           <div className="evenement-main-image-container">
             <img
@@ -154,13 +164,10 @@ const EvenementDetailsView = ({ onBack }) => {
         </div>
         <div className="evenement-right-column">
           <h2>Description</h2>
-          <p>
-            {evenement.description || "Description non disponible."}
-          </p>
+          <p>{evenement.description || "Description non disponible."}</p>
         </div>
       </div>
 
-      {/* Popup when "Veuillez vous connecter" is clicked */}
       {isPopupOpen && (
         <ParcheminPopup
           isOpen={isPopupOpen}
@@ -172,10 +179,7 @@ const EvenementDetailsView = ({ onBack }) => {
                 <button className="confirm-button" onClick={login}>
                   Oui
                 </button>
-                <button
-                  className="cancel-button"
-                  onClick={handleClosePopup}
-                >
+                <button className="cancel-button" onClick={handleClosePopup}>
                   Non
                 </button>
               </div>

@@ -1,0 +1,117 @@
+/* Général */
+.home-view {
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Header */
+.home-header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo {
+    height: 40px;
+}
+
+.logo-text {
+    margin-left: 10px;
+    height: 25px;
+}
+
+.actions {
+    display: flex;
+    gap: 20px;
+}
+
+.actions a {
+    text-decoration: none;
+    color: #ff385c;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.actions a:hover {
+    color: #e63950;
+}
+
+/* Image et Pop-up */
+.image-container {
+    position: absolute;
+    margin-top: 0; /* Évite l'espacement entre le header et l'image */
+    height: 70vh; /* Ajuste la hauteur de la section image */
+    width: 55%; /* Adjust the width as needed */
+    overflow: hidden;
+    left: 45%;
+    float: right; /* Align the image to the right */
+}
+
+.background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Assure que l'image est bien ajustée */
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.event-search-popup {
+    position: absolute;
+    margin: auto;
+    max-width: 400px;
+    padding: 30px 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    top: 50%;
+    left: 30%;
+    transform: translateY(-50%);
+    text-align: center;
+}
+
+/* Résultats */
+.results {
+    padding: 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.event-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.event-item h3 {
+    margin: 0 0 10px;
+    color: #333;
+}
+
+.event-item p {
+    margin: 0;
+    color: #555;
+}

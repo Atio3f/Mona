@@ -27,7 +27,7 @@ const Header = ({ onSearch, currentPath }) => {
   const [showDevelopmentPopup, setShowDevelopmentPopup] = useState(false);
 
   const cacheRecherche =
-    currentPath === "/profile" || currentPath === "/myMonuments";
+    currentPath === "/profile" || currentPath === "/myMonuments" || currentPath === "/calendar" || currentPath === "/cart";
 
   const [notifications, setNotifications] = useState([
     "Bienvenue sur Mona !",
@@ -192,7 +192,13 @@ const Header = ({ onSearch, currentPath }) => {
 
       {cacheRecherche && (
         <>
-          <div className="header-icons-no-search">
+          <div className="header-icons-no-search" style={{fontSize: "80%"}}>
+
+            <div className="icon" onClick={handleCalendarClick}>
+              <FaCalendarAlt /> Calendrier
+            </div>
+
+
             <div className="icon" onClick={handleCartClick}>
               <FaShoppingBag /> Panier
             </div>
@@ -226,23 +232,23 @@ const Header = ({ onSearch, currentPath }) => {
           )}
 
           {user ? (
-            <div className="header-user-no-search">
+            <div className="header-user-no-search" style={{fontSize: "80%"}} >
               <div className="user-box">
                 <FaUserCircle
                   className="icon user-icon"
                   onClick={handleProfileClick}
                 />{" "}
                 &nbsp;
-                <span className="username">{user?.prenom || "Invité"}</span>
+                <span className="username" style={{fontSize: "140%"}} >{user?.prenom || "Invité"}</span>
               </div>
               <div className="settings-div icon" onClick={handleSettingsClick}>
-                <FaCog className="settings-icon icon" /> Gestion
+                <FaCog className="settings-icon icon"/> Gestion
               </div>
 
-              <div className="logout-icon logout-div">
+              <button className="logout-icon logout-div" onClick={() => setShowLogoutPopup(true)}>
                 <FaSignOutAlt onClick={() => setShowLogoutPopup(true)} />{" "}
                 Déconnexion
-              </div>
+              </button>
             </div>
           ) : (
             <div

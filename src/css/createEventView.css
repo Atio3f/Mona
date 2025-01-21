@@ -53,3 +53,16 @@
     gap: 8px;
     justify-content: left;
 }
+
+
+.scrollCreateEvent{
+    bottom: 0px;
+    display: flex;
+    justify-content: center;
+    width: 100vw;
+    height: 30vh;
+    overflow: auto;
+    overflow-y: scroll;
+    margin-inline: 5px;
+    margin-bottom: 5px;
+}

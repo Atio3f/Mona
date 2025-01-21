@@ -134,8 +134,32 @@ class Monument {
             if (!response.ok || !data) {
                 throw new Error(data.message || "Erreur lors de la récupération des détails du monument.");
             }
+            
+            // Extraire les IDs des monuments trouvés
+            const monumentIds = data.map(monument => monument.id).join(',');
 
-            return data;
+            // Récupération des détails des monuments avec la capacité maximale requise
+            const response2 = await fetch(`${CONFIG.BASE_URL}monuments_details?capacite_maximale=${places}`, {
+                method: "GET"
+            });
+
+            if (!response2.ok) {
+                throw new Error("Erreur lors de la récupération des détails des monuments.");
+            }
+
+            const data2 = await response2.json();
+            if (!data2.length) {
+                throw new Error("Aucun détail de monument correspondant trouvé.");
+            }
+
+            // Filtrer et relier les données en fonction des ID communs
+            const mergedData = data2.filter(detail => 
+                monumentIds.includes(detail.monument_id.toString()) &&
+                detail.zones_accessibles.includes(exterieur)
+            );
+
+
+            return mergedData;
         } catch (error) {
             console.error("Erreur lors de la récupération des détails du monument :", error);
             throw error;

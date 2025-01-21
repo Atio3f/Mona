@@ -7,6 +7,7 @@ const SearchBar = ({ onSearch }) => {
   const handleInputChange = (e) => {
     const term = e.target.value;
     setSearchTerm(term);
+    console.log("fdef");
 
     // Appeler la fonction passée par la prop onSearch
     if (typeof onSearch === "function") {

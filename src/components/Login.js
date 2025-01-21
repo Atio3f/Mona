@@ -24,7 +24,7 @@ const Login = () => {
     try {
       const result = await login(username, password);
       if (result.success) {
-        navigate("/home");
+        navigate("/monuments");
       } else {
         setErrorMessage(result.message || "Identifiants incorrects.");
         setPassword(""); // Vide uniquement le champ mot de passe
@@ -48,7 +48,7 @@ const Login = () => {
 
   const disconnected = (e) => {
     e.preventDefault();
-    navigate("/home");
+    navigate("/monuments");
   };
 
   const clearError = () => setErrorMessage(""); // Réinitialise le message d'erreur

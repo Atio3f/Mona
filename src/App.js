@@ -70,7 +70,6 @@ function App() {
           <Route path="/admin" element={<AdminView />} />
           <Route path="/evenement/:evenementId" element={<EvenementDetail/>} />
           <Route path="/aPropos" element={<AProposView/>} />
-
         </Routes>
       </div>
     </div>

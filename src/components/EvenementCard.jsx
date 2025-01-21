@@ -10,15 +10,7 @@ const EvenementCard = ({ event, user }) => {
     return (
         <div className="event">
             <span>{user.nom} organise</span>
-            <strong>{event.title}</strong>
-            <div className="creator">
-                <img
-                    src={user.profile_picture}
-                    alt={user.nom}
-                    className="creator-pp"
-                />
-                <p className="creator-name">{user.nom}</p>
-            </div>
+            <strong>{event.titre}</strong>
 
             <div className="description">
                 <span className="description-title"> Description </span>
@@ -33,15 +25,6 @@ const EvenementCard = ({ event, user }) => {
                     }}
                 >
                     🛒
-                </button>
-                <button
-                    className="icon-button"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        console.log("Ajouter à la liste des favoris");
-                    }}
-                >
-                    ➕
                 </button>
                 <button
                     className="icon-button"

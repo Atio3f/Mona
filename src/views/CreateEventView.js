@@ -202,7 +202,7 @@ const  CreateEventView = () => {
                 <div id="GridMonument">
                     { filteredMonuments && !selectedMonument ? 
                         (<MonumentDetails monument={selectedMonument} onBack={handleBack} />) : (<></>)}
-                    {!selectedMonument &&
+                    {!selectedMonument && Object.keys(dataForm).length !== 0 &&
                         <div className="scrollCreateEvent">
                             <div className="monument-grid">
                             {filteredMonuments.length > 0 ? (

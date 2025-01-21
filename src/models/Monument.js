@@ -126,9 +126,19 @@ class Monument {
     // Méthode pour récupérer les monuments disponibles à un certain horaire et correspondant aux demandes pour un évènement
     static async fetchReco(departement, places, date_debut, heure_debut, exterieur) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monument_details?departement=${departement}`, {
+            if(exterieur){
+                const response = await fetch(`${CONFIG.BASE_URL}monument_details?departement=${departement}&capacite_maximale>=${places}&`, {
+                    method: "GET"
+                });
+            }else{
+                const response = await fetch(`${CONFIG.BASE_URL}monument_details?departement=${departement}&capacite_maximale>=${places}`, {
+                    method: "GET"
+                });
+            }
+            const response2 = await fetch(`${CONFIG.BASE_URL}monument_disponibilites`, { //On va chercher les disponibilités des monuments avant de les combiner avec les infos dessus
                 method: "GET"
-            });;
+            });
+           
             const data = await response.json();
 
             if (!response.ok || !data) {

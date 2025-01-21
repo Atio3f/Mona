@@ -121,6 +121,7 @@ const Register = () => {
             id="prenom"
             value={prenom}
             onChange={(e) => setprenom(e.target.value)}
+            className="input-register-form"
             required
           />
           <span className="info-icon" data-tooltip="Votre prénom est utilisé pour personnaliser vos interactions dans l'application.">?</span>
@@ -138,6 +139,7 @@ const Register = () => {
             type="text"
             id="nom"
             value={nom}
+            className="input-register-form"
             onChange={(e) => setLastName(e.target.value)}
             required
           />
@@ -161,6 +163,7 @@ const Register = () => {
             id="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            className="input-register-form"
             required
           />
                           <span className="info-icon" data-tooltip="Votre e-mail est utilisé pour vous identifier et pour toute communication liée à votre compte.">?</span>
@@ -178,7 +181,7 @@ const Register = () => {
           <input
             type="text"
             id="birthDate"
-            className="date-input"
+            className="date-input input-register-form"
             onFocus={textToDate}
             onBlur={dateToText}
             value={birthDate}
@@ -202,6 +205,7 @@ const Register = () => {
             id="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            className="input-register-form"
             required
           />
         </div>
@@ -216,6 +220,7 @@ const Register = () => {
             id="confirmPassword"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
+            className="input-register-form"
             required
           />
         </div>
@@ -295,7 +300,7 @@ const Register = () => {
               required
             />
             <label className="label">
-              J'accepte que mes informations soient utilisées conformément à la <Link to="/politique">politique de confidentialité</Link>.
+              J'accepte que mes informations soient utilisées <br/> conformément à la <Link to="/politique">politique de confidentialité</Link>.
             </label>
           </div>
         

@@ -57,8 +57,6 @@ const EvenementDetailsView = ({ onBack }) => {
         console.error("Erreur lors de la récupération des détails de l'événement :", err);
       }
     };
-
-  
     fetchEvenementDetails();
   }, [evenementId]);
   

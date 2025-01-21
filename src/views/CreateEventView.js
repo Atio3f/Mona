@@ -109,6 +109,7 @@ const  CreateEventView = () => {
                 departSelect.add(option);
             });
             setDepartement(dicoRegionDepart[event.target.value][0]);//On affecte le 1er département par défaut
+            eventDepartementChange();
         
         
     }
@@ -128,20 +129,19 @@ const  CreateEventView = () => {
     };
     
     const showListMonuReco = () => {
-        console.log(dataForm);
         if(Object.keys(dataForm).length !== 0){
-            const fetchMonuments = async (places) => {
+            const fetchMonuments = async (places, date_debut, heure_debut, exterieur) => {
             try {
-                const monuments = await Monument.fetchReco(departement, places, date);
-                //setMonumentList(monuments);
-                //setFilteredMonuments(monuments);
-                //On va ensuite ajouter les différents aperçus des monuments proposés
+                //On utilise les données entrées par l'utilisateur pour sélectionner les monuments qui lui seront affichés
+
+                setFilteredMonuments(await Monument.fetchReco(departement, places, date_debut, heure_debut, exterieur));
+                
             } catch (error) {
                 console.error("Erreur lors du chargement des monuments :", error);
                 alert("Une erreur est survenue lors du chargement des monuments.");
             }
             };
-            fetchMonuments(document.getElementById("eventDepartement").value, document.getElementById("placesEvent").value, date);
+            fetchMonuments(dataForm["eventDepartement"], dataForm["placesEvent"], dataForm["date_debut"], dataForm["heure_debut"], dataForm["exterieur"]);
         }else{
             toast.error("Veuillez remplir le formulaire avant.");
         }
@@ -150,21 +150,23 @@ const  CreateEventView = () => {
 
     const handleSaveNewEvent = (dataEvent) => {
         console.log(dataEvent);
-        //setFormOpen(false); jsp si c'est nécessaire
         setDataForm(dataEvent);
         setFormOpen(false);
+        
+        /*
         try{
-            Evenement.addEvent(dataEvent, user.id);
+            Evenement.addEvent(dataEvent, user.id, -1);
         }catch{
             toast.error("Erreur lors de la tentative d'ajout de l'évènement");
         }
+        */
         
     }
 
     return (
     <div className="creationEventCadre" >
         <div>
-            <ToastContainer autoClose={3000} limit={1}/>
+            <ToastContainer autoClose={3000} limit={1} />
             {!formulaireOpen && Object.keys(dataForm).length === 0 && 
                 <IoAddCircleOutline className="addEvent" onClick={() => setFormOpen(true)}
                 />}
@@ -198,12 +200,10 @@ const  CreateEventView = () => {
                     <RxReload className="reloadSearchMonument" onClick={showListMonuReco}/>
                 </div>
                 <div id="GridMonument">
-                    
-                    {/*selectedMonument ? (
-                        // Afficher les détails d'un monument si un monument est sélectionné
-                        <MonumentDetails monument={selectedMonument} onBack={handleBack} />
-                        ) : (
-                        <div className="scroll">
+                    { filteredMonuments && !selectedMonument ? 
+                        (<MonumentDetails monument={selectedMonument} onBack={handleBack} />) : (<></>)}
+                    {!selectedMonument && Object.keys(dataForm).length !== 0 &&
+                        <div className="scrollCreateEvent">
                             <div className="monument-grid">
                             {filteredMonuments.length > 0 ? (
                                 filteredMonuments.map((monument) => (
@@ -227,7 +227,7 @@ const  CreateEventView = () => {
                             )}
                             </div>
                         </div>
-                        )*/}
+                        }
                     </div>
                 </div>
                 </form>

@@ -266,7 +266,7 @@ class Evenement {
         }
     }
 
-    static async addEvent(dataCreate, prestaId){
+    static async addEvent(dataCreate, prestaId, idMonument){
             try {
                 const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
                     method: "POST",
@@ -287,7 +287,7 @@ class Evenement {
                         "statut": dataCreate["statut"],                    
                         "type": dataCreate["type"] ?? "",       //C'est quoi ça ?
                         "nb_tickets_vendus": dataCreate["nb_tickets_vendus"] ?? 0,
-                        "id_monument": dataCreate["id_monument"] ?? -1,          
+                        "id_monument": idMonument ?? -1,          
                         "id_user": prestaId ?? -1,      
                         "statut_approbation": 0,
                         "type_evenement": dataCreate["type_evenement"],    

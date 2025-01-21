@@ -21,11 +21,7 @@ const UserProfile = () => {
   const navigate = useNavigate();
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
-  const [editData, setEditData] = useState({
-    prenom: "",
-    nom: "",
-    email: "",
-  });
+  const [editData, setEditData] = useState({});
   const [passwordPopupOpen, setPasswordPopupOpen] = useState(false);
   const [passwordData, setPasswordData] = useState({
     oldPassword: "",
@@ -41,11 +37,7 @@ const UserProfile = () => {
     if (!user) {
       navigate("/login");
     } else {
-      setEditData({
-        prenom: user.prenom,
-        nom: user.nom,
-        email: user.email,
-      });
+      setEditData(user);
       checkUserMonument(user.id);
     }
   }, [user, navigate]);
@@ -121,7 +113,7 @@ const UserProfile = () => {
   const handleSaveChanges = async () => {
     try {
       const response = await fetch(
-        "http://82.165.56.139/MonaApi/data/backPSQL/api.php/utilisateurs",
+        "http://82.165.56.139/MonaApi/data/back/pub/index.php/utilisateur",
         {
           method: "PUT",
           headers: {
@@ -131,13 +123,15 @@ const UserProfile = () => {
         }
       );
 
-      if (response.ok) {
+      console.log(response);
+      const data = await response.json();
+
+      if (!response.ok) {
+        if (data)
+        alert(data.error || `Une erreur est survenue lors de la sauvegarde des modifications`);
+      } else {
         alert("Modifications enregistrées avec succès !");
         setIsEditing(false);
-      } else {
-        alert(
-          "Une erreur est survenue lors de la sauvegarde des modifications."
-        );
       }
     } catch (error) {
       console.error("Erreur :", error);
@@ -147,11 +141,8 @@ const UserProfile = () => {
 
   const handleCancelEdit = () => {
     setIsEditing(false);
-    setEditData({
-      prenom: user.prenom,
-      nom: user.nom,
-      email: user.email,
-    });
+    console.log(user);
+    setEditData({...user});
   };
 
   const handlePasswordChange = () => {

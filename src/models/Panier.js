@@ -51,29 +51,33 @@ class Panier {
         }
     }
 
-    static async insertPanier(panier) {
+    static async insertPanier(panierData) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}panier`, {
-                method: "POST",
+                method: "POST",  // HTTP method for adding items to the cart
                 headers: {
-                    "Content-Type": "application/json",
+                    "Content-Type": "application/json",  // Specify the content type
                 },
-                body: JSON.stringify(panier),
+                body: JSON.stringify(panierData),  // Send the panierData as the request body
             });
-
+        
+            // Parse the response
             const data = await response.json();
-
+        
+            // Check if the response is OK and contains success flag
             if (!response.ok || !data.success) {
                 throw new Error(data.message || "Erreur lors de l'ajout dans le panier");
             }
-
-            return data.message; // Message de succès
+        
+            return data.message;  // Return the success message if everything is fine
         } catch (error) {
             console.error("Erreur lors de l'insertion dans le panier :", error);
-            throw error;
+            throw error;  // Re-throw the error after logging it
         }
+        
     }
-
+    
+    
 }
 
 export default Panier;

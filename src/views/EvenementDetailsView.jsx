@@ -5,7 +5,7 @@ import { GiPositionMarker } from "react-icons/gi";
 import { FaHeart } from "react-icons/fa";
 import EvenementDetail from "../models/EvenementDetail";
 import CONFIG from "../config/config";
-import { AuthContext } from "../components/AuthContext";
+import { AuthContext } from "../components/AuthContext";  // Import AuthContext
 import { useNavigate } from "react-router-dom";
 import ParcheminPopup from "../components/ParcheminPopup";
 import Panier from "../models/Panier";
@@ -25,8 +25,9 @@ const EvenementDetailsView = ({ onBack }) => {
   const handleOpenPopup = () => setIsPopupOpen(true);
   const handleClosePopup = () => setIsPopupOpen(false);
 
+  const { user } = useContext(AuthContext);  // Get user from context
+
   useEffect(() => {
-    // Modify this part where you fetch event details
     const fetchEvenementDetails = async () => {
       try {
         console.log(`Fetching details for evenementId: ${evenementId}`);
@@ -59,8 +60,6 @@ const EvenementDetailsView = ({ onBack }) => {
     };
     fetchEvenementDetails();
   }, [evenementId]);
-  
-  
 
   if (error) {
     return <p>Erreur : {error}</p>;
@@ -73,18 +72,16 @@ const EvenementDetailsView = ({ onBack }) => {
   const eventTypes = evenement.type_evenement ? evenement.type_evenement.split(", ") : [];
 
   const handleBookEvent = async () => {
-    const user = sessionStorage.getItem("user");
-
-    if (user) {
+    if (user) {  // Ensure user is logged in
       try {
         // Construire l'objet panierData à partir des données dynamiques
         const panierData = {
           id_evenement: evenement.id,
           id_monument: evenement.id_monument,
-          id_utilisateur: user, // ID de l'utilisateur depuis sessionStorage
-          nb_tickets: 1, // Exemple: nombre de tickets, peut être dynamique
+          id_utilisateur: user.id, // ID de l'utilisateur depuis AuthContext
+          nb_tickets: 1, 
         };
-
+        console.log(panierData);
         // Appel de la méthode insertPanier
         const successMessage = await Panier.insertPanier(panierData);
 
@@ -95,7 +92,7 @@ const EvenementDetailsView = ({ onBack }) => {
         alert("Erreur : " + (error.message || "Une erreur est survenue."));
       }
     } else {
-      handleOpenPopup();
+      handleOpenPopup();  // Open the login popup if not logged in
     }
   };
 
@@ -141,18 +138,23 @@ const EvenementDetailsView = ({ onBack }) => {
           <div className="evenement-section">
             <span className="evenement-label">🎟 Types d'événements :</span>
             <div className="evenement-tags-container">
-              {eventTypes.map((type, index) => (
-                <span key={index} className={`evenement-tag evenement-tag-${index}`}>
-                  {type}
-                </span>
-              ))}
+              {evenement.type && evenement.type.length > 0 ? (
+                evenement.type.split(", ").map((type, index) => (
+                  <span key={index} className={`evenement-tag evenement-tag-${index}`}>
+                    {type}
+                  </span>
+                ))
+              ) : (
+                <p>Aucun type disponible.</p>
+              )}
             </div>
           </div>
+
 
           <div className="evenement-opening-hours">
             <span className="evenement-hours-label">🕒 Horaires :</span>
             <span className="evenement-status-dot"></span>
-            <span className="evenement-hours-text">{evenement.heure}</span>
+            <span className="evenement-hours-text">{evenement.heure_debut + " -> " + evenement.heure_fin}</span>
           </div>
           <div className="evenement-button-container">
             <button className="evenement-book-event-button" onClick={handleBookEvent}>

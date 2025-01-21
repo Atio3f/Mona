@@ -134,8 +134,8 @@ const  CreateEventView = () => {
             try {
                 //On utilise les données entrées par l'utilisateur pour sélectionner les monuments qui lui seront affichés
 
-                setFilteredMonuments(await Monument.fetchReco(departement, places, date_debut, heure_debut, exterieur));
-                
+                //setFilteredMonuments(await Monument.fetchReco(departement, places, date_debut, heure_debut, exterieur));
+                setFilteredMonuments(await Monument.fetchAll());
             } catch (error) {
                 console.error("Erreur lors du chargement des monuments :", error);
                 alert("Une erreur est survenue lors du chargement des monuments.");
@@ -175,7 +175,7 @@ const  CreateEventView = () => {
                             onClose={() => setFormOpen(false)}
                             dataForm={dataForm}
                             />}
-            {Object.keys(dataForm).length !== 0 && (
+            {Object.keys(dataForm).length !== 0 && !selectedMonument && (
                 
                 <div>
                     <FaEdit className="reloadSearchMonument" onClick={handleChangeForm}/>
@@ -185,8 +185,8 @@ const  CreateEventView = () => {
             <form id="formCreateEvent" >
                 
             <div >
-                <h4>Recommandation de monument correspondant aux critères : </h4>
-                <div className="createEventDepartement">
+                {!selectedMonument && (<><h4>Recommandation de monument correspondant aux critères : </h4>
+                <div className={"createEventDepartement "+ Object.keys(dataForm).length }>
                     
                     <select id="eventRegion" className="eventRegion" name="eventRegion"  onChange={eventRegionChange}>
                         <option value="aucun" hidden>Région</option>
@@ -198,9 +198,9 @@ const  CreateEventView = () => {
                         <option value="aucun" >Département</option>
                     </select>
                     <RxReload className="reloadSearchMonument" onClick={showListMonuReco}/>
-                </div>
+                </div></>)}
                 <div id="GridMonument">
-                    { filteredMonuments && !selectedMonument ? 
+                    { filteredMonuments && selectedMonument ? 
                         (<MonumentDetails monument={selectedMonument} onBack={handleBack} />) : (<></>)}
                     {!selectedMonument && Object.keys(dataForm).length !== 0 &&
                         <div className="scrollCreateEvent">

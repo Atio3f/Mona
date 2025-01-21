@@ -18,7 +18,7 @@ import EventList from "./views/EventList";
 import Cart from "./views/CartView";
 import AchatView from "./views/AchatView";
 import AdminView from "./views/AdminView.jsx";
-import HomeView from "./views/HomeView";
+import Home from "./views/Home";
 import EvenementDetail from "./views/EvenementDetailsView";
 import AProposView from "./views/AProposView";
 
@@ -51,7 +51,7 @@ function App() {
       {/* Contenu principal */}
       <div className="app-content">
         <Routes>
-          <Route path="/" element={<HomeView />} />
+          <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/event" element={<EventList />} />
           <Route path="/timeline" element={<TimelineView />} />
@@ -70,7 +70,6 @@ function App() {
           <Route path="/admin" element={<AdminView />} />
           <Route path="/evenement/:evenementId" element={<EvenementDetail/>} />
           <Route path="/aPropos" element={<AProposView/>} />
-
         </Routes>
       </div>
     </div>

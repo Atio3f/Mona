@@ -228,8 +228,8 @@ const Register = () => {
               <input
                 type="radio"
                 name="role"
-                value="1"
-                checked={selectedRole === "1"}
+                value="4"
+                checked={selectedRole === "4"}
                 onChange={(e) => setSelectedRole(e.target.value)}
               />
               Visiteur

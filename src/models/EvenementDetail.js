@@ -5,7 +5,8 @@ class EvenementDetail {
                     id,
                     date_debut,
                     date_fin,
-                    heure,
+                    heure_debut,
+                    heure_fin,
                     exterieur,
                     nb_places,
                     prix,
@@ -33,7 +34,8 @@ class EvenementDetail {
                     this.id = id;
                     this.date_debut = date_debut;
                     this.date_fin = date_fin;
-                    this.heure = heure;
+                    this.heure_debut = heure_debut;
+                    this.heure_fin = heure_fin;
                     this.exterieur = exterieur;
                     this.nb_places = nb_places;
                     this.prix = prix;
@@ -79,15 +81,48 @@ class EvenementDetail {
     // Méthode statique pour récupérer les détails d'un événement spécifique
     static async fetchByEvenementId(evenementId) {
         try {
-            const requestUrl = `${CONFIG.BASE_URL}evenement?id=${evenementId}`;
-            const response = await fetch(requestUrl);
+            const response = await fetch(`${CONFIG.BASE_URL}evenement?id=${evenementId}`, {
+                method: "GET"
+            });
             const data = await response.json();
     
             if (!response.ok || !data) {
                 throw new Error(data.message || "Erreur lors de la récupération des détails de l'événement.");
             }
+
     
-            return new EvenementDetail(data);
+            return data.map((data) =>
+                console.log(data)
+                /*new EvenementDetail(
+                    data.id,
+                    data.date_debut,
+                    data.date_fin,
+                    data.heure,
+                    data.exterieur,
+                    data.nb_places,
+                    data.prix,
+                    data.note,
+                    data.date_ajout,
+                    data.derniere_ajout,
+                    data.derniere_maj,
+                    data.nb_tickets_vendus,
+                    data.statut_approbation,
+                    data.besoin_parking,
+                    data.niveau_sonore_prev,
+                    data.titre,
+                    data.budget_detaille,
+                    data.equipements_specifiques,
+                    data.id_monument,
+                    data.exigences_sanitaires,
+                    data.type_evenement,
+                    data.besoins_logistiques,
+                    data.description,
+                    data.objet_requis,
+                    data.statut,
+                    data.type,
+                    data.conditions_annulation
+                )*/
+            );
         } catch (error) {
             console.error("Erreur lors de la récupération des détails de l'événement :", error);
             throw error;

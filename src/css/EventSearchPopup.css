@@ -61,3 +61,30 @@
 .search-button:hover {
     background-color: #e63950;
 }
+
+.suggestions-list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #ccc;
+    max-height: 150px;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    cursor: pointer;
+    gap: 8px;
+}
+
+.suggestion-item:hover {
+    background: #f0f0f0;
+}
+
+.location-icon {
+    color: #666;
+    font-size: 18px;
+}

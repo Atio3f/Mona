@@ -1,6 +1,28 @@
 import React, { useState } from "react";
 import { FaSearch } from "react-icons/fa";
+import { GoLocation } from "react-icons/go";
 import "../../css/EventSearchPopup.css";
+
+const regionsFrance = [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Île-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d'Azur",
+    "Guadeloupe",
+    "Martinique",
+    "Guyane",
+    "La Réunion",
+    "Mayotte",
+];
 
 const EventSearchPopup = ({
                               onSearch,
@@ -8,28 +30,40 @@ const EventSearchPopup = ({
                                   adresse: "",
                                   dateDebut: "",
                                   dateFin: "",
-                                  nbPlaces: 1,
                                   prixMax: "",
                               },
                               placeholders = {
-                                  adresse: "N'importe où",
+                                  adresse: "Rechercher une région",
                                   dateDebut: "Date de début",
                                   dateFin: "Date de fin",
-                                  nbPlaces: "Nombre de places",
                                   prixMax: "Prix maximum (€)",
-                              }
+                              },
                           }) => {
     const [filters, setFilters] = useState(defaultFilters);
     const [errors, setErrors] = useState({});
+    const [suggestions, setSuggestions] = useState([]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFilters((prev) => ({ ...prev, [name]: value }));
+
+        // Filtrage dynamique des suggestions
+        if (name === "adresse") {
+            const filteredSuggestions = regionsFrance.filter((region) =>
+                region.toLowerCase().includes(value.toLowerCase())
+            );
+            setSuggestions(filteredSuggestions);
+        }
+    };
+
+    const handleSelectSuggestion = (region) => {
+        setFilters((prev) => ({ ...prev, adresse: region }));
+        setSuggestions([]); // Masquer les suggestions après sélection
     };
 
     const validateForm = () => {
         const newErrors = {};
-        if (!filters.adresse) newErrors.adresse = "L'adresse est requise.";
+        if (!filters.adresse) newErrors.adresse = "La région est requise.";
         if (!filters.dateDebut) newErrors.dateDebut = "La date de début est requise.";
         if (!filters.dateFin) newErrors.dateFin = "La date de fin est requise.";
         return newErrors;
@@ -54,7 +88,7 @@ const EventSearchPopup = ({
             </p>
             <form onSubmit={handleSubmit}>
                 <div className="form-group">
-                    <label>Adresse</label>
+                    <label>Région</label>
                     <input
                         type="text"
                         name="adresse"
@@ -63,6 +97,21 @@ const EventSearchPopup = ({
                         placeholder={placeholders.adresse}
                     />
                     {errors.adresse && <p className="error-text">{errors.adresse}</p>}
+                    {/* Liste des suggestions */}
+                    {suggestions.length > 0 && (
+                        <ul className="suggestions-list">
+                            {suggestions.map((region) => (
+                                <li
+                                    key={region}
+                                    onClick={() => handleSelectSuggestion(region)}
+                                    className="suggestion-item"
+                                >
+                                    <GoLocation className="location-icon" />
+                                    {region}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
                 <div className="form-group">
                     <label>Date de début</label>
@@ -85,17 +134,6 @@ const EventSearchPopup = ({
                         placeholder={placeholders.dateFin}
                     />
                     {errors.dateFin && <p className="error-text">{errors.dateFin}</p>}
-                </div>
-                <div className="form-group">
-                    <label>Nombre de places</label>
-                    <input
-                        type="number"
-                        name="nbPlaces"
-                        value={filters.nbPlaces}
-                        onChange={handleChange}
-                        min="1"
-                        placeholder={placeholders.nbPlaces}
-                    />
                 </div>
                 <div className="form-group">
                     <label>Prix maximum</label>

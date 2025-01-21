@@ -43,27 +43,33 @@ const HomeView = () => {
 
             {/* Main Content */}
             <main className="main-content">
-                {/* Section Image et Formulaire */}
-                <div className="image-container">
+                {/* Section Image */}
+                <section className="image-section">
                     <img src={monument1} alt="Monument" className="background-image" />
+                </section>
 
-                </div>
-
-                <EventSearchPopup onSearch={fetchEvents} />
+                {/* Section Recherche d'événements */}
+                <section className="search-section">
+                    <h2>Rechercher des événements</h2>
+                    <EventSearchPopup onSearch={fetchEvents} />
+                </section>
 
                 {/* Résultats affichés uniquement après la recherche */}
                 {showResults && (
                     <section className="results">
+                        <h2>Résultats de la recherche</h2>
                         {events.length > 0 ? (
-                            events.map((event) => (
-                                <div key={event.id} className="event-item">
-                                    <h3>{event.titre}</h3>
-                                    <p>{event.description}</p>
-                                    <p>
-                                        {event.prix}€ - {event.nb_places} places disponibles
-                                    </p>
-                                </div>
-                            ))
+                            <div className="events-list">
+                                {events.map((event) => (
+                                    <div key={event.id} className="event-item">
+                                        <h3>{event.titre}</h3>
+                                        <p>{event.description}</p>
+                                        <p>
+                                            {event.prix}€ - {event.nb_places} places disponibles
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
                         ) : (
                             <p>Aucun événement trouvé</p>
                         )}

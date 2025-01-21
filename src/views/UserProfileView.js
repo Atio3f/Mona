@@ -16,6 +16,7 @@ import { MdEvent } from "react-icons/md";
 import texte from "../data/TexteMonaClair.png";
 import CreateMonumentDetailsForm from "../components/pop-up/CreateMonumentDetailsForm"; // Assurez-vous que ce composant existe
 import CONFIG from "../config/config";
+import { use } from "react";
 
 const UserProfile = () => {
   const { user, logout } = useContext(AuthContext);
@@ -181,6 +182,9 @@ const UserProfile = () => {
     }
   };
 
+  const handleDevenirProprio = () => {
+  }
+
   const handleAddMonument = () => {
     setShowMonumentForm(true);
   };
@@ -290,6 +294,20 @@ const UserProfile = () => {
           </div>
         )}
       </div>
+{/* Bouton d'ajout de monument */}
+{user.role === 4 && !userHasMonument && (
+        <div className="add-monument-container">
+          <h3>Changer de rôle</h3>
+          <div style={{display: "flex", gap: "10px"}}>
+          <button className="logout-button" onClick={handleAddMonument}>
+            Devenir propriétaire de monument
+          </button>
+          <button className="logout-button" onClick={handleDevenirProprio}>
+            Devenir prestataire d'évènement
+          </button>
+          </div>
+        </div>
+      )}
 
       {/* Bouton d'ajout de monument */}
       {user.role === 2 && !userHasMonument && (

@@ -115,7 +115,7 @@ const Header = ({ onSearch, currentPath }) => {
               type="text"
               placeholder="Rechercher un lieu"
               className="search-input"
-              onChange={(e) => onSearch(e.target.value)}
+              onChange={(e) => (typeof onSearch === "function") ? onSearch(e.target.value) : ""}
             />
 
             <FaFilter className="icon filter-icon" />

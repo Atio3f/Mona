@@ -13,7 +13,7 @@ const HomeView = () => {
 
     const fetchEvents = async (filters) => {
         try {
-            const response = await fetch("http://localhost:8000/api/evenements", {
+            const response = await fetch("http://localhost:8ss000/api/evenements", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

@@ -14,7 +14,7 @@ import EventsManagerView from "./views/EventsManagerView";
 import NegotiationEventView from "./views/NegotiationEventView";
 import Register from "./components/Register";
 import CreateEventView from "./views/CreateEventView";
-import EventList from "./views/EventList";
+import EventListView from "./views/EventListView";
 import Cart from "./views/CartView";
 import AchatView from "./views/AchatView";
 import AdminView from "./views/AdminView.jsx";
@@ -55,7 +55,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomeView />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/event" element={<EventList />} />
+          <Route path="/event" element={<EventListView />} />
           <Route path="/timeline" element={<TimelineView />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/monuments" element={<MonumentGridView />} />

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useSpring, animated } from "@react-spring/web";
-import "../css/home.css"
 
 const AnimatedImage = ({ src, start, end }) => {
     const [styles, api] = useSpring(() => ({

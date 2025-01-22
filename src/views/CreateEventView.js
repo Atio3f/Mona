@@ -131,7 +131,7 @@ const  CreateEventView = () => {
                 //On utilise les données entrées par l'utilisateur pour sélectionner les monuments qui lui seront affichés
 
                 //setFilteredMonuments(await Monument.fetchReco(departement, places, date_debut, heure_debut, exterieur));
-                setFilteredMonuments(await Monument.fetchReco(departement, places, date_debut, heure_debut, exterieur));
+                setFilteredMonuments(await Monument.fetchAll());
                 console.log(filteredMonuments);
                 console.log(filteredMonuments);
             } catch (error) {

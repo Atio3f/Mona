@@ -123,10 +123,10 @@ class Monument {
         }
     }
 
-    // Méthode pour récupérer les monuments disponibles à un certain horaire et correspondant aux demandes pour un évènement
+    // Méthode pour récupérer les monuments disponibles pour leur utilisation par un prestaire pour un évènement prévu un certain jour et avec des contraintes spécifiques
     static async fetchReco(departement, places, date_debut, heure_debut, exterieur) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monuments_details?capacite_maximale=${places}`, {
+            const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?departement=${departement}`, {
                 method: "GET"
             });;
             const data = await response.json();
@@ -138,7 +138,7 @@ class Monument {
             // Extraire les IDs des monuments trouvés
 
             // Récupération des détails des monuments avec la capacité maximale requise
-            const response2 = await fetch(`${CONFIG.BASE_URL}historic_monuments?departement=${departement}`, {
+            const response2 = await fetch(`${CONFIG.BASE_URL}monuments_details?capacite_maximale=${places}`, {
                 method: "GET"
             });
 
@@ -150,16 +150,21 @@ class Monument {
             if (!data2.length) {
                 throw new Error("Aucun détail de monument correspondant trouvé.");
             }
-            const monumentIds = data2.map(monument => monument.id).join(',');
-
-            // Filtrer et relier les données en fonction des ID communs
-            const mergedData = data.filter(detail => 
-                monumentIds.includes(detail.monument_id.toString()) 
-                //&& detail.zones_accessibles.includes(exterieur)
+            
+            //Données conservées lors de la fusion des 2 tables
+            const monumentDetailsMap = new Map(
+                data2.map(detail => [detail.monument_id, detail.capacite_maximale])
             );
+    
+            // Fusion des données : ajout de capacite_maximale à chaque monument
+            const mergedData = data.filter(monument => monumentDetailsMap.has(monument.id))
+            .map(monument => ({
+                ...monument, 
+                capacite_maximale: monumentDetailsMap.get(monument.id) || null // Ajout de la capacité maximale ou null si non trouvé
+            }));
 
-            console.log(mergedData);
-            return mergedData;
+            console.log(mergedData.map((monument) => new Monument(monument)));
+            return mergedData.map((monument) => new Monument(monument));
         } catch (error) {
             console.error("Erreur lors de la récupération des détails du monument :", error);
             throw error;

@@ -20,7 +20,8 @@ const MonumentGrid = () => {
   useEffect(() => {
     const fetchMonuments = async () => {
       try {
-        const monuments = await Monument.fetchAll();
+        const monuments = await Monument.fetchReco("Saône-et-Loire", 2 ,new Date(), "00:00:00", false);
+        //const monuments = await Monument.fetchAll();
         setMonumentList(monuments);
         setFilteredMonuments(monuments);
       } catch (error) {

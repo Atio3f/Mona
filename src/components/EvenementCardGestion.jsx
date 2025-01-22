@@ -19,13 +19,13 @@ const EvenementCardGestion = ({ event, moment }) => {
         <div className="eventListe">
             <div className="event-image-container"><div className={"badgeEvent " + event.type_evenement ?? ""}>{event.type_evenement ?? "type non défini"}</div></div>
             {moment === "histo" ? 
-                <span> { event.date_debut } (il y a) </span> 
-            : <span> { event.date_debut } (dans {calcDiffDay(event.date_debut ?? 0)}jours) </span> }
-            <strong> { event.title ?? "TITRE"} </strong>
+                <span> { event.date_debut } ({calcDiffDay(event.date_debut) == 0 ? "aujourd'hui ": "il y a " + calcDiffDay(event.date_debut) + " jours"} ) </span> 
+            : <span> { event.date_debut } (dans {calcDiffDay(event.date_debut ?? 0)} jours) </span> }
+            <strong> { event.titre ?? "TITRE"} </strong>
 
             <div className="description">
                 <span className="description-title">  </span>
-                <p className="actual-description">{ event.description }</p>
+                <textarea className="actual-description" rows="3" cols="15" readOnly>{ event.description }</textarea>
             </div>
 
             <div className="actions">
@@ -33,25 +33,19 @@ const EvenementCardGestion = ({ event, moment }) => {
                 <div className="icon-button">
                     <FaSearch className="icon-button-presta" color="gray" onClick={(e) => {
                         e.stopPropagation();
-                        console.log("Favori marqué");
+                        console.log("Détails de l'évènement");
                     }}/>
                 </div>
                 <div className="icon-button">
                     <FaEdit className="icon-button-presta" color="gray" onClick={(e) => {
                         e.stopPropagation();
-                        console.log("Favori marqué");
+                        console.log("Modification de l'évènement");
                     }}/>
                 </div>
-                {/*<div className="icon-button">
-                    <AiOutlineMessage className="icon-button-presta" color="gray" onClick={(e) => {
-                        e.stopPropagation();
-                        console.log("Favori marqué");
-                    }}/>
-                </div>*/}
                 <div className="icon-button">
                     <FaTrash className="icon-button-presta" color="gray" onClick={(e) => {
                         e.stopPropagation();
-                        console.log("Favori marqué");
+                        console.log("Suppression de l'évènement");
                     }}/>
                 </div>
             </div>

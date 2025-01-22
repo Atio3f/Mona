@@ -76,12 +76,19 @@
     color: #666;
     font-size: 0.9rem;
     line-height: 1.4;
+    background: none;
+    border: none;
+    outline: none;
+    resize: none;
+    overflow: hidden;
+    cursor: default;
+    caret-color: transparent;
 }
 
 .actions {
     display: flex;
     gap: 10px;
-    margin-top: 15px;
+    margin-top: auto;
 }
 
 .icon-button {
@@ -131,7 +138,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    cursor: default;
 }
+
 
 
 .badgeEvent {

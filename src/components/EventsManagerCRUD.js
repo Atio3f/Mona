@@ -82,7 +82,7 @@ const EventsManagerCRUD = () => {
                                 
                                 {evenementsHisto.length > 0 ? (
                                     evenementsHisto.map((evenement) => (
-                                        <EvenementCardGestion event={evenement} type={"histo"}/>
+                                        <EvenementCardGestion event={evenement} moment={"histo"}/>
                                         /*<div key={evenement.id} className="eventHisto">
                                             <h3>{evenement.title}</h3>
                                             <p>
@@ -116,25 +116,8 @@ const EventsManagerCRUD = () => {
 
                                 {evenementsAVenir.length > 0 ? (
                                     evenementsAVenir.map((evenement) => (
-                                        <EvenementCardGestion event={evenement} type={"aVenir"}/>
-                                        /*
-                                        <div key={evenement.id} className="eventAVenir">
-                                            <h3>{evenement.title}</h3>
-                                            <p>
-                                                {evenement.date} (dans {calcDiffDay(evenement.date)} jours).
-                                            </p>
-                                            <div>
-                                                <FaEdit
-                                                    className="icon"
-                                                    onClick={() => modifEvent(evenement)}
-                                                />
-                                                <AiOutlineMessage
-                                                    className="icon"
-                                                    onClick={() => GetConversationEvent(evenement)}
-                                                />
-                                            </div>
-                                        </div>
-                                    */))
+                                        <EvenementCardGestion event={evenement} moment={"aVenir"}/>
+                                        ))
                                 ) : (
                                     <p className="no-monuments-message">Aucun événement futur trouvé.</p>
                                 )}

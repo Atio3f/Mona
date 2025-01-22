@@ -4,9 +4,9 @@ import EvenementCard from '../components/EvenementCard';
 import '../css/event.css';
 import Utilisateur from "../models/Utilisateur";
 
-const EventList = () => {
-    const [events, setEvents] = useState([]);
-    const [creators, setCreators] = useState({});
+const EventListView = ({given_events} = null) => {
+    const [events   , setEvents] = useState([]);
+    const [creators    , setCreators] = useState({});
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -22,19 +22,21 @@ const EventList = () => {
             setCreators(creators);
             setLoading(false);
         }
-        fetchEvents();
+        if (!given_events) {
+            fetchEvents();
+        } else setEvents(given_events);
     }, []);
-
-    const groupedEvents = events.reduce((acc, event) => {
-        if (!acc[event.category]) {
-            acc[event.category] = [];
-        }
-        acc[event.category].push(event);
-        return acc;
-    }, {});
 
     if (loading)
         return <div>Chargement des événements...</div>;
+
+    const groupedEvents = events.reduce((acc, event) => {
+        if (!acc[event.type_evenement])
+            acc[event.type_evenement] = [];
+        acc[event.type_evenement].push(event);
+        return acc;
+    }, {});
+
     return (
         <div>
             {Object.keys(groupedEvents).map(category => (
@@ -55,4 +57,4 @@ const EventList = () => {
     );
 }
 
-export default EventList;
+export default EventListView;

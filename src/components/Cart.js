@@ -20,93 +20,101 @@ const Cart = () => {
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
 
-  // Fetch all monuments for suggestions.
-  useEffect(() => {
-    const fetchMonuments = async () => {
+ // Fetch all monuments for suggestions.
+useEffect(() => {
+  const fetchMonuments = async () => {
+    try {
+      const monuments = await Monument.fetchAll();
+      setMonumentList(monuments);
+    } catch (error) {
+      console.error("Erreur lors du chargement des monuments :", error);
+      alert("Une erreur est survenue.");
+    }
+  };
+
+  fetchMonuments();
+}, []);
+
+// Fetch cart items from API and localStorage.
+useEffect(() => {
+  if (!user) return; // Ensure user is available
+  console.log("Fetching cart items for user:", user.id); // Log user ID for debugging
+
+  const fetchCartItems = async () => {
+    try {
+      // Fetch cart items from the API
+      const apiCartItems = await Panier.fetchByUserId(user.id);
+
+      // Log the cart items for debugging
+      console.log("Cart items fetched:", apiCartItems);
+
+      if (apiCartItems && apiCartItems.length > 0) {
+        setCartItems(apiCartItems); // Update the cart items state
+      } else {
+        console.log("No items found in the cart.");
+        setCartItems([]); // Ensure cart is empty if no items
+      }
+    } catch (error) {
+      console.error("Erreur lors de la récupération des données du panier :", error);
+      alert("Une erreur est survenue lors du chargement du panier.");
+    }
+  };
+
+  fetchCartItems();
+}, [user]);
+
+// Fetch evenement and monument details after cart items are fetched.
+useEffect(() => {
+  if (cartItems.length === 0) return; // Ensure cartItems is not empty
+
+  const fetchDetails = async () => {
+    const updatedCartItems = [];
+
+    for (const item of cartItems) {
+      const evenementId = item.id_evenement;
+      const monumentId = item.id_monument;
+      console.log(evenementId);
+
+      if (!evenementId || !monumentId) {
+        console.warn("Missing evenementId or monumentId for item", item);
+        continue; // Skip the current item if ids are missing
+      }
+
       try {
-        const monuments = await Monument.fetchAll();
-        setMonumentList(monuments);
-      } catch (error) {
-        console.error("Erreur lors du chargement des monuments :", error);
-        alert("Une erreur est survenue.");
-      }
-    };
-
-    fetchMonuments();
-  }, []);
-
-  // Fetch cart items from API and localStorage.
-  useEffect(() => {
-    if (!user) return; // Ensure user is available
-    console.log("Fetching cart items for user:", user.id); // Log user ID for debugging
-  
-    const fetchCartItems = async () => {
-      try {
-        // Fetch cart items from the API
-        const apiCartItems = await Panier.fetchByUserId(user.id);
-        
-        // Log the cart items for debugging
-        console.log("Cart items fetched:", apiCartItems);
-        
-        if (apiCartItems && apiCartItems.length > 0) {
-          setCartItems(apiCartItems); // Update the cart items state
-        } else {
-          console.log("No items found in the cart.");
-          setCartItems([]); // Ensure cart is empty if no items
+        // Fetch evenement details
+        const eventDetail = await EvenementDetail.fetchByEvenementId(evenementId);
+        if (!eventDetail || !eventDetail.id_monument) {
+          throw new Error("Event details or monument ID is missing.");
         }
-      } catch (error) {
-        console.error("Erreur lors de la récupération des données du panier :", error);
-        alert("Une erreur est survenue lors du chargement du panier.");
-      }
-    };
 
-    fetchCartItems();
-  }, [user]);
-
-  // Fetch evenement and monument details after cart items are fetched.
-  useEffect(() => {
-    if (cartItems.length === 0) return; // Ensure cartItems is not empty
-
-    const fetchDetails = async () => {
-      const updatedCartItems = [];
-
-      for (const item of cartItems) {
-        const evenementId = item.id_evenement;
-        const monumentId = item.id_monument;
-
-        try {
-          // Fetch evenement details
-          const eventDetail = await EvenementDetail.fetchByEvenementId(evenementId);
-          if (!eventDetail || !eventDetail.id_monument) {
-            throw new Error("Event details or monument ID is missing.");
-          }
-
-          // Fetch monument details
-          const monumentDetail = await Monument.fetchDetailsByMonumentId(monumentId);
-          if (!monumentDetail || !monumentDetail.name) {
-            throw new Error("Monument details missing.");
-          }
-
-          // Create the structure for cart item
-          updatedCartItems.push({
-            id: item.id,
-            name: monumentDetail.name,
-            type: eventDetail.type,
-            date: eventDetail.date_debut,
-            image: monumentDetail.image,
-            price: eventDetail.price,
-          });
-        } catch (error) {
-          console.error("Erreur lors de la récupération des détails:", error);
-          setError("Une erreur est survenue lors de la récupération des détails.");
+        // Fetch monument details
+        const monumentDetail = await Monument.fetchHistByMonumentId(monumentId);
+        if (!monumentDetail) {
+          throw new Error("Monument details missing.");
         }
+
+        // Create the structure for cart item
+        updatedCartItems.push({
+          id: item.id,
+          name: monumentDetail.name,
+          type: eventDetail.type,
+          date: eventDetail.date_debut,
+          image: monumentDetail.photoUrl,
+          price: eventDetail.prix,
+        });
+      } catch (error) {
+        console.error("Erreur lors de la récupération des détails:", error);
+        setError("Une erreur est survenue lors de la récupération des détails.");
       }
+    }
 
-      setCartItems(updatedCartItems);
-    };
+    // Only update the cart items state once the details are successfully fetched
+    setCartItems(updatedCartItems);
+  };
 
-    fetchDetails();
-  }, [cartItems]);
+  fetchDetails();
+}, [cartItems.length]);  // Only run when cartItems.length changes, not every cartItems update.
+
 
   const handleMonumentClick = (monument) => {
     navigate(`/monument/${monument.id}`);

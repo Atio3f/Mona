@@ -30,7 +30,6 @@ const EvenementCard = ({ event, user }) => {
                     className="icon-button"
                     onClick={(e) => {
                         e.stopPropagation();
-                        console.log("Favori marqué");
                     }}
                 >
                     ❤️

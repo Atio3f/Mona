@@ -1,10 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import "../css/MonumentCard.css";
-import { useNavigate } from "react-router-dom";
 import { FaHeart } from "react-icons/fa";
 
 const MonumentCard = ({ monument, onClick, onSelect }) => {
-  const navigate = useNavigate();
   const userRating = monument.user_rating || 0;
 
   const cardRef = useRef(null);
@@ -43,7 +41,7 @@ const MonumentCard = ({ monument, onClick, onSelect }) => {
               className="icon-button"
               onClick={(e) => {
                 e.stopPropagation();
-                onSelect();
+                onSelect(monument);
               }}
             >
               ➕

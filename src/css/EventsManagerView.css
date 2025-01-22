@@ -14,7 +14,30 @@
 .crud-container {
     flex: 1; /* Prend tout l'espace restant après le header */
     display: flex;
-    flex-direction: column;
+    /*flex-direction: column;*/
     overflow: hidden; /* Ajoute un défilement si nécessaire */
     padding: 10px; /* Optionnel : ajoute de l'espace interne autour du contenu */
+    
+}
+
+.create-event-button {
+
+    text-decoration: none;
+    color: var(--generic-light-beige);
+    background-color: var(--button-red);
+    width: 300px;
+    height: 50px;
+    border-radius: 5px;
+    padding: 13px;
+    transition: background-color 0.2s ease;
+    margin-inline: auto;
+    margin-top: 10px;
+    margin-bottom: 50px;
+    
+}
+
+.create-event-button:hover {
+
+    background-color: var(--button-hover);
+
 }

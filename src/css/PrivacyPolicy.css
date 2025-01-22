@@ -1,7 +1,6 @@
 html, body {
     margin: 0; /* Supprime les marges par défaut */
     padding: 0; /* Supprime les padding par défaut */
-    overflow: hidden; /* Désactive le défilement global */
     height: 100%; /* S'assure que tout s'adapte à l'écran */
 }
 

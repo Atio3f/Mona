@@ -102,9 +102,45 @@ class Panier {
             console.error("Erreur capturée :", error);
             throw error; // Relancer l'erreur pour une gestion en amont
         }
-        
-        
     }
+
+    static async deleteByCartId(cartId) {
+        try {
+            console.log("Début de la requête pour supprimer un élément du panier.");
+            
+            // Log de l'identifiant fourni
+            console.log("ID du panier à supprimer :", cartId);
+    
+            // Envoi de la requête DELETE à l'API
+            const response = await fetch(`${CONFIG.BASE_URL}panier?id=${cartId}`, {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
+    
+            console.log("Réponse brute reçue :", response);
+    
+            // Vérifier si la réponse peut être convertie en JSON
+            const data = await response.json();
+            console.log("Données JSON extraites :", data);
+    
+            // Vérifier le statut de la réponse
+            if (!response.ok) {
+                console.error("Erreur signalée par l'API :", data.message || "Statut non OK");
+                throw new Error(data.message || "Erreur lors de la suppression de l'élément du panier");
+            }
+    
+            console.log("Suppression réussie :", data.message);
+            return data.message; // Message de succès
+        } catch (error) {
+            console.error("Erreur capturée :", error);
+            throw error; // Relancer l'erreur pour une gestion en amont
+        }
+    }
+    
+
+    
     
     
 }

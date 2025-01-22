@@ -60,10 +60,6 @@ const MonumentGrid = () => {
     setSelectedMonument(null);
   };
 
-  const handleTimelineClick = () => {
-    // Naviguer vers la page de la frise chronologique
-    navigate("/calendar");
-  };
 
   const handleProfileClick = () => {
     // Naviguer vers la page de profil

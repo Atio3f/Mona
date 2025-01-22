@@ -109,19 +109,67 @@ class Monument {
     // Méthode pour récupérer les détails d'un monument spécifique
     static async fetchDetailsByMonumentId(monumentId) {
         try {
+            console.log("Envoi de la requête pour récupérer les détails du monument...");
             const response = await fetch(`${CONFIG.BASE_URL}monuments_details?monument_id=${monumentId}`);
+            
+            console.log("Réponse reçue, statut : ", response.status);
+            
             const data = await response.json();
-
+            console.log("Données récupérées : ", data);
+        
             if (!response.ok || !data) {
+                console.error("Problème avec la réponse :", data);
                 throw new Error(data.message || "Erreur lors de la récupération des détails du monument.");
             }
-
+        
+            console.log("Détails du monument récupérés avec succès !");
             return data;
         } catch (error) {
             console.error("Erreur lors de la récupération des détails du monument :", error);
             throw error;
         }
+        
     }
+
+    static async fetchHistByMonumentId(monumentId) {
+        try {
+            
+            
+            const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?id=${monumentId}`);
+            
+            
+            const data = await response.json();
+            
+            
+            if (!response.ok || !data) {
+                console.error("Problème avec la réponse :", data);
+                throw new Error(data.message || "Erreur lors de la récupération des détails du monument.");
+            }
+            
+            if (!Array.isArray(data) || data.length === 0) {
+                throw new Error("Aucun monument trouvé pour l'ID spécifié.");
+            }
+            
+            const monument = data[0]; // Extract the first item from the array.
+            
+            if (!monument || !monument.nom || !monument.photo_url) {
+                throw new Error("Données inattendues reçues du serveur.");
+            }
+            
+            
+            
+            return {
+                id: monument.id,
+                name: monument.nom,
+                photoUrl: monument.photo_url,
+                // Add other fields as needed.
+            };
+        } catch (error) {
+            console.error("Erreur lors de la récupération des infos du monument :", error);
+            throw new Error("Impossible de récupérer les informations du monument. Veuillez réessayer plus tard.");
+        }
+    }
+    
 
     // Méthode pour récupérer les monuments disponibles pour leur utilisation par un prestaire pour un évènement prévu un certain jour et avec des contraintes spécifiques
     static async fetchReco(departement, places, date_debut, heure_debut, exterieur) {

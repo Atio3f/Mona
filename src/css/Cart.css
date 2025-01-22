@@ -1,4 +1,4 @@
-/* Conteneur principal */
+/* Main container */
 .cart-page {
   display: flex;
   flex-direction: column;
@@ -10,7 +10,7 @@
   padding: 1.25rem; /* 20px = 1.25rem */
 }
 
-/* Section principale */
+/* Main content section */
 .cart-main-content {
   flex: 1;
   display: flex;
@@ -18,14 +18,14 @@
   gap: 1.25rem; /* 20px = 1.25rem */
 }
 
-/* Section titre */
+/* Title section */
 .cart-title-section {
   display: flex;
   flex-direction: column;
   gap: 0.625rem; /* 10px = 0.625rem */
   padding-left: 2.5rem; /* 40px = 2.5rem */
   padding-right: 2.5rem; /* 40px = 2.5rem */
-  text-align: left; /* Alignement des textes à gauche */
+  text-align: left; /* Align text to the left */
 }
 
 .cart-title {
@@ -33,49 +33,37 @@
   font-size: 2.5rem;
   font-weight: bold;
   margin: 0;
-  text-align: left; /* Alignement à gauche */
+  text-align: left;
 }
 
 .cart-subtitle {
   font-size: 1.5rem;
   color: #666;
   margin: 0;
-  text-align: left; /* Alignement à gauche */
+  text-align: left;
 }
 
-/* Liste des items du panier */
-.cart-items-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem; /* 20px = 1.25rem */
-  padding-left: 2.5rem; /* 40px = 2.5rem */
-  padding-right: 2.5rem; /* 40px = 2.5rem */
-  text-align: left; /* Alignement à gauche */
-}
-
-/* Suggestions */
+/* Suggestions section */
 .cart-suggestions-section {
   margin-top: auto;
   padding: 1.25rem 2.5rem; /* 20px = 1.25rem, 40px = 2.5rem */
-  text-align: left; /* Alignement à gauche */
+  text-align: left;
 }
 
 .cart-suggestions-section h3 {
   margin-bottom: 0.625rem; /* 10px = 0.625rem */
   font-size: 1.8rem;
   font-weight: bold;
-  text-align: left; /* Alignement à gauche */
 }
 
 .cart-suggestions {
   display: flex;
   gap: 1.25rem; /* 20px = 1.25rem */
   height: 21.875rem; /* 350px = 21.875rem */
-  overflow-x: auto;
+  overflow-x: scroll;
   scroll-snap-type: x mandatory;
   white-space: nowrap;
   padding-bottom: 0.625rem; /* 10px = 0.625rem */
-  text-align: left; /* Alignement à gauche */
 }
 
 .cart-suggest-event {
@@ -85,8 +73,7 @@
   height: 25rem; /* 400px = 25rem */
   border-radius: 0.5rem; /* 8px = 0.5rem */
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  text-align: left; /* Alignement à gauche */
-  overflow: hidden; /* Prevent overflow */
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -116,7 +103,7 @@
 .cart-suggest-event img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Ensure image doesn't stretch */
+  object-fit: cover;
 }
 
 /* Title and Description */
@@ -141,4 +128,14 @@
 .star {
   color: gold;
   margin-right: 0.3125rem; /* 5px = 0.3125rem */
+}
+
+/* Loading Animation */
+.loading-animation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.25rem; /* 20px = 1.25rem */
+  color: #999;
+  height: 10rem; /* 160px */
 }

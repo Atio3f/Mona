@@ -126,7 +126,7 @@ class Monument {
     // Méthode pour récupérer les monuments disponibles à un certain horaire et correspondant aux demandes pour un évènement
     static async fetchReco(departement, places, date_debut, heure_debut, exterieur) {
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?departement=${departement}`, {
+            const response = await fetch(`${CONFIG.BASE_URL}monuments_details?capacite_maximale=${places}`, {
                 method: "GET"
             });;
             const data = await response.json();
@@ -136,10 +136,9 @@ class Monument {
             }
             
             // Extraire les IDs des monuments trouvés
-            const monumentIds = data.map(monument => monument.id).join(',');
 
             // Récupération des détails des monuments avec la capacité maximale requise
-            const response2 = await fetch(`${CONFIG.BASE_URL}monuments_details?capacite_maximale=${places}`, {
+            const response2 = await fetch(`${CONFIG.BASE_URL}historic_monuments?departement=${departement}`, {
                 method: "GET"
             });
 
@@ -151,14 +150,15 @@ class Monument {
             if (!data2.length) {
                 throw new Error("Aucun détail de monument correspondant trouvé.");
             }
+            const monumentIds = data2.map(monument => monument.id).join(',');
 
             // Filtrer et relier les données en fonction des ID communs
-            const mergedData = data2.filter(detail => 
-                monumentIds.includes(detail.monument_id.toString()) &&
-                detail.zones_accessibles.includes(exterieur)
+            const mergedData = data.filter(detail => 
+                monumentIds.includes(detail.monument_id.toString()) 
+                //&& detail.zones_accessibles.includes(exterieur)
             );
 
-
+            console.log(mergedData);
             return mergedData;
         } catch (error) {
             console.error("Erreur lors de la récupération des détails du monument :", error);

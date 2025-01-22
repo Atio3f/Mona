@@ -6,13 +6,15 @@ class Panier {
                     id_evenement,
                     id_monument,
                     id_utilisateur,
+                    nb_tickets,
                     paye
                 }) {
-        this.id           = id;
-        this.id_evenement = id_evenement;
-        this.id_monument  = id_monument;
+        this.id             = id;
+        this.id_evenement   = id_evenement;
+        this.id_monument    = id_monument;
         this.id_utilisateur = id_utilisateur;
-        this.paye = paye;
+        this.nb_tickets     = nb_tickets;
+        this.paye           = paye;
     }
 
     // Méthode pour récupérer tous les monuments
@@ -22,12 +24,12 @@ class Panier {
             const data = await response.json();
 
             if (!response.ok || !data) {
-                throw new Error(data.message || "Erreur lors de la récupération des monuments.");
+                throw new Error(data.message || "Erreur lors de la récupération des paniers.");
             }
 
             return data.map((panier) => new Panier(panier));
         } catch (error) {
-            console.error("Erreur lors de la récupération des monuments :", error);
+            console.error("Erreur lors de la récupération des paniers :", error);
             throw error;
         }
     }
@@ -42,11 +44,11 @@ class Panier {
             const data = await response.json();
 
             if (!response.ok || !data)
-                throw new Error(data.message || "Erreur lors de la récupération de l'adresse du monument.");
+                throw new Error(data.message || "Erreur lors de la récupération du panier.");
 
             return data.map((panier) => new Panier(panier)); // Retourne l'adresse de chaque monuments
         } catch (error) {
-            console.error("Erreur lors de la récupération de l'adresse du monument :", error);
+            console.error("Erreur lors de la récupération du panier :", error);
             throw error;
         }
     }

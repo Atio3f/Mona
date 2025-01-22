@@ -4,9 +4,9 @@ import EvenementCard from '../components/EvenementCard';
 import Utilisateur from "../models/Utilisateur";
 import '../css/event.css';
 
-const EventListView = ({given_events} = null) => {
-    const [events   , setEvents] = useState([]);
-    const [creators    , setCreators] = useState({});
+const EventListView = ({ given_events, onBack }) => { // Ajout de `onBack` en props
+    const [events, setEvents] = useState([]);
+    const [creators, setCreators] = useState({});
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -28,20 +28,23 @@ const EventListView = ({given_events} = null) => {
             } finally {
                 setLoading(false);
             }
-        }
+        };
+
         const fetchData = async () => {
             try {
                 if (!given_events) {
                     const allEvents = await Evenement.fetchAll();
                     await initialize_data(allEvents);
-                } else await initialize_data(given_events);
+                } else
+                    await initialize_data(given_events);
             } catch (error) {
                 console.error("Erreur lors de la récupération des événements :", error);
                 setLoading(false);
             }
         };
+
         fetchData();
-    }, []);
+    }, [given_events]);
 
     if (loading)
         return <div>Chargement des événements...</div>;
@@ -54,12 +57,19 @@ const EventListView = ({given_events} = null) => {
     }, {});
 
     return (
-        <div>
-            {Object.keys(groupedEvents).map(category => (
+        <div className="events">
+            <button className="back-button-event" onClick={onBack}>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                    <path d="m142-480 294 294q15 15 14.5 35T435-116q-15 15-35 15t-35-15L57-423q-12-12-18-27t-6-30q0-15 6-30t18-27l308-308q15-15 35.5-14.5T436-844q15 15 15 35t-15 35L142-480Z"/>
+                </svg>
+            </button>
+            {Object.keys(groupedEvents).map((category) => (
                 <div key={category} className="category">
-                    <h2>{category}</h2>
+                    <div className="category-header">
+                        <h2 className="category-title">{category}</h2>
+                    </div>
                     <div className="event-list">
-                        {groupedEvents[category].map(event => (
+                        {groupedEvents[category].map((event) => (
                             <EvenementCard
                                 key={event.id}
                                 event={event}
@@ -71,6 +81,6 @@ const EventListView = ({given_events} = null) => {
             ))}
         </div>
     );
-}
+};
 
 export default EventListView;

@@ -266,20 +266,22 @@ class Evenement {
         }
     }
 
-    static async addEvent(dataCreate, prestaId, idMonument){
+    static async addEvent(dataCreate, prestaId, monument){
+        console.log("gfezg");
             try {
                 const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({                             
+                    body: JSON.stringify({     
+                        "id_user": prestaId ?? -1,
                         "titre": dataCreate["titre"],                      
                         "date_debut": dataCreate["date_debut"],             
                         "date_fin": dataCreate["date_fin"],                 
                         "heure_debut": dataCreate["heure_debut"],     
                         "heure_fin": dataCreate["heure_fin"],                  
-                        "exterieur": dataCreate["exterieur"],              
+                        "exterieur": dataCreate["exterieur"] ? 1 : 0,              
                         "nb_places": dataCreate["nb_places"],              
                         "prix": dataCreate["prix"],                        
                         "description": dataCreate["description"],          
@@ -287,17 +289,20 @@ class Evenement {
                         "statut": dataCreate["statut"],                    
                         "type": dataCreate["type"] ?? "",       
                         "nb_tickets_vendus": dataCreate["nb_tickets_vendus"] ?? 0,
-                        "id_monument": idMonument ?? -1,          
-                        "id_user": prestaId ?? -1,      
+                        "id_monument": monument.id ?? -1,          
                         "statut_approbation": 0,
                         "type_evenement": dataCreate["type_evenement"],    
                         "besoins_logistiques": "", 
                         "conditions_annulation": "",
                         "niveau_sonore_prev": "50 db", 
-                        "besoin_parking": false,
-                        "equipements_specifiques": null, 
+                        "besoin_parking": 50,
+                        "equipements_specifiques": "", 
                         "exigences_sanitaires": "", 
-                        "budget_detaille": ""
+                        "budget_detaille": "",
+                        "note" : 4,
+                        "date_ajout" : new Date(),
+                        "derniere_maj" : new Date(),
+                        "statut" : "EN_ATTENTE"
                     })
                 });
   

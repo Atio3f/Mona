@@ -52,6 +52,7 @@ const Cart = () => {
                 date: eventDetail.date_debut,
                 image: monumentDetail.photoUrl,
                 price: eventDetail.prix,
+                id_evenement: eventDetail.id,
               };
             })
           );

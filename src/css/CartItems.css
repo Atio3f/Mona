@@ -135,3 +135,25 @@ margin:0;
 .checkout-button:hover {
   background-color: #760500; /* Couleur au survol */
 }
+
+/* Copied Message Styling */
+.copied-message {
+  position: absolute;
+  top: -20px;
+  right: 0;
+  background-color: #333;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Show Copied Message */
+.copied-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}

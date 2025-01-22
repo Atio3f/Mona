@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaTrash, FaShare } from "react-icons/fa";
 import PropTypes from "prop-types";
-import "../css/CartItems.css"; // Import the updated CSS file
+import "../css/CartItems.css"; 
 
 const CartItemsList = ({ items, onRemove }) => {
   const [inputValues, setInputValues] = useState(
@@ -12,6 +12,23 @@ const CartItemsList = ({ items, onRemove }) => {
     const numericValue = parseInt(value, 10);
     if (!isNaN(numericValue) && numericValue > 0) {
       setInputValues((prev) => ({ ...prev, [id]: numericValue }));
+    }
+  };
+
+  const [copied, setCopied] = useState(false);
+
+  const handleShareClick = (itemId) => {
+    if (navigator.clipboard) {
+      navigator.clipboard
+        .writeText("http://localhost:3000/evenement/" + itemId)
+        .then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);        })
+        .catch((err) => {
+          console.error("Erreur lors de la copie du lien :", err);
+        });
+    } else {
+      console.error("La fonctionnalité de copie n'est pas supportée par ce navigateur.");
     }
   };
 
@@ -47,11 +64,18 @@ const CartItemsList = ({ items, onRemove }) => {
                 placeholder="1"
                 min="1"
               />
-              <FaShare
-                className="icon share-icon"
-                onClick={() => onRemove(item.id)}
-                title="Partager"
-              />
+              <div className="share-button-container">
+                <FaShare
+                  className="icon share-icon"
+                  onClick={() => handleShareClick(item.id_evenement)}
+                  title="Partager"
+                />
+                {copied && (
+                  <span className={`copied-message ${copied ? "show" : ""}`}>
+                    Lien copié !
+                  </span>
+                )}
+              </div>
               <FaTrash
                 className="icon trash-icon"
                 onClick={() => onRemove(item.id)}
@@ -74,6 +98,7 @@ CartItemsList.propTypes = {
       date: PropTypes.string.isRequired,
       image: PropTypes.string.isRequired,
       price: PropTypes.number.isRequired,
+      id_evenement: PropTypes.number.isRequired,
     })
   ).isRequired,
   onRemove: PropTypes.func.isRequired,

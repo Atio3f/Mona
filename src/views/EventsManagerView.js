@@ -7,6 +7,7 @@ import "../css/EventsManagerView.css"; // Fichier CSS spécifique
 import { Link } from "react-router-dom";
 import logo from "../data/logo.png";
 import texte from "../data/TexteMonaClair.png";
+import "../css/VariablesDeCouleurs.css";
 
 const EventsManagerView = () => {
     const [evenementsUtil, setEvenementsUtil] = useState([]); // Événements de l'utilisateur connecté
@@ -31,7 +32,7 @@ const EventsManagerView = () => {
       <div className="events-manager-view">
         <div className="crud-container">
           <h1>Gestion des événements</h1>
-          <Link to="/createEvent">Créer un événement</Link>
+          <Link to="/createEvent" className="create-event-button">Créer un événement</Link>
           <EventsManagerCRUD evenements={evenementsUtil} />
         </div>
         <ToastContainer autoClose={2000} limit={1}/>

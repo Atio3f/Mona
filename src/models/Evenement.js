@@ -311,7 +311,7 @@ class Evenement {
                 if (!response.ok || !data) {
                     throw new Error(data.message || "Erreur lors de l'ajout d'un évènement.");
                 }*/
-    
+                return response;
             } catch (error) {
                 console.error("Erreur lors de l'ajout d'un évènement.' :", error);
                 throw error;

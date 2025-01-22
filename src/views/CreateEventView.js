@@ -10,9 +10,10 @@ import CreateEventForm from "../components/pop-up/CreateEventForm";
 import { IoAddCircleOutline } from "react-icons/io5";
 import {FaEdit} from "react-icons/fa";
 import ParcheminPopup from "../components/ParcheminPopup";
+import { useNavigate } from "react-router-dom";
 
 const  CreateEventView = () => {
-    
+    const navigate = useNavigate();
     const [region, setRegion] = useState("aucun");
     const [departement, setDepartement] = useState("aucun");
     const [selectedMonument, setSelectedMonument] = useState(null);
@@ -150,7 +151,13 @@ const  CreateEventView = () => {
     }
     const handleValidateNewEvent = () => {
         try{
-            Evenement.addEvent(dataForm, user.id, monument ?? -1);
+            const resultat = Evenement.addEvent(dataForm, user.id, monument ?? -1);
+            if(resultat){
+                alert("Création de l'évènement réussie !");
+                navigate("/myEvents");
+            }else{
+                alert("erreur lors de la création de l'évènement. Veuillez réessayer")
+            }
         }catch{
             toast.error("Erreur lors de la tentative d'ajout de l'évènement");
         }

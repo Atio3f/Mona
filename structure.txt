@@ -1,0 +1,164 @@
+.
+├── package.json
+├── package-lock.json
+├── public
+│   ├── data
+│   │   └── monuments.json
+│   ├── favicon.ico
+│   ├── favicon_old.ico
+│   ├── images
+│   │   ├── Chateau-de-Versailles.jpg
+│   │   ├── fond.jpg
+│   │   └── placeholder-image.webp
+│   ├── index.html
+│   ├── logo192.png
+│   ├── logo512.png
+│   ├── manifest.json
+│   └── robots.txt
+├── README.md
+├── src
+│   ├── App.css
+│   ├── App.js
+│   ├── App.test.js
+│   ├── assets
+│   │   ├── cursor.png
+│   │   ├── escape.jpg
+│   │   ├── fond_odl.jpg
+│   │   ├── fond.png
+│   │   ├── fond_register.svg
+│   │   ├── fond._rognepng.png
+│   │   ├── img.webp
+│   │   ├── monument1.jpg
+│   │   ├── monument2.jpg
+│   │   ├── monument3.jpg
+│   │   └── pup_up1.png
+│   ├── components
+│   │   ├── AdminPanel.jsx
+│   │   ├── AnimatedImage.jsx
+│   │   ├── AuthContext.js
+│   │   ├── CalendarComponent.js
+│   │   ├── CartItems.js
+│   │   ├── Cart.js
+│   │   ├── DateSelector.js
+│   │   ├── DevenirPrestataire.js
+│   │   ├── DisponibiliteCard.js
+│   │   ├── EvenementCardGestion.jsx
+│   │   ├── EvenementCard.jsx
+│   │   ├── EventsManagerCRUD.js
+│   │   ├── Header.js
+│   │   ├── Login.js
+│   │   ├── MonumentCard.js
+│   │   ├── MonumentListItem.js
+│   │   ├── MonumentsManagerCRUD.js
+│   │   ├── NegociationEventBox.js
+│   │   ├── ParcheminPopup.js
+│   │   ├── pop-up
+│   │   │   ├── CreateEventForm.js
+│   │   │   ├── CreateMonumentDetailsForm.js
+│   │   │   ├── EventSearchPopup.jsx
+│   │   │   └── PopupForm.js
+│   │   ├── Register.js
+│   │   ├── SearchBar.js
+│   │   ├── tables
+│   │   │   ├── AppropriationsTable.jsx
+│   │   │   └── UserTable.jsx
+│   │   └── TimelineMonumentDetail.js
+│   ├── config
+│   │   └── config.js
+│   ├── css
+│   │   ├── AdminPanel.css
+│   │   ├── AdminView.css
+│   │   ├── AppropriationsTable.css
+│   │   ├── APropos.css
+│   │   ├── CalendarComponent.css
+│   │   ├── Calendar.css
+│   │   ├── CalendarView.css
+│   │   ├── Cart.css
+│   │   ├── CartItems.css
+│   │   ├── CreateEventForm.css
+│   │   ├── createEventView.css
+│   │   ├── CreateMonumentDetailsForm.css
+│   │   ├── DateSelector.css
+│   │   ├── DevenirPrestataire.css
+│   │   ├── DisponibiliteCard.css
+│   │   ├── ErrorView.css
+│   │   ├── EvenementDetails.css
+│   │   ├── event.css
+│   │   ├── EventSearchPopup.css
+│   │   ├── EventsManagerCRUD.css
+│   │   ├── EventsManagerView.css
+│   │   ├── Header.css
+│   │   ├── HomePage.css
+│   │   ├── HomeView.css
+│   │   ├── Login.css
+│   │   ├── MonumentCard.css
+│   │   ├── MonumentDetails.css
+│   │   ├── MonumentGrid.css
+│   │   ├── MonumentListItem.css
+│   │   ├── MonumentsManagerCRUD.css
+│   │   ├── MonumentsManagerView.css
+│   │   ├── Negociation.css
+│   │   ├── ParcheminPopup.css
+│   │   ├── PopupForm.css
+│   │   ├── PopupFormMonument.css
+│   │   ├── PrivacyPolicy.css
+│   │   ├── Register.css
+│   │   ├── SearchBar.css
+│   │   ├── TagsSelector.css
+│   │   ├── Timeline.css
+│   │   ├── TimelineMonumentDetail.css
+│   │   ├── UserProfile.css
+│   │   ├── UserTable.css
+│   │   └── VariablesDeCouleurs.css
+│   ├── data
+│   │   ├── events.json
+│   │   ├── logo.png
+│   │   ├── monumentAttributes.js
+│   │   ├── monuments.json
+│   │   ├── TexteMonaClair.png
+│   │   └── TexteMona.png
+│   ├── index.css
+│   ├── index.js
+│   ├── logo.svg
+│   ├── models
+│   │   ├── EvenementAndDetails.jsx
+│   │   ├── EvenementDetail.js
+│   │   ├── Evenement.js
+│   │   ├── MonumentAndDetails.js
+│   │   ├── MonumentDetail.js
+│   │   ├── MonumentDisponibilite.js
+│   │   ├── Monument.js
+│   │   ├── Negociation.js
+│   │   ├── Panier.js
+│   │   ├── Permission.js
+│   │   ├── Role.js
+│   │   └── Utilisateur.js
+│   ├── pages
+│   │   └── HomePage.js
+│   ├── reportWebVitals.js
+│   ├── setupTests.js
+│   └── views
+│       ├── AchatView.js
+│       ├── AdminView.jsx
+│       ├── AProposView.js
+│       ├── CalendarView.js
+│       ├── CartView.js
+│       ├── CreateEventView.js
+│       ├── DevenirPrestataireView.js
+│       ├── ErrorView.jsx
+│       ├── EvenementDetailsView.jsx
+│       ├── EventListView.jsx
+│       ├── EventsManagerView.js
+│       ├── HomeView.jsx
+│       ├── MonumentDetails.js
+│       ├── MonumentGridView.js
+│       ├── MonumentsManagerView.js
+│       ├── NegotiationEventView.js
+│       ├── PrivacyPolicyView.js
+│       ├── TimelineView.js
+│       └── UserProfileView.js
+├── structure.txt
+├── tests.txt
+└── test.txt
+
+15 directories, 147 files

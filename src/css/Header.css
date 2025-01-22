@@ -281,7 +281,7 @@
 .notifications-box-no-search {
   position: absolute;
   top: 80px;
-  right: 360px;
+  right: 540px;
   background-color: var(--notification-box);
   border: 1px solid var(--notification-border);
   border-radius: 5px;

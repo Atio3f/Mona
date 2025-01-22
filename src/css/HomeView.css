@@ -75,11 +75,24 @@ body {
 /* Section: Search and Images */
 .search-and-image-section {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 5vw;
+    gap: 5vh;
     padding: 5vh 0;
 }
+.images-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .search-and-image-section {
+        grid-template-columns: 1fr; /* Une seule colonne sur les petits écrans */
+        gap: 3vh;
+    }
+}
+
 
 .left-image,
 .right-image {
@@ -89,9 +102,14 @@ body {
     align-items: center;
 }
 
-.right-image img{
-    width: 280%;
-    max-width: 80vw;
+.right-image {
+    justify-content: flex-end; /* Aligner l'image à droite */
+}
+
+.right-image img,
+.left-image img {
+    width: 100%;
+    max-width: 40vw; /* Ajuster la largeur maximale selon les besoins */
     height: auto;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -100,7 +118,7 @@ body {
 .escape-image,
 .monument-image {
     width: 100%;
-    max-width: 80vw;
+    max-width: 40vw; /* Reduce the maximum width */
     height: auto;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -152,6 +170,15 @@ body {
     margin-bottom: 2vh;
 }
 
+.right-image img {
+    float: right;
+    width: 100%;
+    max-width: 40vw; /* Adjust the maximum width as needed */
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
 /* Media Queries */
 @media (max-width: 768px) {
     .home-header {
@@ -163,10 +190,7 @@ body {
         gap: 1rem;
     }
 
-    .search-and-image-section {
-        flex-direction: column;
-        gap: 3vh;
-    }
+
 
     .escape-image,
     .monument-image {

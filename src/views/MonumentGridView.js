@@ -20,6 +20,7 @@ const MonumentGrid = () => {
   useEffect(() => {
     const fetchMonuments = async () => {
       try {
+        //const monuments = await Monument.fetchReco("Saône-et-Loire", 2 ,new Date(), "00:00:00", false); //Permet de réaliser des tests concernant la sélection de monuments sans avoir à remplir le formulaire d'évènement
         const monuments = await Monument.fetchAll();
         setMonumentList(monuments);
         setFilteredMonuments(monuments);

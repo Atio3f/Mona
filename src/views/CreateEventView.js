@@ -124,22 +124,25 @@ const  CreateEventView = () => {
         setSelectedMonument(monument);
     };
     
+    /**
+     * Gère la récupération depuis la base de données des monuments correspondants aux critères entrés par le prestataire
+     * 
+     * @returns liste des monuments correspondants aux critères du prestataire pour son nouvel évènement
+     * */
     const showListMonuReco = () => {
         if(Object.keys(dataForm).length !== 0){
             const fetchMonuments = async (places, date_debut, heure_debut, exterieur) => {
             try {
                 //On utilise les données entrées par l'utilisateur pour sélectionner les monuments qui lui seront affichés
-
-                //setFilteredMonuments(await Monument.fetchReco(departement, places, date_debut, heure_debut, exterieur));
                 setFilteredMonuments(await Monument.fetchReco(departement, places, date_debut, heure_debut, exterieur));
-                console.log(filteredMonuments);
-                console.log(filteredMonuments);
+                //setFilteredMonuments(await Monument.fetchAll());  //Pour tester le rendu final
+                //console.log(filteredMonuments);
             } catch (error) {
+                setFilteredMonuments([]);
                 console.error("Erreur lors du chargement des monuments :", error);
-                alert("Une erreur est survenue lors du chargement des monuments.");
             }
             };
-            fetchMonuments(dataForm["eventDepartement"], dataForm["placesEvent"], dataForm["date_debut"], dataForm["heure_debut"], dataForm["exterieur"]);
+            fetchMonuments(dataForm["nb_places"], dataForm["date_debut"], dataForm["heure_debut"], dataForm["exterieur"]);
         }else{
             toast.error("Veuillez remplir le formulaire avant.");
         }
@@ -163,7 +166,7 @@ const  CreateEventView = () => {
     const handleSelectMonument = () => {
         console.log("fdfbs");
         console.log(selectedMonument);
-        handleBack();
+        
     }
 
 

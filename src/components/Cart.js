@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import Monument from "../models/Monument";
 import MonumentCard from "../components/MonumentCard";
 import CartItems from "../components/CartItems"; // Import the new CartItems component.
@@ -6,15 +6,22 @@ import "../css/Cart.css";
 import Header from "../components/Header";
 import { useNavigate } from "react-router-dom";
 import CONFIG from "../config/config";
-import Panier from "../models/Panier"
+import Panier from "../models/Panier";
+import EvenementDetail from "../models/EvenementDetail";
+import { AuthContext } from "../components/AuthContext";
 
 const Cart = () => {
   const [monumentList, setMonumentList] = useState([]);
+  const [lieu, setLieu] = useState(null);
+  const [evenement, setEvenement] = useState(null);
+  const [error, setError] = useState(null);
   const [cartItems, setCartItems] = useState([]); // State for cart items.
   const [currentUser, setCurrentUser] = useState(null);
   const navigate = useNavigate();
+  const {user} = useContext(AuthContext);
 
   useEffect(() => {
+
     // Fetch all monuments for suggestions.
     const fetchMonuments = async () => {
       try {
@@ -27,30 +34,88 @@ const Cart = () => {
     };
 
     fetchMonuments();
+  }, []);
 
-    // Load current user from session storage.
-    const user = JSON.parse(sessionStorage.getItem("user"));
-    if (user) {
-      setCurrentUser(user);
-    }
-
-    // Fetch cart items from API and localStorage.
+  // Fetch cart items from API and localStorage.
+  useEffect(() => {
+    if (!user) return; // Ensure user is available
+    console.log("Fetching cart items for user:", user.id); // Log user ID for debugging
+  
     const fetchCartItems = async () => {
       try {
+        console.log("Fetching cart items for user:", user.id); // Log the user ID to check which user's cart is being fetched.
+        
         const response = await Panier.fetchByUserId(user.id);
+        console.log("API Response Status:", response.status); // Log the status of the API response.
+        console.log("API Response Headers:", response.headers); // Log the headers for debugging if necessary.
+        
         if (!response.ok) {
           throw new Error(`Erreur HTTP ! statut : ${response.status}`);
         }
+    
         const apiCartItems = await response.json();
+        console.log("Cart items fetched:", apiCartItems); // Log the fetched cart items to verify the data structure.
+        
+        if (apiCartItems && apiCartItems.length > 0) {
+          console.log("Cart contains items:", apiCartItems.length); // Log how many items are in the cart.
+        } else {
+          console.log("No items found in the cart.");
+        }
+    
         setCartItems(apiCartItems);
       } catch (error) {
         console.error("Erreur lors de la récupération des données du panier :", error);
         alert("Une erreur est survenue lors du chargement du panier.");
       }
     };
-
+  
     fetchCartItems();
-  }, []);
+  }, [user]);
+
+  // Fetch evenement and monument details after cart items are fetched.
+  useEffect(() => {
+    if (cartItems.length === 0) return; // Ensure cartItems is not empty
+
+    const fetchDetails = async () => {
+      const updatedCartItems = [];
+
+      for (const item of cartItems) {
+        const evenementId = item.id_evenement;
+        const monumentId = item.id_monument;
+
+        try {
+          // Fetch evenement details
+          const eventDetail = await EvenementDetail.fetchByEvenementId(evenementId);
+          if (!eventDetail || !eventDetail.id_monument) {
+            throw new Error("Event details or monument ID is missing.");
+          }
+
+          // Fetch monument details
+          const monumentDetail = await Monument.fetchDetailsByMonumentId(monumentId);
+          if (!monumentDetail || !monumentDetail.name) {
+            throw new Error("Monument details missing.");
+          }
+
+          // Create the structure for cart item
+          updatedCartItems.push({
+            id: item.id,
+            monumentName: monumentDetail.name,
+            evenementType: eventDetail.type,
+            evenementDateDebut: eventDetail.date_debut,
+            monumentImage: monumentDetail.image,
+            evenementPrice: eventDetail.price,
+          });
+        } catch (error) {
+          console.error("Erreur lors de la récupération des détails:", error);
+          setError("Une erreur est survenue lors de la récupération des détails.");
+        }
+      }
+
+      setCartItems(updatedCartItems);
+    };
+
+    fetchDetails();
+  }, [cartItems]);
 
   const handleMonumentClick = (monument) => {
     navigate(`/monument/${monument.id}`);

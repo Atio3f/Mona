@@ -45,6 +45,7 @@
   display: flex;
   align-items: center;
   gap: 100px;
+  font-size: "80%";
 }
 
 .icon:hover {
@@ -117,6 +118,7 @@
   border-radius: 20px;
   font-size: 1em; /* Augmentez la taille de la police */
   flex-shrink: 0; /* Empêche de réduire l'élément utilisateur */
+  font-size: "80%";
 }
 
 .header-user-no-search span {
@@ -353,4 +355,16 @@
   cursor: pointer;
   transition: color 0.2s ease;
   font-size:2vh;
+}
+
+.username{
+  font-size: "80%";
+}
+
+.settings-div {
+  font-size:80%;
+}
+
+.user-icon{
+  font-size:100%;
 }

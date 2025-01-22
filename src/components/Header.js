@@ -197,7 +197,7 @@ const Header = ({ onSearch, currentPath }) => {
 
       {cacheRecherche && (
         <>
-          <div className="header-icons-no-search" style={{fontSize: "80%"}}>
+          <div className="header-icons-no-search">
             
             <div className="icon2" onClick={handleGridClick}>            <MdGridOn /> Monuments
             </div>
@@ -237,14 +237,14 @@ const Header = ({ onSearch, currentPath }) => {
           )}
 
           {user ? (
-            <div className="header-user-no-search" style={{fontSize: "80%"}} >
+            <div className="header-user-no-search">
               <div className="user-box">
                 <FaUserCircle
                   className="icon user-icon"
                   onClick={handleProfileClick}
                 />{" "}
                 &nbsp;
-                <span className="username" style={{fontSize: "140%"}} >{user?.prenom || "Invité"}</span>
+                <span className="username">{user?.prenom || "Invité"}</span>
               </div>
               <div className="settings-div icon" onClick={handleSettingsClick}>
                 <FaCog className="settings-icon icon"/> Gestion

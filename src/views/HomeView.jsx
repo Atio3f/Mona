@@ -92,8 +92,9 @@ const HomeView = () => {
                             <img src={logo_text} alt="logo-text" className="logo-text"/>
                         </Link>
                         <div className="actions">
+                            <Link to="/register"><u>Ajouter son premier monument</u></Link>
                             <Link to="/login">Se connecter</Link>
-                            <Link to="/register">S'inscrire</Link>
+
                         </div>
                     </header>
 

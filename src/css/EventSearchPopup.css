@@ -70,7 +70,7 @@
 .search-button {
     width: 100%;
     padding: 10px;
-    background-color: #ff385c;
+    background-color: var(--button-red);
     color: white;
     border: none;
     border-radius: 8px;
@@ -82,7 +82,7 @@
 }
 
 .search-button:hover {
-    background-color: #e03150;
+    background-color: var(--button-hover);
 }
 
 .suggestions-list {

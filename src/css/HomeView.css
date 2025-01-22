@@ -60,7 +60,7 @@ body {
     color: var(--button-hover);
     font-weight: bold;
     transition: color 0.3s ease;
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .actions a:hover {

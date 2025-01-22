@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import Evenement from "../models/Evenement";
 import EvenementCard from '../components/EvenementCard';
-import '../css/event.css';
 import Utilisateur from "../models/Utilisateur";
+import '../css/event.css';
 
 const EventListView = ({given_events} = null) => {
     const [events   , setEvents] = useState([]);
@@ -10,21 +10,37 @@ const EventListView = ({given_events} = null) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        async function fetchEvents() {
-            const data = await Evenement.fetchAll();
-            setEvents(data);
+        const initialize_data = async (data) => {
+            try {
+                setEvents(data);
 
-            const creators = {};
-            await Promise.all(data.map(async (event) => {
-                const user = await Utilisateur.fetchById(event.id_user);
-                creators[event.id] = user[0];
-            }));
-            setCreators(creators);
-            setLoading(false);
+                const creators = {};
+                await Promise.all(
+                    data.map(async (event) => {
+                        const user = await Utilisateur.fetchById(event.id_user);
+                        creators[event.id] = user[0];
+                    })
+                );
+
+                setCreators(creators);
+            } catch (error) {
+                console.error("Erreur lors de l'initialisation des données :", error);
+            } finally {
+                setLoading(false);
+            }
         }
-        if (!given_events)
-            fetchEvents();
-        else setEvents(given_events);
+        const fetchData = async () => {
+            try {
+                if (!given_events) {
+                    const allEvents = await Evenement.fetchAll();
+                    await initializeData(allEvents);
+                } else await initializeData(given_events);
+            } catch (error) {
+                console.error("Erreur lors de la récupération des événements :", error);
+                setLoading(false);
+            }
+        };
+        fetchData();
     }, []);
 
     if (loading)

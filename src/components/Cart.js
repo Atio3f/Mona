@@ -75,33 +75,15 @@ const Cart = () => {
         console.log("Début du processus de suppression pour l'élément ID :", itemId);
         
         // Appel à la méthode deleteByCartId pour supprimer l'élément côté serveur
-        await cartItems.deleteByCartId(itemId);
+        console.log(cartItems);
+        await Panier.deleteByCartId(itemId);
         console.log("Suppression côté serveur réussie.");
 
-        // Mise à jour du panier local
-        const updatedItems = cartItems.filter((item) => item.id !== itemId);
-        setCartItems(updatedItems);
-        localStorage.setItem("cartItems", JSON.stringify(updatedItems)); // Met à jour le local storage.
-        console.log("Mise à jour locale réussie.");
     } catch (error) {
         console.error("Erreur lors de la suppression de l'élément :", error);
         // Vous pouvez afficher un message d'erreur à l'utilisateur ici.
     }
 };
-
-    const fetchCartItems = async () => {
-      try {
-        const response = await Panier.fetchByUserId(user.id);
-        if (!response.ok) throw new Error(`Erreur HTTP : ${response.status}`);
-        const apiCartItems = await response.json();
-        setCartItems(apiCartItems);
-      } catch (error) {
-        console.error("Erreur lors de la récupération des données du panier :", error);
-      }
-    };
-
-  
-
   
   useEffect(() => {
     startAutoScroll(1);

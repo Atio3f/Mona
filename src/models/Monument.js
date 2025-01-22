@@ -133,13 +133,13 @@ class Monument {
 
     static async fetchHistByMonumentId(monumentId) {
         try {
-            console.log("Envoi de la requête pour récupérer les infos du monument...");
+            
             
             const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?id=${monumentId}`);
-            console.log("Réponse reçue, statut : ", response.status);
+            
             
             const data = await response.json();
-            console.log("Données récupérées : ", data);
+            
             
             if (!response.ok || !data) {
                 console.error("Problème avec la réponse :", data);
@@ -156,7 +156,7 @@ class Monument {
                 throw new Error("Données inattendues reçues du serveur.");
             }
             
-            console.log("Infos du monument récupérées avec succès :", monument);
+            
             
             return {
                 id: monument.id,

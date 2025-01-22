@@ -60,7 +60,7 @@
     display: flex;
     justify-content: center;
     width: 100vw;
-    height: 30vh;
+    height:40vh;
     overflow: auto;
     overflow-y: scroll;
     margin-inline: 5px;

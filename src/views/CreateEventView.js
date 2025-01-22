@@ -9,13 +9,12 @@ import { ToastContainer, toast } from "react-toastify";
 import CreateEventForm from "../components/pop-up/CreateEventForm";
 import { IoAddCircleOutline } from "react-icons/io5";
 import {FaEdit} from "react-icons/fa";
+import ParcheminPopup from "../components/ParcheminPopup";
+
 const  CreateEventView = () => {
     
-    const [type_evenement, setEventType] = useState("aucun");
-    const [difficEscape, setDifficEscape] = useState("");
     const [region, setRegion] = useState("aucun");
     const [departement, setDepartement] = useState("aucun");
-    const [date, setDate] = useState("");
     const [selectedMonument, setSelectedMonument] = useState(null);
     const [filteredMonuments, setFilteredMonuments] = useState([]); // Monuments filtrés pour la recherche
     const [formulaireOpen, setFormOpen] = useState(false);
@@ -41,52 +40,30 @@ const  CreateEventView = () => {
         "Mayotte": ["Mayotte"]
     };
     const [user, setUser] = useState(null);
+    const [showValidatePopup, setShowValidatePopup] = useState(false);
+    const [monument, setMonumentActual] = useState(null);
 
     useEffect(() => {
         const storedUser = sessionStorage.getItem("user");
         if (storedUser) {
             setUser(JSON.parse(storedUser));
         }
+    
     }, []);
 
-    const textToDate = (event) => {
-
-        const input = document.querySelector('.date');
-
-        input.type = "date";
-        input.value = date;
-    }
-
-    const dateToText = (event) => {
-        setDate(document.querySelector('.date').value);
-        const input = document.querySelector('.date');
-        input.type = "text";
-        const ajd = new Date();
-        const strAjd = `${ajd.getFullYear()}-${String(ajd.getMonth() + 1).padStart(2, '0')}-${String(ajd.getDate()).padStart(2, '0')}`;
-        if (input.value < strAjd) { //On vérifie si la date rentrée n'est pas antérieure à la date du jour
-            console.log("ERROR");
-            toast.error("Date rentrée déjà passée");
-            input.value = '';
-            setDate(strAjd); //On met la date du jour si jamais la date inscrite est antérieure à la date d'aujourd'hui
-          } else {
-            input.value = document.querySelector('.date').value != "" ? document.querySelector('.date').value.split('-').reverse().join('/') : "Date de l'évènement" ; //On met l'apercu de la date dans l'ordre JJ/MM/AAAA pour garder la cohérence avec celui de l'input(et la lisibilité)
-          }
-        console.log();
-  
-    }
-
+    //UseEffect servant à actualiser les monuments affichés lorsque le formulaire est modifié ou que le département indiqué change
+    useEffect(() => {
+        if(Object.keys(dataForm).length !== 0 & departement != null){
+            showListMonuReco();
+        }
+    }, [dataForm, departement])
 
     const handleChangeForm = () => {
         
         setFormOpen(true);
     }
    
-    const type_evenementChange = () => {
-        setEventType( document.getElementById("type_evenement").value);
-    }
-    const difficEscapeChange = () => {    
-        setDifficEscape( document.getElementById("difficulteEscape").value);
-    }
+    
     const eventRegionChange = (event) => {
         const p =  event.target.value;
         setRegion(p);
@@ -109,9 +86,11 @@ const  CreateEventView = () => {
         
         
     }
-    const eventDepartementChange = () => {
+    /**
+     * Fonction appelé avec le select pour sélectionner les évènements
+     */
+    const eventDepartementChange = async() => {
         setDepartement( document.getElementById("eventDepartement").value);
-        showListMonuReco();
     }
     
     const handleBack = () => {
@@ -146,29 +125,36 @@ const  CreateEventView = () => {
         }else{
             toast.error("Veuillez remplir le formulaire avant.");
         }
-        
-      }
+    }
 
-    const handleSaveNewEvent = (dataEvent) => {
-        console.log(dataEvent);
+
+
+    const handleSaveDataNewEvent = (dataEvent) => {
+        //console.log(dataEvent);
         setDataForm(dataEvent);
         setFormOpen(false);
         
-        /*
-        try{
-            Evenement.addEvent(dataEvent, user.id, -1);
-        }catch{
-            toast.error("Erreur lors de la tentative d'ajout de l'évènement");
-        }
-        */
         
-    }
-    const handleSelectMonument = () => {
-        console.log("fdfbs");
-        console.log(selectedMonument);
         
     }
 
+
+    const handleSelectMonument = (monumentSelect) => {
+        //console.log(monumentSelect);
+        setMonumentActual(monumentSelect);
+        handleValidateNewEventPopup();
+    }
+
+    const handleValidateNewEventPopup = () => {
+        setShowValidatePopup(true);
+    }
+    const handleValidateNewEvent = () => {
+        try{
+            Evenement.addEvent(dataForm, user.id, monument ?? -1);
+        }catch{
+            toast.error("Erreur lors de la tentative d'ajout de l'évènement");
+        }
+    }
 
     return (
     <div className="creationEventCadre" >
@@ -178,7 +164,7 @@ const  CreateEventView = () => {
                 <IoAddCircleOutline className="addEvent" onClick={() => setFormOpen(true)}
                 />}
             {formulaireOpen && <CreateEventForm
-                            onSave={handleSaveNewEvent} 
+                            onSave={handleSaveDataNewEvent} 
                             onClose={() => setFormOpen(false)}
                             dataForm={dataForm}
                             />}
@@ -189,7 +175,7 @@ const  CreateEventView = () => {
                 </div>
             )}
 
-            <form id="formCreateEvent" >
+           
                 
             <div >
                 <h4 className={Object.keys(dataForm).length !== 0 && !selectedMonument ? "" : "hidden"}>Recommandation de monument correspondant aux critères : </h4>
@@ -219,7 +205,7 @@ const  CreateEventView = () => {
                                     key={monument.id}
                                     monument={monument}
                                     onClick={() => handleMonumentClick(monument)}
-                                    onSelect={() => handleSelectMonument}
+                                    onSelect={(monument) => handleSelectMonument(monument)}
                                 />
                                 ))
                             ) : (
@@ -242,8 +228,27 @@ const  CreateEventView = () => {
                         }
                     </div>
                 </div>
-                </form>
-
+                <ParcheminPopup
+                    isOpen={showValidatePopup}
+                    title="Finalisation de création d'évènement"
+                    content={
+                    <div>
+                        <p>Voulez-vous vraiment choisir ce monument pour finaliser la création ?</p>
+                        <div className="popup-buttons">
+                        <button className="confirm-button" onClick={handleValidateNewEvent}>
+                            Oui
+                        </button>
+                        <button
+                            className="cancel-button"
+                            onClick={() => setShowValidatePopup(false)}
+                        >
+                            Non
+                        </button>
+                        </div>
+                    </div>
+                    }
+                    onClose={() => setShowValidatePopup(false)}
+                />
         </div>
     </div>);
 }

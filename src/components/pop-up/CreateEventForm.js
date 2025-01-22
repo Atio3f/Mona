@@ -99,7 +99,6 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
                         </option>
                         <option value="EscapeGame">Escape Game</option>
                         <option value="ChasseTresor">Chasse au Trésor</option>
-                        <option value="Theatre">Pièce de théâtre</option>
                         <option value="Autre">Autre</option>
                     </select>)
         }else{

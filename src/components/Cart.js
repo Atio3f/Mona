@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext, useRef } from "react";
 import Monument from "../models/Monument";
-import MonumentCard from "../components/MonumentCard";
+import EvenementCard from "../components/EvenementCard";
 import CartItems from "../components/CartItems";
 import "../css/Cart.css";
 import { useNavigate } from "react-router-dom";
@@ -9,7 +9,7 @@ import { AuthContext } from "../components/AuthContext";
 import EvenementDetail from "../models/EvenementDetail";
 
 const Cart = () => {
-  const [monumentList, setMonumentList] = useState([]);
+  const [evenementList, setEvenementList] = useState([]);
   const [cartItems, setCartItems] = useState([]); // State for cart items.
   const [loading, setLoading] = useState(true); // State for loading animation
   const [error, setError] = useState(null);
@@ -20,16 +20,16 @@ const Cart = () => {
 
   
   useEffect(() => {
-    const fetchMonuments = async () => {
+    const fetchEvenements = async () => {
       try {
-        const monuments = await Monument.fetchAll();
-        setMonumentList(monuments);
+        const evenements = await EvenementDetail.fetchAll();
+        setEvenementList(evenements);
       } catch (error) {
-        console.error("Erreur lors du chargement des monuments :", error);
+        console.error("Erreur lors du chargement des evenements :", error);
       }
     };
 
-    fetchMonuments();
+    fetchEvenements();
   }, []);
 
   // Fetch cart items.
@@ -104,8 +104,8 @@ const handleCheckout = async () => {
     return stopAutoScroll;
   }, []);
 
-  const handleMonumentClick = (monument) => {
-    navigate(`/monument/${monument.id}`);
+  const handleEvenementClick = (evenement) => {
+    navigate(`/evenement/${evenement.id}`);
   };
   
   const handleMiddleMouseScroll = (e) => {
@@ -181,12 +181,13 @@ const handleCheckout = async () => {
           onMouseEnter={stopAutoScroll}
           onMouseLeave={() => startAutoScroll(1)}
         >
-          {monumentList.length > 0 ? (
-            monumentList.map((monument) => (
-              <MonumentCard
-                key={monument.id}
-                monument={monument}
-                onClick={() => handleMonumentClick(monument)}
+          {evenementList.length > 0 ? (
+            evenementList.map((evenement) => (
+              <EvenementCard
+                key={evenement.id}
+                user={user}
+                event={evenement}
+                onClick={() => handleEvenementClick(evenement)}
                 className="cart-suggest-event"
               />
             ))

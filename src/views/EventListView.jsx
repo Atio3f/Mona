@@ -22,9 +22,9 @@ const EventListView = ({given_events} = null) => {
             setCreators(creators);
             setLoading(false);
         }
-        if (!given_events) {
+        if (!given_events)
             fetchEvents();
-        } else setEvents(given_events);
+        else setEvents(given_events);
     }, []);
 
     if (loading)

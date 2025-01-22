@@ -92,9 +92,8 @@ const HomeView = () => {
                             <img src={logo_text} alt="logo-text" className="logo-text"/>
                         </Link>
                         <div className="actions">
-                            <Link to="/register"><u>Ajouter son premier monument</u></Link>
+                            <Link to="/register"><u>Ajourer son premier monument</u></Link>
                             <Link to="/login">Se connecter</Link>
-
                         </div>
                     </header>
 
@@ -146,7 +145,7 @@ const HomeView = () => {
 
                         <div className="events-section">
                             <h1>Découvrez nos événements</h1>
-                            <div className="events2">
+                            <div className="events">
                                 <div className="event">
                                     <img src="/path/to/event1.jpg" alt="Événement 1" className="event-image"/>
                                     <h3>Visites nocturnes</h3>
@@ -164,6 +163,7 @@ const HomeView = () => {
                                 </div>
                             </div>
                         </div>
+
                 </section>
 
                 </>

@@ -60,7 +60,7 @@ body {
     color: var(--button-hover);
     font-weight: bold;
     transition: color 0.3s ease;
-    font-size: 1rem;
+    font-size: 0.9rem;
 }
 
 .actions a:hover {
@@ -81,7 +81,7 @@ body {
     gap: 5vw;
     padding: 5vh 0;
     overflow: hidden;
-    margin-top: 15%;
+    margin-top: 30%;
 }
 
 .left-image img {

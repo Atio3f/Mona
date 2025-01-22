@@ -110,7 +110,7 @@ body {
 /* Section: Popup */
 .popup-container {
     position: relative;
-    background: white;
+    top: 40%;
     width: 40vw;
     height: 4vh;
     border-radius: 8px;

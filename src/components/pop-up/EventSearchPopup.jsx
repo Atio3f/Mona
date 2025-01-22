@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FaSearch } from "react-icons/fa";
 import { GoLocation } from "react-icons/go";
 import "../../css/EventSearchPopup.css";
@@ -25,8 +25,26 @@ const regionsFrance = [
 ];
 
 const EventSearchPopup = ({ onSearch }) => {
-    const [filters, setFilters] = useState({ region: "", date_debut: "", date_fin: "", prix: "" });
+    const [filters, setFilters] = useState({
+        region: "",
+        date_debut: "",
+        date_fin: "",
+        prix: "",
+    });
     const [suggestions, setSuggestions] = useState([]);
+
+    // Charger les données depuis le sessionStorage
+    useEffect(() => {
+        const storedFilters = sessionStorage.getItem("eventSearchFilters");
+        if (storedFilters) {
+            setFilters(JSON.parse(storedFilters));
+        }
+    }, []);
+
+    // Mettre à jour le sessionStorage à chaque changement de filtre
+    useEffect(() => {
+        sessionStorage.setItem("eventSearchFilters", JSON.stringify(filters));
+    }, [filters]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;

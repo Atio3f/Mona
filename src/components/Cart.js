@@ -87,6 +87,17 @@ const Cart = () => {
         // Vous pouvez afficher un message d'erreur à l'utilisateur ici.
     }
 };
+
+const handleCheckout = async () => {
+  try {
+      await Panier.handleCheckout(user.id);
+      alert("Votre commande a été validée !");
+  } catch (error) {
+      console.error("Erreur lors de la validation :", error);
+      alert("Une erreur est survenue lors de la validation.");
+  }
+};
+
   
   useEffect(() => {
     startAutoScroll(1);
@@ -96,11 +107,7 @@ const Cart = () => {
   const handleMonumentClick = (monument) => {
     navigate(`/monument/${monument.id}`);
   };
-  const handleCheckout = async () => {
-    alert("Commande validée !");
-    // Logic for reservation and clearing cart
-
-  }
+  
   const handleMiddleMouseScroll = (e) => {
     if (e.button !== 1) return;
 
@@ -148,7 +155,7 @@ const Cart = () => {
           <h1 className="cart-title">Panier</h1>
           <h2 className="cart-subtitle">
             {cartItems.length === 0 && !loading
-              ? "Votre panier est vide."
+              ? ""
               : "Voici vos événements sélectionnés :"}
           </h2>
         </div>
@@ -159,7 +166,7 @@ const Cart = () => {
         )}
       </div>
       <div className="checkout-section">
-        <button className="checkout-button" onClick={handleCheckout}>
+        <button className="checkout-button" onClick={() => handleCheckout(user.id)}>
           Passer la commande
         </button>
       </div>

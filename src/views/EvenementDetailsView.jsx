@@ -86,7 +86,7 @@ const EvenementDetailsView = ({ onBack }) => {
         // Appel de la méthode insertPanier
         const successMessage = await Panier.insertPanier(panierData);
 
-        alert(successMessage); // Afficher le message de succès retourné
+        console.log(successMessage); // Afficher le message de succès retourné
         window.location.href = `/cart?reference=${panierData.id_evenement}`;
       } catch (error) {
         console.error("Erreur lors de l'ajout au panier :", error);

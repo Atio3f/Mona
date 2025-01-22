@@ -1,34 +1,30 @@
 /* EventSearchPopup Styles */
 
 .event-search-popup {
-    position: absolute; /* Position absolue pour être indépendant */
-    top: 50%; /* Centre verticalement */
-    left: 100%; /* Déplace légèrement vers la gauche */
-    transform: translate(-120%, -50%); /* Ajuste pour centrer */
-    z-index: 3; /* Priorité sur les autres éléments */
-    background: rgba(255, 255, 255, 0.95); /* Fond blanc semi-transparent pour lisibilité */
-    color: #333; /* Couleur du texte */
-    border-radius: 10px; /* Arrondi pour l'esthétique */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombre pour la mise en valeur */
-    display: block; /* Forcer l'affichage */
-    visibility: visible; /* S'assurer qu'il est visible */
-    width: 70%; /* Ajuster la largeur */
-    height: auto; /* Ajuster la hauteur */
-    padding: 20px; /* Ajouter des marges internes */
-    overflow: visible; /* S'assurer que rien n'est coupé */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    font-family: Arial, sans-serif;
 }
 
-
 .event-search-popup h2 {
-    font-size: 22px;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
     color: #333;
-    margin-bottom: 8px;
+    font-weight: bold;
 }
 
 .event-search-popup p {
-    font-size: 14px;
-    color: #555;
+    font-size: 0.9rem;
     margin-bottom: 20px;
+    color: #555;
 }
 
 .form-group {
@@ -39,19 +35,21 @@
 .form-group label {
     display: block;
     margin-bottom: 5px;
+    font-size: 0.8rem;
     color: #555;
-    font-size: 12px;
     font-weight: bold;
     text-transform: uppercase;
 }
 
-.form-group input {
+.form-group input,
+.form-group select {
     width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 14px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
 }
+
 
 .form-group input:focus {
     outline: none;
@@ -59,32 +57,49 @@
     box-shadow: 0 0 4px rgba(255, 56, 92, 0.5);
 }
 
+.form-group-row {
+    display: flex;
+    gap: 10px;
+}
+
 .search-button {
     width: 100%;
     padding: 10px;
-    background-color: var(--button-red);
+    background-color: #ff385c;
     color: white;
     border: none;
-    border-radius: 5px;
-    font-size: 16px;
+    border-radius: 8px;
+    font-size: 1.2rem;
     font-weight: bold;
     cursor: pointer;
+    margin-top: 10px;
     transition: background-color 0.3s ease;
 }
 
 .search-button:hover {
-    background-color: var(--button-hover);
+    background-color: #e03150;
 }
 
 .suggestions-list {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    border: 1px solid #ccc;
+    margin-top: 5px;
+    list-style: none;
+    border: 1px solid #ddd;
+    background-color: white;
     max-height: 150px;
     overflow-y: auto;
-    background: #fff;
+    border-radius: 5px;
+    padding: 0;
 }
+
+.suggestions-list li {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.suggestions-list li:hover {
+    background-color: #f0f0f0;
+}
+
 
 .suggestion-item {
     display: flex;

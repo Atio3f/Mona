@@ -33,8 +33,8 @@ const EventListView = ({given_events} = null) => {
             try {
                 if (!given_events) {
                     const allEvents = await Evenement.fetchAll();
-                    await initializeData(allEvents);
-                } else await initializeData(given_events);
+                    await initialize_data(allEvents);
+                } else await initialize_data(given_events);
             } catch (error) {
                 console.error("Erreur lors de la récupération des événements :", error);
                 setLoading(false);

@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import "../css/event.css"
 import React from "react";
-import { FaEdit, FaSearch } from "react-icons/fa";
+import { FaEdit, FaSearch, FaTrash } from "react-icons/fa";
 import { AiOutlineMessage } from "react-icons/ai";
 
 const EvenementCardGestion = ({ event, moment }) => {
@@ -15,7 +15,6 @@ const EvenementCardGestion = ({ event, moment }) => {
         return  y * Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
     }
 
-    console.log(moment);
     return (
         <div className="eventListe">
             <div className="event-image-container"><div className={"badgeEvent " + event.type_evenement ?? ""}>{event.type_evenement ?? "type non défini"}</div></div>
@@ -43,21 +42,18 @@ const EvenementCardGestion = ({ event, moment }) => {
                         console.log("Favori marqué");
                     }}/>
                 </div>
-                <div className="icon-button">
+                {/*<div className="icon-button">
                     <AiOutlineMessage className="icon-button-presta" color="gray" onClick={(e) => {
                         e.stopPropagation();
                         console.log("Favori marqué");
                     }}/>
-                </div>
-                <button
-                    className="icon-button"
-                    onClick={(e) => {
+                </div>*/}
+                <div className="icon-button">
+                    <FaTrash className="icon-button-presta" color="gray" onClick={(e) => {
                         e.stopPropagation();
                         console.log("Favori marqué");
-                    }}
-                >
-                    ❤️
-                </button>
+                    }}/>
+                </div>
             </div>
         </div>
     );

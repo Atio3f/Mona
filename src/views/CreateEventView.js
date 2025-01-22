@@ -18,7 +18,7 @@ const  CreateEventView = () => {
     const [departement, setDepartement] = useState("aucun");
     const [selectedMonument, setSelectedMonument] = useState(null);
     const [filteredMonuments, setFilteredMonuments] = useState([]); // Monuments filtrés pour la recherche
-    const [formulaireOpen, setFormOpen] = useState(false);
+    const [formulaireOpen, setFormOpen] = useState(true);
     const [dataForm, setDataForm] = useState({});
     const dicoRegionDepart = {
         "Auvergne-Rhône-Alpes": ["Ain", "Allier", "Ardèche", "Cantal", "Drôme", "Isère", "Loire", "Haute-Loire", "Puy-de-Dôme", "Rhône", "Savoie", "Haute-Savoie"],
@@ -134,7 +134,7 @@ const  CreateEventView = () => {
         //console.log(dataEvent);
         setDataForm(dataEvent);
         setFormOpen(false);
-        
+        toast.info("Indiquez maintenant une région à cibler pour vos recherches.");
         
         
     }

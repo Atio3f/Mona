@@ -107,10 +107,10 @@ const HomeView = () => {
                                 {showPopup && (
                                     <motion.div
                                         className="popup-container"
-                                        initial={{ scale: 0.8, opacity: 0 }}
-                                        animate={{ scale: 1, opacity: 1 }}
-                                        transition={{ duration: 0.8, ease: "easeInOut" }}
-                                        style={{ overflow: "visible" }} // Permettre le défilement
+                                        initial={{scale: 0.8, opacity: 0}}
+                                        animate={{scale: 1, opacity: 1}}
+                                        transition={{duration: 0.8, ease: "easeInOut"}}
+                                        style={{overflow: "visible"}} // Permettre le défilement
                                     >
                                         <EventSearchPopup onSearch={fetchEvents}/>
                                     </motion.div>
@@ -123,48 +123,56 @@ const HomeView = () => {
                     </main>
                     {/* Section À propos placée en dehors de <main> */}
                     <section id="apropos" className="apropos-section">
-                        <h1>À propos de Mona</h1>
-                        <p>
-                            Mona transforme la découverte des monuments historiques en une
-                            expérience interactive. Que vous soyez visiteur, propriétaire de
-                            monument ou prestataire d'événements, découvrez comment Mona peut
-                            enrichir vos expériences culturelles.
-                        </p>
                         <div className="user-types">
                             <div className="user-type">
+                                <img src="/path/to/icon1.png" alt="Icon Visiteurs" className="icon"/>
                                 <h2>Visiteurs</h2>
-                                <p>
-                                    Explorez des événements uniques organisés dans des monuments :
-                                    visites guidées, escape games, projections, et plus encore.
-                                </p>
+                                <p>Explorez des événements uniques dans des monuments : visites guidées, escape games,
+                                    projections, etc.</p>
                             </div>
                             <div className="user-type">
+                                <img src="/path/to/icon2.png" alt="Icon Propriétaires" className="icon"/>
                                 <h2>Propriétaires de monuments</h2>
-                                <p>
-                                    Mettez en avant votre patrimoine, proposez des événements,
-                                    et attirez de nouveaux visiteurs grâce à Mona.
-                                </p>
+                                <p>Mettez en avant votre patrimoine et attirez de nouveaux visiteurs.</p>
                             </div>
                             <div className="user-type">
+                                <img src="/path/to/icon3.png" alt="Icon Prestataires" className="icon"/>
                                 <h2>Prestataires d'événements</h2>
-                                <p>
-                                    Collaborez avec des monuments historiques pour créer des
-                                    expériences inoubliables et culturelles.
-                                </p>
+                                <p>Créez des expériences culturelles inoubliables en collaboration avec des
+                                    monuments.</p>
                             </div>
                         </div>
-                        <div className="call-to-action">
-                            <Link to="/register" className="boutton-pas-discret">
-                                Rejoignez-nous dès maintenant !
-                            </Link>
+
+                        <div className="events-section">
+                            <h1>Découvrez nos événements</h1>
+                            <div className="events2">
+                                <div className="event">
+                                    <img src="/path/to/event1.jpg" alt="Événement 1" className="event-image"/>
+                                    <h3>Visites nocturnes</h3>
+                                    <p>Plongez dans l'histoire lors de visites à thème captivantes.</p>
+                                </div>
+                                <div className="event">
+                                    <img src="/path/to/event2.jpg" alt="Événement 2" className="event-image"/>
+                                    <h3>Escape games</h3>
+                                    <p>Défiez vos amis avec des énigmes palpitantes dans des lieux historiques.</p>
+                                </div>
+                                <div className="event">
+                                    <img src="/path/to/event3.jpg" alt="Événement 3" className="event-image"/>
+                                    <h3>Projections immersives</h3>
+                                    <p>Profitez de projections qui mettent en valeur l'histoire des lieux.</p>
+                                </div>
+                            </div>
                         </div>
-                    </section>
+                </section>
+
                 </>
-            ) : (
+                ) : (
                 <EventListView given_events={events}/>
-            )}
-        </div>
-    );
+    )
+}
+</div>
+)
+    ;
 
 };
 

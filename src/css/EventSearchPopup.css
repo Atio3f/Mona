@@ -3,7 +3,7 @@
 .event-search-popup {
     position: absolute; /* Position absolue pour être indépendant */
     top: 50%; /* Centre verticalement */
-    left: 110%; /* Déplace légèrement vers la gauche */
+    left: 100%; /* Déplace légèrement vers la gauche */
     transform: translate(-120%, -50%); /* Ajuste pour centrer */
     z-index: 3; /* Priorité sur les autres éléments */
     background: rgba(255, 255, 255, 0.95); /* Fond blanc semi-transparent pour lisibilité */
@@ -56,7 +56,7 @@
 .form-group input:focus {
     outline: none;
     border-color: #ff385c;
-    box-shadow: 0px 0px 4px rgba(255, 56, 92, 0.5);
+    box-shadow: 0 0 4px rgba(255, 56, 92, 0.5);
 }
 
 .search-button {

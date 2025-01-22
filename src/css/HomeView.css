@@ -89,10 +89,18 @@ body {
     align-items: center;
 }
 
+.right-image img{
+    width: 280%;
+    max-width: 80vw;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
 .escape-image,
 .monument-image {
     width: 100%;
-    max-width: 40vw;
+    max-width: 80vw;
     height: auto;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);

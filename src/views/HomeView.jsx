@@ -88,8 +88,8 @@ const HomeView = () => {
                 <>
                     <header className="home-header">
                         <Link to="/monuments" className="logo-container">
-                            <img src={logo} alt="logo" className="logo" />
-                            <img src={logo_text} alt="logo-text" className="logo-text" />
+                            <img src={logo} alt="logo" className="logo"/>
+                            <img src={logo_text} alt="logo-text" className="logo-text"/>
                         </Link>
                         <div className="actions">
                             <Link to="/login">Se connecter</Link>
@@ -101,29 +101,27 @@ const HomeView = () => {
                         {/* Section recherche */}
                         <section className="search-and-image-section">
                             <div className="left-image">
-                                <img src={escape1} alt="Escape Event" className="escape-image" />
+                                <img src={monument1} alt="Monument" className="monument-image"/>
                             </div>
                             <div className="search-container">
                                 {showPopup && (
                                     <motion.div
                                         className="popup-container"
-                                        initial={{scale: 0.8, opacity: 0}}
-                                        animate={{scale: 1, opacity: 1}}
-                                        transition={{duration: 0.8, ease: "easeInOut"}}
-                                        style={{overflow: "visible"}} // Permettre le défilement
+                                        initial={{ scale: 0.8, opacity: 0 }}
+                                        animate={{ scale: 1, opacity: 1 }}
+                                        transition={{ duration: 0.8, ease: "easeInOut" }}
+                                        style={{ overflow: "visible" }} // Permettre le défilement
                                     >
                                         <EventSearchPopup onSearch={fetchEvents}/>
                                     </motion.div>
-
                                 )}
                             </div>
                             <div className="right-image">
-                                <img src={monument1} alt="Monument" className="monument-image"/>
+                                <img src={escape1} alt="Escape Event" className="escape-image"/>
                             </div>
                         </section>
                     </main>
-
-                    {/* Section explication */}
+                    {/* Section À propos placée en dehors de <main> */}
                     <section id="apropos" className="apropos-section">
                         <h1>À propos de Mona</h1>
                         <p>
@@ -163,10 +161,11 @@ const HomeView = () => {
                     </section>
                 </>
             ) : (
-                <EventListView given_events={events} />
+                <EventListView given_events={events}/>
             )}
         </div>
     );
+
 };
 
 export default HomeView;

@@ -70,35 +70,47 @@ body {
 /* Main Content */
 .main-content {
     padding-top: 12vh; /* Pour éviter de chevaucher le header */
+    overflow-y: auto; /* Enable vertical scrolling */
+    height: 150vh; /* Adjust height to fit within the viewport */
 }
 
-/* Section: Search and Images */
 .search-and-image-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5vh;
-    padding: 5vh 0;
-}
-
-.left-image,
-.right-image {
-    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 5vw;
+    padding: 5vh 0;
+    overflow: hidden;
 }
 
-.left-image img,
-.right-image img {
+.left-image img {
     width: 100%;
-    max-width: 40vw;
+    max-width: 120vw;
     height: auto;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.escape-image,
+.right-image img {
+    max-width: 160vw;
+    min-width: 50vw;
+    margin-top: 60vh;
+    margin-left: 10vw;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+.escape-image {
+    width: 100%;
+    max-width: 40vw;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20%; /* Increased value to move the image much lower */
+}
+
 .monument-image {
     width: 100%;
     max-width: 40vw;
@@ -107,29 +119,22 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* Section: Popup */
-.popup-container {
-    position: relative;
-    top: 40%;
-    width: 40vw;
-    height: 4vh;
-    border-radius: 8px;
-    padding: 2rem;
-    margin-top: 300px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    z-index: 1001;
-}
+
 
 /* Section: About */
-/* Section: About */
+
 .apropos-section {
-    background-color: #fff;
-    padding: 10vh 10vw;
+    padding: 10vh;
     text-align: center;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     border-radius: 10px;
-    margin-top: 10vh;
+    margin-top: 5vh;
     scroll-margin-top: 15vh; /* Ajustement pour le scroll */
+    background-image: url("../assets/fond.png");
+    background-size: cover; /* L'image couvre toute la fenêtre */
+    background-position: top left;
+    background-repeat: no-repeat; /* Évite que l'image se répète */
+    min-width: 100vw;
 }
 
 .apropos-section h1 {

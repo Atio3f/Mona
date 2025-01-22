@@ -22,6 +22,7 @@ import Home from "./views/HomeView";
 import EvenementDetail from "./views/EvenementDetailsView";
 import AProposView from "./views/AProposView";
 import HomeView from "./views/HomeView";
+import DevenirPrestataire from "./views/DevenirPrestataireView";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -71,6 +72,7 @@ function App() {
           <Route path="/admin" element={<AdminView />} />
           <Route path="/evenement/:evenementId" element={<EvenementDetail/>} />
           <Route path="/aPropos" element={<AProposView/>} />
+          <Route path="/devenirPrestataire" element={<DevenirPrestataire />} />
         </Routes>
       </div>
     </div>

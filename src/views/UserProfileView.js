@@ -182,7 +182,8 @@ const UserProfile = () => {
     }
   };
 
-  const handleDevenirProprio = () => {
+  const handleDevenirPrestataire = () => {
+    navigate("/devenirPrestataire")
   }
 
   const handleAddMonument = () => {
@@ -302,7 +303,7 @@ const UserProfile = () => {
           <button className="logout-button" onClick={handleAddMonument}>
             Devenir propriétaire de monument
           </button>
-          <button className="logout-button" onClick={handleDevenirProprio}>
+          <button className="logout-button" onClick={handleDevenirPrestataire}>
             Devenir prestataire d'évènement
           </button>
           </div>

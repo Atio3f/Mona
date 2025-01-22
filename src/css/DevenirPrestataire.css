@@ -1,0 +1,95 @@
+/* Style général */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Papyrus", "Arial", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #3a3a3a; /* Couleur texte sombre */
+  }
+  
+  /* Conteneur principal */
+  .devenir-prestataire-wrapper {
+    text-align: center;
+    width: 100%;
+  }
+  
+  /* Conteneur principal */
+  .devenir-prestataire-container {
+    background-size: cover;
+    border: 5px solid #8b4513; /* Brun foncé */
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    padding: 40px 30px;
+    padding-top: 15px;
+    text-align: center;
+    background-color: #f5f5dc; /* Beige clair */
+  }
+  
+  /* Titre */
+  .devenir-prestataire-container h2 {
+    margin-bottom: 20px;
+    color: #8b4513; /* Brun foncé */
+    font-size: 24px;
+  }
+  
+  /* Champ de formulaire */
+  .devenir-prestataire-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #d2b48c; /* Brun clair */
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background: #fffaf0; /* Ivoire */
+  }
+  
+  /* Focus sur champ */
+  .devenir-prestataire-container input:focus {
+    outline: none;
+    border: 2px solid #8b4513; /* Brun foncé */
+    box-shadow: 0 0 5px rgba(139, 69, 19, 0.5);
+    padding: 9px;
+  }
+  
+  /* Bouton de validation */
+  .boutton-pas-discret {
+    font-weight: bold;
+    margin-top: 10px;
+    padding: 12px;
+    width: 100%;
+    background: #b22222; /* Rouge profond */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    color: #fff; /* Blanc */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  
+  /* Hover sur bouton */
+  .boutton-pas-discret:hover {
+    background: #8b0000; /* Rouge foncé */
+    transform: scale(1.05);
+  }
+  
+  /* Messages d'erreur ou de validation */
+  .message {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+  }
+  
+  /* Couleur de succès */
+  .message.success {
+    color: #5f9ea0; /* Bleu sarcelle */
+  }
+  
+  /* Couleur d'erreur */
+  .message.error {
+    color: #b22222; /* Rouge profond */
+  }
+  

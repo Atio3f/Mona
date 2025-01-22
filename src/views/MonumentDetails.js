@@ -53,9 +53,9 @@ const MonumentDetails = ({ monument, onBack }) => {
         <div className="left-column">
           <div className="monument-header">
             <h1 className="monument-title">{monument.name}</h1>
-            <div className="ratings">
+            {/*<div className="ratings">
               <FaHeart className="like" /> {monument.note}
-            </div>
+            </div>*/}
           </div>
           <p className="monument-address">
             <GiPositionMarker /> {monument.adresse}

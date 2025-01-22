@@ -18,11 +18,10 @@ const Cart = () => {
   const [cartItems, setCartItems] = useState([]); // State for cart items.
   const [currentUser, setCurrentUser] = useState(null);
   const navigate = useNavigate();
-  const {user} = useContext(AuthContext);
+  const { user } = useContext(AuthContext);
 
+  // Fetch all monuments for suggestions.
   useEffect(() => {
-
-    // Fetch all monuments for suggestions.
     const fetchMonuments = async () => {
       try {
         const monuments = await Monument.fetchAll();
@@ -43,32 +42,24 @@ const Cart = () => {
   
     const fetchCartItems = async () => {
       try {
-        console.log("Fetching cart items for user:", user.id); // Log the user ID to check which user's cart is being fetched.
+        // Fetch cart items from the API
+        const apiCartItems = await Panier.fetchByUserId(user.id);
         
-        const response = await Panier.fetchByUserId(user.id);
-        console.log("API Response Status:", response.status); // Log the status of the API response.
-        console.log("API Response Headers:", response.headers); // Log the headers for debugging if necessary.
-        
-        if (!response.ok) {
-          throw new Error(`Erreur HTTP ! statut : ${response.status}`);
-        }
-    
-        const apiCartItems = await response.json();
-        console.log("Cart items fetched:", apiCartItems); // Log the fetched cart items to verify the data structure.
+        // Log the cart items for debugging
+        console.log("Cart items fetched:", apiCartItems);
         
         if (apiCartItems && apiCartItems.length > 0) {
-          console.log("Cart contains items:", apiCartItems.length); // Log how many items are in the cart.
+          setCartItems(apiCartItems); // Update the cart items state
         } else {
           console.log("No items found in the cart.");
+          setCartItems([]); // Ensure cart is empty if no items
         }
-    
-        setCartItems(apiCartItems);
       } catch (error) {
         console.error("Erreur lors de la récupération des données du panier :", error);
         alert("Une erreur est survenue lors du chargement du panier.");
       }
     };
-  
+
     fetchCartItems();
   }, [user]);
 
@@ -99,11 +90,11 @@ const Cart = () => {
           // Create the structure for cart item
           updatedCartItems.push({
             id: item.id,
-            monumentName: monumentDetail.name,
-            evenementType: eventDetail.type,
-            evenementDateDebut: eventDetail.date_debut,
-            monumentImage: monumentDetail.image,
-            evenementPrice: eventDetail.price,
+            name: monumentDetail.name,
+            type: eventDetail.type,
+            date: eventDetail.date_debut,
+            image: monumentDetail.image,
+            price: eventDetail.price,
           });
         } catch (error) {
           console.error("Erreur lors de la récupération des détails:", error);
@@ -188,7 +179,6 @@ const Cart = () => {
     localStorage.removeItem("cartItems");
     alert("Panier vidé avec succès !");
   };
-  
 
   return (
     <div className="cart-page">

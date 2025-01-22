@@ -79,7 +79,8 @@ const EvenementDetailsView = ({ onBack }) => {
           id_evenement: evenement.id,
           id_monument: evenement.id_monument,
           id_utilisateur: user.id, // ID de l'utilisateur depuis AuthContext
-          nb_tickets: 1, 
+          nb_tickets: 1,
+          paye: 'false',
         };
         console.log(panierData);
         // Appel de la méthode insertPanier
@@ -89,7 +90,7 @@ const EvenementDetailsView = ({ onBack }) => {
         window.location.href = `/cart?reference=${panierData.id_evenement}`;
       } catch (error) {
         console.error("Erreur lors de l'ajout au panier :", error);
-        alert("Erreur : " + (error.message || "Une erreur est survenue."));
+        // alert("Erreur : " + (error.message || "Une erreur est survenue."));
       }
     } else {
       handleOpenPopup();  // Open the login popup if not logged in
@@ -177,10 +178,10 @@ const EvenementDetailsView = ({ onBack }) => {
               <p>Vous devez être connecté afin de faire une réservation</p>
               <div className="popup-buttons">
                 <button className="confirm-button" onClick={login}>
-                  Oui
+                  Se connecter
                 </button>
                 <button className="cancel-button" onClick={handleClosePopup}>
-                  Non
+                  Annuler
                 </button>
               </div>
             </div>

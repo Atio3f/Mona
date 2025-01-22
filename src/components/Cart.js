@@ -15,6 +15,22 @@ const Cart = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+
+    // Fetch cart items from API and localStorage.
+    const fetchCartItems = async () => {
+      try {
+        const response = await Panier.fetchByUserId(user.id);
+        if (!response.ok) {
+          throw new Error(`Erreur HTTP ! statut : ${response.status}`);
+        }
+        const apiCartItems = await response.json();
+        setCartItems(apiCartItems);
+      } catch (error) {
+        console.error("Erreur lors de la récupération des données du panier :", error);
+        alert("Une erreur est survenue lors du chargement du panier.");
+      }
+    };
+
     // Fetch all monuments for suggestions.
     const fetchMonuments = async () => {
       try {
@@ -33,21 +49,6 @@ const Cart = () => {
     if (user) {
       setCurrentUser(user);
     }
-
-    // Fetch cart items from API and localStorage.
-    const fetchCartItems = async () => {
-      try {
-        const response = await Panier.fetchByUserId(user.id);
-        if (!response.ok) {
-          throw new Error(`Erreur HTTP ! statut : ${response.status}`);
-        }
-        const apiCartItems = await response.json();
-        setCartItems(apiCartItems);
-      } catch (error) {
-        console.error("Erreur lors de la récupération des données du panier :", error);
-        alert("Une erreur est survenue lors du chargement du panier.");
-      }
-    };
 
     fetchCartItems();
   }, []);

@@ -132,7 +132,9 @@ class Monument {
             const data = await response.json();
 
             if (!response.ok || !data) {
+                
                 throw new Error(data.message || "Erreur lors de la récupération des détails du monument.");
+                
             }
             
             // Extraire les IDs des monuments trouvés
@@ -148,7 +150,8 @@ class Monument {
 
             const data2 = await response2.json();
             if (!data2.length) {
-                throw new Error("Aucun détail de monument correspondant trouvé.");
+                //throw new Error("Aucun détail de monument correspondant trouvé.");
+                return [];
             }
             
             //Données conservées lors de la fusion des 2 tables

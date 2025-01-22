@@ -41,7 +41,10 @@ const MonumentCard = ({ monument, onClick, onSelect }) => {
         {onSelect ? <>
             <button
               className="icon-button"
-              onClick={onSelect}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect();
+              }}
             >
               ➕
             </button>

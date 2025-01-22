@@ -112,11 +112,12 @@ class Panier {
             console.log("ID du panier à supprimer :", cartId);
     
             // Envoi de la requête DELETE à l'API
-            const response = await fetch(`${CONFIG.BASE_URL}panier?id=${cartId}`, {
+            const response = await fetch(`${CONFIG.BASE_URL}panier`, {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json",
                 },
+                body: JSON.stringify({id: cartId})
             });
     
             console.log("Réponse brute reçue :", response);
@@ -126,7 +127,7 @@ class Panier {
             console.log("Données JSON extraites :", data);
     
             // Vérifier le statut de la réponse
-            if (!response.ok) {
+            if (!response.ok || !data) {
                 console.error("Erreur signalée par l'API :", data.message || "Statut non OK");
                 throw new Error(data.message || "Erreur lors de la suppression de l'élément du panier");
             }

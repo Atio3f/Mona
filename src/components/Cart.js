@@ -77,6 +77,9 @@ const Cart = () => {
         // Appel à la méthode deleteByCartId pour supprimer l'élément côté serveur
         console.log(cartItems);
         await Panier.deleteByCartId(itemId);
+        setCartItems(cartItems.filter((item) => {
+          return item.id !== itemId;
+        }));
         console.log("Suppression côté serveur réussie.");
 
     } catch (error) {

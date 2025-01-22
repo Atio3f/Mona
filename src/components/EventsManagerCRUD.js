@@ -32,13 +32,14 @@ const EventsManagerCRUD = () => {
 
                     // Mettre à jour les événements triés
                     setEvenementsUtil(sortedData);
-
+                    console.log(data);
                     // Diviser en événements passés et futurs
                     const currentDate = new Date();
-                    setEvenementsHisto(sortedData.filter((event) => new Date(event.date) < currentDate));
-                    setEvenementsAVenir(sortedData.filter((event) => new Date(event.date) >= currentDate));
+                    setEvenementsHisto(sortedData.filter((event) => new Date(event.date_debut) < currentDate));
+                    setEvenementsAVenir(sortedData.filter((event) => new Date(event.date_debut) >= currentDate));
                 })
                 .catch(() => toast.error("Erreur lors du chargement des événements."));
+                
         } else {
             toast.warn("Accès refusé.");
         }
@@ -78,16 +79,7 @@ const EventsManagerCRUD = () => {
                         </button>
                         {historiqueEventsOpen && (
                             <div className="listEvents">
-                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
-                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
-                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
-                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
-                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
-                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
-                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
-                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
-                                <EvenementCardGestion event={new Evenement()} type={"histo"}/>
-
+                                
                                 {evenementsHisto.length > 0 ? (
                                     evenementsHisto.map((evenement) => (
                                         <EvenementCardGestion event={evenement} type={"histo"}/>
@@ -121,7 +113,6 @@ const EventsManagerCRUD = () => {
                         </button>
                         {aVenirEventsOpen && (
                             <div className="listEvents">
-                                <EvenementCardGestion event={new Evenement()} type={"aVenir"}/>
 
                                 {evenementsAVenir.length > 0 ? (
                                     evenementsAVenir.map((evenement) => (

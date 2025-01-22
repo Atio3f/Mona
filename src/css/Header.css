@@ -47,6 +47,16 @@
   gap: 100px;
 }
 
+.icon:hover {
+  color: var(--icon-hover); /* Orange clair */
+}
+
+.icon {
+  color: var(--medium-grey); /* Gris foncé */
+  font-size: 1.5em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
 
 .notification-wrapper {
   position: relative;

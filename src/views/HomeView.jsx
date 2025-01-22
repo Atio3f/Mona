@@ -9,6 +9,7 @@ import EventSearchPopup from "../components/pop-up/EventSearchPopup";
 import "../css/HomeView.css";
 import CONFIG from "../config/config";
 import Evenement from "../models/Evenement";
+import EventListView from "./EventListView";
 
 const HomeView = () => {
     const [events, setEvents] = useState([]);
@@ -16,12 +17,9 @@ const HomeView = () => {
     const [showPopup, setShowPopup] = useState(false);
 
     const fetchEvents = async (filters) => {
-        console.log("Filter envoyés : " + filters);
         try {
             const queryParams = new URLSearchParams(filters).toString();
             const url = `${CONFIG.BASE_URL}monument_evenement?${queryParams}`;
-
-            console.log("URL : " + url);
 
             const response = await fetch(url, {
                 method: "GET",
@@ -35,7 +33,6 @@ const HomeView = () => {
 
             const text = await response.text();
             if (text.trim() === "") {
-                console.warn("Réponse vide reçue de l'API.");
                 setEvents([]);
                 setShowResults(true);
                 return;
@@ -73,91 +70,101 @@ const HomeView = () => {
                 event.budget_detaille
             ));
 
-            setEvents(transformedEvents); // Mise à jour de l'état avec des objets Evenement
-            console.log(transformedEvents);
+            setEvents(transformedEvents);
             setShowResults(true);
         } catch (error) {
             console.error("Erreur lors de la recherche :", error);
         }
     };
 
-
-
     useEffect(() => {
-        // Affiche le popup après 500 ms
         const timeout = setTimeout(() => setShowPopup(true), 500);
         return () => clearTimeout(timeout);
     }, []);
 
     return (
         <div className="home-view">
-            {/* Header */}
-            <header className="home-header">
-                <Link to="/monuments" className="logo-container">
-                    <img src={logo} alt="logo" className="logo" />
-                    <img src={logo_text} alt="logo-text" className="logo-text" />
-                </Link>
-                <div className="actions">
-                    <Link to="/login">Se connecter</Link>
-                    <Link to="/register">S'inscrire</Link>
-                </div>
-            </header>
+            {!showResults ? (
+                <>
+                    <header className="home-header">
+                        <Link to="/monuments" className="logo-container">
+                            <img src={logo} alt="logo" className="logo" />
+                            <img src={logo_text} alt="logo-text" className="logo-text" />
+                        </Link>
+                        <div className="actions">
+                            <Link to="/login">Se connecter</Link>
+                            <Link to="/register">S'inscrire</Link>
+                        </div>
+                    </header>
 
-            {/* Main Content */}
-            <main className="main-content">
-                <section className="search-and-image-section">
-                    {/* Image à gauche */}
-                    <div className="left-image">
-                        <img src={escape1} alt="Escape Event" className="escape-image"/>
-                    </div>
-
-                    {/* Formulaire de recherche */}
-                    <div className="search-container">
-                        {showPopup && (
-                            <motion.div
-                                className="popup-container"
-                                initial={{ scale: 0.8, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                transition={{
-                                    duration: 0.8, // Rendre l'animation plus rapide (en secondes)
-                                    ease: "easeInOut", // Utiliser une courbe d'accélération/décélération standard
-                                }}
-                            >
-                                <EventSearchPopup onSearch={fetchEvents} />
-                            </motion.div>
-                        )}
-
-                    </div>
-
-
-                    {/* Image à droite */}
-                    <div className="right-image">
-                        <img src={monument1} alt="Monument" className="monument-image"/>
-                    </div>
-                </section>
-
-                {/* Résultats affichés uniquement après la recherche */}
-                {showResults && (
-                    <section className="results">
-                        <h2>Résultats de la recherche</h2>
-                        {events.length > 0 ? (
-                            <div className="events-list">
-                                {events.map((event) => (
-                                    <div key={event.id} className="event-item">
-                                        <h3>{event.titre}</h3>
-                                        <p>{event.description}</p>
-                                        <p>
-                                            {event.prix}€ - {event.nb_places} places disponibles
-                                        </p>
-                                    </div>
-                                ))}
+                    <main className="main-content">
+                        {/* Section recherche */}
+                        <section className="search-and-image-section">
+                            <div className="left-image">
+                                <img src={escape1} alt="Escape Event" className="escape-image" />
                             </div>
-                        ) : (
-                            <p>Aucun événement trouvé</p>
-                        )}
+                            <div className="search-container">
+                                {showPopup && (
+                                    <motion.div
+                                        className="popup-container"
+                                        initial={{scale: 0.8, opacity: 0}}
+                                        animate={{scale: 1, opacity: 1}}
+                                        transition={{duration: 0.8, ease: "easeInOut"}}
+                                        style={{overflow: "visible"}} // Permettre le défilement
+                                    >
+                                        <EventSearchPopup onSearch={fetchEvents}/>
+                                    </motion.div>
+
+                                )}
+                            </div>
+                            <div className="right-image">
+                                <img src={monument1} alt="Monument" className="monument-image"/>
+                            </div>
+                        </section>
+                    </main>
+
+                    {/* Section explication */}
+                    <section id="apropos" className="apropos-section">
+                        <h1>À propos de Mona</h1>
+                        <p>
+                            Mona transforme la découverte des monuments historiques en une
+                            expérience interactive. Que vous soyez visiteur, propriétaire de
+                            monument ou prestataire d'événements, découvrez comment Mona peut
+                            enrichir vos expériences culturelles.
+                        </p>
+                        <div className="user-types">
+                            <div className="user-type">
+                                <h2>Visiteurs</h2>
+                                <p>
+                                    Explorez des événements uniques organisés dans des monuments :
+                                    visites guidées, escape games, projections, et plus encore.
+                                </p>
+                            </div>
+                            <div className="user-type">
+                                <h2>Propriétaires de monuments</h2>
+                                <p>
+                                    Mettez en avant votre patrimoine, proposez des événements,
+                                    et attirez de nouveaux visiteurs grâce à Mona.
+                                </p>
+                            </div>
+                            <div className="user-type">
+                                <h2>Prestataires d'événements</h2>
+                                <p>
+                                    Collaborez avec des monuments historiques pour créer des
+                                    expériences inoubliables et culturelles.
+                                </p>
+                            </div>
+                        </div>
+                        <div className="call-to-action">
+                            <Link to="/register" className="boutton-pas-discret">
+                                Rejoignez-nous dès maintenant !
+                            </Link>
+                        </div>
                     </section>
-                )}
-            </main>
+                </>
+            ) : (
+                <EventListView given_events={events} />
+            )}
         </div>
     );
 };

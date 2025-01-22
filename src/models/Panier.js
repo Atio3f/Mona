@@ -53,27 +53,54 @@ class Panier {
 
     static async insertPanier(panierData) {
         try {
+            console.log("Début de la requête pour insérer dans le panier.");
+        
+            // Construction du corps de la requête
+            const requestBody = {
+                id_evenement: panierData.id_evenement,
+                id_monument: panierData.id_monument,
+                id_utilisateur: panierData.id_utilisateur,
+                nb_tickets: panierData.nb_tickets,
+                paye: panierData.paye,
+            };
+        
+            console.log("Objet requestBody construit :", requestBody);
+        
+            // Log des propriétés individuelles pour plus de clarté
+            console.log("Détails individuels :");
+            console.log("id_evenement :", panierData.id_evenement);
+            console.log("id_monument :", panierData.id_monument);
+            console.log("id_utilisateur :", panierData.id_utilisateur);
+            console.log("nb_tickets :", panierData.nb_tickets);
+        
+            // Envoi de la requête
             const response = await fetch(`${CONFIG.BASE_URL}panier`, {
-                method: "POST",  // HTTP method for adding items to the cart
+                method: "POST",
                 headers: {
-                    "Content-Type": "application/json",  // Specify the content type
+                    "Content-Type": "application/json",
                 },
-                body: JSON.stringify(panierData),  // Send the panierData as the request body
+                body: JSON.stringify(requestBody),
             });
         
-            // Parse the response
-            const data = await response.json();
+            console.log("Réponse brute reçue :", response);
         
-            // Check if the response is OK and contains success flag
-            if (!response.ok || !data.success) {
+            // Vérifier si la réponse peut être convertie en JSON
+            const data = await response.json();
+            console.log("Données JSON extraites :", data);
+        
+            // Vérifier le statut de la réponse
+            if (!response.ok) {
+                console.error("Erreur signalée par l'API :", data.message || "Statut non OK");
                 throw new Error(data.message || "Erreur lors de l'ajout dans le panier");
             }
         
-            return data.message;  // Return the success message if everything is fine
+            console.log("Ajout au panier réussi :", data.message);
+            return data.message; // Message de succès
         } catch (error) {
-            console.error("Erreur lors de l'insertion dans le panier :", error);
-            throw error;  // Re-throw the error after logging it
+            console.error("Erreur capturée :", error);
+            throw error; // Relancer l'erreur pour une gestion en amont
         }
+        
         
     }
     

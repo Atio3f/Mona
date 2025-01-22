@@ -108,7 +108,7 @@ const Header = ({ onSearch, currentPath }) => {
 
   return (
     <div className="header">
-      <Link to="/monuments" className="logo-container">
+      <Link to="/" className="logo-container">
         <img src={logo} alt="Logo du projet" className="project-logo" />
       </Link>
 
@@ -198,18 +198,18 @@ const Header = ({ onSearch, currentPath }) => {
       {cacheRecherche && (
         <>
           <div className="header-icons-no-search" style={{fontSize: "80%"}}>
-
-            <div className="icon" onClick={handleGridClick}>
-              <MdGridOn /> Monuments
+            
+            <div className="icon2" onClick={handleGridClick}>            <MdGridOn /> Monuments
             </div>
 
 
-            <div className="icon" onClick={handleCartClick}>
+
+            <div className="icon2" onClick={handleCartClick}>
               <FaShoppingBag /> Panier
             </div>
 
             <div className="notification-wrapper-no-search">
-              <div className="icon bell-div" onClick={toggleNotifications}>
+              <div className="icon2" onClick={toggleNotifications}>
                 <FaBell className="notification-icon" /> Notifications
                 <span className="notification-badge-no-search">
                   {notifications.length}

@@ -14,7 +14,7 @@ header {
   flex-shrink: 0;
 }
 
-.app-content {
+.main-app-content {
   flex: 1;
   padding: 20px;
 }

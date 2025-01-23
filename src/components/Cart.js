@@ -13,6 +13,7 @@ const Cart = () => {
   const [cartItems, setCartItems] = useState([]); // State for cart items.
   const [loading, setLoading] = useState(true); // State for loading animation
   const [error, setError] = useState(null);
+  const [cartItemQuantity, setCartItemQuantity] = useState(null);
   const { user } = useContext(AuthContext);
   const navigate = useNavigate();
   const suggestionsRef = useRef(null);
@@ -105,13 +106,18 @@ const Cart = () => {
     }
   };
 
+  const handleUpdatePanier = async (filtered_item) => {
+    setCartItemQuantity(filtered_item)
+  };
+
 const handleCheckout = async () => {
   try {
     // Update all cart items
     for (const item of cartItems) {
-      await handleUpdatePanier(item);
+      console.log("Updating panier with item:", cartItemQuantity);
+      const response = await Panier.update(cartItemQuantity);
+      console.log("API Response:", response);
     }
-
     // Proceed with checkout
     await Panier.handleCheckout(user.id);
   } catch (error) {
@@ -167,15 +173,6 @@ const handleCheckout = async () => {
 
   const stopAutoScroll = () => {
     clearInterval(autoScrollInterval.current);
-  };
-
-  const handleUpdatePanier = async (filtered_item) => {
-    try {
-      console.log(filtered_item);
-      await Panier.update(filtered_item);
-    } catch (error) {
-      console.error("Erreur lors de la mise à jour du panier :", error);
-    }
   };
 
   return (

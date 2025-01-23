@@ -235,19 +235,19 @@ class Panier {
             }
 
             const panier = panierArray[0];
-
+            console.log("tickets : " + cart.nb_tickets);
             const requestBody = {
                 id: panier.id,
                 id_evenement: panier.id_evenement,
                 id_monument: panier.id_monument,
                 id_utilisateur: panier.id_utilisateur,
                 nb_tickets: cart.nb_tickets,
-                paye: panier.paye !== undefined ? panier.paye : false, // Ensure paye is a boolean
+                paye: cart.paye ? 1 : 0, // Ensure paye is a boolean
             };
 
             console.log("Request Payload:", JSON.stringify(requestBody, null, 2));
             console.log("tickets : " + cart.nb_tickets);
-            const response = await fetch(`${CONFIG.BASE_URL}paye_panier`, {
+            const response = await fetch(`${CONFIG.BASE_URL}panier`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

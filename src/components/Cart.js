@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import Panier from "../models/Panier";
 import { AuthContext } from "../components/AuthContext";
 import EvenementDetail from "../models/EvenementDetail";
+import ParcheminPopup from "./ParcheminPopup";
 
 const Cart = () => {
   const [evenementList, setEvenementList] = useState([]);
@@ -19,6 +20,17 @@ const Cart = () => {
   const suggestionsRef = useRef(null);
   const autoScrollInterval = useRef(null);
 
+  const reservation = () => {
+    navigate("/profile");
+  };
+
+  const continuer = () => {
+    navigate("/event");
+  };
+
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const handleOpenPopup = () => setIsPopupOpen(true);
+  const handleClosePopup = () => setIsPopupOpen(false);
   
   useEffect(() => {
     const fetchEvenements = async () => {
@@ -235,6 +247,25 @@ const handleCheckout = async () => {
           )}
         </div>
       </div>
+      {isPopupOpen && (
+        <ParcheminPopup
+          isOpen={isPopupOpen}
+          title="Achats confirmés."
+          content={
+            <div>
+              <div className="popup-buttons">
+                <button className="confirm-button" onClick={reservation}>
+                  Voir mes réservations.
+                </button>
+                <button className="cancel-button" onClick={continuer}>
+                  Continuer mes achats.
+                </button>
+              </div>
+            </div>
+          }
+          onClose={handleClosePopup}
+        />
+      )}
     </div>
   );
 };

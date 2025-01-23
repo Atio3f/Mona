@@ -13,10 +13,10 @@ const EvenementCard = ({ event,onClick }) => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        console.log(event.id_user);
+        //console.log(event.id_user);
         const userEvent = await Utilisateur.fetchById(event.id_user);
         setUser(userEvent);
-        console.log(userEvent);
+        //console.log(userEvent);
       }
       catch(error) {
         console.log(userEvent);
@@ -27,6 +27,17 @@ const EvenementCard = ({ event,onClick }) => {
     fetchUser();
   }, [event]);
     
+  const handleAjoutPanier = () => {
+    if (!current_user) navigate("/login");
+    else
+      Panier.insertPanier({
+        id_evenement: event.id,
+        id_monument: event.id_monument,
+        id_utilisateur: current_user.id,
+        nb_tickets: 1,
+        paye: 0,
+      });
+  }
 
     if (!userEvent || !event) return null;
 
@@ -48,8 +59,11 @@ const EvenementCard = ({ event,onClick }) => {
           <div className="prix">
            <strong className="strongClass">Prix : </strong><p>{event.prix} €
           </p></div>
-          <div className="actions" onClick={console.log("ça marche")}>
-            
+          <div className="actions" >
+            <button className="actionsClick" onClick={(e) => {
+              e.stopPropagation();
+              handleAjoutPanier();
+              }}>AJOUTER AU PANIER</button>
           </div>
           {/*<div className="actions">
             <button

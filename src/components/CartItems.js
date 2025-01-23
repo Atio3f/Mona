@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FaTrash, FaShare } from "react-icons/fa";
 import PropTypes from "prop-types";
 import "../css/CartItems.css"; 
-import Panier from "../models/Panier";
+import Panier from "../models/Panier";import { use } from "react";
 
 const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) => {  const [inputValues, setInputValues] = useState(
     items.reduce((acc, item) => ({ ...acc, [item.id]: 1 }), {})

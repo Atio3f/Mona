@@ -43,10 +43,19 @@ const UserProfile = () => {
   const [userHasMonument, setUserHasMonument] = useState(false);
   const [monumentDetails, setMonumentDetails] = useState([]);
   const [showMonumentForm, setShowMonumentForm] = useState(false); // État pour gérer le formulaire
+  const [cartItemQuantity, setCartItemQuantity] = useState();
+
+
+  const handleUpdatePanier = async (filtered_item) => {
+        setCartItemQuantity(filtered_item);
+  };
+
 
    // Fetch cart items.
    useEffect(() => {
     if (!user) return;
+
+    
 
     const fetchCartItems = async () => {
       try {
@@ -59,7 +68,7 @@ const UserProfile = () => {
               return {
                 id: item.id,
                 name: monumentDetail.name,
-                type: eventDetail.type,
+                eventTitle: eventDetail.titre !== undefined ? eventDetail.titre : false,
                 date: eventDetail.date_debut,
                 image: monumentDetail.photoUrl,
                 price: eventDetail.prix,
@@ -370,7 +379,7 @@ const UserProfile = () => {
 
 
 
-          <CartItems items={cartItems} onRemove={handleRemoveItem} isUserProfileView={true} />
+          <CartItems items={cartItems} onRemove={handleRemoveItem} isUserProfileView={true} onUpdatePanier={handleUpdatePanier}/>
 
 {/* Bouton d'ajout de monument */}
 {user.role === 4 && !userHasMonument && (

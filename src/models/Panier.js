@@ -71,6 +71,8 @@ class Panier {
         }
     }
 
+
+    //Permet d'insérer des éléments dans le panier
     static async insertPanier(panierData) {
         try {
             console.log("Début de la requête pour insérer dans le panier.");

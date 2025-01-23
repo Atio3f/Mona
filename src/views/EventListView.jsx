@@ -12,7 +12,8 @@ const EventListView = ({ given_events, onBack }) => { // Ajout de `onBack` en pr
     useEffect(() => {
         const initialize_data = async (data) => {
             try {
-                setEvents(data);
+                const currentDate = new Date();
+                setEvents(data.filter(((event) => new Date(event.date_debut) >= currentDate)));
 
                 const creators = {};
                 await Promise.all(

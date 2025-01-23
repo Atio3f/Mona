@@ -19,7 +19,11 @@ const EventsManagerCRUD = () => {
     const [selectedMonument, setSelectedMonument] = useState(null);
     const navigate = useNavigate();
 
-    // Charger les événements en fonction de l'utilisateur
+    /**
+     * Charger les événements en fonction de l'utilisateur
+     * sépare les évènements dont la date de début est antérieure à la date du jour(dans evenementsHisto) des autres(dans evenementsAVenir)
+     * */
+
     useEffect(() => {
         const user = JSON.parse(sessionStorage.getItem("user"));
         if (user && user.role === 3) {
@@ -35,6 +39,7 @@ const EventsManagerCRUD = () => {
                     console.log(data);
                     // Diviser en événements passés et futurs
                     const currentDate = new Date();
+                    console.log(currentDate);
                     setEvenementsHisto(sortedData.filter((event) => new Date(event.date_debut) < currentDate));
                     setEvenementsAVenir(sortedData.filter((event) => new Date(event.date_debut) >= currentDate));
                 })

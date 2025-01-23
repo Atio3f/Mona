@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaTrash, FaShare } from "react-icons/fa";
 import PropTypes from "prop-types";
 import "../css/CartItems.css"; 
+import Panier from "../models/Panier";
 
 const CartItemsList = ({ items, onRemove }) => {
   const [inputValues, setInputValues] = useState(
@@ -9,8 +10,11 @@ const CartItemsList = ({ items, onRemove }) => {
   );
 
   const handleInputChange = (id, value) => {
+    const filtered_item = items.filter((item) => item.id === id);
     const numericValue = parseInt(value, 10);
     if (!isNaN(numericValue) && numericValue > 0) {
+      filtered_item.nb_tickets = numericValue;
+      Panier.update(filtered_item);
       setInputValues((prev) => ({ ...prev, [id]: numericValue }));
     }
   };

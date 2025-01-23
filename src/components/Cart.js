@@ -77,20 +77,31 @@ const Cart = () => {
   const handleRemoveItem = async (itemId) => {
     try {
         console.log("Début du processus de suppression pour l'élément ID :", itemId);
-        
+
         // Appel à la méthode deleteByCartId pour supprimer l'élément côté serveur
         console.log(cartItems);
         await Panier.deleteByCartId(itemId);
+
+        // Mise à jour de l'état local en filtrant l'élément supprimé
         setCartItems(cartItems.filter((item) => {
-          return item.id !== itemId;
+            return item.id !== itemId;
         }));
         console.log("Suppression côté serveur réussie.");
+
+        // Suppression de l'élément du sessionStorage
+        const sessionKey = `cartItem_${itemId}`; // Define a session key pattern
+        if (sessionStorage.getItem(sessionKey)) {
+            sessionStorage.removeItem(sessionKey);
+            console.log(`Élément avec ID ${itemId} supprimé de sessionStorage.`);
+        } else {
+            console.log(`Aucun élément trouvé dans sessionStorage avec la clé ${sessionKey}.`);
+        }
 
     } catch (error) {
         console.error("Erreur lors de la suppression de l'élément :", error);
         // Vous pouvez afficher un message d'erreur à l'utilisateur ici.
     }
-};
+  };
 
 const handleCheckout = async () => {
   try {

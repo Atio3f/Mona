@@ -188,6 +188,30 @@ class Panier {
             throw error; // Relancer l'erreur pour une gestion en amont
         }
     }
+
+    static async update(cart) {
+        try {
+            const response = await fetch(`${CONFIG.BASE_URL}panier`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(cart)
+            });
+            // Vérifier si la réponse peut être convertie en JSON
+            const data = await response.json();
+
+            // Vérifier le statut de la réponse
+            if (!response.ok || !data) {
+                console.error("Erreur signalée par l'API :", data.message || "Statut non OK");
+                throw new Error(data.message || "Erreur lors de la suppression de l'élément du panier");
+            }
+            return data.message;
+        } catch (error) {
+            console.error("Erreur capturée :", error);
+            throw error; // Relancer l'erreur pour une gestion en amont
+        }
+    }
     
     
     

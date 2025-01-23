@@ -370,7 +370,7 @@ const UserProfile = () => {
 
 
 
-          <CartItems items={cartItems} onRemove={handleRemoveItem} />
+          <CartItems items={cartItems} onRemove={handleRemoveItem} isUserProfileView={true} />
 
 
 

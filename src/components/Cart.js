@@ -48,6 +48,7 @@ const Cart = () => {
             apiCartItems.map(async (item) => {
               const eventDetail = await EvenementDetail.fetchByEvenementId(item.id_evenement);
               const monumentDetail = await Monument.fetchHistByMonumentId(item.id_monument);
+              console.log(item.id);
               return {
                 id: item.id,
                 name: monumentDetail.name,
@@ -56,6 +57,7 @@ const Cart = () => {
                 image: monumentDetail.photoUrl,
                 price: eventDetail.prix,
                 id_evenement: eventDetail.id,
+                isUserProfileView: false,
               };
             })
           );
@@ -106,10 +108,8 @@ const Cart = () => {
 const handleCheckout = async () => {
   try {
       await Panier.handleCheckout(user.id);
-      alert("Votre commande a été validée !");
   } catch (error) {
       console.error("Erreur lors de la validation :", error);
-      alert("Une erreur est survenue lors de la validation.");
   }
 };
 
@@ -177,7 +177,7 @@ const handleCheckout = async () => {
         {loading ? (
           <div className="loading-animation">Chargement...</div>
         ) : (
-          <CartItems items={cartItems} onRemove={handleRemoveItem} />
+          <CartItems items={cartItems} onRemove={handleRemoveItem} isUserProfileView={false} />
         )}
       </div>
       <div className="checkout-section">

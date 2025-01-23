@@ -54,23 +54,43 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
                 [name]: e.target.value,
             }));
     }
+
+    /**
+     * 
+     */
     const handleNext = () => {
         //console.log("TEST " + currentAttribute.key);
         console.log(formData);
         if (currentAttribute.type === "checkbox") {
             formData[currentAttribute.key] = formData[currentAttribute.key] || false;   //Pour ne pas avoir à cocher la case d'une checkbox pour pouvoir continuer le formulaire
         }
+
         if(formData[currentAttribute.key] || formData[currentAttribute.key] === false){
-            if (currentIndex < attributes.length - 1) {
+            //Vérification que la date entrée ne soit pas une date antérieure à la date du jour
+            if(currentAttribute.type === "date" && formData[currentAttribute.key] < new Date().toLocaleDateString("fr-CA")){
+                toast.warning("Veuillez rentrer une date future");
+                //Change la valeur de la date entrée en la date du jour si la date rentrée n'est pas valide
+                setFormData((prevData) => ({
+                    ...prevData,
+                    [currentAttribute.key]: new Date().toLocaleDateString("fr-CA"), // Format YYYY-MM-DD
+                }));
+            }
+            else if (currentIndex < attributes.length - 1) {
+                if(currentAttribute.key.includes("debut")){
+                    setFormData((prevData) => ({
+                        ...prevData,
+                        [attributes[currentIndex+1].key]: formData[currentAttribute.key], // Format YYYY-MM-DD
+                    }));
+
+                }
                 setCurrentIndex(currentIndex + 1);
                 setTimeout(() => {
                     inputRef.current?.focus();  // Applique le focus après le changement d'index
                 }, 50);
             }
-        }
-            
+        }  
         else{
-            toast.error("Veuillez rentrer une valeur");
+            toast.warning("Veuillez rentrer une valeur");
         }
     };
 

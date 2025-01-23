@@ -37,7 +37,11 @@ class Monument {
         this.associated_manager = associated_manager;
     }
 
-    // Méthode pour récupérer tous les monuments
+   
+    /**
+     * Méthode pour récupérer tous les monuments sans filtre depuis la BDD
+     * @returns un array contenant tous les monuments de la BDD
+     */
     static async fetchAll() {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}historic_monuments`);
@@ -54,7 +58,12 @@ class Monument {
         }
     }
 
-    // Méthode pour récupérer le nom d'un monument par son ID
+    
+    /**
+     * Méthode pour récupérer l'adresse d'un monument par son ID depuis la BDD
+     * @param {*} id id du monument recherché
+     * @returns l'adresse du monument recherché
+     */
     static async fetchAdresseById(id) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?id=${id}`);
@@ -78,7 +87,11 @@ class Monument {
 
 
 
-    // Méthode pour récupérer les monuments liés à un utilisateur
+    /**
+     * Méthode pour récupérer les monuments d'un utilisateur spécifique(propriétaire de monument) à partir de son id
+     * @param {*} userId id de l'utilisateur dont l'on veut les monuments associés
+     * @returns un array contenant les monuments dont l'utilisateur avec l'id en paramètre est le propriétaire
+     */
     static async fetchHistMonumentByUserId(userId) {
         try {
             const monument_details = await fetch(`${CONFIG.BASE_URL}monuments_details?utilisateur_id=${userId}`);
@@ -106,7 +119,12 @@ class Monument {
         }
     }
 
-    // Méthode pour récupérer les détails d'un monument spécifique
+    /**
+     * Méthode pour récupérer la table monuments_details pour un monument spécifique depuis la BDD
+     * La table monuments_details contient les données entrées par les propriétaires de monuments
+     * @param {*} monumentId id du monument recherché
+     * @returns ou renvoie une erreur si il n'est pas dans la table monuments_details
+     */
     static async fetchDetailsByMonumentId(monumentId) {
         try {
             console.log("Envoi de la requête pour récupérer les détails du monument...");
@@ -130,7 +148,11 @@ class Monument {
         }
         
     }
-
+    /**
+     * Méthode permettant de récupérer les informations d'un monument à partir de son id
+     * @param {*} monumentId id du monument recherché
+     * @returns le monument correspondant à l'id
+     */
     static async fetchHistByMonumentId(monumentId) {
         try {
             
@@ -172,6 +194,15 @@ class Monument {
     
 
     // Méthode pour récupérer les monuments disponibles pour leur utilisation par un prestaire pour un évènement prévu un certain jour et avec des contraintes spécifiques
+    /**
+     * Méthode pour récupérer les monuments correspondant aux critères du prestataire d'évènement lorsqu'il crée un nouvel évènement
+     * @param {*} departement département dans lequel le prestaire d'évènements cherche un monument
+     * @param {*} places nombre de places au minimum recherché
+     * @param {*} date_debut date de commencement de l'évènement
+     * @param {*} heure_debut heure de démarrage de l'évènement
+     * @param {*} exterieur besoin ou non d'un espace extérieur pour l'évènement
+     * @returns un array de tous les monuments correspondants aux recherches et ayant été inscrits par un propriétaire de monuments
+     */
     static async fetchReco(departement, places, date_debut, heure_debut, exterieur) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?departement=${departement}`, {
@@ -207,11 +238,11 @@ class Monument {
                 data2.map(detail => [detail.monument_id, detail.capacite_maximale])
             );
     
-            // Fusion des données : ajout de capacite_maximale à chaque monument
+            // Fusion des données : ajout de capacite_maximale à chaque monument et conservation uniquement des monuments présents dans monuments_details (ce qui veut dire qu'ils sont inscrits par un propriétaire).
             const mergedData = data.filter(monument => monumentDetailsMap.has(monument.id))
             .map(monument => ({
                 ...monument, 
-                capacite_maximale: monumentDetailsMap.get(monument.id) || null // Ajout de la capacité maximale ou null si non trouvé
+                capacite_maximale: monumentDetailsMap.get(monument.id) || places // Ajout de la capacité maximale 
             }));
 
             //console.log(mergedData.map((monument) => new Monument(monument)));
@@ -222,7 +253,11 @@ class Monument {
         }
     }
 
-    // Méthode pour récupérer les monuments par nom
+    /**
+     * Méthode permettant de rechercher les monuments correspondant au name rentré en paramètre
+     * @param {*} name nom recherché parmi les monuments
+     * @returns un array des monuments correspondants à la recherche
+     */
     static async fetchByName(name) {
         try {
             //console.log(encodeURIComponent(name));

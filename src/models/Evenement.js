@@ -164,7 +164,9 @@ class Evenement {
         return [event1, event2, event3/* , event4 , event5*/];
     }
 
-    // Récupérer tous les événements
+    /** Envoie une requête à la BDD pour récupérer tous les événements
+     * @returns les évènements de la BDD
+     *  */ 
     static async fetchAll() {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
@@ -213,7 +215,10 @@ class Evenement {
         }
     }
 
-    // Récupérer les événements par utilisateur
+    /** Envoie une requête à la BDD pour récupérer tous les événements d'un utilisateur à partir de son id
+     * @param {*} userId id du prestataire dont l'on cherche les évènements
+     * @returns les évènements du prestataire avec l'id correspondant
+     *  */ 
     static async fetchByUserId(userId) {
         //return this.falseData().filter((event) => true);
         
@@ -266,8 +271,14 @@ class Evenement {
         }
     }
 
+    /**
+     * Envoie une requête au serveur pour ajouter un nouvel évènement
+     * @param {*} dataCreate dictionnaire de données contenant toutes les données obtenues à partir du formulaire de la page CreateEventView
+     * @param {*} prestaId id du prestataire d'évènement qui souhaite organiser l'évènement
+     * @param {*} monument monument sélectionné pour accueillir l'évènement
+     * @returns si la requête a fonctionné ou non
+     */
     static async addEvent(dataCreate, prestaId, monument){
-        console.log("gfezg");
             try {
                 const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
                     method: "POST",
@@ -305,11 +316,6 @@ class Evenement {
                     })
                 });
   
-                /*const data = await response.json();
-    
-                if (!response.ok || !data) {
-                    throw new Error(data.message || "Erreur lors de l'ajout d'un évènement.");
-                }*/
                 return response;
             } catch (error) {
                 console.error("Erreur lors de l'ajout d'un évènement.' :", error);
@@ -317,6 +323,11 @@ class Evenement {
             }
     }
 
+    /**
+     * Envoie une requête à la BDD pour supprimer un évènement à partir de son id
+     * @param {*} eventId l'id de l'évènement que l'on veut supprimer
+     * @returns si l'évènement a bien été supprimé
+     */
     static async deleteEvent(eventId){
         try{
             const response = await fetch(`${CONFIG.BASE_URL}evenement`, {

@@ -286,7 +286,6 @@
   width: 100%;
 }
 
-
 .add-monument-container {
   display: flex;
   flex-direction: column;
@@ -295,13 +294,7 @@
   margin: 20px 0;
 }
 
-
-.app-content {
-  margin-top: 8%;
-}
-
-
 body {
-  display:flex;
-  align-items:flex-start;
+  display: flex;
+  align-items: flex-start;
 }

@@ -9,16 +9,13 @@
   pointer-events: none;
 }
 
-
 header {
   flex-shrink: 0;
 }
 
 .app-content {
   flex: 1;
-  padding: 20px;
 }
-
 
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
@@ -60,7 +57,6 @@ body {
   align-items: center;
 }
 
-
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);
@@ -69,5 +65,3 @@ body {
     transform: rotate(360deg);
   }
 }
-
-

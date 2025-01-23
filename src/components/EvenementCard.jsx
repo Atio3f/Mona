@@ -49,6 +49,9 @@ const EvenementCard = ({ event,onClick }) => {
            <strong className="strongClass">Prix : </strong><p>{event.prix} €
           </p></div>
           <div className="actions">
+            
+          </div>
+          {/*<div className="actions">
             <button
               className="icon-button"
               onClick={(e) => {
@@ -74,7 +77,7 @@ const EvenementCard = ({ event,onClick }) => {
             >
               ❤️
             </button>
-          </div>
+          </div>*/}
         </div>
       );
       

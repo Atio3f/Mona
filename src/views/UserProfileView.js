@@ -59,7 +59,7 @@ const UserProfile = () => {
               return {
                 id: item.id,
                 name: monumentDetail.name,
-                eventTitle: eventDetail.titre !== undefined ? eventDetail.titre : false,
+                type: eventDetail.type,
                 date: eventDetail.date_debut,
                 image: monumentDetail.photoUrl,
                 price: eventDetail.prix,
@@ -390,7 +390,7 @@ const UserProfile = () => {
       {/* Bouton d'ajout de monument */}
       {user.role === 2 && !userHasMonument && (
         <div className="add-monument-container">
-          <h3>Aucun monument possédés trouvés. Commencez :</h3>
+          <h3>Aucun monument possédé trouvé. Commencez :</h3>
           <button className="logout-button" onClick={handleAddMonument}>
             Ajouter un monument
           </button>

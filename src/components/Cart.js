@@ -13,7 +13,7 @@ const Cart = () => {
   const [cartItems, setCartItems] = useState([]); // State for cart items.
   const [loading, setLoading] = useState(true); // State for loading animation
   const [error, setError] = useState(null);
-  const [cartItemQuantity, setCartItemQuantity] = useState(null);
+  const [cartItemQuantity, setCartItemQuantity] = useState();
   const { user } = useContext(AuthContext);
   const navigate = useNavigate();
   const suggestionsRef = useRef(null);
@@ -62,6 +62,7 @@ const Cart = () => {
               };
             })
           );
+          setCartItemQuantity(apiCartItems[0]);
           setCartItems(updatedCartItems);
         } else {
           setCartItems([]);
@@ -73,6 +74,7 @@ const Cart = () => {
         setLoading(false); // Stop loading animation
       }
     };
+    
 
     fetchCartItems();
   }, [user]);

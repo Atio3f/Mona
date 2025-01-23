@@ -102,7 +102,7 @@ const UserProfile = () => {
       if (response.ok) {
         const monuments = await response.json();
         const userMonument = monuments.some(
-          (monument) => monument.userId === userId
+          (monument) => monument.utilisateur_id == userId
         );
         setUserHasMonument(userMonument);
       } else {

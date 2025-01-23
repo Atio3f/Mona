@@ -1,76 +1,76 @@
 .overlay {
-    position: fixed; /* Fixe la modale à la fenêtre */
-    top: 0;
-    left: 0;
-    width: 100vw; /* Recouvre toute la largeur */
-    height: 100vh; /* Recouvre toute la hauteur */
-    background: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
-    z-index: 1000; /* Assure la priorité d'affichage */
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  position: fixed; /* Fixe la modale à la fenêtre */
+  top: 0;
+  left: 0;
+  width: 100vw; /* Recouvre toute la largeur */
+  height: 100vh; /* Recouvre toute la hauteur */
+  background: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+  z-index: 1000; /* Assure la priorité d'affichage */
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .popup-form2 {
-    background-color: #fef4e5;
-    border: 2px solid #dca986;
-    border-radius: 10px;
-    width: 60vw; /* Largeur relative à la fenêtre */
-    height: 90vh; /* Augmentation de la hauteur */
-    max-width: 900px; /* Largeur maximale */
-    max-height: 90vh; /* Limite la hauteur si nécessaire */
-    padding: 40px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
-    position: relative;
-    overflow-y: auto; /* Défilement pour le contenu excédentaire */
+  background-color: #fef4e5;
+  border: 2px solid #dca986;
+  border-radius: 10px;
+  width: 60vw; /* Largeur relative à la fenêtre */
+  height: 90vh; /* Augmentation de la hauteur */
+  max-width: 900px; /* Largeur maximale */
+  max-height: 90vh; /* Limite la hauteur si nécessaire */
+  padding: 40px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow-y: auto; /* Défilement pour le contenu excédentaire */
 }
 
 .popup-form-content h3 {
-    margin-bottom: 20px;
-    font-size: 2rem; /* Augmente la taille de la police */
-    color: #4a2f21;
-    text-align: center; /* Centre le titre */
+  margin-bottom: 20px;
+  font-size: 2rem; /* Augmente la taille de la police */
+  color: #4a2f21;
+  text-align: center; /* Centre le titre */
 }
 
 .field-container {
-    margin-bottom: 30px; /* Espacement entre les champs */
+  margin-bottom: 30px; /* Espacement entre les champs */
 }
 
 .field-container label {
-    display: block;
-    margin-bottom: 10px;
-    font-weight: bold;
-    color: #4a2f21;
-    font-size: 1.2rem; /* Texte plus grand */
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #4a2f21;
+  font-size: 1.2rem; /* Texte plus grand */
 }
 
 .field-container input,
 .field-container select {
-    width: 100%;
-    padding: 12px; /* Padding supplémentaire pour confort visuel */
-    border: 1px solid #dca986;
-    border-radius: 5px;
-    font-size: 1.1rem; /* Taille de police légèrement augmentée */
+  width: 100%;
+  padding: 12px; /* Padding supplémentaire pour confort visuel */
+  border: 1px solid #dca986;
+  border-radius: 5px;
+  font-size: 1.1rem; /* Taille de police légèrement augmentée */
 }
 
 .bottom-navigation {
-    position: absolute;
-    bottom: 20px;
-    left: 50%; /* Centrage horizontal */
-    transform: translateX(-50%); /* Centre les boutons */
-    display: flex;
-    gap: 20px;
+  position: absolute;
+  bottom: 20px;
+  left: 50%; /* Centrage horizontal */
+  transform: translateX(-50%); /* Centre les boutons */
+  display: flex;
+  gap: 20px;
 }
 
 .navigation-buttons button {
-    padding: 10px 15px; /* Réduit la taille des boutons */
-    font-size: 0.9rem; /* Diminue la taille du texte */
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    background-color: #dca986;
-    color: white;
-    transition: background-color 0.3s ease;
+  padding: 10px 15px; /* Réduit la taille des boutons */
+  font-size: 0.9rem; /* Diminue la taille du texte */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #dca986;
+  color: white;
+  transition: background-color 0.3s ease;
 }
 
 .navigation-buttons button:hover {
@@ -83,52 +83,53 @@
 }
 
 .close-button {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background: none;
-    border: none;
-    font-size: 1.5rem; /* Icône plus grande */
-    cursor: pointer;
-    color: #dca986;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.5rem; /* Icône plus grande */
+  cursor: pointer;
+  color: #dca986;
 }
 
 .search-container {
-    position: relative;
-    width: 100%; /* Assure que la largeur s'ajuste à celle du parent */
-    max-width: 600px; /* Définit une largeur maximale pour ne pas trop élargir */
-    margin: 0 auto; /* Centre horizontalement */
+  position: relative;
+  width: 100%; /* Assure que la largeur s'ajuste à celle du parent */
+  max-width: 600px; /* Définit une largeur maximale pour ne pas trop élargir */
+  margin: 0 auto; /* Centre horizontalement */
+  z-index: 100;
 }
 
 .search-container input {
-    width: 100%; /* Prend toute la largeur disponible */
-    padding: 12px; /* Ajout de padding pour plus de confort visuel */
-    border: 1px solid #dca986;
-    border-radius: 5px;
-    font-size: 1.1rem; /* Taille de texte légèrement augmentée */
-    box-sizing: border-box;
+  width: 100%; /* Prend toute la largeur disponible */
+  padding: 12px; /* Ajout de padding pour plus de confort visuel */
+  border: 1px solid #dca986;
+  border-radius: 5px;
+  font-size: 1.1rem; /* Taille de texte légèrement augmentée */
+  box-sizing: border-box;
 }
 
 .search-results {
-    position: absolute;
-    background: white;
-    border: 1px solid #dca986;
-    border-radius: 5px;
-    max-height: 300px;
-    width: 100%; /* La largeur correspond à celle du champ de recherche */
-    max-width: 600px; /* Définit une largeur maximale */
-    overflow-y: auto; /* Permet le défilement vertical */
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    z-index: 1000;
+  position: absolute;
+  background: white;
+  border: 1px solid #dca986;
+  border-radius: 5px;
+  max-height: 300px;
+  width: 100%; /* La largeur correspond à celle du champ de recherche */
+  max-width: 600px; /* Définit une largeur maximale */
+  overflow-y: auto; /* Permet le défilement vertical */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 1000;
 }
 
 .search-results li {
-    padding: 10px;
-    cursor: pointer;
-    font-size: 1.1rem;
-    color: #4a2f21;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #4a2f21;
 }
 
 .search-results li:hover {
@@ -136,31 +137,31 @@
 }
 
 .loading {
-    font-size: 1rem;
-    color: #4a2f21;
-    margin-top: 10px;
-    text-align: left;
+  font-size: 1rem;
+  color: #4a2f21;
+  margin-top: 10px;
+  text-align: left;
 }
 
 .checkbox-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px; /* Espacement entre les options */
-    margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px; /* Espacement entre les options */
+  margin-top: 10px;
 }
 
 .checkbox-group label {
-    display: flex;
-    align-items: center;
-    font-weight: normal;
-    color: #4a2f21;
-    font-size: 1rem;
-    cursor: pointer;
-    background-color: #f9f9f9;
-    border: 1px solid #dca986;
-    border-radius: 5px;
-    padding: 8px 12px;
-    transition: background-color 0.3s, border-color 0.3s;
+  display: flex;
+  align-items: center;
+  font-weight: normal;
+  color: #4a2f21;
+  font-size: 1rem;
+  cursor: pointer;
+  background-color: #f9f9f9;
+  border: 1px solid #dca986;
+  border-radius: 5px;
+  padding: 8px 12px;
+  transition: background-color 0.3s, border-color 0.3s;
 }
 
 .checkbox-group label:hover {
@@ -183,15 +184,15 @@
 }
 
 .file-upload label {
-    display: inline-block;
-    background-color: #dca986;
-    color: white;
-    padding: 12px 20px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+  display: inline-block;
+  background-color: #dca986;
+  color: white;
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 .file-upload label:hover {
@@ -199,10 +200,10 @@
 }
 
 .file-upload .file-name {
-    margin-top: 10px;
-    font-size: 1rem;
-    color: #4a2f21;
-    font-style: italic;
+  margin-top: 10px;
+  font-size: 1rem;
+  color: #4a2f21;
+  font-style: italic;
 }
 
 .file-section {

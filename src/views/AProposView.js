@@ -1,6 +1,5 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "../css/APropos.css";
 
 const AProposView = () => {
   const navigate = useNavigate();

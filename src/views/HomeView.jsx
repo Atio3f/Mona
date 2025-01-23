@@ -10,6 +10,7 @@ import "../css/HomeView.css";
 import CONFIG from "../config/config";
 import Evenement from "../models/Evenement";
 import EventListView from "./EventListView";
+import { useNavigate } from "react-router-dom";
 
 const HomeView = () => {
   const [events, setEvents] = useState([]);
@@ -94,6 +95,11 @@ const HomeView = () => {
 
     return () => clearInterval(interval); // Nettoyage à la suppression du composant
   }, []);
+  const navigate = useNavigate();
+
+  const handleRegisterClick = () => {
+    navigate("/register");
+  };
 
   return (
     <div className="home-view">
@@ -136,13 +142,9 @@ const HomeView = () => {
               <img src={escape1} alt="Escape Event" className="escape-image" />
             </section>
             <section id="apropos" className="apropos-section">
+              <h1>Trouver votre rôle</h1>
               <div className="user-types">
                 <div className="user-type">
-                  <img
-                    src="/path/to/icon1.png"
-                    alt="Icon Visiteurs"
-                    className="icon"
-                  />
                   <h2>Visiteurs</h2>
                   <p>
                     En tant que visiteur, vous avez la possibilité de découvrir
@@ -154,11 +156,6 @@ const HomeView = () => {
                   </p>
                 </div>
                 <div className="user-type">
-                  <img
-                    src="/path/to/icon2.png"
-                    alt="Icon Propriétaires"
-                    className="icon"
-                  />
                   <h2>Propriétaires de monuments</h2>
                   <p>
                     Vous possédez un site historique ? Grâce à Mona, vous pouvez
@@ -171,11 +168,6 @@ const HomeView = () => {
                   </p>
                 </div>
                 <div className="user-type">
-                  <img
-                    src="/path/to/icon3.png"
-                    alt="Icon Prestataires"
-                    className="icon"
-                  />
                   <h2>Prestataires d'événements</h2>
                   <p>
                     Vous êtes un organisateur d'événements culturels ? Mona vous
@@ -187,47 +179,13 @@ const HomeView = () => {
                   </p>
                 </div>
               </div>
-
-              <div className="events-section">
-                <h1>Découvrez nos événements</h1>
-                <div className="events">
-                  <div className="event">
-                    <img
-                      src="/path/to/event1.jpg"
-                      alt="Événement 1"
-                      className="event-image"
-                    />
-                    <h3>Visites nocturnes</h3>
-                    <p>
-                      Plongez dans l'histoire lors de visites à thème
-                      captivantes.
-                    </p>
-                  </div>
-                  <div className="event">
-                    <img
-                      src="/path/to/event2.jpg"
-                      alt="Événement 2"
-                      className="event-image"
-                    />
-                    <h3>Escape games</h3>
-                    <p>
-                      Défiez vos amis avec des énigmes palpitantes dans des
-                      lieux historiques.
-                    </p>
-                  </div>
-                  <div className="event">
-                    <img
-                      src="/path/to/event3.jpg"
-                      alt="Événement 3"
-                      className="event-image"
-                    />
-                    <h3>Projections immersives</h3>
-                    <p>
-                      Profitez de projections qui mettent en valeur l'histoire
-                      des lieux.
-                    </p>
-                  </div>
-                </div>
+              <div className="call-to-action">
+                <button
+                  className="boutton-pas-discret bouton-register-home-page"
+                  onClick={handleRegisterClick}
+                >
+                  Rejoignez-nous dès maintenant !
+                </button>
               </div>
             </section>
           </main>

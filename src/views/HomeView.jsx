@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import monument1 from "../assets/monument1.jpg";
@@ -11,13 +11,14 @@ import CONFIG from "../config/config";
 import Evenement from "../models/Evenement";
 import EventListView from "./EventListView";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../components/AuthContext";
 
 const HomeView = () => {
   const [events, setEvents] = useState([]);
   const [showResults, setShowResults] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [toggleText, setToggleText] = useState(true); // Pour gérer l'alternance du texte
-
+  const { user, logout } = useContext(AuthContext);
   const fetchEvents = async (filters) => {
     try {
       const queryParams = new URLSearchParams(filters).toString();
@@ -120,7 +121,11 @@ const HomeView = () => {
                   {toggleText ? " monument" : " événement"}
                 </u>
               </Link>
-              <Link to="/login">Se connecter</Link>
+              {!user ? (
+                <Link to="/login">Se connecter</Link>
+              ) : <Link to="/profile">{user.prenom + user.nom}</Link>}
+            
+              
             </div>
           </header>
 

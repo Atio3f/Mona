@@ -10,8 +10,8 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     const attributes = monumentAttributes;
 
     const [formData, setFormData] = useState({});
-    const [fileData, setFileData] = useState(null); // Pour gérer le fichier PDF
-    const [pdfPreviewUrl, setPdfPreviewUrl] = useState(""); // URL pour afficher la prévisualisation du PDF
+    const [fileData, setFileData] = useState(null); // Pour gérer le fichier
+    const [previewUrl, setPreviewUrl] = useState(""); // URL pour afficher la prévisualisation des fichiers
     const [searchResults, setSearchResults] = useState([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -48,9 +48,15 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             [attributeKey]: file,
         }));
 
-        if (attributeKey === "facture_pdf" && file) {
+        if (file) {
+            const fileType = file.type;
             const fileUrl = URL.createObjectURL(file);
-            setPdfPreviewUrl(fileUrl);
+
+            if (fileType.startsWith("image/")) {
+                setPreviewUrl(fileUrl); // Prévisualisation pour les images
+            } else if (fileType === "application/pdf") {
+                setPreviewUrl(fileUrl); // Prévisualisation pour les PDF
+            }
         }
     };
 
@@ -229,10 +235,14 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             <div className="popup-form2">
                 <h3>Ajouter un nouveau monument</h3>
                 {attributes.map(renderField)}
-                {pdfPreviewUrl && (
+                {previewUrl && (
                     <div>
-                        <p>Prévisualisation du fichier PDF :</p>
-                        <iframe src={pdfPreviewUrl} width="100%" height="300px"></iframe>
+                        <p>Prévisualisation :</p>
+                        {previewUrl.endsWith(".pdf") ? (
+                            <iframe src={previewUrl} width="100%" height="300px"></iframe>
+                        ) : (
+                            <img src={previewUrl} alt="Prévisualisation" width="100%" />
+                        )}
                     </div>
                 )}
                 <button onClick={handleSave} disabled={isLoading}>

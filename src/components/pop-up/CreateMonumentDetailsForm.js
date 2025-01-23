@@ -109,7 +109,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
 
         setIsLoading(true);
         try {
-            const response = await fetch("http://192.168.14.220/back/add_details.php", {
+            const response = await fetch("https://192.168.14.220/back/add_details.php", {
                 method: "POST",
                 body: formDataToSend,
             });

@@ -103,7 +103,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     
         setIsLoading(true);
         try {
-            const response = await fetch(`${CONFIG.BASE_URL}monuments_details`, {
+            const response = await fetch("http://82.165.56.139/MonaApi/add_details.php", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

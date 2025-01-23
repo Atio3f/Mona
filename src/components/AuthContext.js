@@ -16,7 +16,10 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     const login = async (login, password) => {
-        try {
+        const data = {"id" : 12, "nom" : "Garfield", "role" : 3};
+        sessionStorage.setItem("user", JSON.stringify(data));
+            setUser(data);
+        /*try {
             const response = await fetch(`${CONFIG.BASE_URL}login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -37,7 +40,7 @@ export const AuthProvider = ({ children }) => {
         } catch (error) {
             console.error("Erreur lors de la connexion :", error);
             return { success: false, message: "Une erreur est survenue. Veuillez réessayer." };
-        }
+        }*/
     };
 
     const logout = () => {

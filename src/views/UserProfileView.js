@@ -372,18 +372,6 @@ const UserProfile = () => {
 
           <CartItems items={cartItems} onRemove={handleRemoveItem} isUserProfileView={true} />
 
-
-
-
-
-
-
-
-
-
-
-
-
 {/* Bouton d'ajout de monument */}
 {user.role === 4 && !userHasMonument && (
         <div className="add-monument-container">

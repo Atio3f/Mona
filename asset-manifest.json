@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.87420b5d.css",
-    "main.js": "/static/js/main.fe9f9967.js",
+    "main.css": "/static/css/main.abcd8ec3.css",
+    "main.js": "/static/js/main.eaf4e0cf.js",
     "static/media/fond.png": "/static/media/fond.5e98a146fbfeabca89d3.png",
     "static/media/pup_up1.png": "/static/media/pup_up1.3c78e10543d0a33ebc78.png",
     "static/media/monument1.jpg": "/static/media/monument1.84928d9c22c993eee9bf.jpg",
@@ -10,11 +10,11 @@
     "static/media/TexteMona.png": "/static/media/TexteMona.b9c2579578336c89e319.png",
     "static/media/TexteMonaClair.png": "/static/media/TexteMonaClair.1b8d349f265af7cb672e.png",
     "index.html": "/index.html",
-    "main.87420b5d.css.map": "/static/css/main.87420b5d.css.map",
-    "main.fe9f9967.js.map": "/static/js/main.fe9f9967.js.map"
+    "main.abcd8ec3.css.map": "/static/css/main.abcd8ec3.css.map",
+    "main.eaf4e0cf.js.map": "/static/js/main.eaf4e0cf.js.map"
   },
   "entrypoints": [
-    "static/css/main.87420b5d.css",
-    "static/js/main.fe9f9967.js"
+    "static/css/main.abcd8ec3.css",
+    "static/js/main.eaf4e0cf.js"
   ]
 }

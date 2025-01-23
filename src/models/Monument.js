@@ -214,7 +214,7 @@ class Monument {
                 capacite_maximale: monumentDetailsMap.get(monument.id) || null // Ajout de la capacité maximale ou null si non trouvé
             }));
 
-            console.log(mergedData.map((monument) => new Monument(monument)));
+            //console.log(mergedData.map((monument) => new Monument(monument)));
             return mergedData.map((monument) => new Monument(monument));
         } catch (error) {
             console.error("Erreur lors de la récupération des détails du monument :", error);
@@ -225,7 +225,7 @@ class Monument {
     // Méthode pour récupérer les monuments par nom
     static async fetchByName(name) {
         try {
-            console.log(encodeURIComponent(name));
+            //console.log(encodeURIComponent(name));
             const response = await fetch(`${CONFIG.BASE_URL}historic_monuments?nom=${encodeURIComponent(name)}`);
             const contentType = response.headers.get("content-type");
 

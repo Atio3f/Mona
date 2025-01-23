@@ -37,6 +37,13 @@
     margin-bottom: 0.8vh;
 }
 
+.editMonument{
+    cursor: pointer;
+    width: 8vh;
+    height: auto;
+    margin-top: 10vh;
+}
+
 .reloadSearchMonument{
     cursor: pointer;
 }

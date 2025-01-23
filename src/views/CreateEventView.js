@@ -22,7 +22,7 @@ const  CreateEventView = () => {
     const [dataForm, setDataForm] = useState({});
     const dicoRegionDepart = {
         "Auvergne-Rhône-Alpes": ["Ain", "Allier", "Ardèche", "Cantal", "Drôme", "Isère", "Loire", "Haute-Loire", "Puy-de-Dôme", "Rhône", "Savoie", "Haute-Savoie"],
-        "Bourgogne-Franche-Comté": ["Côte-d'Or", "Doubs", "Jura", "Nièvre", "Haute-Saône", "Saône-et-Loire", "Yonne", "Territoire de Belfort"],
+        "Bourgogne-Franche-Comté": ["Saône-et-Loire", "Côte-d'Or", "Doubs", "Jura", "Nièvre", "Haute-Saône", "Yonne", "Territoire de Belfort"],
         "Bretagne": ["Côtes-d'Armor", "Finistère", "Ille-et-Vilaine", "Morbihan"],
         "Centre-Val de Loire": ["Cher", "Eure-et-Loir", "Indre", "Indre-et-Loire", "Loir-et-Cher", "Loiret"],
         "Corse": ["Corse-du-Sud", "Haute-Corse"],
@@ -107,7 +107,7 @@ const  CreateEventView = () => {
     /**
      * Gère la récupération depuis la base de données des monuments correspondants aux critères entrés par le prestataire
      * 
-     * @returns liste des monuments correspondants aux critères du prestataire pour son nouvel évènement
+     * liste des monuments correspondants aux critères du prestataire pour son nouvel évènement
      * */
     const showListMonuReco = () => {
         if(Object.keys(dataForm).length !== 0){
@@ -116,7 +116,7 @@ const  CreateEventView = () => {
                 //On utilise les données entrées par l'utilisateur pour sélectionner les monuments qui lui seront affichés
                 setFilteredMonuments(await Monument.fetchReco(departement, places, date_debut, heure_debut, exterieur));
                 //setFilteredMonuments(await Monument.fetchAll());  //Pour tester le rendu final
-                //console.log(filteredMonuments);
+                console.log(filteredMonuments);
             } catch (error) {
                 setFilteredMonuments([]);
                 console.error("Erreur lors du chargement des monuments :", error);
@@ -178,7 +178,7 @@ const  CreateEventView = () => {
             {Object.keys(dataForm).length !== 0 && !selectedMonument && (
                 
                 <div>
-                    <FaEdit className="reloadSearchMonument" onClick={handleChangeForm}/>
+                    <FaEdit className="editMonument" onClick={handleChangeForm}/>
                 </div>
             )}
 
@@ -217,6 +217,9 @@ const  CreateEventView = () => {
                                 ))
                             ) : (
                                 <>
+                                        
+                                    <p className="no-monuments-message">Aucun monument trouvé.</p>
+
                                     <div className={(region != "") ? "hidden" : ""}>
                                         <div className="flCard"></div>
                                         <div className="flCard"></div>
@@ -226,7 +229,6 @@ const  CreateEventView = () => {
                                         <div className="flCard"></div>
                                         <div className="flCard"></div>
                                         <div className="flCard"></div>
-                                        <p className="no-monuments-message no-display">Aucun monument trouvé.</p>
                                     </div>
                                 </>
                             )}

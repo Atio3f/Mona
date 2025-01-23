@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom'; // Import de useNavigate
 import Evenement from "../models/Evenement";
 import EvenementCard from '../components/EvenementCard';
 import Utilisateur from "../models/Utilisateur";
@@ -8,6 +9,7 @@ const EventListView = ({ given_events, onBack }) => { // Ajout de `onBack` en pr
     const [events, setEvents] = useState([]);
     const [creators, setCreators] = useState({});
     const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const initialize_data = async (data) => {
@@ -82,6 +84,16 @@ const EventListView = ({ given_events, onBack }) => { // Ajout de `onBack` en pr
                     </div>
                 ))}
             </div>
+
+            <div className="calendar-button-container">
+            <button 
+                className="calendar-button-fixed" 
+                onClick={() => navigate('/calendar')}
+            >
+                Voir le calendrier
+            </button>
+            </div>
+
         </div>
     );
 };

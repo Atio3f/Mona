@@ -107,7 +107,7 @@ const HomeView = () => {
         <>
           <header className="home-header">
             <Link
-              to="/events"
+              to="/event"
               className="logo-container logo-home-page-container"
             >
               <img src={logo} alt="logo" className="logo" />

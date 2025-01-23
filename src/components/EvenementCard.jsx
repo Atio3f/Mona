@@ -4,6 +4,7 @@ import "../css/event.css";
 import {AuthContext} from "./AuthContext";
 import Panier from "../models/Panier";
 import Utilisateur from "../models/Utilisateur";
+import { ToastContainer, toast } from "react-toastify";
 
 const EvenementCard = ({ event,onClick }) => {
     const navigate = useNavigate();
@@ -26,10 +27,13 @@ const EvenementCard = ({ event,onClick }) => {
     }
     fetchUser();
   }, [event]);
-    
+  
+  //Gère l'ajout dans le panier de l'évènement lorsque l'utilisateur clique sur le bouton AJOUTER AU PANIER
   const handleAjoutPanier = () => {
     if (!current_user) navigate("/login");
     else
+      alert("Insertion dans le panier réussie !");
+      toast.info("Insertion dans le panier réussie !");
       Panier.insertPanier({
         id_evenement: event.id,
         id_monument: event.id_monument,
@@ -46,6 +50,7 @@ const EvenementCard = ({ event,onClick }) => {
           className="event-card"
           onClick={onClick}
         >
+          <ToastContainer autoClose={2000} limit={1}/>
           <div className="event-image-container"><div className={"badgeEvent " + event.type_evenement ?? ""}>{event.type_evenement ?? "type non défini"}</div></div>
 
           <span className="organizer"></span>
@@ -65,33 +70,6 @@ const EvenementCard = ({ event,onClick }) => {
               handleAjoutPanier();
               }}>AJOUTER AU PANIER</button>
           </div>
-          {/*<div className="actions">
-            <button
-              className="icon-button"
-              onClick={(e) => {
-                e.stopPropagation();
-                if (!current_user) navigate("/login");
-                else
-                  Panier.insertPanier({
-                    id_evenement: event.id,
-                    id_monument: event.id_monument,
-                    id_utilisateur: current_user.id,
-                    nb_tickets: 1,
-                    paye: 0,
-                  });
-              }}
-            >
-              🛒
-            </button>
-            <button
-              className="icon-button"
-              onClick={(e) => {
-                e.stopPropagation();
-              }}
-            >
-              ❤️
-            </button>
-          </div>*/}
         </div>
       );
       

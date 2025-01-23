@@ -54,6 +54,10 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
                 [name]: e.target.value,
             }));
     }
+
+    /**
+     * 
+     */
     const handleNext = () => {
         //console.log("TEST " + currentAttribute.key);
         console.log(formData);
@@ -64,7 +68,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
         if(formData[currentAttribute.key] || formData[currentAttribute.key] === false){
             //Vérification que la date entrée ne soit pas une date antérieure à la date du jour
             if(currentAttribute.type === "date" && formData[currentAttribute.key] < new Date().toLocaleDateString("fr-CA")){
-                toast.error("Veuillez rentrer une date future");
+                toast.warning("Veuillez rentrer une date future");
                 //Change la valeur de la date entrée en la date du jour si la date rentrée n'est pas valide
                 setFormData((prevData) => ({
                     ...prevData,
@@ -72,6 +76,13 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
                 }));
             }
             else if (currentIndex < attributes.length - 1) {
+                if(currentAttribute.key.includes("debut")){
+                    setFormData((prevData) => ({
+                        ...prevData,
+                        [attributes[currentIndex+1].key]: formData[currentAttribute.key], // Format YYYY-MM-DD
+                    }));
+
+                }
                 setCurrentIndex(currentIndex + 1);
                 setTimeout(() => {
                     inputRef.current?.focus();  // Applique le focus après le changement d'index
@@ -79,7 +90,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
             }
         }  
         else{
-            toast.error("Veuillez rentrer une valeur");
+            toast.warning("Veuillez rentrer une valeur");
         }
     };
 

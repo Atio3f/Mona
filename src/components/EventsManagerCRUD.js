@@ -82,20 +82,8 @@ const EventsManagerCRUD = () => {
                                 
                                 {evenementsHisto.length > 0 ? (
                                     evenementsHisto.map((evenement) => (
-                                        <EvenementCardGestion event={evenement} moment={"histo"}/>
-                                        /*<div key={evenement.id} className="eventHisto">
-                                            <h3>{evenement.title}</h3>
-                                            <p>
-                                                {evenement.date} (il y a {calcDiffDay(evenement.date) * -1} jours).
-                                            </p>
-                                            <h4>Lieu :</h4>
-                                            <a
-                                                className="eventLink"
-                                                onClick={() => getMonumentDetailsEvent(evenement)}
-                                            >
-                                                {evenement.location}
-                                            </a>
-                                        </div>*/
+                                        <EvenementCardGestion key={evenement.id} event={evenement} moment={"histo"}/>
+                                        
                                     ))
                                 ) : (
                                     <p className="no-monuments-message">Aucun événement passé trouvé.</p>
@@ -116,7 +104,7 @@ const EventsManagerCRUD = () => {
 
                                 {evenementsAVenir.length > 0 ? (
                                     evenementsAVenir.map((evenement) => (
-                                        <EvenementCardGestion event={evenement} moment={"aVenir"}/>
+                                        <EvenementCardGestion key={evenement.id} event={evenement} moment={"aVenir"}/>
                                         ))
                                 ) : (
                                     <p className="no-monuments-message">Aucun événement futur trouvé.</p>

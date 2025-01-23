@@ -57,28 +57,30 @@ const EventListView = ({ given_events, onBack }) => { // Ajout de `onBack` en pr
     }, {});
 
     return (
-        <div className="events">
+        <div className="event-view">
             <button className="back-button-event" onClick={onBack}>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
                     <path d="m142-480 294 294q15 15 14.5 35T435-116q-15 15-35 15t-35-15L57-423q-12-12-18-27t-6-30q0-15 6-30t18-27l308-308q15-15 35.5-14.5T436-844q15 15 15 35t-15 35L142-480Z"/>
                 </svg>
             </button>
-            {Object.keys(groupedEvents).map((category) => (
-                <div key={category} className="category">
-                    <div className="category-header">
-                        <h2 className="category-title">{category}</h2>
+            <div className="events">
+                {Object.keys(groupedEvents).map((category) => (
+                    <div key={category} className="category">
+                        <div className="category-header">
+                            <h2 className="category-title">{category}</h2>
+                        </div>
+                        <div className="event-list">
+                            {groupedEvents[category].map((event) => (
+                                <EvenementCard
+                                    key={event.id}
+                                    event={event}
+                                    user={creators[event.id] || null}
+                                />
+                            ))}
+                        </div>
                     </div>
-                    <div className="event-list">
-                        {groupedEvents[category].map((event) => (
-                            <EvenementCard
-                                key={event.id}
-                                event={event}
-                                user={creators[event.id] || null}
-                            />
-                        ))}
-                    </div>
-                </div>
-            ))}
+                ))}
+            </div>
         </div>
     );
 };

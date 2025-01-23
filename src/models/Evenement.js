@@ -286,8 +286,7 @@ class Evenement {
                         "prix": dataCreate["prix"],                        
                         "description": dataCreate["description"],          
                         "objet_requis": dataCreate["objet_requis"] ?? "",        
-                        "statut": dataCreate["statut"],                    
-                        "type": dataCreate["type"] ?? "",       
+                        "type": dataCreate["type"] ?? "",
                         "nb_tickets_vendus": dataCreate["nb_tickets_vendus"] ?? 0,
                         "id_monument": monument.id ?? -1,          
                         "statut_approbation": 0,
@@ -316,6 +315,35 @@ class Evenement {
                 console.error("Erreur lors de l'ajout d'un évènement.' :", error);
                 throw error;
             }
+    }
+
+    static async deleteEvent(eventId){
+        try{
+            const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({id: eventId})
+            });
+            console.log("Réponse brute reçue :", response);
+    
+            // Vérifier si la réponse peut être convertie en JSON
+            const data = await response.json();
+            console.log("Données JSON extraites :", data);
+    
+            // Vérifier le statut de la réponse
+            if (!response.ok || !data) {
+                console.error("Erreur signalée par l'API :", data.message || "Statut non OK");
+                throw new Error(data.message || "Erreur lors de la suppression de l'évènement");
+            }
+    
+            console.log("Suppression réussie :", data.message);
+            return data.message;
+        }catch (error) {
+            console.error("Erreur lors de la suppression d'un évènement' :", error);
+            throw error;
+        }
     }
 }
 

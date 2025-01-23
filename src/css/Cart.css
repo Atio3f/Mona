@@ -62,7 +62,6 @@
   height: 21.875rem; /* 350px = 21.875rem */
   overflow-x: scroll;
   scroll-snap-type: x mandatory;
-  white-space: nowrap;
   padding-bottom: 0.625rem; /* 10px = 0.625rem */
 }
 

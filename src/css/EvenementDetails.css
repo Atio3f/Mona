@@ -191,6 +191,16 @@
   background-color: #1abc9c; /* Vert clair */
 }
 
+.evenement-date-label {
+  font-weight: bold;
+  margin-right: 0.6vh;
+}
+
+.evenement-date-text {
+  color: #5a5a5a;
+  font-weight: bold;
+}
+
 .evenement-opening-hours {
   display: flex;
   align-items: center;

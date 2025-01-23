@@ -200,7 +200,7 @@ const  CreateEventView = () => {
                         <RxReload className="reloadSearchMonument" onClick={showListMonuReco}/>
                     </div>
                 
-                <div id="GridMonument">
+                <div id="GridMonumentSelec">
                     { filteredMonuments && selectedMonument ? 
                         (<MonumentDetails monument={selectedMonument} onBack={handleBack} />) : (<></>)}
                     {!selectedMonument && Object.keys(dataForm).length !== 0 &&

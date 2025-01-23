@@ -4,7 +4,6 @@
     left: 0;
     width: 100vw; /* Recouvre toute la largeur */
     height: 100vh; /* Recouvre toute la hauteur */
-    background: rgba(0, 0, 0, 0.5); /* Arrière-plan semi-transparent */
     z-index: 1000; /* Assure que la modale est au-dessus des autres éléments */
     display: flex; /* Utilisation de flexbox */
     justify-content: center; /* Centre horizontalement */
@@ -20,6 +19,7 @@
 
 .popup-form-event {
     top: 20% !important;
+    background: linear-gradient(145deg, transparent, transparent);
     background-color: #fef4e5;
     border: 2px solid #dca986;
     border-radius: 10px;
@@ -121,3 +121,15 @@
     color: #dca986;
 }
 
+.create-form-overlay-event{
+    background: rgba(0, 0, 0, 0.5);
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+    opacity: 1; /* Assurez-vous que l'opacité est totale */
+    z-index: -1;
+}
+
+.GridMonumentSelec {
+    margin-top: 12%;
+}

@@ -12,7 +12,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
         { key: "heure_fin", label: "Heure de fin", type: "time", nom : "Heure fin"},
         { key: "type_evenement", label: "Type d'évènement", type: "select", nom : "Activité"},
         { key: "description", label: "Description", type: "text", nom : "Description"},
-        { key: "prix", label: "Prix", type: "number", nom : "Prix"},
+        { key: "prix", label: "Prix(en €)", type: "number", nom : "Prix"},
         { key: "nb_places", label: "Nombre de places max", type: "number", nom : "Nbr places"},
         { key: "exterieur", label: "Activité extérieure?", type: "checkbox", nom : "Espace extérieur?"},
         { key: "finalise", label: "Finaliser  la création?", type: "checkbox", nom : ""}
@@ -67,7 +67,30 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
 
         if(formData[currentAttribute.key] || formData[currentAttribute.key] === false){
             //Vérification que la date entrée ne soit pas une date antérieure à la date du jour
-            if(currentAttribute.type === "date" && formData[currentAttribute.key] < new Date().toLocaleDateString("fr-CA")){
+            if(currentAttribute.key.includes("fin") ){
+                if(currentAttribute.type === "date" && formData[currentAttribute.key] < formData[attributes[currentIndex-1].key]){
+                    toast.warning("Veuillez rentrer une date cohérente avec la précédente");
+                    //Change la valeur de la date entrée en la date de début de l'event si la date rentrée est inférieure à celle-ci
+                    setFormData((prevData) => ({
+                        ...prevData,
+                        [currentAttribute.key]: formData[attributes[currentIndex-1].key], // Format YYYY-MM-DD
+                    }));
+                }else if(currentAttribute.type === "time" && formData["date_debut"] === formData["date_fin"] && formData[currentAttribute.key] < formData[attributes[currentIndex-1].key]){
+                    toast.warning("Veuillez rentrer une heure cohérente avec la précédente");
+                    //Change la valeur de l'heure entrée en l'heure de début de l'event si l'heure rentrée est inférieure à celle-ci
+                    setFormData((prevData) => ({
+                        ...prevData,
+                        [currentAttribute.key]: formData[attributes[currentIndex-1].key],
+                    }));
+                } else{
+                    setCurrentIndex(currentIndex + 1);
+                    setTimeout(() => {
+                        inputRef.current?.focus();  // Applique le focus après le changement d'index
+                    }, 50);
+                }
+                
+            }
+            else if(currentAttribute.type === "date" && formData[currentAttribute.key] < new Date().toLocaleDateString("fr-CA")){
                 toast.warning("Veuillez rentrer une date future");
                 //Change la valeur de la date entrée en la date du jour si la date rentrée n'est pas valide
                 setFormData((prevData) => ({
@@ -76,12 +99,11 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
                 }));
             }
             else if (currentIndex < attributes.length - 1) {
-                if(currentAttribute.key.includes("debut")){
+                if(currentAttribute.key.includes("debut") && !formData[attributes[currentIndex+1].key]){
                     setFormData((prevData) => ({
                         ...prevData,
                         [attributes[currentIndex+1].key]: formData[currentAttribute.key], // Format YYYY-MM-DD
                     }));
-
                 }
                 setCurrentIndex(currentIndex + 1);
                 setTimeout(() => {
@@ -146,6 +168,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
         <div className="overlay-event">
             <ToastContainer autoClose={2000} limit={2}/>
             <div className="create-form-overlay-event">
+                <div className="fondOverlayEvent"></div>
                 <div className="popup-form-event">
                     <div className="popup-form-content-event">
                         <h3>Ajouter un nouvel évènement</h3>

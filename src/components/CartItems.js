@@ -4,12 +4,12 @@ import PropTypes from "prop-types";
 import "../css/CartItems.css"; 
 import Panier from "../models/Panier";
 
-const CartItemsList = ({ items, onRemove }) => {
-  const [inputValues, setInputValues] = useState(
+const CartItemsList = ({ items, onRemove, isUserProfileView }) => {  const [inputValues, setInputValues] = useState(
     items.reduce((acc, item) => ({ ...acc, [item.id]: 1 }), {})
   );
 
   const handleInputChange = (id, value) => {
+    if (isUserProfileView) return;
     const filtered_item = items.find((item) => item.id === id);
     const numericValue = parseInt(value, 10);
     if (!isNaN(numericValue) && numericValue > 0) {
@@ -68,6 +68,7 @@ const CartItemsList = ({ items, onRemove }) => {
                 onChange={(e) => handleInputChange(item.id, e.target.value)}
                 placeholder="1"
                 min="1"
+                disabled={isUserProfileView}
               />
               <div className="share-button-container">
                 <FaShare
@@ -104,6 +105,7 @@ CartItemsList.propTypes = {
       image: PropTypes.string.isRequired,
       price: PropTypes.number.isRequired,
       id_evenement: PropTypes.number.isRequired,
+      isUserProfileView: PropTypes.bool.isRequired,
     })
   ).isRequired,
   onRemove: PropTypes.func.isRequired,

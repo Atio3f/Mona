@@ -39,31 +39,18 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         if (name === "monument_id") handleSearch(value);
     };
 
-    const handleFileChange = (e) => {
+    const handleFileChange = (e, attributeKey) => {
         const file = e.target.files[0]; // Récupère le fichier sélectionné
-        setFileData(file); // Met à jour l'état local pour le fichier
-
-        if (file) {
-            const fileUrl = URL.createObjectURL(file); // Génère une URL pour la prévisualisation
+        setFormData((prevData) => ({
+            ...prevData,
+            [attributeKey]: file,
+        }));
+    
+        if (attributeKey === "facture_pdf" && file) {
+            const fileUrl = URL.createObjectURL(file);
             setPdfPreviewUrl(fileUrl);
-
-            // Mettre à jour formData pour inclure le fichier sélectionné
-            setFormData((prevData) => ({
-                ...prevData,
-                facture_pdf: file.name, // Stocke uniquement le nom du fichier pour visualisation
-            }));
-        } else {
-            // Supprime la prévisualisation et le fichier si aucun fichier n'est sélectionné
-            setPdfPreviewUrl("");
-            setFileData(null);
-            setFormData((prevData) => ({
-                ...prevData,
-                facture_pdf: "",
-            }));
         }
     };
-
-
 
     const handleCheckboxChange = (key, option) => {
         setFormData((prevData) => {
@@ -130,44 +117,24 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
         }
     };
 
-
-
     const renderField = () => {
         const currentAttribute = attributes[currentIndex];
         return (
             <div className="field-container">
                 <label htmlFor={currentAttribute.key}>{currentAttribute.label}</label>
-                {currentAttribute.type === "search" && (
-                    <div className="search-container">
-                        <input
-                            id={currentAttribute.key}
-                            type="search"
-                            name={currentAttribute.key}
-                            value={searchQuery}
-                            placeholder="Rechercher un monument"
-                            onChange={handleInputChange}
-                            required
-                        />
-                        <ul className="search-results">
-                            {searchResults.map((monument) => (
-                                <li
-                                    key={monument.id}
-                                    onClick={() => {
-                                        setFormData((prev) => ({ ...prev, monument_id: monument.id }));
-                                        setSearchQuery(monument.name);
-                                        setSearchResults([]);
-                                    }}
-                                >
-                                    {monument.name}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                )}
-                {(currentAttribute.type === "text" || currentAttribute.type === "number") && (
+                {currentAttribute.type === "file" && (
                     <input
                         id={currentAttribute.key}
-                        type={currentAttribute.type}
+                        type="file"
+                        name={currentAttribute.key}
+                        accept={currentAttribute.accept || "*"}
+                        onChange={(e) => handleFileChange(e, currentAttribute.key)}
+                        required={currentAttribute.required || false}
+                    />
+                )}
+                {currentAttribute.type === "textarea" && (
+                    <textarea
+                        id={currentAttribute.key}
                         name={currentAttribute.key}
                         value={formData[currentAttribute.key]}
                         placeholder={currentAttribute.label}
@@ -175,13 +142,15 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                         required
                     />
                 )}
-                {currentAttribute.type === "file" && (
+                {["text", "number", "date"].includes(currentAttribute.type) && (
                     <input
                         id={currentAttribute.key}
-                        type="file"
+                        type={currentAttribute.type}
                         name={currentAttribute.key}
-                        onChange={handleFileChange} // Gère uniquement l'événement de changement
-                        required
+                        value={formData[currentAttribute.key]}
+                        placeholder={currentAttribute.label}
+                        onChange={handleInputChange}
+                        required={currentAttribute.required || false}
                     />
                 )}
                 {currentAttribute.type === "checkbox" && (
@@ -204,7 +173,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             </div>
         );
     };
-
+    
 
     return (
         <div className="overlay">

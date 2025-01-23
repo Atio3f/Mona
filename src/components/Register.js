@@ -283,11 +283,12 @@ const Register = () => {
         <div className="chkrow">
             <input
               type="checkbox"
+              id="ageConfirm"
               checked={ageConfirmation}
               onChange={(e) => setAgeConfirmation(e.target.checked)}
               required
               />
-              <label>
+              <label htmlFor="ageConfirm">
                 Je confirme avoir plus de 15 ans
               </label>            
           </div>
@@ -295,11 +296,12 @@ const Register = () => {
 <div className="chkrow">
             <input
               type="checkbox"
+              id="privacyPolicy"
               checked={privacyPolicy}
               onChange={(e) => setPrivacyPolicy(e.target.checked)}
               required
             />
-            <label className="label">
+            <label className="label" htmlFor="privacyPolicy">
               J'accepte que mes informations soient utilisées <br/> conformément à la <Link to="/politique">politique de confidentialité</Link>.
             </label>
           </div>

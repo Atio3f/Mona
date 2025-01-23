@@ -13,10 +13,10 @@ const CartItemsList = ({ items, onRemove, isUserProfileView }) => {  const [inpu
     const filtered_item = items.find((item) => item.id === id);
     const numericValue = parseInt(value, 10);
     if (!isNaN(numericValue) && numericValue > 0) {
-      console.log(filtered_item);
       filtered_item.nb_tickets = numericValue;
-      Panier.update(filtered_item);
+      console.log("filtered : " + filtered_item.nb_tickets);
       setInputValues((prev) => ({ ...prev, [id]: numericValue }));
+      Panier.update(filtered_item);
     }
   };
 
@@ -103,7 +103,7 @@ CartItemsList.propTypes = {
       type: PropTypes.string.isRequired,
       date: PropTypes.string.isRequired,
       image: PropTypes.string.isRequired,
-      price: PropTypes.number.isRequired,
+      price: PropTypes.string.isRequired,
       id_evenement: PropTypes.number.isRequired,
       isUserProfileView: PropTypes.bool.isRequired,
     })

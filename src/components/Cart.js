@@ -48,6 +48,7 @@ const Cart = () => {
             apiCartItems.map(async (item) => {
               const eventDetail = await EvenementDetail.fetchByEvenementId(item.id_evenement);
               const monumentDetail = await Monument.fetchHistByMonumentId(item.id_monument);
+              console.log(item.id);
               return {
                 id: item.id,
                 name: monumentDetail.name,
@@ -56,6 +57,7 @@ const Cart = () => {
                 image: monumentDetail.photoUrl,
                 price: eventDetail.prix,
                 id_evenement: eventDetail.id,
+                isUserProfileView: false,
               };
             })
           );

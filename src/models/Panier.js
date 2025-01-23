@@ -207,15 +207,35 @@ class Panier {
         }
     }
 
+    static async fetchByCartId(id) {
+        try {
+            const response = await fetch(`${CONFIG.BASE_URL}panier?id=${id}`);
+            const contentType = response.headers.get("content-type");
+            if (!contentType || !contentType.includes("application/json"))
+                throw new Error(`La réponse n'est pas en JSON. Type reçu : ${contentType || "inconnu"}.`);
+            const data = await response.json();
+
+            if (!response.ok || !data)
+                throw new Error(data.message || "Erreur lors de la récupération du panier.");
+
+            return data.map((panier) => new Panier(panier)); // Retourne l'adresse de chaque monuments
+        } catch (error) {
+            console.error("Erreur lors de la récupération du panier :", error);
+            throw error;
+        }
+    }
+
     static async update(cart) {
         try {
-            console.log("Cart payload:", cart);
+            const panier = await this.fetchByCartId(cart.id);
+
+            console.log("Cart payload:", panier);
             const response = await fetch(`${CONFIG.BASE_URL}panier`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify(cart),
+                body: JSON.stringify(panier),
             });
             
             console.log("API Response:", response);

@@ -48,7 +48,7 @@ const EvenementCard = ({ event,onClick }) => {
           <div className="prix">
            <strong className="strongClass">Prix : </strong><p>{event.prix} €
           </p></div>
-          <div className="actions">
+          <div className="actions" onClick={console.log("ça marche")}>
             
           </div>
           {/*<div className="actions">

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaTrash, FaShare } from "react-icons/fa";
 import PropTypes from "prop-types";
 import "../css/CartItems.css"; 

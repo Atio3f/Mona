@@ -104,7 +104,6 @@ const monumentAttributes = [
     },
     { key: "cree_le", label: "Créé le", type: "date" },
     { key: "mis_a_jour_le", label: "Mis à Jour le", type: "date" },
-    { key: "etat", label: "État", type: "text" },
     { key: "utilisateur_id", label: "Utilisateur Assigné", type: "number" },
 ];
 

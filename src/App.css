@@ -39,7 +39,7 @@ header {
 }
 
 body {
-  margin: 0;
+  margin: auto;
   padding: 0;
   overflow-x: hidden; /* Désactive le défilement horizontal */
   background-image: url("./assets/fond.png");

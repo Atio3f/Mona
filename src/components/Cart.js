@@ -120,6 +120,18 @@ const handleCheckout = async () => {
     }
     // Proceed with checkout
     await Panier.handleCheckout(user.id);
+
+    // Remove cart items from sessionStorage
+    cartItems.forEach(item => {
+      const sessionKey = `cartItem_${item.id}`;
+      if (sessionStorage.getItem(sessionKey)) {
+        sessionStorage.removeItem(sessionKey);
+        console.log(`Élément avec ID ${item.id} supprimé de sessionStorage.`);
+      }
+    });
+
+    // Clear cart items from state
+    setCartItems([]);
   } catch (error) {
     console.error("Erreur lors de la validation :", error);
   }

@@ -59,7 +59,7 @@ const UserProfile = () => {
               return {
                 id: item.id,
                 name: monumentDetail.name,
-                type: eventDetail.type,
+                eventTitle: eventDetail.titre !== undefined ? eventDetail.titre : false,
                 date: eventDetail.date_debut,
                 image: monumentDetail.photoUrl,
                 price: eventDetail.prix,

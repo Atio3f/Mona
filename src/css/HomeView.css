@@ -20,7 +20,7 @@ body {
   left: 0;
   z-index: 1000;
   background-color: var(--generic-tab);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   padding: 1vh 4vw;
   display: flex;
   justify-content: space-between;

@@ -67,6 +67,10 @@ body {
   color: var(--button-red);
 }
 
+.logo-home-page-container img {
+  height: 5vh !important;
+}
+
 /* Main Content */
 .main-content {
   overflow-y: scroll;

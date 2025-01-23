@@ -28,7 +28,10 @@ const Header = ({ onSearch, currentPath }) => {
   const [showDevelopmentPopup, setShowDevelopmentPopup] = useState(false);
 
   const cacheRecherche =
-    currentPath === "/profile" || currentPath === "/myMonuments" || currentPath === "/calendar" || currentPath === "/cart";
+    currentPath === "/profile" ||
+    currentPath === "/myMonuments" ||
+    currentPath === "/calendar" ||
+    currentPath === "/cart";
 
   const [notifications, setNotifications] = useState([
     "Bienvenue sur Mona !",
@@ -51,11 +54,11 @@ const Header = ({ onSearch, currentPath }) => {
 
   const handleCalendarClick = () => {
     navigate("/calendar");
-  }
+  };
 
   const handleGridClick = () => {
     navigate("/monuments");
-  }
+  };
 
   const handleSettingsClick = () => {
     console.log(user.role);
@@ -120,7 +123,9 @@ const Header = ({ onSearch, currentPath }) => {
               type="text"
               placeholder="Rechercher un lieu"
               className="search-input"
-              onChange={(e) => (typeof onSearch === "function") ? onSearch(e.target.value) : ""}
+              onChange={(e) =>
+                typeof onSearch === "function" ? onSearch(e.target.value) : ""
+              }
             />
 
             <FaFilter className="icon filter-icon" />
@@ -135,8 +140,16 @@ const Header = ({ onSearch, currentPath }) => {
           </div>
 
           <div className="header-icons">
-            <FaCalendarAlt className="icon" onClick={handleCalendarClick} title="Afficher le calendrier" />
-            <FaShoppingBag className="icon" onClick={handleCartClick} title ="Afficher le panier"/>
+            <FaCalendarAlt
+              className="icon"
+              onClick={handleCalendarClick}
+              title="Afficher le calendrier"
+            />
+            <FaShoppingBag
+              className="icon"
+              onClick={handleCartClick}
+              title="Afficher le panier"
+            />
             <div className="notification-wrapper">
               <FaBell
                 className="icon notification-icon"
@@ -198,11 +211,10 @@ const Header = ({ onSearch, currentPath }) => {
       {cacheRecherche && (
         <>
           <div className="header-icons-no-search">
-            
-            <div className="icon2" onClick={handleGridClick}>            <MdGridOn /> Monuments
+            <div className="icon2" onClick={handleGridClick}>
+              {" "}
+              <MdGridOn /> Monuments
             </div>
-
-
 
             <div className="icon2" onClick={handleCartClick}>
               <FaShoppingBag /> Panier
@@ -247,11 +259,14 @@ const Header = ({ onSearch, currentPath }) => {
                 <span className="username">{user?.prenom || "Invité"}</span>
               </div>
               <div className="user-box" onClick={handleSettingsClick}>
-                <FaCog className="settings-icon icon"/>
+                <FaCog className="settings-icon icon" />
                 <span className="username">Gestion</span>
               </div>
 
-              <button className="logout-icon logout-div" onClick={() => setShowLogoutPopup(true)}>
+              <button
+                className="logout-icon logout-div"
+                onClick={() => setShowLogoutPopup(true)}
+              >
                 <FaSignOutAlt onClick={() => setShowLogoutPopup(true)} />{" "}
                 Déconnexion
               </button>

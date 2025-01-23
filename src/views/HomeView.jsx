@@ -106,16 +106,18 @@ const HomeView = () => {
       {!showResults ? (
         <>
           <header className="home-header">
-            <Link to="/monuments" className="logo-container">
+            <Link
+              to="/monuments"
+              className="logo-container logo-home-page-container"
+            >
               <img src={logo} alt="logo" className="logo" />
               <img src={logo_text} alt="logo-text" className="logo-text" />
             </Link>
             <div className="actions">
               <Link to="/register">
                 <u>
-                  {toggleText
-                    ? "Ajourer son premier monument"
-                    : "Ajourer son premier événement"}
+                  Ajouter son premier
+                  {toggleText ? " monument" : " événement"}
                 </u>
               </Link>
               <Link to="/login">Se connecter</Link>

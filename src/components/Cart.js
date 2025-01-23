@@ -34,7 +34,10 @@ const Cart = () => {
 
   // Fetch cart items.
   useEffect(() => {
-    if (!user) return;
+    if (!user) {
+      setLoading(false);
+      return;
+    } 
 
     const fetchCartItems = async () => {
       setLoading(true); // Start loading animation
@@ -177,7 +180,6 @@ const handleCheckout = async () => {
         <div
           className="cart-suggestions"
           ref={suggestionsRef}
-          style={{ overflow: "hidden", whiteSpace: "nowrap", cursor: "grab" }}
           onMouseDown={handleMiddleMouseScroll}
           onMouseEnter={stopAutoScroll}
           onMouseLeave={() => startAutoScroll(1)}

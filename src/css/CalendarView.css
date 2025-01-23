@@ -1,5 +1,5 @@
 .calendar-container {
-    margin: 100px auto 40px; /* Centre le calendrier horizontalement */
+    margin: 8% auto 0%; /* Centre le calendrier horizontalement */
     height: calc(100vh - 220px); /* Hauteur totale moins celle du Header */
     max-width: 100%;
     display: flex;

@@ -15,6 +15,7 @@ const HomeView = () => {
     const [events, setEvents] = useState([]);
     const [showResults, setShowResults] = useState(false);
     const [showPopup, setShowPopup] = useState(false);
+    const [toggleText, setToggleText] = useState(true); // Pour gérer l'alternance du texte
 
     const fetchEvents = async (filters) => {
         try {
@@ -82,64 +83,73 @@ const HomeView = () => {
         return () => clearTimeout(timeout);
     }, []);
 
+    // Effet pour alterner le texte du lien
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setToggleText(prevToggle => !prevToggle);
+        }, 2000); // Change toutes les 2 secondes
+
+        return () => clearInterval(interval); // Nettoyage à la suppression du composant
+    }, []);
+
     return (
         <div className="home-view">
             {!showResults ? (
                 <>
                     <header className="home-header">
                         <Link to="/monuments" className="logo-container">
-                            <img src={logo} alt="logo" className="logo"/>
-                            <img src={logo_text} alt="logo-text" className="logo-text"/>
+                            <img src={logo} alt="logo" className="logo" />
+                            <img src={logo_text} alt="logo-text" className="logo-text" />
                         </Link>
                         <div className="actions">
-                            <Link to="/register"><u>Ajourer son premier monument</u></Link>
+                            <Link to="/register">
+                                <u>{toggleText ? "Ajourer son premier monument" : "Ajourer son premier événement"}</u>
+                            </Link>
                             <Link to="/login">Se connecter</Link>
                         </div>
                     </header>
 
                     <main className="main-content">
-                        {/* Section recherche */}
                         <section className="search-and-image-section">
                             <div className="left-image">
-                                <img src={monument1} alt="Monument" className="monument-image"/>
+                                <img src={monument1} alt="Monument" className="monument-image" />
                             </div>
                             <div className="search-container">
                                 {showPopup && (
                                     <motion.div
                                         className="popup-container"
-                                        initial={{scale: 0.8, opacity: 0}}
-                                        animate={{scale: 1, opacity: 1}}
-                                        transition={{duration: 0.8, ease: "easeInOut"}}
-                                        style={{overflow: "visible"}} // Permettre le défilement
+                                        initial={{ scale: 0.8, opacity: 0 }}
+                                        animate={{ scale: 1, opacity: 1 }}
+                                        transition={{ duration: 0.8, ease: "easeInOut" }}
+                                        style={{ overflow: "visible" }}
                                     >
-                                        <EventSearchPopup onSearch={fetchEvents}/>
+                                        <EventSearchPopup onSearch={fetchEvents} />
                                     </motion.div>
                                 )}
                             </div>
                             <div className="right-image">
-                                <img src={escape1} alt="Escape Event" className="escape-image"/>
+                                <img src={escape1} alt="Escape Event" className="escape-image" />
                             </div>
                         </section>
                     </main>
-                    {/* Section À propos placée en dehors de <main> */}
+
                     <section id="apropos" className="apropos-section">
                         <div className="user-types">
                             <div className="user-type">
-                                <img src="/path/to/icon1.png" alt="Icon Visiteurs" className="icon"/>
+                                <img src="/path/to/icon1.png" alt="Icon Visiteurs" className="icon" />
                                 <h2>Visiteurs</h2>
                                 <p>Explorez des événements uniques dans des monuments : visites guidées, escape games,
                                     projections, etc.</p>
                             </div>
                             <div className="user-type">
-                                <img src="/path/to/icon2.png" alt="Icon Propriétaires" className="icon"/>
+                                <img src="/path/to/icon2.png" alt="Icon Propriétaires" className="icon" />
                                 <h2>Propriétaires de monuments</h2>
                                 <p>Mettez en avant votre patrimoine et attirez de nouveaux visiteurs.</p>
                             </div>
                             <div className="user-type">
-                                <img src="/path/to/icon3.png" alt="Icon Prestataires" className="icon"/>
+                                <img src="/path/to/icon3.png" alt="Icon Prestataires" className="icon" />
                                 <h2>Prestataires d'événements</h2>
-                                <p>Créez des expériences culturelles inoubliables en collaboration avec des
-                                    monuments.</p>
+                                <p>Créez des expériences culturelles inoubliables en collaboration avec des monuments.</p>
                             </div>
                         </div>
 
@@ -147,34 +157,30 @@ const HomeView = () => {
                             <h1>Découvrez nos événements</h1>
                             <div className="events">
                                 <div className="event">
-                                    <img src="/path/to/event1.jpg" alt="Événement 1" className="event-image"/>
+                                    <img src="/path/to/event1.jpg" alt="Événement 1" className="event-image" />
                                     <h3>Visites nocturnes</h3>
                                     <p>Plongez dans l'histoire lors de visites à thème captivantes.</p>
                                 </div>
                                 <div className="event">
-                                    <img src="/path/to/event2.jpg" alt="Événement 2" className="event-image"/>
+                                    <img src="/path/to/event2.jpg" alt="Événement 2" className="event-image" />
                                     <h3>Escape games</h3>
                                     <p>Défiez vos amis avec des énigmes palpitantes dans des lieux historiques.</p>
                                 </div>
                                 <div className="event">
-                                    <img src="/path/to/event3.jpg" alt="Événement 3" className="event-image"/>
+                                    <img src="/path/to/event3.jpg" alt="Événement 3" className="event-image" />
                                     <h3>Projections immersives</h3>
                                     <p>Profitez de projections qui mettent en valeur l'histoire des lieux.</p>
                                 </div>
                             </div>
                         </div>
-
-                </section>
-
+                    </section>
                 </>
-                ) : (
-                <EventListView given_events={events}/>
-    )
-}
-</div>
-)
-    ;
-
+            ) : (
+                <EventListView given_events={events} />
+            )}
+        </div>
+    );
 };
 
 export default HomeView;
+//                     />

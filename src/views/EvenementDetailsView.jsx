@@ -151,6 +151,10 @@ const EvenementDetailsView = ({ onBack }) => {
             </div>
           </div>
 
+          <div className="evenement-date-event">
+              <span className="evenement-date-label">📅 Date : </span>
+              <span className="evenement-date-text">{evenement.date_debut}</span>
+          </div>
 
           <div className="evenement-opening-hours">
             <span className="evenement-hours-label">🕒 Horaires :</span>

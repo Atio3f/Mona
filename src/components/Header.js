@@ -145,11 +145,12 @@ const Header = ({ onSearch, currentPath }) => {
               onClick={handleCalendarClick}
               title="Afficher le calendrier"
             />
+            {user? (
             <FaShoppingBag
               className="icon"
               onClick={handleCartClick}
               title="Afficher le panier"
-            />
+            />): ""}
             <div className="notification-wrapper">
               <FaBell
                 className="icon notification-icon"

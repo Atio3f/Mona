@@ -48,7 +48,7 @@ const Login = () => {
 
   const disconnected = (e) => {
     e.preventDefault();
-    navigate("/monuments");
+    navigate("/events");
   };
 
   const clearError = () => setErrorMessage(""); // Réinitialise le message d'erreur

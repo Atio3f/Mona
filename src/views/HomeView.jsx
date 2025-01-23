@@ -107,7 +107,7 @@ const HomeView = () => {
         <>
           <header className="home-header">
             <Link
-              to="/monuments"
+              to="/events"
               className="logo-container logo-home-page-container"
             >
               <img src={logo} alt="logo" className="logo" />
@@ -144,7 +144,7 @@ const HomeView = () => {
               <img src={escape1} alt="Escape Event" className="escape-image" />
             </section>
             <section id="apropos" className="apropos-section">
-              <h1>Trouver votre rôle</h1>
+              <h1>Choisissez votre rôle</h1>
               <div className="user-types">
                 <div className="user-type">
                   <h2>Visiteurs</h2>

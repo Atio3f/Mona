@@ -20,7 +20,7 @@ import AchatView from "./views/AchatView";
 import AdminView from "./views/AdminView.jsx";
 import Home from "./views/HomeView";
 import EvenementDetail from "./views/EvenementDetailsView";
-import AProposView from "./views/AProposView";
+
 import HomeView from "./views/HomeView";
 import DevenirPrestataire from "./views/DevenirPrestataireView";
 
@@ -71,7 +71,6 @@ function App() {
           <Route path="/achat" element={<AchatView />} />
           <Route path="/admin" element={<AdminView />} />
           <Route path="/evenement/:evenementId" element={<EvenementDetail/>} />
-          <Route path="/aPropos" element={<AProposView/>} />
           <Route path="/devenirPrestataire" element={<DevenirPrestataire />} />
         </Routes>
       </div>

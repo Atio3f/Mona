@@ -35,14 +35,19 @@ const EvenementCard = ({ event,onClick }) => {
           className="event-card"
           onClick={onClick}
         >
-          <span className="organizer">{userEvent.nom} organise</span>
+          <div className="event-image-container"><div className={"badgeEvent " + event.type_evenement ?? ""}>{event.type_evenement ?? "type non défini"}</div></div>
+
+          <span className="organizer"></span>
           <strong className="event-title">{event.titre}</strong>
       
           <div className="description">
-            <span className="description-title">Description</span>
-            <p className="actual-description">{event.description}</p>
+              <span className="description-title"> Description  </span>
+              <textarea className="actual-description" rows="3" cols="15" value={ event.description } readOnly></textarea>
           </div>
-      
+
+          <div className="prix">
+           <strong className="strongClass">Prix : </strong><p>{event.prix} €
+          </p></div>
           <div className="actions">
             <button
               className="icon-button"

@@ -106,10 +106,8 @@ const Cart = () => {
 const handleCheckout = async () => {
   try {
       await Panier.handleCheckout(user.id);
-      alert("Votre commande a été validée !");
   } catch (error) {
       console.error("Erreur lors de la validation :", error);
-      alert("Une erreur est survenue lors de la validation.");
   }
 };
 
@@ -177,7 +175,7 @@ const handleCheckout = async () => {
         {loading ? (
           <div className="loading-animation">Chargement...</div>
         ) : (
-          <CartItems items={cartItems} onRemove={handleRemoveItem} />
+          <CartItems items={cartItems} onRemove={handleRemoveItem} isUserProfileView={false} />
         )}
       </div>
       <div className="checkout-section">

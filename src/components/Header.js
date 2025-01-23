@@ -246,8 +246,9 @@ const Header = ({ onSearch, currentPath }) => {
                 &nbsp;
                 <span className="username">{user?.prenom || "Invité"}</span>
               </div>
-              <div className="settings-div icon" onClick={handleSettingsClick}>
-                <FaCog className="settings-icon icon"/> Gestion
+              <div className="user-box" onClick={handleSettingsClick}>
+                <FaCog className="settings-icon icon"/>
+                <span className="username">Gestion</span>
               </div>
 
               <button className="logout-icon logout-div" onClick={() => setShowLogoutPopup(true)}>

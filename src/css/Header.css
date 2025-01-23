@@ -54,7 +54,7 @@
 
 .icon {
   color: var(--medium-grey); /* Gris foncé */
-  font-size: 1.5em;
+  font-size: 150%;
   cursor: pointer;
   transition: color 0.2s ease;
 }
@@ -109,30 +109,15 @@
   font-weight: bold;
 }
 
-.header-user-no-search {
-  display: flex;
-  align-items: center;
-  gap: 5vh; /* Espacement entre les éléments */
-  background-color: var(--generic-light-beige); /* Beige légèrement plus foncé */
-  padding: 1.1vh 2vh; /* Augmentez les marges internes */
-  border-radius: 20px;
-  font-size: 1em; /* Augmentez la taille de la police */
-  flex-shrink: 0; /* Empêche de réduire l'élément utilisateur */
-  font-size: "80%";
-}
+
 
 .header-user-no-search span {
   color: var(--medium-grey); /* Gris foncé */
   font-weight: bold;
 }
 
-.user-icon {
-  font-size: 1.5em; /* Agrandit l'icône utilisateur */
-  color: var(--medium-grey); /* Gris foncé */
-}
 
 .settings-icon {
-  font-size: 1.3em; /* Taille légèrement plus petite pour l'icône de paramètres */
   color: var(--medium-grey); /* Gris foncé */
   transition: transform 0.4s ease, color 0.2s ease;
 }
@@ -334,11 +319,6 @@
   cursor: pointer;
 }
 
-.user-box {
-
-  display: flex;
-}
-
 
 
 
@@ -354,22 +334,35 @@
   color: var(--medium-grey); /* Gris foncé */
   cursor: pointer;
   transition: color 0.2s ease;
-  font-size:2vh;
+  font-size:110%;
 }
 
 .username{
   font-size: "80%";
 }
 
-.settings-div {
-  font-size:80%;
+
+
+
+
+.header-user-no-search {
+  display: flex;
+  align-items: center;
+  gap: 5vh; /* Espacement entre les éléments */
+  background-color: var(--generic-light-beige); /* Beige légèrement plus foncé */
+  padding: 1.1vh 2vh; /* Augmentez les marges internes */
+  border-radius: 20px;
+  font-size: 1em; /* Augmentez la taille de la police */
+  flex-shrink: 0; /* Empêche de réduire l'élément utilisateur */
+  font-size: "80%";
 }
 
-.user-icon{
-  font-size:100%;
+
+.user-box{
+  display:flex;
 }
 
-.header-icons-no-search{
-  width: 50%;
-  flex-direction: row;
+
+.username {
+  cursor: pointer;
 }

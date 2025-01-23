@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext, useRef } from "react";
 import Monument from "../models/Monument";
 import EvenementCard from "../components/EvenementCard";
-import CartItems from "../components/CartItems";
+import CartItemsList from "../components/CartItems";
 import "../css/Cart.css";
 import { useNavigate } from "react-router-dom";
 import Panier from "../models/Panier";
@@ -52,7 +52,7 @@ const Cart = () => {
               return {
                 id: item.id,
                 name: monumentDetail.name,
-                type: eventDetail.type,
+                eventTitle: eventDetail.titre !== undefined ? eventDetail.titre : false,
                 date: eventDetail.date_debut,
                 image: monumentDetail.photoUrl,
                 price: eventDetail.prix,
@@ -107,9 +107,15 @@ const Cart = () => {
 
 const handleCheckout = async () => {
   try {
-      await Panier.handleCheckout(user.id);
+    // Update all cart items
+    for (const item of cartItems) {
+      await handleUpdatePanier(item);
+    }
+
+    // Proceed with checkout
+    await Panier.handleCheckout(user.id);
   } catch (error) {
-      console.error("Erreur lors de la validation :", error);
+    console.error("Erreur lors de la validation :", error);
   }
 };
 
@@ -163,6 +169,15 @@ const handleCheckout = async () => {
     clearInterval(autoScrollInterval.current);
   };
 
+  const handleUpdatePanier = async (filtered_item) => {
+    try {
+      console.log(filtered_item);
+      await Panier.update(filtered_item);
+    } catch (error) {
+      console.error("Erreur lors de la mise à jour du panier :", error);
+    }
+  };
+
   return (
     <div className="cart-page">
       <div className="cart-main-content">
@@ -177,11 +192,11 @@ const handleCheckout = async () => {
         {loading ? (
           <div className="loading-animation">Chargement...</div>
         ) : (
-          <CartItems items={cartItems} onRemove={handleRemoveItem} isUserProfileView={false} />
+          <CartItemsList items={cartItems} onRemove={handleRemoveItem} isUserProfileView={false} onUpdatePanier={handleUpdatePanier} />
         )}
       </div>
       <div className="checkout-section">
-        <button className="checkout-button" onClick={() => handleCheckout(user.id)}>
+        <button className="checkout-button" onClick={handleCheckout}>
           Passer la commande
         </button>
       </div>

@@ -227,17 +227,34 @@ class Panier {
 
     static async update(cart) {
         try {
-            const panier = await this.fetchByCartId(cart.id);
+            const panierArray = await this.fetchByCartId(cart.id);
+            console.log("Fetched Panier:", panierArray);
 
-            console.log("Cart payload:", panier);
-            const response = await fetch(`${CONFIG.BASE_URL}panier`, {
+            if (!Array.isArray(panierArray) || panierArray.length === 0) {
+                throw new Error("Panier not found");
+            }
+
+            const panier = panierArray[0];
+
+            const requestBody = {
+                id: panier.id,
+                id_evenement: panier.id_evenement,
+                id_monument: panier.id_monument,
+                id_utilisateur: panier.id_utilisateur,
+                nb_tickets: cart.nb_tickets,
+                paye: panier.paye !== undefined ? panier.paye : false, // Ensure paye is a boolean
+            };
+
+            console.log("Request Payload:", JSON.stringify(requestBody, null, 2));
+            console.log("tickets : " + cart.nb_tickets);
+            const response = await fetch(`${CONFIG.BASE_URL}paye_panier`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify(panier),
+                body: JSON.stringify(requestBody)
             });
-            
+
             console.log("API Response:", response);
             let data;
             try {
@@ -246,12 +263,12 @@ class Panier {
                 console.error("Failed to parse JSON response:", jsonError);
                 throw new Error("Invalid JSON response from the API");
             }
-    
+
             if (!response.ok) {
                 console.error("API error:", data.message || response.statusText);
                 throw new Error(data.message || `HTTP Error: ${response.status}`);
             }
-    
+
             return data.message;
         } catch (error) {
             console.error("Caught error:", error);

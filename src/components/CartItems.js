@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import "../css/CartItems.css"; 
 import Panier from "../models/Panier";
 
-const CartItemsList = ({ items, onRemove, isUserProfileView }) => {  const [inputValues, setInputValues] = useState(
+const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) => {  const [inputValues, setInputValues] = useState(
     items.reduce((acc, item) => ({ ...acc, [item.id]: 1 }), {})
   );
 
@@ -16,7 +16,7 @@ const CartItemsList = ({ items, onRemove, isUserProfileView }) => {  const [inpu
       filtered_item.nb_tickets = numericValue;
       console.log("filtered : " + filtered_item.nb_tickets);
       setInputValues((prev) => ({ ...prev, [id]: numericValue }));
-      Panier.update(filtered_item);
+      onUpdatePanier(filtered_item); // Call the passed callback
     }
   };
 
@@ -54,7 +54,7 @@ const CartItemsList = ({ items, onRemove, isUserProfileView }) => {  const [inpu
               </div>
               <div className="item-details">
                 <div className="horizontal-details">
-                <h3 className="item-type">{item.type + " • "}</h3>
+                <h3 className="item-type">{item.eventTitle + " • "}</h3>
                 <p className="item-price">{Number((modifiedPrice).toFixed(2))}€</p>
                 </div>
                 <p className="item-date">{item.date}</p>
@@ -100,7 +100,7 @@ CartItemsList.propTypes = {
     PropTypes.shape({
       id: PropTypes.number.isRequired,
       name: PropTypes.string.isRequired,
-      type: PropTypes.string.isRequired,
+      EventTitle: PropTypes.string.isRequired,
       date: PropTypes.string.isRequired,
       image: PropTypes.string.isRequired,
       price: PropTypes.string.isRequired,
@@ -109,6 +109,7 @@ CartItemsList.propTypes = {
     })
   ).isRequired,
   onRemove: PropTypes.func.isRequired,
+  onUpdatePanier: PropTypes.func.isRequired,
 };
 
 export default CartItemsList;

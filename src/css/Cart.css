@@ -60,7 +60,7 @@
   display: flex;
   gap: 1.25rem; /* 20px = 1.25rem */
   height: 21.875rem; /* 350px = 21.875rem */
-  overflow-x: scroll;
+  overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-bottom: 0.625rem; /* 10px = 0.625rem */
 }

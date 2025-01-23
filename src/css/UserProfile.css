@@ -297,5 +297,11 @@
 
 
 .app-content {
-  margin-top: 3%;
+  margin-top: 8%;
+}
+
+
+body {
+  display:flex;
+  align-items:flex-start;
 }

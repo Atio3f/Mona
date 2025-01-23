@@ -17,6 +17,13 @@ import texte from "../data/TexteMonaClair.png";
 import CreateMonumentDetailsForm from "../components/pop-up/CreateMonumentDetailsForm"; // Assurez-vous que ce composant existe
 import CONFIG from "../config/config";
 import { use } from "react";
+import Panier from "../models/Panier";
+import EvenementDetail from "../models/EvenementDetail";
+import Monument from "../models/Monument";
+import CartItems from "../components/CartItems";
+
+
+
 
 const UserProfile = () => {
   const { user, logout } = useContext(AuthContext);
@@ -29,10 +36,51 @@ const UserProfile = () => {
     oldPassword: "",
     newPassword: "",
   });
+  const [cartItems, setCartItems] = useState([]); // State for cart items.
+  const [error, setError] = useState(null);
+  
 
   const [userHasMonument, setUserHasMonument] = useState(false);
   const [monumentDetails, setMonumentDetails] = useState([]);
   const [showMonumentForm, setShowMonumentForm] = useState(false); // État pour gérer le formulaire
+
+   // Fetch cart items.
+   useEffect(() => {
+    if (!user) return;
+
+    const fetchCartItems = async () => {
+      try {
+        const apiCartItems = await Panier.fetchByUserIdPaye(user.id);
+        if (apiCartItems && apiCartItems.length > 0) {
+          const updatedCartItems = await Promise.all(
+            apiCartItems.map(async (item) => {
+              const eventDetail = await EvenementDetail.fetchByEvenementId(item.id_evenement);
+              const monumentDetail = await Monument.fetchHistByMonumentId(item.id_monument);
+              return {
+                id: item.id,
+                name: monumentDetail.name,
+                type: eventDetail.type,
+                date: eventDetail.date_debut,
+                image: monumentDetail.photoUrl,
+                price: eventDetail.prix,
+                id_evenement: eventDetail.id_evenement,
+              };
+            })
+          );
+          setCartItems(updatedCartItems);
+        } else {
+          setCartItems([]);
+        }
+      } catch (error) {
+        console.error("Erreur lors de la récupération des données du panier :", error);
+        setError("Une erreur est survenue lors de la récupération des détails.");
+      } 
+    };
+
+    fetchCartItems();
+  }, [user]);
+
+  
 
   useEffect(() => {
     console.log(user);
@@ -194,6 +242,28 @@ const UserProfile = () => {
     setShowMonumentForm(false);
   };
 
+
+
+ 
+
+  const handleRemoveItem = async (itemId) => {
+    try {
+        console.log("Début du processus de suppression pour l'élément ID :", itemId);
+        
+        // Appel à la méthode deleteByCartId pour supprimer l'élément côté serveur
+        console.log(cartItems);
+        await Panier.deleteByCartId(itemId);
+        setCartItems(cartItems.filter((item) => {
+          return item.id !== itemId;
+        }));
+        console.log("Suppression côté serveur réussie.");
+
+    } catch (error) {
+        console.error("Erreur lors de la suppression de l'élément :", error);
+        // Vous pouvez afficher un message d'erreur à l'utilisateur ici.
+    }
+  };
+
   return (
     <div className="user-profile-container">
       <div className="profile-info">
@@ -295,6 +365,25 @@ const UserProfile = () => {
           </div>
         )}
       </div>
+
+
+
+
+
+          <CartItems items={cartItems} onRemove={handleRemoveItem} />
+
+
+
+
+
+
+
+
+
+
+
+
+
 {/* Bouton d'ajout de monument */}
 {user.role === 4 && !userHasMonument && (
         <div className="add-monument-container">

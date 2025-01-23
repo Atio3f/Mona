@@ -320,15 +320,26 @@ class Evenement {
     static async deleteEvent(eventId){
         try{
             const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
-                method: "DEL",
+                method: "DELETE",
                 headers: {
-                    "Content-Type": "application/json"
-                }, body : JSON.stringify({
-                    "id" : eventId
-                })
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({id: eventId})
             });
-
-            return response;
+            console.log("Réponse brute reçue :", response);
+    
+            // Vérifier si la réponse peut être convertie en JSON
+            const data = await response.json();
+            console.log("Données JSON extraites :", data);
+    
+            // Vérifier le statut de la réponse
+            if (!response.ok || !data) {
+                console.error("Erreur signalée par l'API :", data.message || "Statut non OK");
+                throw new Error(data.message || "Erreur lors de la suppression de l'évènement");
+            }
+    
+            console.log("Suppression réussie :", data.message);
+            return data.message;
         }catch (error) {
             console.error("Erreur lors de la suppression d'un évènement' :", error);
             throw error;

@@ -60,15 +60,19 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
         if (currentAttribute.type === "checkbox") {
             formData[currentAttribute.key] = formData[currentAttribute.key] || false;   //Pour ne pas avoir à cocher la case d'une checkbox pour pouvoir continuer le formulaire
         }
+
         if(formData[currentAttribute.key] || formData[currentAttribute.key] === false){
-            if (currentIndex < attributes.length - 1) {
+            if(currentAttribute.type === "date" && formData[currentAttribute.key] < new Date()){
+                toast.error("Veuillez rentrer une valeur valide");
+                formData[currentAttribute.key] = new Date();
+            }
+            else if (currentIndex < attributes.length - 1) {
                 setCurrentIndex(currentIndex + 1);
                 setTimeout(() => {
                     inputRef.current?.focus();  // Applique le focus après le changement d'index
                 }, 50);
             }
-        }
-            
+        }  
         else{
             toast.error("Veuillez rentrer une valeur");
         }

@@ -70,7 +70,7 @@
     width: 100vw;
     height:40vh;
     overflow: auto;
-    overflow-y: scroll;
+    overflow-y: auto;
     margin-inline: 5px;
     margin-bottom: 5px;
 }

@@ -30,13 +30,13 @@
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Plus de profondeur pour l'ombre */
     position: absolute;
     text-align: left; /* Alignement à gauche pour une meilleure lisibilité */
-    overflow-y: auto; /* Permet le défilement si le contenu dépasse */
+    overflow-y:auto; /* Permet le défilement si le contenu dépasse */
 }
 
 
 .popup-form-content-event h3 {
     margin-bottom: 20px;
-    font-size: 2rem; /* Augmente la taille de la police */
+    font-size: 1.8rem; /* Augmente la taille de la police */
     color: #4a2f21;
 }
 .popup-form-content-event {

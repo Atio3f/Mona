@@ -100,7 +100,7 @@ const EvenementDetailsView = ({ onBack }) => {
   return (
     <div className="evenement-details">
       <div className="evenement-details-header">
-        <button className="back-button" onClick={onBack}>
+        <button className="back-button" onClick={onBack ?? navigate("/event")}>
           ←
         </button>
         <div className="evenement-images-section">

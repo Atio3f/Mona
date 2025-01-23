@@ -1,10 +1,12 @@
 /* Category Section */
 .events {
+    width: 100vw;
+    height: 100vh;
     display: flex;
     flex-direction: column;
-    width: 90vw;
-    padding: 20px;
+    padding: 5rem;
     align-items: start;
+    overflow-y: scroll;
 }
 .category {
     margin-bottom: 30px;
@@ -104,6 +106,9 @@
     transform: scale(1.05);
 }
 .back-button-event {
+    position: absolute;
+    top: 25px;
+    left: 25px;
     background: rgba(255, 255, 255, 0);
     border: none;
     width: 3rem;

@@ -1,246 +1,243 @@
 /* Category Section */
 .events {
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    padding: 5rem;
-    align-items: start;
-    overflow-y: scroll;
+  width: 100vw;
+  height: 91vh;
+  display: flex;
+  flex-direction: column;
+  padding-inline: 5rem;
+  align-items: start;
+  overflow-y: scroll;
 }
 .category {
-    margin-bottom: 30px;
-    display: flex;
-    flex-direction: column;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
 }
 .category-header {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 .category-title {
-    font-size: 1.5rem;
-    margin: 0;
-    text-align: left;
+  font-size: 1.5rem;
+  margin: 0;
+  text-align: left;
 }
 .event-list {
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    overflow-y: visible;
-    padding: 10px;
-    scrollbar-width: thin;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 10px;
+  scrollbar-width: thin;
 }
 
 .event-list::-webkit-scrollbar {
-    height: 8px;
+  height: 8px;
 }
 
 .event-list::-webkit-scrollbar-thumb {
-    background-color: #888;
-    border-radius: 4px;
+  background-color: #888;
+  border-radius: 4px;
 }
 
 .event-list::-webkit-scrollbar-thumb:hover {
-    background-color: #555;
+  background-color: #555;
 }
 
 .event-card {
-    background: linear-gradient(145deg, transparent, transparent);
-    border-radius: 14px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    padding: 15px;
-    width: 14vw;
-    height: auto;
-    flex-grow: 0;
-    flex-shrink: 0;
+  background: linear-gradient(145deg, transparent, transparent);
+  border-radius: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  width: 14vw;
+  height: auto;
+  flex-grow: 0;
+  flex-shrink: 0;
 }
 
 .organizer {
-    font-size: 0.9rem;
-    color: #555;
+  font-size: 0.9rem;
+  color: #555;
 }
 
 .event-title {
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin: 10px 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 10px 0;
 }
 
 .description {
-    margin-top: 10px;
-    color : var(--medium-grey);
+  margin-top: 10px;
+  color: var(--medium-grey);
 }
 
 .description-title {
-    font-weight: bold;
+  font-weight: bold;
 }
 
 .actual-description {
-    color: #666;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    background: none;
-    border: none;
-    outline: none;
-    resize: none;
-    overflow: hidden;
-    cursor: default;
-    caret-color: transparent;
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  background: none;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  cursor: default;
+  caret-color: transparent;
 }
 
-.strongClass{
-    margin-right: 3.5px;
+.strongClass {
+  margin-right: 3.5px;
 }
 
-.prix{
-    text-align: start;
-    margin-left: 3px;
-    display: flex;
+.prix {
+  text-align: start;
+  margin-left: 3px;
+  display: flex;
 }
 
 .actions {
-    display: flex;
-    gap: 10px;
-    margin-top: auto;
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
 }
 
 .icon-button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 1.5rem;
-    padding: 5px;
-    transition: transform 0.5s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  padding: 5px;
+  transition: transform 0.5s ease;
 }
 
 .icon-button:hover {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 .back-button-event {
-    position: absolute;
-    top: 25px;
-    left: 25px;
-    background: rgba(255, 255, 255, 0);
-    border: none;
-    width: 3rem;
-    height: 3rem;
-    padding: 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background 0.3s ease;
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  background: rgba(255, 255, 255, 0);
+  border: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.3s ease;
 }
 .back-button-event:hover {
-    background-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(255, 255, 255, 0.4);
 }
 .back-button-event > svg {
-    fill: #760500;
+  fill: #760500;
 }
 
-.icon-button-presta{
-   width: 100%;
-   height: 55%;
+.icon-button-presta {
+  width: 100%;
+  height: 55%;
 }
 
-.actionsClick{
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-    background-color: #e74c3c;
-    border-radius: 20px;
-    padding: 10px 20px;
-    font-size: 1em;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    width: 60%;
+.actionsClick {
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: #e74c3c;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 1em;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  width: 60%;
 }
-
-
 
 /* Classes css de EvenementCardGestion */
 .eventListe {
-    flex: 0 0 220px;
-    box-sizing: border-box;
-    background-color: #fdf2e9;
-    border-radius: 15px;
-    padding: 5px 2px 15px 10px;
-    margin: 2px 10px 18px 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    max-width: 300px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: default;
+  flex: 0 0 220px;
+  box-sizing: border-box;
+  background-color: #fdf2e9;
+  border-radius: 15px;
+  padding: 5px 2px 15px 10px;
+  margin: 2px 10px 18px 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
 }
 
-
-
-
 .badgeEvent {
-    position: absolute;
-    top: 5px;
-    right: 2px;
-    background: #fff;
-    color: #ff5c5c;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 15px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    text-transform: uppercase;
-  }
+  position: absolute;
+  top: 5px;
+  right: 2px;
+  background: #fff;
+  color: #ff5c5c;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  text-transform: uppercase;
+}
 
+.event-image-container {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  border-radius: 15px;
+}
 
-  .event-image-container {
-    position: relative;
-    width: 100%;
-    height: 40px;
-    border-radius: 15px;
-  }
+.EscapeGame {
+  background-color: #440200;
+  color: #fff6c8;
+}
+.Concert {
+  background-color: #760500;
+  color: #fff6c8;
+}
+.ChasseTresor {
+  background-color: #cf9b39;
+  color: #fff6c8;
+}
 
+.Theatre {
+  background-color: #e5eeef;
+  color: #760500;
+}
+.Diffusion {
+  background-color: #440200;
+  color: #fff6c8;
+}
 
-  .EscapeGame{
-    background-color : #440200;
-    color: #fff6c8;
-  }
-  .Concert{
-    background-color : #760500;
-    color: #fff6c8;
-  }
-  .ChasseTresor{
-    background-color : #cf9b39;
-    color: #fff6c8;
-  }
+.Autre {
+  background-color: #3a3a3a;
+  color: #fff6c8;
+}
 
-  .Theatre{
-    background-color : #e5eeef;
-    color: #760500;
-  }
-  .Diffusion{
-    background-color : #440200;
-    color: #fff6c8;
-  }
-
-  .Autre{
-    background-color: #3a3a3a;
-    color: #fff6c8;
-  }
-
-  .calendar-button-fixed {
-    position: fixed;
-    bottom: 5%; /* Distance depuis le bas de l'écran */
-    left: 50%; /* Centrer horizontalement */
-    transform: translateX(-50%); /* Ajuster pour aligner parfaitement */
-    background-color: #e74c3c;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 16px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    z-index: 1000; /* Toujours au-dessus des autres éléments */
+.calendar-button-fixed {
+  position: fixed;
+  bottom: 5%; /* Distance depuis le bas de l'écran */
+  left: 50%; /* Centrer horizontalement */
+  transform: translateX(-50%); /* Ajuster pour aligner parfaitement */
+  background-color: #e74c3c;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  z-index: 1000; /* Toujours au-dessus des autres éléments */
 }
 
 .calendar-button-fixed:hover {
-    background-color: #c0392b;
-    transform: translateX(-50%) scale(1.05); /* Légère mise en valeur au survol */
+  background-color: #c0392b;
+  transform: translateX(-50%) scale(1.05); /* Légère mise en valeur au survol */
+}
+
+.event-view {
+  margin-top: 12vh;
 }

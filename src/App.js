@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./App.css";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import Login from "./components/Login";
 import MonumentGridView from "./views/MonumentGridView";
 import TimelineView from "./views/TimelineView";
@@ -28,6 +28,7 @@ function App() {
   const [user, setUser] = useState(null);
   const [eventId, setEventId] = useState(-1);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const storedUser = sessionStorage.getItem("user");
@@ -43,12 +44,18 @@ function App() {
     }
   }, [location]);
 
+  useEffect(() => {
+    if (!user) {
+      navigate("/event");
+    }
+  }, [user]);
+
   return (
     <div className="App">
       {/* Header visible sauf pour certaines pages */}
-      {location.pathname !== "/login" && location.pathname !== "/register" && location.pathname !== "/" && (
-        <Header currentPath={location.pathname} />
-      )}
+      {location.pathname !== "/login" &&
+        location.pathname !== "/register" &&
+        location.pathname !== "/" && <Header currentPath={location.pathname} />}
 
       {/* Contenu principal */}
       <div className="main-app-content">
@@ -70,8 +77,9 @@ function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/achat" element={<AchatView />} />
           <Route path="/admin" element={<AdminView />} />
-          <Route path="/evenement/:evenementId" element={<EvenementDetail/>} />
+          <Route path="/evenement/:evenementId" element={<EvenementDetail />} />
           <Route path="/devenirPrestataire" element={<DevenirPrestataire />} />
+          <Route path="/*" element={<Navigate />} />
         </Routes>
       </div>
     </div>

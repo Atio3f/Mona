@@ -10,9 +10,10 @@ const CartItemsList = ({ items, onRemove }) => {
   );
 
   const handleInputChange = (id, value) => {
-    const filtered_item = items.filter((item) => item.id === id);
+    const filtered_item = items.find((item) => item.id === id);
     const numericValue = parseInt(value, 10);
     if (!isNaN(numericValue) && numericValue > 0) {
+      console.log(filtered_item);
       filtered_item.nb_tickets = numericValue;
       Panier.update(filtered_item);
       setInputValues((prev) => ({ ...prev, [id]: numericValue }));

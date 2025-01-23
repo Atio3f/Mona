@@ -204,7 +204,7 @@ class Panier {
             // Vérifier le statut de la réponse
             if (!response.ok || !data) {
                 console.error("Erreur signalée par l'API :", data.message || "Statut non OK");
-                throw new Error(data.message || "Erreur lors de la suppression de l'élément du panier");
+                throw new Error(data.message || "Erreur nb_tickets du panier");
             }
             return data.message;
         } catch (error) {

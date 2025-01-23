@@ -199,7 +199,6 @@ const handleCheckout = async () => {
             evenementList.map((evenement) => (
               <EvenementCard
                 key={evenement.id}
-                user={user}
                 event={evenement}
                 onClick={() => handleEvenementClick(evenement)}
                 className="cart-suggest-event"

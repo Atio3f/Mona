@@ -24,7 +24,7 @@
     border: 2px solid #dca986;
     border-radius: 10px;
     width: 43.5vw; /* Définit la largeur à 50% de la fenêtre */
-    height: 55vh; /* Hauteur fixée à 80% de la fenêtre */
+    height: 58vh; /* Hauteur fixée à 80% de la fenêtre */
     max-width: 90%; /* Adapte la taille sur les petits écrans */
     padding: 40px; /* Plus de padding pour mieux espacer les contenus */
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Plus de profondeur pour l'ombre */

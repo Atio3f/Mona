@@ -61,7 +61,7 @@ function CalendarView() {
             <CalendarComponent startDate={selectedDate} events={events}/>
           </div>
         </div>
-        <button className="see-list" onClick={() => navigate("/event")}>
+        <button className="calendar-button-fixed" onClick={() => navigate("/event")}>
           Voir la liste
         </button>
       </>

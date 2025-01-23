@@ -1,5 +1,5 @@
 ### Équipe `14` - MonaDev
-BRANCHE : contient le build de l'application Mona
+BRANCHE : contient le build de l'application MonaDev
 <dl>
 <dt>Chef·fe projet</dt>
 <dd>KRAINIK--SAUL Vladimir</dd>

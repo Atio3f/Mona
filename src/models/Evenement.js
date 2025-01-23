@@ -316,6 +316,24 @@ class Evenement {
                 throw error;
             }
     }
+
+    static async deleteEvent(eventId){
+        try{
+            const response = await fetch(`${CONFIG.BASE_URL}evenement`, {
+                method: "DEL",
+                headers: {
+                    "Content-Type": "application/json"
+                }, body : JSON.stringify({
+                    "id" : eventId
+                })
+            });
+
+            return response;
+        }catch (error) {
+            console.error("Erreur lors de la suppression d'un évènement' :", error);
+            throw error;
+        }
+    }
 }
 
 export default Evenement;

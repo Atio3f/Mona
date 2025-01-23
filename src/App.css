@@ -46,6 +46,8 @@ body {
   padding: 0;
   overflow-x: hidden; /* Désactive le défilement horizontal */
   background-image: url("./assets/fond.png");
+  background-attachment: fixed;
+  position: sticky;
   background-size: cover; /* L'image couvre toute la fenêtre */
   background-position: top left;
   background-repeat: no-repeat; /* Évite que l'image se répète */
@@ -67,3 +69,5 @@ body {
     transform: rotate(360deg);
   }
 }
+
+

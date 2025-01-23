@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import PropTypes from "prop-types";
 import "../../css/CreateEventForm.css";
 import { ToastContainer, toast } from "react-toastify";
@@ -23,6 +23,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
 
     const [formData, setFormData] = useState(() => dataForm || {});
     const [currentIndex, setCurrentIndex] = useState(0);
+    const inputRef = useRef(null); 
 
     const currentAttribute = attributes[currentIndex];
 
@@ -62,7 +63,9 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
         if(formData[currentAttribute.key] || formData[currentAttribute.key] === false){
             if (currentIndex < attributes.length - 1) {
                 setCurrentIndex(currentIndex + 1);
-                
+                setTimeout(() => {
+                    inputRef.current?.focus();  // Applique le focus après le changement d'index
+                }, 50);
             }
         }
             
@@ -107,6 +110,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
                     type={currentAttribute.type}
                     name={currentAttribute.key}
                     value={formData[currentAttribute.key] || ""}
+                    ref={inputRef}
                     checked={(currentAttribute.type=="checkbox" ? formData[currentAttribute.key] || false : false)}
                     onChange={handleInputChange}
                     {...(currentAttribute.type === "number" ? { min: 1 } : {})}
@@ -130,7 +134,9 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
                             <button onClick={handlePrevious} disabled={currentIndex === 0}>
                                 Précédent
                             </button>
-                            {currentIndex !== 0  && (<p>{attributes[currentIndex-1].nom} : {attributes[currentIndex-1].type !== "checkbox" ? formData[attributes[currentIndex-1].key].slice(0,10) : formData[attributes[currentIndex-1].key]}{formData[attributes[currentIndex-1].key].length < 11 ? "" : ".."}</p>)}
+                            {currentIndex !== 0  && (<p>{attributes[currentIndex-1].nom} : {attributes[currentIndex-1].type !== "checkbox" ? formData[attributes[currentIndex-1].key].slice(0,10) : formData[attributes[currentIndex-1].key]}
+                                {typeof(formData[attributes[currentIndex-1].key])=="boolean" ? (formData[attributes[currentIndex-1].key] ? " OUI" : " NON") 
+                                    : formData[attributes[currentIndex-1].key].length < 11 ? "" : ".."}</p>)}
                             {currentIndex < attributes.length - 1 ? (
                                 <button onClick={handleNext}>Suivant</button>
                             ) : (

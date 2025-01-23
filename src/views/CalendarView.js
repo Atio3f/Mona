@@ -54,12 +54,17 @@ function CalendarView() {
   };
 
   return (
-    <div className="calendar-container">
-      <div className="calendar-layout">
-        <DateSelector onDaySelect={handleDaySelect} />
-        <CalendarComponent startDate={selectedDate} events={events} />
-      </div>
-    </div>
+      <>
+        <div className="calendar-container">
+          <div className="calendar-layout">
+            <DateSelector onDaySelect={handleDaySelect}/>
+            <CalendarComponent startDate={selectedDate} events={events}/>
+          </div>
+        </div>
+        <button className="see-list" onClick={() => navigate("/event")}>
+          Voir la liste
+        </button>
+      </>
   );
 }
 

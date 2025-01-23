@@ -368,3 +368,8 @@
 .user-icon{
   font-size:100%;
 }
+
+.header-icons-no-search{
+  width: 50%;
+  flex-direction: row;
+}

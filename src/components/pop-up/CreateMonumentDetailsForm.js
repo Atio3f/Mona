@@ -43,22 +43,24 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
 
     const handleFileChange = (e, attributeKey) => {
         const file = e.target.files[0];
-        setFormData((prevData) => ({
-            ...prevData,
-            [attributeKey]: file,
-        }));
-
+        const fileReader = new FileReader();
+    
         if (file) {
-            const fileType = file.type;
-            const fileUrl = URL.createObjectURL(file);
-
-            if (fileType.startsWith("image/")) {
-                setPreviewUrl(fileUrl); // Prévisualisation pour les images
-            } else if (fileType === "application/pdf") {
-                setPreviewUrl(fileUrl); // Prévisualisation pour les PDF
-            }
+            fileReader.onload = () => {
+                setFormData((prevData) => ({
+                    ...prevData,
+                    [attributeKey]: fileReader.result, // Encode le fichier en Base64
+                }));
+    
+                // Prévisualisation pour les fichiers image et PDF
+                if (file.type.startsWith("image/") || file.type === "application/pdf") {
+                    setPreviewUrl(fileReader.result);
+                }
+            };
+            fileReader.readAsDataURL(file); // Lit le fichier et génère le Base64
         }
     };
+    
 
     const handleCheckboxChange = (key, option) => {
         setFormData((prevData) => {
@@ -94,25 +96,24 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
     };
 
     const handleSave = async () => {
-        const formDataToSend = new FormData();
-        Object.keys(formData).forEach((key) => {
-            formDataToSend.append(key, formData[key]);
-        });
-
-        if (fileData) {
-            formDataToSend.append("facture_pdf", fileData);
+        if (!formData.monument_id || !formData.utilisateur_id) {
+            setResponseMessage("Les champs 'Nom du Monument' et 'Utilisateur' sont obligatoires.");
+            return;
         }
-
+    
         setIsLoading(true);
         try {
             const response = await fetch(`${CONFIG.BASE_URL}monuments_details`, {
                 method: "POST",
-                body: formDataToSend,
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData), // Envoi des données, y compris les fichiers encodés
             });
-
+    
             const result = await response.json();
             setIsLoading(false);
-
+    
             if (response.ok && result.success) {
                 setResponseMessage(result.message || "Données insérées avec succès.");
                 setIsPopupOpen(true);
@@ -125,6 +126,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             setResponseMessage("Une erreur s'est produite lors de la soumission des données.");
         }
     };
+    
 
     const renderField = (attribute) => {
         if (attribute.key === "monument_id") {
@@ -236,15 +238,16 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                 <h3>Ajouter un nouveau monument</h3>
                 {attributes.map(renderField)}
                 {previewUrl && (
-                    <div>
-                        <p>Prévisualisation :</p>
-                        {previewUrl.endsWith(".pdf") ? (
-                            <iframe src={previewUrl} width="100%" height="300px"></iframe>
-                        ) : (
-                            <img src={previewUrl} alt="Prévisualisation" width="100%" />
-                        )}
-                    </div>
-                )}
+    <div>
+        <p>Prévisualisation :</p>
+        {previewUrl.includes("application/pdf") ? (
+            <iframe src={previewUrl} width="100%" height="300px"></iframe>
+        ) : (
+            <img src={previewUrl} alt="Prévisualisation" width="100%" />
+        )}
+    </div>
+)}
+
                 <button onClick={handleSave} disabled={isLoading}>
                     {isLoading ? "Enregistrement..." : "Enregistrer"}
                 </button>

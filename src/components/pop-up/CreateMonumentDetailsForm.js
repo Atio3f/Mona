@@ -1,26 +1,29 @@
 import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
-import Monument from "../../models/Monument"; // Assurez-vous que le chemin est correct
+import Monument from "../../models/Monument";
 import "../../css/CreateMonumentDetailsForm.css";
 import ParcheminPopup from "../ParcheminPopup";
-import monumentAttributes from "../../data/monumentAttributes"; // Import des attributs
+import monumentAttributes from "../../data/monumentAttributes";
 
 const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
-    const attributes = monumentAttributes;
+    const attributes = monumentAttributes.filter(
+        (attr) => !["cree_le", "mis_a_jour_le"].includes(attr.key)
+    ); // Exclure les timestamps
 
     const [formData, setFormData] = useState({});
-    const [fileData, setFileData] = useState(null); // Pour gérer le fichier PDF
-    const [pdfPreviewUrl, setPdfPreviewUrl] = useState(""); // URL pour afficher la prévisualisation du PDF
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [searchResults, setSearchResults] = useState([]);
-    const [searchQuery, setSearchQuery] = useState("");
+    const [imageFile, setImageFile] = useState(null); // Pour gérer l'image
+    const [pdfFile, setPdfFile] = useState(null); // Pour gérer le fichier PDF
+    const [pdfPreviewUrl, setPdfPreviewUrl] = useState(""); // Prévisualisation PDF
+    const [imagePreviewUrl, setImagePreviewUrl] = useState(""); // Prévisualisation Image
+    const [responseMessage, setResponseMessage] = useState(""); // Message serveur
+    const [isLoading, setIsLoading] = useState(false); // Indicateur de chargement
     const [isPopupOpen, setIsPopupOpen] = useState(false);
-    const [responseMessage, setResponseMessage] = useState(""); // Pour afficher le message du serveur
-    const [isLoading, setIsLoading] = useState(false); // Pour indiquer le chargement
 
     useEffect(() => {
+        // Initialisation uniquement au montage du composant
         const user = JSON.parse(sessionStorage.getItem("user"));
         const utilisateurId = user?.id;
+
         if (!utilisateurId) {
             setResponseMessage("Utilisateur non authentifié. Veuillez vous connecter.");
             return;
@@ -28,28 +31,31 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
 
         const initialData = {};
         attributes.forEach((attr) => {
-            initialData[attr.key] = ""; // Initialise tous les champs à une valeur vide
+            initialData[attr.key] = ""; // Initialise tous les champs à vide
         });
-        setFormData({ ...initialData, utilisateur_id: utilisateurId }); // Inclure utilisateur_id dans le formData
-    }, [attributes]);
+        setFormData({ ...initialData, utilisateur_id: utilisateurId });
+    }, []); // Retirer attributes de la dépendance
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setFormData((prevData) => ({ ...prevData, [name]: value }));
-        if (name === "monument_id") handleSearch(value);
     };
 
-    const handleFileChange = (e, attributeKey) => {
-        const file = e.target.files[0]; // Récupère le fichier sélectionné
+    const handleFileChange = (e, fieldKey) => {
+        const file = e.target.files[0];
+
+        if (fieldKey === "image_monument") {
+            setImageFile(file);
+            setImagePreviewUrl(file ? URL.createObjectURL(file) : "");
+        } else if (fieldKey === "facture_pdf") {
+            setPdfFile(file);
+            setPdfPreviewUrl(file ? URL.createObjectURL(file) : "");
+        }
+
         setFormData((prevData) => ({
             ...prevData,
-            [attributeKey]: file,
+            [fieldKey]: file?.name || "", // Stocke uniquement le nom du fichier
         }));
-    
-        if (attributeKey === "facture_pdf" && file) {
-            const fileUrl = URL.createObjectURL(file);
-            setPdfPreviewUrl(fileUrl);
-        }
     };
 
     const handleCheckboxChange = (key, option) => {
@@ -58,30 +64,13 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             const updatedValues = currentValues.includes(option)
                 ? currentValues.filter((v) => v !== option)
                 : [...currentValues, option];
-            return {
-                ...prevData,
-                [key]: updatedValues.join(","),
-            };
+            return { ...prevData, [key]: updatedValues.join(",") };
         });
     };
 
-    const handleSearch = async (query) => {
-        setSearchQuery(query);
-        if (query.length > 2) {
-            try {
-                const results = await Monument.fetchByName(query.toLowerCase());
-                setSearchResults(results);
-            } catch (error) {
-                console.error("Erreur lors de la recherche des monuments :", error);
-            }
-        } else {
-            setSearchResults([]);
-        }
-    };
-
     const handleSave = async () => {
-        if (!formData.monument_id || !formData.utilisateur_id) {
-            setResponseMessage("Les champs 'Nom du Monument' et 'Utilisateur' sont obligatoires.");
+        if (!formData.utilisateur_id) {
+            setResponseMessage("Veuillez vous connecter pour continuer.");
             return;
         }
 
@@ -90,8 +79,11 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             formDataToSend.append(key, formData[key]);
         });
 
-        if (fileData) {
-            formDataToSend.append("facture_pdf", fileData); // Ajouter le fichier ici
+        if (imageFile) {
+            formDataToSend.append("image_monument", imageFile);
+        }
+        if (pdfFile) {
+            formDataToSend.append("facture_pdf", pdfFile);
         }
 
         setIsLoading(true);
@@ -100,70 +92,51 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                 method: "POST",
                 body: formDataToSend,
             });
-
             const result = await response.json();
             setIsLoading(false);
 
             if (response.ok && result.success) {
-                setResponseMessage(result.message || "Données insérées avec succès.");
+                setResponseMessage(result.message || "Données enregistrées avec succès.");
                 setIsPopupOpen(true);
             } else {
-                setResponseMessage(result.message || "Erreur lors de l'enregistrement des données.");
+                setResponseMessage(result.message || "Erreur lors de l'enregistrement.");
             }
         } catch (error) {
             setIsLoading(false);
-            console.error("Erreur réseau ou autre problème :", error);
-            setResponseMessage("Une erreur s'est produite lors de la soumission des données.");
+            setResponseMessage("Une erreur réseau s'est produite.");
         }
     };
 
-    const renderField = () => {
-        const currentAttribute = attributes[currentIndex];
+    const renderField = (attribute) => {
+        // Ignorer les champs gérés séparément
+        if (["cree_le", "mis_a_jour_le", "image_monument", "facture_pdf"].includes(attribute.key)) {
+            return null;
+        }
+
         return (
-            <div className="field-container">
-                <label htmlFor={currentAttribute.key}>{currentAttribute.label}</label>
-                {currentAttribute.type === "file" && (
+            <div className="field-container" key={attribute.key}>
+                <label htmlFor={attribute.key}>{attribute.label}</label>
+                {!attribute.options && (
                     <input
-                        id={currentAttribute.key}
-                        type="file"
-                        name={currentAttribute.key}
-                        accept={currentAttribute.accept || "*"}
-                        onChange={(e) => handleFileChange(e, currentAttribute.key)}
-                        required={currentAttribute.required || false}
-                    />
-                )}
-                {currentAttribute.type === "textarea" && (
-                    <textarea
-                        id={currentAttribute.key}
-                        name={currentAttribute.key}
-                        value={formData[currentAttribute.key]}
-                        placeholder={currentAttribute.label}
+                        id={attribute.key}
+                        type="text"
+                        name={attribute.key}
+                        value={formData[attribute.key]}
+                        placeholder={attribute.label}
                         onChange={handleInputChange}
-                        required
                     />
                 )}
-                {["text", "number", "date"].includes(currentAttribute.type) && (
-                    <input
-                        id={currentAttribute.key}
-                        type={currentAttribute.type}
-                        name={currentAttribute.key}
-                        value={formData[currentAttribute.key]}
-                        placeholder={currentAttribute.label}
-                        onChange={handleInputChange}
-                        required={currentAttribute.required || false}
-                    />
-                )}
-                {currentAttribute.type === "checkbox" && (
+                {attribute.options && (
                     <div className="checkbox-group">
-                        {currentAttribute.options.map((option) => (
+                        {attribute.options.map((option) => (
                             <label key={option}>
                                 <input
                                     type="checkbox"
-                                    name={currentAttribute.key}
+                                    name={attribute.key}
                                     checked={
-                                        formData[currentAttribute.key]?.split(",").includes(option) || false
+                                        formData[attribute.key]?.split(",").includes(option) || false
                                     }
-                                    onChange={() => handleCheckboxChange(currentAttribute.key, option)}
+                                    onChange={() => handleCheckboxChange(attribute.key, option)}
                                 />
                                 {option}
                             </label>
@@ -173,34 +146,40 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             </div>
         );
     };
-    
 
     return (
         <div className="overlay">
             <div className="popup-form2">
                 <h3>Ajouter un nouveau monument</h3>
-                {renderField()}
-                {pdfPreviewUrl && (
-                    <div>
-                        <p>Prévisualisation du fichier PDF :</p>
+                {attributes.map(renderField)}
+
+                <div className="field-container">
+                    <label htmlFor="image_monument">Image du Monument</label>
+                    <input
+                        id="image_monument"
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleFileChange(e, "image_monument")}
+                    />
+                    {imagePreviewUrl && <img src={imagePreviewUrl} alt="Prévisualisation" />}
+                </div>
+
+                <div className="field-container">
+                    <label htmlFor="facture_pdf">Facture (PDF)</label>
+                    <input
+                        id="facture_pdf"
+                        type="file"
+                        accept="application/pdf"
+                        onChange={(e) => handleFileChange(e, "facture_pdf")}
+                    />
+                    {pdfPreviewUrl && (
                         <iframe src={pdfPreviewUrl} width="100%" height="300px"></iframe>
-                    </div>
-                )}
-                <div className="navigation-buttons">
-                    <button
-                        onClick={() => setCurrentIndex((prev) => Math.max(prev - 1, 0))}
-                        disabled={currentIndex === 0}
-                    >
-                        Précédent
-                    </button>
-                    {currentIndex < attributes.length - 1 ? (
-                        <button onClick={() => setCurrentIndex((prev) => prev + 1)}>Suivant</button>
-                    ) : (
-                        <button onClick={handleSave} disabled={isLoading}>
-                            {isLoading ? "Enregistrement..." : "Enregistrer"}
-                        </button>
                     )}
                 </div>
+
+                <button onClick={handleSave} disabled={isLoading}>
+                    {isLoading ? "Enregistrement..." : "Enregistrer"}
+                </button>
                 <p>{responseMessage}</p>
                 <button className="close-button" onClick={onClose}>
                     X

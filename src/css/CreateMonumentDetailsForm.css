@@ -1,11 +1,11 @@
 .overlay {
-    position: fixed; /* Fixe la modale à la fenêtre */
+    position: fixed;
     top: 0;
     left: 0;
-    width: 100vw; /* Recouvre toute la largeur */
-    height: 100vh; /* Recouvre toute la hauteur */
-    background: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
-    z-index: 1000; /* Assure la priorité d'affichage */
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -15,59 +15,56 @@
     background-color: #fef4e5;
     border: 2px solid #dca986;
     border-radius: 10px;
-    width: 60vw; /* Largeur relative à la fenêtre */
-    height: 90vh; /* Augmentation de la hauteur */
-    max-width: 900px; /* Largeur maximale */
-    max-height: 90vh; /* Limite la hauteur si nécessaire */
+    width: 60vw;
+    height: 90vh;
+    max-width: 900px;
+    max-height: 90vh;
     padding: 40px;
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
     position: relative;
-    overflow-y: auto; /* Défilement pour le contenu excédentaire */
+    overflow-y: auto;
 }
-
 
 .popup-form-content h3 {
     margin-bottom: 20px;
-    font-size: 2rem; /* Augmente la taille de la police */
+    font-size: 1.5rem; /* Taille réduite */
     color: #4a2f21;
-    text-align: center; /* Centre le titre */
+    text-align: center;
 }
 
 .field-container {
-    margin-bottom: 30px; /* Espacement entre les champs */
+    margin-bottom: 20px; /* Espacement réduit entre les champs */
 }
 
 .field-container label {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 8px; /* Réduction de l'espacement */
     font-weight: bold;
     color: #4a2f21;
-    font-size: 1.2rem; /* Texte plus grand */
+    font-size: 1rem; /* Taille plus petite pour les titres */
 }
 
 .field-container input,
 .field-container select {
     width: 100%;
-    padding: 12px; /* Padding supplémentaire pour confort visuel */
+    padding: 10px; /* Padding ajusté pour un design plus compact */
     border: 1px solid #dca986;
     border-radius: 5px;
-    font-size: 1.1rem; /* Taille de police légèrement augmentée */
+    font-size: 0.9rem; /* Taille réduite */
 }
 
 .bottom-navigation {
     position: absolute;
     bottom: 20px;
-    left: 50%; /* Centrage horizontal */
-    transform: translateX(-50%); /* Centre les boutons */
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
     gap: 20px;
 }
 
-
-
 .navigation-buttons button {
-    padding: 10px 15px; /* Réduit la taille des boutons */
-    font-size: 0.9rem; /* Diminue la taille du texte */
+    padding: 10px 15px;
+    font-size: 0.8rem; /* Taille réduite */
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -85,31 +82,30 @@
     cursor: not-allowed;
 }
 
-
 .close-button {
     position: absolute;
     top: 15px;
     right: 15px;
     background: none;
     border: none;
-    font-size: 1.5rem; /* Icône plus grande */
+    font-size: 1.2rem; /* Taille réduite */
     cursor: pointer;
     color: #dca986;
 }
 
 .search-container {
     position: relative;
-    width: 100%; /* Assure que la largeur s'ajuste à celle du parent */
-    max-width: 600px; /* Définit une largeur maximale pour ne pas trop élargir */
-    margin: 0 auto; /* Centre horizontalement */
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .search-container input {
-    width: 100%; /* Prend toute la largeur disponible */
-    padding: 12px; /* Ajout de padding pour plus de confort visuel */
+    width: 100%;
+    padding: 10px;
     border: 1px solid #dca986;
     border-radius: 5px;
-    font-size: 1.1rem; /* Taille de texte légèrement augmentée */
+    font-size: 0.9rem; /* Taille réduite */
     box-sizing: border-box;
 }
 
@@ -119,9 +115,8 @@
     border: 1px solid #dca986;
     border-radius: 5px;
     max-height: 300px;
-    width: 100%; /* La largeur correspond à celle du champ de recherche */
-    max-width: 600px; /* Définit une largeur maximale */
-    overflow-y: auto; /* Permet le défilement vertical */
+    width: 100%;
+    overflow-y: auto;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -129,9 +124,9 @@
 }
 
 .search-results li {
-    padding: 10px;
+    padding: 8px;
     cursor: pointer;
-    font-size: 1.1rem;
+    font-size: 0.9rem; /* Taille réduite */
     color: #4a2f21;
 }
 
@@ -140,7 +135,7 @@
 }
 
 .loading {
-    font-size: 1rem;
+    font-size: 0.9rem; /* Taille réduite */
     color: #4a2f21;
     margin-top: 10px;
     text-align: left;
@@ -148,17 +143,18 @@
 
 .checkbox-group {
     display: flex;
-    flex-wrap: wrap;
-    gap: 15px; /* Espacement entre les options */
+    flex-wrap: wrap; /* Permet aux checkbox de revenir à la ligne si nécessaire */
+    gap: 10px; /* Espacement entre les checkbox */
     margin-top: 10px;
 }
 
 .checkbox-group label {
+    flex: 1 1 calc(33.33% - 10px); /* Chaque checkbox remplit environ 1/3 de la ligne */
     display: flex;
     align-items: center;
     font-weight: normal;
     color: #4a2f21;
-    font-size: 1rem;
+    font-size: 0.9rem; /* Taille plus petite */
     cursor: pointer;
     background-color: #f9f9f9;
     border: 1px solid #dca986;
@@ -190,8 +186,8 @@
     display: inline-block;
     background-color: #dca986;
     color: white;
-    padding: 12px 20px;
-    font-size: 1.1rem;
+    padding: 10px 18px;
+    font-size: 0.9rem; /* Taille réduite */
     font-weight: bold;
     border-radius: 5px;
     cursor: pointer;
@@ -204,7 +200,7 @@
 
 .file-upload .file-name {
     margin-top: 10px;
-    font-size: 1rem;
+    font-size: 0.9rem; /* Taille réduite */
     color: #4a2f21;
     font-style: italic;
 }

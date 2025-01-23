@@ -13,8 +13,8 @@ const EventsManagerCRUD = () => {
     const [evenementsUtil, setEvenementsUtil] = useState([]); // Événements de l'utilisateur connecté
     const [evenementsHisto, setEvenementsHisto] = useState([]); // Événements passés
     const [evenementsAVenir, setEvenementsAVenir] = useState([]); // Événements futurs
-    const [historiqueEventsOpen, setHistoriqueEventsOpen] = useState(false);
-    const [aVenirEventsOpen, setAVenirEventsOpen] = useState(false);
+    const [historiqueEventsOpen, setHistoriqueEventsOpen] = useState(true);
+    const [aVenirEventsOpen, setAVenirEventsOpen] = useState(true);
     const [currentUser, setCurrentUser] = useState(null); // Utilisateur connecté
     const [selectedMonument, setSelectedMonument] = useState(null);
     const navigate = useNavigate();
@@ -50,13 +50,10 @@ const EventsManagerCRUD = () => {
         }
     }, []);
 
+    //Fonction servant à aller à la page de négociation pour l'évènement
     const GetConversationEvent = (evenement) => {
         sessionStorage.setItem("eventId", JSON.stringify(evenement.id));
         navigate(`/negociation`);// /${evenement.id}`);
-    };
-
-    const modifEvent = (evenement) => {
-        navigate(`/edit-event/${evenement.id}`);
     };
 
     const getMonumentDetailsEvent = (evenement) => {
@@ -74,7 +71,7 @@ const EventsManagerCRUD = () => {
             {selectedMonument ? (
                 <MonumentDetails monument={selectedMonument} onBack={handleBack} />
             ) : (
-                <>
+                <div className="events-sections">
                     <div className="historiqueEvents">
                         <button
                             onClick={() => setHistoriqueEventsOpen(!historiqueEventsOpen)}
@@ -96,7 +93,7 @@ const EventsManagerCRUD = () => {
                             </div>
                         )}
                     </div>
-
+                        <hr className={"hrEvents" +( (aVenirEventsOpen || historiqueEventsOpen) ? "" : " hidden")}></hr>
                     <div className="aVenirEvents">
                         <button
                             onClick={() => setAVenirEventsOpen(!aVenirEventsOpen)}
@@ -117,7 +114,7 @@ const EventsManagerCRUD = () => {
                             </div>
                         )}
                     </div>
-                </>
+                </div>
             )}
         </div>
     );

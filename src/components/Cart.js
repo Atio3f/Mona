@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import Panier from "../models/Panier";
 import { AuthContext } from "../components/AuthContext";
 import EvenementDetail from "../models/EvenementDetail";
+import ParcheminPopup from "./ParcheminPopup";
 
 const Cart = () => {
   const [evenementList, setEvenementList] = useState([]);

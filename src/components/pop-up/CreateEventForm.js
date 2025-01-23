@@ -62,9 +62,14 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
         }
 
         if(formData[currentAttribute.key] || formData[currentAttribute.key] === false){
-            if(currentAttribute.type === "date" && formData[currentAttribute.key] < new Date()){
-                toast.error("Veuillez rentrer une valeur valide");
-                formData[currentAttribute.key] = new Date();
+            //Vérification que la date entrée ne soit pas une date antérieure à la date du jour
+            if(currentAttribute.type === "date" && formData[currentAttribute.key] < new Date().toLocaleDateString("fr-CA")){
+                toast.error("Veuillez rentrer une date future");
+                //Change la valeur de la date entrée en la date du jour si la date rentrée n'est pas valide
+                setFormData((prevData) => ({
+                    ...prevData,
+                    [currentAttribute.key]: new Date().toLocaleDateString("fr-CA"), // Format YYYY-MM-DD
+                }));
             }
             else if (currentIndex < attributes.length - 1) {
                 setCurrentIndex(currentIndex + 1);

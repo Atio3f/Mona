@@ -28,7 +28,7 @@ const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) =
         .writeText("http://localhost:3000/evenement/" + itemId)
         .then(() => {
           setCopied(true);
-          setTimeout(() => setCopied(false), 2000);        })
+          setTimeout(() => setCopied(false), 2000);})
         .catch((err) => {
           console.error("Erreur lors de la copie du lien :", err);
         });
@@ -66,7 +66,7 @@ const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) =
                 type="number"
                 value={inputValues[item.id]}
                 onChange={(e) => handleInputChange(item.id, e.target.value)}
-                placeholder="1"
+                placeholder={item.nb_tickets}
                 min="1"
                 disabled={isUserProfileView}
               />

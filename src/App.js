@@ -51,7 +51,7 @@ function App() {
       )}
 
       {/* Contenu principal */}
-      <div className="app-content">
+      <div className="main-app-content">
         <Routes>
           <Route path="/" element={<HomeView />} />
           <Route path="/login" element={<Login />} />

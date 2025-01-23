@@ -1,7 +1,11 @@
-// ../../config/monumentAttributes.js
-
 const monumentAttributes = [
     { key: "monument_id", label: "Nom du Monument", type: "search" },
+    {
+        key: "image_monument",
+        label: "Image du Monument",
+        type: "file",
+        accept: "image/*",
+    },
     {
         key: "materiel_disponible",
         label: "Matériel Disponible",
@@ -72,14 +76,36 @@ const monumentAttributes = [
             "Dégradation des sols",
         ],
     },
-    { key: "repartition_budget", label: "Répartition du Budget", type: "text" },
-    { key: "plan_activites", label: "Plan des Activités", type: "text" },
-    { key: "contraintes_acoustiques", label: "Contraintes Acoustiques", type: "text" },
+    { key: "repartition_budget", label: "Répartition du Budget", type: "textarea" },
+    { key: "plan_activites", label: "Plan des Activités", type: "textarea" },
+    { key: "contraintes_acoustiques", label: "Contraintes Acoustiques", type: "textarea" },
     { key: "capacite_maximale", label: "Capacité Maximale", type: "number" },
-    { key: "disponibilite_stationnement", label: "Disponibilité du Stationnement", type: "number" },
+    {
+        key: "disponibilite_stationnement",
+        label: "Disponibilité du Stationnement (Places)",
+        type: "number",
+    },
     { key: "cout_par_heure", label: "Coût par Heure (€)", type: "number" },
-    { key: "niveau_acces_infrastructures", label: "Niveau d'Accès aux Infrastructures", type: "text" },
-    { key: "facture_pdf", label: "Facture d'eau ou d'électricité", type: "file" },
+    {
+        key: "niveau_acces_infrastructures",
+        label: "Niveau d'Accès aux Infrastructures",
+        type: "textarea",
+    },
+    {
+        key: "impact_environnemental",
+        label: "Impact Environnemental",
+        type: "textarea",
+    },
+    {
+        key: "facture_pdf",
+        label: "Facture (PDF)",
+        type: "file",
+        accept: "application/pdf",
+    },
+    { key: "cree_le", label: "Créé le", type: "date" },
+    { key: "mis_a_jour_le", label: "Mis à Jour le", type: "date" },
+    { key: "etat", label: "État", type: "text" },
+    { key: "utilisateur_id", label: "Utilisateur Assigné", type: "number" },
 ];
 
 export default monumentAttributes;

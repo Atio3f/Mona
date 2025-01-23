@@ -4,13 +4,13 @@
     border: 1px solid #ddd;
     border-radius: 8px;
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
-    font-size: 0.85rem; /* Police plus petite */
+    font-size: 0.85rem; 
 }
 
 .user-form {
     display: flex;
     gap: 8px;
-    margin-bottom: 15px; /* Espacement réduit */
+    margin-bottom: 15px;
     flex-wrap: wrap;
 }
 
@@ -19,7 +19,7 @@
     border: 1px solid #ddd;
     border-radius: 4px;
     font-size: 0.85rem;
-    width: 180px; /* Taille légèrement réduite */
+    width: 180px; 
 }
 
 .user-form button {
@@ -28,7 +28,7 @@
     color: white;
     border: none;
     border-radius: 4px;
-    font-size: 0.85rem; /* Police plus petite */
+    font-size: 0.85rem; 
     cursor: pointer;
 }
 
@@ -39,13 +39,13 @@
 .user-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.85rem; /* Police plus petite */
+    font-size: 0.85rem; 
 }
 
 .user-table th,
 .user-table td {
     border: 1px solid #ddd;
-    padding: 8px; /* Réduction de l'espacement */
+    padding: 8px; 
     text-align: left;
 }
 
@@ -76,14 +76,14 @@
 }
 
 .add-user-icon {
-    font-size: 1.5rem; /* Taille de l'icône */
-    color: #4CAF50; /* Couleur de l'icône */
+    font-size: 1.5rem;
+    color: #4CAF50; 
     cursor: pointer;
     transition: color 0.3s ease;
 }
 
 .add-user-icon:hover {
-    color: #45a049; /* Couleur au survol */
+    color: #45a049; 
 }
 
 
@@ -95,14 +95,14 @@
 }
 
 .action-icon:hover {
-    color: #007bff; /* Couleur au survol */
+    color: #007bff; 
 }
 
 .edit-icon {
-    color: #b39b23; /* Couleur pour modifier */
+    color: #b39b23;
 }
 
 .delete-icon {
-    color: #dc3545; /* Couleur pour supprimer */
+    color: #dc3545; 
 }
 

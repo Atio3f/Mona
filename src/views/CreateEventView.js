@@ -145,10 +145,11 @@ const  CreateEventView = () => {
         setMonumentActual(monumentSelect);
         handleValidateNewEventPopup();
     }
-
+    
     const handleValidateNewEventPopup = () => {
         setShowValidatePopup(true);
     }
+
     const handleValidateNewEvent = () => {
         try{
             const resultat = Evenement.addEvent(dataForm, user.id, monument ?? -1);

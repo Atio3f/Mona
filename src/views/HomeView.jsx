@@ -113,7 +113,7 @@ const HomeView = () => {
               <img src={logo} alt="logo" className="logo" />
               <img src={logo_text} alt="logo-text" className="logo-text" />
             </Link>
-            <div className="actions">
+            <div className="actions home-header-home-page">
               <Link to="/register">
                 <u>
                   Ajouter son premier

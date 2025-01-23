@@ -27,7 +27,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
 
     const currentAttribute = attributes[currentIndex];
 
-    
+    //Gère le changement de valeur dans le formulaire à chaque fois que la valeur de l'input change
     const handleInputChange = (e) => {
         
         if(e.target.type == "checkbox"){
@@ -47,6 +47,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
        
     };
 
+    //Gère le changement de valeur dans le formulaire à chaque fois que la valeur du select change
     const handleSelectChange = (e) => {
         const { name } = e.target;
             setFormData((prevData) => ({
@@ -56,7 +57,8 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
     }
 
     /**
-     * 
+     * Permet d'aller à l'étape suivante du formulaire
+     * Contient plusieurs vérifications en fonction du type et du nom de l'attribut affiché
      */
     const handleNext = () => {
         //console.log("TEST " + currentAttribute.key);
@@ -116,12 +118,14 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
         }
     };
 
+    //Permet de revenir à l'étape précédente du formulaire
     const handlePrevious = () => {
         if (currentIndex > 0) {
             setCurrentIndex(currentIndex - 1);
         }
     };
 
+    //Gère l'enregistrement du formulaire dans la vue principale
     const handleSave = () => {
         if(formData["finalise"] == true){
             toast.dismiss();
@@ -131,6 +135,7 @@ const CreateEventForm = ({ onClose, onSave, dataForm }) => {
         }
     };
 
+    //Gère l'affichage des différents inputs/select du formulaire en fonction de l'attribut actuel pour créer un évènement en en affichant qu'un seul à la fois
     const renderField = () => {
         if(currentAttribute.type === "select"){
             return (<select

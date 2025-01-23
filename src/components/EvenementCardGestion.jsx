@@ -8,6 +8,7 @@ import { ToastContainer, toast } from "react-toastify";
 const EvenementCardGestion = ({ event, moment }) => {
     const navigate = useNavigate();
 
+    //Permet de calculer la différence de jour entre l'évènement de la carte et la date du jour pour la page Gestion des évènements. Gère également les valeurs négatives grâce à la valeur de moment
     function calcDiffDay(eventDate) {
         const event = new Date(eventDate);
         const current = new Date();

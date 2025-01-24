@@ -100,7 +100,7 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
             setResponseMessage("Les champs 'Nom du Monument' et 'Utilisateur' sont obligatoires.");
             return;
         }
-    
+
         setIsLoading(true);
         try {
             const response = await fetch("http://82.165.56.139/MonaApi/add_details.php", {
@@ -110,10 +110,10 @@ const CreateMonumentDetailsForm = ({ onClose, onSave }) => {
                 },
                 body: JSON.stringify(formData), // Envoi des données, y compris les fichiers encodés
             });
-    
+
             const result = await response.json();
             setIsLoading(false);
-    
+
             if (response.ok && result.success) {
                 setResponseMessage(result.message || "Données insérées avec succès.");
                 setIsPopupOpen(true);

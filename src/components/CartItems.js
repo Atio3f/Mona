@@ -1,12 +1,31 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { FaTrash, FaShare } from "react-icons/fa";
 import PropTypes from "prop-types";
 import "../css/CartItems.css"; 
 import Panier from "../models/Panier";import { use } from "react";
+import { GiPositionMarker } from "react-icons/gi";
+import Monument from "../models/Monument";
+import { AuthContext } from "../components/AuthContext";
+import MonumentDetail from "../models/MonumentDetail";
 
 const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) => {  const [inputValues, setInputValues] = useState(
     items.reduce((acc, item) => ({ ...acc, [item.id]: 1 }), {})
   );
+  const [monumentAdresse, setMonumentAdresse] = useState();
+  const { user } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchAdresse = async () => {
+      if (!user) {
+        const monuName = await Monument.fetchByName(items.name);
+        console.log("monuName : " + monuName);
+        const adresse = await MonumentDetail.fetchByMonumentId(monuName.id);
+        console.log("adresse : " + adresse);
+        setMonumentAdresse(adresse.adresse);
+      }
+    } 
+    fetchAdresse();
+  }, [user, items]);
 
   const handleInputChange = (id, value) => {
     if (isUserProfileView) return;
@@ -52,6 +71,9 @@ const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) =
                   alt={item.name}
                 />
               </div>
+              <p className="evenement-address">
+                <GiPositionMarker /> {monumentAdresse || "Adresse non spécifiée"}
+              </p>
               <div className="item-details">
                 <div className="horizontal-details">
                 <h3 className="item-type">{item.eventTitle + " • "}</h3>

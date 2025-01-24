@@ -47,7 +47,11 @@ class MonumentDetail {
         this.etat = etat;
     }
 
-    // Méthode statique pour récupérer tous les détails des monuments
+    
+    /**
+     * Méthode pour récupérer tous les détails des monuments
+     * @returns un array de tous les détails des monuments de la BDD
+     */
     static async fetchAll() {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}monuments_details`);
@@ -64,7 +68,12 @@ class MonumentDetail {
         }
     }
 
-    // Méthode statique pour récupérer les détails d'un monument spécifique
+    
+    /**
+     * Méthode pour récupérer les détails d'un monument spécifique
+     * @param {*} monumentId id du monument dont on cherche les détails
+     * @returns les détails du monument recherché dans la BDD
+     */
     static async fetchByMonumentId(monumentId) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}monuments_details?monument_id=${monumentId}`);
@@ -81,7 +90,12 @@ class MonumentDetail {
         }
     }
 
-    // Méthode pour récupérer les détails par état
+
+    /**
+     * Méthode pour récupérer les détails par état(les détails inscrits du monuments sont ils validés ou non?)
+     * @param {*} etat etat dont on cherche les détails de monuments, permet de 
+     * @returns un array de tous les monuments avec le même état que recherché
+     */
     static async fetchByEtat(etat) {
         try {
             etat.replaceAll(" ", "+"); // remplace les espace par des + pour l'url
@@ -106,7 +120,10 @@ class MonumentDetail {
         }
     }
 
-    // Méthode d'instance pour mettre à jour un monument
+    /**
+     * Méthode pour mettre à jour un monument sur la BDD
+     * @returns si la modification a fonctionné ou non
+     */
     async update() {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}monuments_details/${this.id}`, {

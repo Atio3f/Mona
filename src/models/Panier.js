@@ -85,7 +85,7 @@ class Panier {
 
 
     /**
-     * Permet d'insérer un nouvel achat au panier à partir de données
+     * Méthode permettant d'insérer un nouvel achat au panier à partir de données
      * @param {*} panierData donnés sur le nouvel achat à ajouter au panier. Contient également l'id de l'utilisateur, du monument et de l'évènement
      * @returns si la requête à fonctionner ou non à insérer l'élément dans la BDD
      */
@@ -141,7 +141,7 @@ class Panier {
     }
 
     /**
-     * Permet de supprimer un élément du panier
+     * Méthode permettant de supprimer un élément du panier
      * @param {*} cartId id de l'élément du panier à supprimer
      * @returns si la suppression de la donnée dans la BDD à fonctionner
      */
@@ -235,6 +235,11 @@ class Panier {
         }
     }
 
+    /**
+     * Méthode pour récupérer le panier d'un utilisateur que ce soit les éléments payés ou non payés
+     * @param {*} id id de l'utilisateur dont on cherche le panier
+     * @returns le panier d'un utilisateur, les éléments payés ou non
+     */
     static async fetchByCartId(id) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}panier?id=${id}`);
@@ -246,13 +251,18 @@ class Panier {
             if (!response.ok || !data)
                 throw new Error(data.message || "Erreur lors de la récupération du panier.");
 
-            return data.map((panier) => new Panier(panier)); // Retourne l'adresse de chaque monuments
+            return data.map((panier) => new Panier(panier)); // Retourne les éléments du panier d'un utilisateur
         } catch (error) {
             console.error("Erreur lors de la récupération du panier :", error);
             throw error;
         }
     }
 
+    /**
+     * Méthode pour modifier un panier à partir de son id
+     * @param {*} cart contenu du panier dont son id
+     * @returns si la modification du panier a été réussie ou non
+     */
     static async update(cart) {
         try {
             const panierArray = await this.fetchByCartId(cart.id);

@@ -21,7 +21,10 @@ class Utilisateur {
         this.date_limite_conservation = date_limite_conservation;
     }
 
-    // Méthode statique pour récupérer tous les utilisateurs
+    /**
+     * Méthode pour récupérer tous les utilisateurs de la BDD
+     * @returns un array de tous les utilisateurs de la BDD
+     */
     static async fetchAll() {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}utilisateur`);
@@ -38,7 +41,11 @@ class Utilisateur {
         }
     }
 
-    // Méthode statique pour récupérer un utilisateur par son id
+    /**
+     * Méthode pour récupérer un utilisateur de la BDD à partir de son id
+     * @param {*} id id de l'utilisateur recherché
+     * @returns l'utilisateur correspondant à l'id en paramètre
+     */
     static async fetchById(id) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}utilisateur?id=${id}`);
@@ -54,7 +61,13 @@ class Utilisateur {
         }
     }
 
-    // Méthode pour se connecter (utilise le AuthContext)
+    /**
+     * Méthode gérant la connexion à un compte (utilise le AuthContext)
+     * @param {*} login email avec lequel l'utilisateur essaye de se connecter 
+     * @param {*} password mot de passe avec lequel l'utilisateur essaye de se connecter 
+     * @param {*} authLogin classe utilisé pour vérifier la connexion
+     * @returns si les données rentrées par l'utilisateur permettent de se connecter à ce compte
+     */
     static async login(login, password, authLogin) {
         try {
             // Appelle la fonction login du AuthContext
@@ -80,7 +93,11 @@ class Utilisateur {
         }
     }
 
-    // Méthode pour créer un nouvel utilisateur
+    /**
+     * Méthode utilisée pour ajouter un utilisateur (utilisée pour l'inscription)
+     * @param {*} utilisateur données de l'utilisateur dont on cherche à créer un compte
+     * @returns si l'inscription a été acceptée par la BDD
+     */
     static async insert(utilisateur) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}utilisateur`, {
@@ -104,7 +121,11 @@ class Utilisateur {
         }
     }
 
-    // Méthode pour mettre à jour un utilisateur
+    /**
+     * Méthode pour modifier les données d'un utilisateur
+     * @param {*} utilisateur nouvelles données pour l'utilisateur dont son id
+     * @returns si la modification a été acceptée par la BDD
+     */
     static async update(utilisateur) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}utilisateur`, {
@@ -128,7 +149,11 @@ class Utilisateur {
         }
     }
 
-    // Méthode pour supprimer un utilisateur
+    /**
+     * Méthode permettant de supprimer un utilisateur
+     * @param {*} login id de l'utilisateur qu'on veut supprimer
+     * @returns si la suppression de l'utilisateur a été acceptée par la BDD
+     */
     static async delete(login) {
         try {
             const response = await fetch("http://82.165.56.139/Mona/user.php", {
@@ -155,7 +180,9 @@ class Utilisateur {
         }
     }
 
-    // Méthode pour se déconnecter
+    /**
+     * Méthode pour se déconnecter
+     */
     static logout() {
         sessionStorage.removeItem("user");
     }

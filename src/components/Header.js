@@ -111,7 +111,7 @@ const Header = ({ onSearch, currentPath }) => {
 
   return (
     <div className="header">
-      <Link to="/" className="logo-container">
+      <Link to="/event" className="logo-container">
         <img src={logo} alt="Logo du projet" className="project-logo" />
       </Link>
 

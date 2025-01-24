@@ -38,6 +38,7 @@
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
     overflow: hidden;
     font-size: 0.85rem; /* Police plus petite */
+    margin-top: 8%;
 }
 
 /* Barre de navigation latérale */

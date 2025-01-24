@@ -1,5 +1,6 @@
 import React from 'react';
 import '../css/CalendarComponent.css';
+import { useNavigate } from 'react-router-dom';
 
 function CalendarComponent({ startDate, events }) {
     // Génère les 7 prochains jours à partir de la date sélectionnée
@@ -12,6 +13,7 @@ function CalendarComponent({ startDate, events }) {
         }
         return days;
     };
+    const navigate = useNavigate();
 
     const next7Days = generateNext7Days(startDate);
 

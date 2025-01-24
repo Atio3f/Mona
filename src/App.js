@@ -48,14 +48,14 @@ function App() {
     <div className="App">
       {/* Header visible sauf pour certaines pages */}
       {location.pathname !== "/login" &&
-        location.pathname !== "/register" &&
-        location.pathname !== "/" && <Header currentPath={location.pathname} />}
+        location.pathname !== "/register" && <Header currentPath={location.pathname} />}
 
       {/* Contenu principal */}
       <div className="main-app-content">
         <Routes>
           <Route path="/" element={<HomeView />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/evenement/:evenementId" element={<EvenementDetail />} />
           <Route path="/event" element={<EventListView />} />
           <Route path="/timeline" element={<TimelineView />} />
           <Route path="/calendar" element={<Calendar />} />
@@ -71,7 +71,7 @@ function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/achat" element={<AchatView />} />
           <Route path="/admin" element={<AdminView />} />
-          <Route path="/evenement/:evenementId" element={<EvenementDetail />} />
+          
           <Route path="/devenirPrestataire" element={<DevenirPrestataire />} />
         </Routes>
       </div>

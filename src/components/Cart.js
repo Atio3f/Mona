@@ -156,10 +156,6 @@ const handleCheckout = async () => {
     startAutoScroll(1);
     return stopAutoScroll;
   }, []);
-
-  const handleEvenementClick = (evenement) => {
-    navigate(`/evenement/${evenement.id}`);
-  };
   
   const handleMiddleMouseScroll = (e) => {
     if (e.button !== 1) return;
@@ -238,7 +234,6 @@ const handleCheckout = async () => {
               <EvenementCard
                 key={evenement.id}
                 event={evenement}
-                onClick={() => handleEvenementClick(evenement)}
                 className="cart-suggest-event"
               />
             ))

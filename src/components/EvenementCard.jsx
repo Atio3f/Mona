@@ -6,7 +6,7 @@ import Panier from "../models/Panier";
 import Utilisateur from "../models/Utilisateur";
 import { ToastContainer, toast } from "react-toastify";
 
-const EvenementCard = ({ event,onClick }) => {
+const EvenementCard = ({ event }) => {
     const navigate = useNavigate();
     const [userEvent, setUser] = useState(null);
     const current_user = JSON.parse(sessionStorage.getItem("user"));
@@ -32,7 +32,6 @@ const EvenementCard = ({ event,onClick }) => {
   const handleAjoutPanier = () => {
     if (!current_user) navigate("/login");
     else
-      alert("Insertion dans le panier réussie !");
       toast.info("Insertion dans le panier réussie !");
       Panier.insertPanier({
         id_evenement: event.id,
@@ -41,15 +40,22 @@ const EvenementCard = ({ event,onClick }) => {
         nb_tickets: 1,
         paye: 0,
       });
-  }
+    }
+
+    const handleClickEvent = () => {
+      navigate("/evenement/" + event.id)
+    };
 
     if (!userEvent || !event) return null;
 
     return (
         <div
           className="event-card"
-          onClick={onClick}
-        >
+          onClick={(e) => {
+            e.stopPropagation();
+            handleClickEvent();
+            }}>
+        
           <ToastContainer autoClose={2000} limit={1}/>
           <div className="event-image-container"><div className={"badgeEvent " + event.type_evenement ?? ""}>{event.type_evenement ?? "type non défini"}</div></div>
 

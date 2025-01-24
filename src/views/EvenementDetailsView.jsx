@@ -10,6 +10,8 @@ import { useNavigate } from "react-router-dom";
 import ParcheminPopup from "../components/ParcheminPopup";
 import Panier from "../models/Panier";
 import Monument from "../models/Monument";
+import placeholder from "../images/placeholder-image.webp";
+import { nav } from "framer-motion/client";
 
 const EvenementDetailsView = ({ onBack }) => {
   const { evenementId } = useParams(); // Récupérer l'événementId depuis l'URL
@@ -70,7 +72,9 @@ const EvenementDetailsView = ({ onBack }) => {
   }
 
   const eventTypes = evenement.type_evenement ? evenement.type_evenement.split(", ") : [];
-
+  const retourenarriere = () => {
+    navigate("/event");
+  };
   const handleBookEvent = async () => {
     if (user) {  // Ensure user is logged in
       try {
@@ -100,13 +104,13 @@ const EvenementDetailsView = ({ onBack }) => {
   return (
     <div className="evenement-details">
       <div className="evenement-details-header">
-        <button className="back-button" onClick={onBack ?? navigate("/event")}>
+        <button className="back-button" onClick={retourenarriere}>
           ←
         </button>
         <div className="evenement-images-section">
           <div className="evenement-main-image-container">
             <img
-              src="../../public/images/placeholder-image.webp"
+              src={placeholder}
               alt="Événement"
               className="evenement-main-image"
             />
@@ -115,7 +119,7 @@ const EvenementDetailsView = ({ onBack }) => {
             {[...Array(4)].map((_, index) => (
               <img
                 key={index}
-                src="../../public/images/placeholder-image.webp"
+                src={placeholder}
                 alt={`Thumbnail ${index + 1}`}
                 className="evenement-thumbnail"
               />

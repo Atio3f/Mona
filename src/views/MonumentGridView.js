@@ -26,7 +26,7 @@ const MonumentGrid = () => {
         setFilteredMonuments(monuments);
       } catch (error) {
         console.error("Erreur lors du chargement des monuments :", error);
-        alert("Une erreur est survenue lors du chargement des monuments.");
+        //alert("Une erreur est survenue lors du chargement des monuments.");
       }
     };
 

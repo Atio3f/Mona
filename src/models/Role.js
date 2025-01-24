@@ -6,7 +6,11 @@ class Role {
         this.nom = nom;
     }
 
-    // Méthode pour récupérer tous les rôles
+    
+    /**
+     * Méthode pour récupérer tous les rôles
+     * @returns un array de tous les rôles
+     */
     static async fetchAll() {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}role_utilisateur`);
@@ -23,7 +27,10 @@ class Role {
         }
     }
 
-    // Méthode pour récupérer un rôle par ID
+    /** Méthode pour récupérer un rôle par ID
+     * @param {*} id id du rôle recherché
+     * @returns le rôle recherché 
+     * */
     static async fetchById(id) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}role_utilisateur?id=${id}`);
@@ -40,7 +47,12 @@ class Role {
         }
     }
 
-    // Méthode pour ajouter un rôle
+    
+    /**
+     * Méthode pour ajouter un nouveau rôle
+     * @param {*} role rôle à insérer dans la BDD
+     * @returns si l'insertion a réussi
+     */
     static async insert(role) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}role_utilisateur`, {
@@ -64,7 +76,11 @@ class Role {
         }
     }
 
-    // Méthode pour mettre à jour un rôle
+    /**
+     * Méthode pour mettre à jour un rôle
+     * @param {*} role rôle changé
+     * @returns si la modification a réussi
+     */
     static async update(role) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}role_utilisateur/role.id=${role.id}`, {
@@ -88,7 +104,12 @@ class Role {
         }
     }
 
-    // Méthode pour supprimer un rôle
+    
+    /**
+     * Méthode pour supprimer un rôle
+     * @param {*} id id du rôle a supprimé
+     * @returns si la suppression a réussi
+     */
     static async delete(id) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}role_utilisateur/${id}`, {

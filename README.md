@@ -17,6 +17,9 @@
 
 ---
 
+Les parties frontend et le backend du projet se trouvent dans les branches frontend et backend. Avec un README spécifique à chacun.
+
+---
 # SAÉ 3·01 (dépôt de rendu)
 
 Ce dépôt est le dépôt de référence de votre équipe pour la SAÉ 3·01.

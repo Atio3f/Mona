@@ -17,7 +17,10 @@ class Panier {
         this.paye           = paye;
     }
 
-    // Méthode pour récupérer tous les monuments
+    /**
+     * Méthode permettant de récupérer tous les éléments du panier de tout le monde
+     * @returns un array de tous les éléments des paniers de tous les utilisateurs
+     */
     static async fetchAll() {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}panier`);
@@ -34,7 +37,11 @@ class Panier {
         }
     }
 
-    // Méthode pour récupérer le nom d'un monument par son ID
+    /**
+     * Méthode pour récupérer depuis la BDD les éléments du panier pas encore payés d'un utilisateur grâce à son id
+     * @param {*} id id du visiteur dont l'on veut voir le panier
+     * @returns un array contenant les éléments du panier non payés d'un utilisateur 
+     */
     static async fetchByUserId(id) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}panier?id_utilisateur=${id}&paye=false`);
@@ -46,13 +53,18 @@ class Panier {
             if (!response.ok || !data)
                 throw new Error(data.message || "Erreur lors de la récupération du panier.");
 
-            return data.map((panier) => new Panier(panier)); // Retourne l'adresse de chaque monuments
+            return data.map((panier) => new Panier(panier)); // Retourne tous les éléments non payés du panier
         } catch (error) {
             console.error("Erreur lors de la récupération du panier :", error);
             throw error;
         }
     }
 
+    /**
+     * Méthode pour récupérer depuis la BDD les éléments du panier encore payés d'un utilisateur grâce à son id
+     * @param {*} id id du visiteur dont l'on veut voir le panier
+     * @returns un array contenant les éléments du panier déjà payés d'un utilisateur 
+     */
     static async fetchByUserIdPaye (id) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}panier?id_utilisateur=${id}&paye=true`);
@@ -64,7 +76,7 @@ class Panier {
             if (!response.ok || !data)
                 throw new Error(data.message || "Erreur lors de la récupération du panier.");
     
-            return data.map((panier) => new Panier(panier)); // Retourne l'adresse de chaque monuments
+            return data.map((panier) => new Panier(panier)); // Retourne tous les éléments du panier payés
         } catch (error) {
             console.error("Erreur lors de la récupération du panier :", error);
             throw error;
@@ -72,7 +84,11 @@ class Panier {
     }
 
 
-    //Permet d'insérer des éléments dans le panier
+    /**
+     * Permet d'insérer un nouvel achat au panier à partir de données
+     * @param {*} panierData donnés sur le nouvel achat à ajouter au panier. Contient également l'id de l'utilisateur, du monument et de l'évènement
+     * @returns si la requête à fonctionner ou non à insérer l'élément dans la BDD
+     */
     static async insertPanier(panierData) {
         try {
             console.log("Début de la requête pour insérer dans le panier.");
@@ -124,6 +140,11 @@ class Panier {
         }
     }
 
+    /**
+     * Permet de supprimer un élément du panier
+     * @param {*} cartId id de l'élément du panier à supprimer
+     * @returns si la suppression de la donnée dans la BDD à fonctionner
+     */
     static async deleteByCartId(cartId) {
         try {
             console.log("Début de la requête pour supprimer un élément du panier.");
@@ -160,6 +181,11 @@ class Panier {
         }
     }
 
+    /**
+     * Méthode pour valider les éléments du panier d'un utilisateur qui n'ont pas encore été payés grâce à son id
+     * @param {*} userId id de l'utilisateur dont on cherche à valider le panier
+     * @returns si la validation du panier a été réussie sur la BDD
+     */
     static async handleCheckout(userId) {
         try {
             console.log("Début du processus de validation du panier.");

@@ -53,8 +53,14 @@ class Negociation {
         return [nego1, nego2, nego3, nego4];
     }
 
+    /**
+     * Permet de récupérer toutes les négociations pour un évènement grâce à son id
+     * Cette classe a été abandonné en cours de projet pour se concentrer sur des pages plus essentiels, elle n'est donc pas reliée à la BDD pour le moment
+     * @param {*} eventId id de l'évènement dont on cherche les négociations
+     * @returns toutes les négociations de l'évènement
+     */
     static async getNegociationsForEvent(eventId){
-        console.log(this.falseData().filter((nego) => true));
+        console.log(this.falseData().filter((nego) => true));   
         return this.falseData().filter((nego) => nego.eventId == eventId);
     }
 }

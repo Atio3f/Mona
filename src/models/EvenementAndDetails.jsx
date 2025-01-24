@@ -106,7 +106,7 @@ class EvenementDetail {
     }
 }
 
-// Fetch function adapted for the new attributes with unchanged names
+// Fetch function adapted for the new attributes with unchanged namesc
 async function fetchEvenementAndDetails(userId) {
     try {
         const response = await fetch(`${CONFIG.BASE_URL}evenement?user_id=${userId}`);

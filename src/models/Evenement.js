@@ -61,109 +61,6 @@ class Evenement {
         this.budget_detaille = budget_detaille;
     }
 
-    //Fausses données en attendant que la Base de données ne marche pas
-    static falseData(){
-        /*const event1 = new Evenement(14, "Balade", "2025-05-05", "20:00:00", "22:00:00", 3, "Petite balade", 14, 1, []);
-        const event2 = new Evenement(15, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1, []);
-        const event3 = new Evenement(16, "Balade en Foret", "2025-01-01", "13:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1, []);
-        const event4 = new Evenement(17, "Balade en Foret", "2025-01-01", "15:00:00", "20:00:00", 1, "Petite balade à Versailles", 14, 1, []);
-        const event5 = new Evenement(18, "Balade de forain", "2025-02-02", "16:00:00", "20:00:00", 1, "Petite balade à Verdun", 14, 1, []);
-        */
-        const event1 = new Evenement(
-            1, 
-            "Concert de Jazz", 
-            "2024-06-15", 
-            "2024-06-15", 
-            "19:00", 
-            "22:00", 
-            true, 
-            200, 
-            25, 
-            "Un concert de jazz en plein air avec des musiciens renommés.", 
-            "Billet électronique", 
-            "Ouvert", 
-            "Concert", 
-            4.5, 
-            "2024-05-10", 
-            "2024-05-20", 
-            150, 
-            3, 
-            36, 
-            "Approuvé", 
-            "Culturel", 
-            "Sonorisation, éclairage", 
-            "Remboursement possible jusqu'à 48h avant", 
-            "Modéré", 
-            true, 
-            "Chaises, Scène", 
-            "Gel hydroalcoolique disponible", 
-            "5000"
-        );
-        
-        const event2 = new Evenement(
-            2, 
-            "Conférence sur l'Histoire de l'Art", 
-            "2024-07-01", 
-            "2024-07-01", 
-            "14:00", 
-            "17:00", 
-            false, 
-            100, 
-            10, 
-            "Une conférence éducative sur l'histoire de l'art à travers les siècles.", 
-            "Carnet de notes recommandé", 
-            "Fermé", 
-            "Conférence", 
-            4.8, 
-            "2024-06-01", 
-            "2024-06-10", 
-            80, 
-            5, 
-            8, 
-            "En attente", 
-            "Éducatif", 
-            "Micro, projecteur", 
-            "Pas de remboursement", 
-            "Faible", 
-            false, 
-            "Microphones, tables", 
-            "Distanciation sociale requise", 
-            "2000"
-        );
-        
-        const event3 = new Evenement(
-            3, 
-            "Marché de Noël", 
-            "2024-12-10", 
-            "2024-12-24", 
-            "10:00", 
-            "20:00", 
-            true, 
-            500, 
-            0, 
-            "Un marché traditionnel de Noël avec stands artisanaux et animations.", 
-            "Aucun requis", 
-            "Ouvert", 
-            "Festival", 
-            4.7, 
-            "2024-11-01", 
-            "2024-11-20", 
-            400, 
-            2, 
-            15, 
-            "Approuvé", 
-            "Commercial", 
-            "Stands, sécurité", 
-            "Non remboursable", 
-            "Élevé", 
-            true, 
-            "Éclairage, chauffage", 
-            "Contrôle sanitaire renforcé", 
-            "10000"
-        );
-        return [event1, event2, event3/* , event4 , event5*/];
-    }
-
     /** Envoie une requête à la BDD pour récupérer tous les événements
      * @returns les évènements de la BDD
      *  */ 
@@ -284,9 +181,7 @@ class Evenement {
      * @param {*} userId id du prestataire dont l'on cherche les évènements
      * @returns les évènements du prestataire avec l'id correspondant
      *  */ 
-    static async fetchByUserId(userId) {
-        //return this.falseData().filter((event) => true);
-        
+    static async fetchByUserId(userId) {        
         try {
             const response = await fetch(`${CONFIG.BASE_URL}evenement?id_user=${userId}`, {
                 method: "GET"

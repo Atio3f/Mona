@@ -1,41 +1,28 @@
 import React, { useEffect, useState, useContext } from "react";
 import { FaTrash, FaShare } from "react-icons/fa";
 import PropTypes from "prop-types";
-import "../css/CartItems.css"; 
-import Panier from "../models/Panier";import { use } from "react";
+import "../css/CartItems.css";
 import { GiPositionMarker } from "react-icons/gi";
-import Monument from "../models/Monument";
 import { AuthContext } from "../components/AuthContext";
+import Monument from "../models/Monument";
 import MonumentDetail from "../models/MonumentDetail";
 
-const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) => {  const [inputValues, setInputValues] = useState(
+const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) => {
+  const [inputValues, setInputValues] = useState(
     items.reduce((acc, item) => ({ ...acc, [item.id]: 1 }), {})
   );
-  const [monumentAdresse, setMonumentAdresse] = useState();
+  const [monumentAdresses, setMonumentAdresses] = useState({});
   const { user } = useContext(AuthContext);
-
-  useEffect(() => {
-    const fetchAdresse = async () => {
-      if (!user) {
-        const monuName = await Monument.fetchByName(items.name);
-        console.log("monuName : " + monuName);
-        const adresse = await MonumentDetail.fetchByMonumentId(monuName.id);
-        console.log("adresse : " + adresse);
-        setMonumentAdresse(adresse.adresse);
-      }
-    } 
-    fetchAdresse();
-  }, [user, items]);
+  
 
   const handleInputChange = (id, value) => {
     if (isUserProfileView) return;
-    const filtered_item = items.find((item) => item.id === id);
     const numericValue = parseInt(value, 10);
     if (!isNaN(numericValue) && numericValue > 0) {
-      filtered_item.nb_tickets = numericValue;
-      console.log("filtered : " + filtered_item.nb_tickets);
+      const updatedItem = items.find((item) => item.id === id);
+      updatedItem.nb_tickets = numericValue;
       setInputValues((prev) => ({ ...prev, [id]: numericValue }));
-      onUpdatePanier(filtered_item); // Call the passed callback
+      onUpdatePanier(updatedItem);
     }
   };
 
@@ -44,10 +31,11 @@ const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) =
   const handleShareClick = (itemId) => {
     if (navigator.clipboard) {
       navigator.clipboard
-        .writeText("http://localhost:3000/evenement/" + itemId)
+        .writeText(`http://localhost:3000/evenement/${itemId}`)
         .then(() => {
           setCopied(true);
-          setTimeout(() => setCopied(false), 2000);})
+          setTimeout(() => setCopied(false), 2000);
+        })
         .catch((err) => {
           console.error("Erreur lors de la copie du lien :", err);
         });
@@ -66,18 +54,12 @@ const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) =
           return (
             <div key={item.id} className="cart-item">
               <div className="item-image-container">
-                <img
-                  src={item.image}
-                  alt={item.name}
-                />
+                <img src={item.image} alt={item.name} />
               </div>
-              <p className="evenement-address">
-                <GiPositionMarker /> {monumentAdresse || "Adresse non spécifiée"}
-              </p>
               <div className="item-details">
                 <div className="horizontal-details">
-                <h3 className="item-type">{item.eventTitle + " • "}</h3>
-                <p className="item-price">{Number((modifiedPrice).toFixed(2))}€</p>
+                  <h3 className="item-type">{item.eventTitle + " • "}</h3>
+                  <p className="item-price">{Number(modifiedPrice.toFixed(2))}€</p>
                 </div>
                 <p className="item-date">{item.date}</p>
                 <h4 className="item-name">{item.name}</h4>
@@ -115,6 +97,7 @@ const CartItemsList = ({ items, onRemove, isUserProfileView, onUpdatePanier }) =
       )}
     </div>
   );
+  
 };
 
 CartItemsList.propTypes = {

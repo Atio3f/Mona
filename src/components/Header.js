@@ -57,7 +57,7 @@ const Header = ({ onSearch, currentPath }) => {
   };
 
   const handleGridClick = () => {
-    navigate("/monuments");
+    navigate("/event");
   };
 
   const handleSettingsClick = () => {
@@ -214,7 +214,7 @@ const Header = ({ onSearch, currentPath }) => {
           <div className="header-icons-no-search">
             <div className="icon2" onClick={handleGridClick}>
               {" "}
-              <MdGridOn /> Monuments
+              <MdGridOn /> Evenements
             </div>
 
             <div className="icon2" onClick={handleCartClick}>

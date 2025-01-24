@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Evenement from "../models/Evenement";
-import EvenementCard from '../components/EvenementCard';
+import EvenementCard from "../components/EvenementCard";
 import Utilisateur from "../models/Utilisateur";
-import '../css/event.css';
+import "../css/event.css";
 
 const EventListView = ({ given_events, onBack }) => {
     const [events, setEvents] = useState({});

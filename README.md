@@ -44,16 +44,16 @@ Mona est une application qui connecte les **<span style="color: #D4A373;">propri
 ## **<span style="color: #B08968;">Informations de connexion</span>**
 
 ### **<span style="color: #D4A373;">Visiteur</span>**
-- **Email :** visiteur@email.fr
+- **Email :** visiteur@email.com
 
 ### **<span style="color: #D4A373;">Administrateur</span>**
-- **Email :** administrateur@email.fr
+- **Email :** loan2@gmail.com
 
 ### **<span style="color: #D4A373;">Prestataire</span>**
-- **Email :** prestataire@email.fr
+- **Email :** prestataire@email.com
 
 ### **<span style="color: #D4A373;">Propriétaire</span>**
-- **Email :** proprietaire@email.fr
+- **Email :** manager@email.com
 
 - **Mot de passe pour tous les utilisateurs :** 123
 
@@ -81,19 +81,19 @@ Ces identifiants sont prévus pour faciliter les tests.
 
 ## **<span style="color: #B08968;">Connexion aux machines virtuelles</span>**
 
-### **<span style="color: #D4A373;">VM Postgres (Debian)</span>**
+### **<span style="color: #D4A373;">VM Apache (Debian)</span>**
 - **Adresse IP :** `192.168.14.220:81`
 - **Utilisateur :** `mona-dev`
 - **Mot de passe :** `2g(9K,9j;js3GH`
 
-### **<span style="color: #D4A373;">VM Apache (Debian)</span>**
+### **<span style="color: #D4A373;">VM Postgres (Debian)</span>**
 - **Adresse IP :** `192.168.14.120`
 - **Utilisateur :** `mona-dev`
 - **Mot de passe :** `2g(9K,9j;js3GH`
 
 Pour se connecter via SSH :
 ```bash
-ssh mona-dev@192.168.14.120
+ssh mona-dev@192.168.14.220
 
 
 Exemples d'endpoints :

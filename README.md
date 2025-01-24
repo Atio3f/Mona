@@ -1,13 +1,3 @@
-A faire :
-
-Ajouter Login + mdp tous les users
-Tests
-Archi logiciel
-Checklist sécu
-2 Captures meilleures interfaces
-Evaluer les membres (on s'aime tous)
-
-
 # **<span style="color: #D4A373;">Mona</span>** - Plateforme de gestion des monuments et événements
 
 ## **<span style="color: #B08968;">À propos</span>**
@@ -16,103 +6,106 @@ Mona est une application qui connecte les **<span style="color: #D4A373;">propri
 ---
 
 ## **<span style="color: #B08968;">Fonctionnalités principales</span>**
+
 ### **<span style="color: #D4A373;">Pour les visiteurs :</span>**
 - **<span style="color: #B08968;">Réservation simplifiée :</span>** Naviguez sur le site pour découvrir et réserver des monuments ou événements.
 - **<span style="color: #D4A373;">Calendrier personnel :</span>** Consultez vos réservations en un coup d’œil.
 
 ### **<span style="color: #D4A373;">Pour les propriétaires de monuments :</span>**
-- **<span style="color: #B08968;">Ajout de monuments :</span>** Devenez propriétaire et publiez votre monument après vérification.
+- **<span style="color: #B08968;">Ajout de monuments :</span>** Publiez votre monument après vérification.
 - **<span style="color: #D4A373;">Gestion des événements :</span>** Acceptez ou refusez les demandes de prestataires.
 
 ### **<span style="color: #D4A373;">Pour les prestataires d’événements :</span>**
 - **<span style="color: #B08968;">Ajout d’événements :</span>** Proposez des activités sur les monuments disponibles.
-- **<span style="color: #D4A373;">Gestion des erreurs :</span>** Corrigez les incohérences directement dans l'interface.
+- **<span style="color: #D4A373;">Gestion des incohérences :</span>** Corrigez directement les erreurs dans l'interface.
 
 ---
 
 ## **<span style="color: #B08968;">Scénarios d'utilisation</span>**
+
 ### **<span style="color: #D4A373;">1. Visiteur</span>**
-1. Accède au site en tant qu'invité.
-2. Recherche un monument et clique sur **<span style="color: #B08968;">"Réserver"</span>**.
-3. Se connecte ou crée un compte pour finaliser la réservation.
-4. Vérifie ses réservations dans son calendrier.
+1. Accédez au site en tant qu'invité.
+2. Recherchez un monument et cliquez sur **<span style="color: #B08968;">"Réserver"</span>**.
+3. Connectez-vous ou créez un compte pour finaliser la réservation.
+4. Consultez vos réservations dans votre calendrier.
 
 ### **<span style="color: #D4A373;">2. Propriétaire</span>**
-1. Accède au site et se connecte.
-2. Clique sur **<span style="color: #B08968;">"Devenir propriétaire"</span>** pour publier un monument.
-3. Soumet une pièce d’identité pour vérification.
-4. Accède à son tableau de bord pour gérer ses monuments et événements.
+1. Connectez-vous au site.
+2. Cliquez sur **<span style="color: #B08968;">"Devenir propriétaire"</span>** pour publier un monument.
+3. Soumettez une pièce officielle (facture d'eau, électricité, etc.) pour vérification.
+4. Gérez vos monuments et événements depuis votre tableau de bord.
 
 ### **<span style="color: #D4A373;">3. Prestataire</span>**
-1. Crée un compte en fournissant son **<span style="color: #B08968;">numéro de SIRET</span>**.
-2. Propose un événement pour un monument spécifique.
-3. Gère les contre-propositions des propriétaires.
-4. Vérifie ses événements validés dans son calendrier.
+1. Créez un compte avec votre **<span style="color: #B08968;">numéro de SIRET</span>**.
+2. Recherchez des monuments correspondant à vos besoins.
+
+---
+
+## **<span style="color: #B08968;">Informations de connexion</span>**
+
+### **<span style="color: #D4A373;">Visiteur</span>**
+- **Email :** visiteur@email.fr
+
+### **<span style="color: #D4A373;">Administrateur</span>**
+- **Email :** administrateur@email.fr
+
+### **<span style="color: #D4A373;">Prestataire</span>**
+- **Email :** prestataire@email.fr
+
+### **<span style="color: #D4A373;">Propriétaire</span>**
+- **Email :** proprietaire@email.fr
+
+- **Mot de passe pour tous les utilisateurs :** 123
+
+Ces identifiants sont prévus pour faciliter les tests.
+
+---
+
+## **<span style="color: #B08968;">Améliorations à venir</span>**
+- Scénarios de tests plus élaborés.
+- Documentation de l'architecture logicielle.
+- Checklist sécurité.
+- Ajout de captures d'écran des meilleures interfaces.
+- Évaluation des membres.
 
 ---
 
 ## **<span style="color: #B08968;">Technologies utilisées</span>**
-- **Frontend :** *<span style="color: #D4A373;">ReactJS</span>* pour l'interface utilisateur.
-- **Backend :** L'application utilise une API RESTful en **PHP**, accessible depuis `http://82.165.56.139/MonaApi/data/backJP/api.php/<entite>` pour interagir avec les données des utilisateurs, événements et monuments. Voici quelques exemples :
-    - **GET /utilisateurs** : Récupère tous les utilisateurs.
-      ```json
-      [
-        {
-          "id": 1,
-          "login": "admin",
-          "nom": "Dupont",
-          "prenom": "Marie",
-          "email": "admin@example.com",
-          "role": "Admin"
-        }
-      ]
-      ```
-    - **POST /monuments** : Ajoute un nouveau monument.
-      ```json
-      {
-        "nom": "Cathédrale Notre-Dame",
-        "commune": "Paris",
-        "latitude": 48.852968,
-        "longitude": 2.349902,
-        "description": "Une célèbre cathédrale gothique."
-      }
-      ```
-    - Tous les endpoints acceptent et renvoient des données au format JSON.
-    - Consultez la [documentation API complète](http://82.165.56.139/MonaApi/data/backJP/api.php) pour plus d'informations.
 
----
+### **Frontend :**
+- **<span style="color: #D4A373;">ReactJS</span>** pour l'interface utilisateur.
 
-## **<span style="color: #D4A373;">Installation et configuration</span>**
-1. **<span style="color: #B08968;">Clonez le projet :</span>**
-   ```bash
-   git clone https://github.com/votre-repo/monadev.git
-   ```
-2. **<span style="color: #D4A373;">Installez les dépendances :</span>**
-   ```bash
-   npm install
-   ```
-3. **<span style="color: #B08968;">Lancez le projet :</span>**
-   ```bash
-   npm start
-   ```
-
----
-
-## **<span style="color: #B08968;">Aperçu de l'interface</span>**
-- Une interface utilisateur accessible et optimisée pour tous les appareils.
-- **<span style="color: #D4A373;">Pop-ups interactives</span>** pour guider les utilisateurs.
-- **<span style="color: #B08968;">Calendriers personnalisés</span>** pour la gestion des réservations.
-
----
-
-## **<span style="color: #D4A373;">Équipe de développement</span>**
-- **<span style="color: #B08968;">MonaDev Groupe 14</span>**
-
-### Membres de l'équipe :
-- *Nom* : **Yani DJOUDAD**  
-  *Email* : *Yani.Djoudad@etu.univ-grenoble-alpes.fr*
+### **Backend :**
+- API RESTful en **PHP**, accessible depuis `http://192.168.14.220:81/back/index.php/<entite>`.
 
 
-- *Nom* : **Yani DJOUDAD**  
-  *Email* : *Yani.Djoudad@etu.univ-grenoble-alpes.fr*
----
+## **<span style="color: #B08968;">Connexion aux machines virtuelles</span>**
+
+### **<span style="color: #D4A373;">VM Postgres (Debian)</span>**
+- **Adresse IP :** `192.168.14.220:81`
+- **Utilisateur :** `mona-dev`
+- **Mot de passe :** `2g(9K,9j;js3GH`
+
+### **<span style="color: #D4A373;">VM Apache (Debian)</span>**
+- **Adresse IP :** `192.168.14.120`
+- **Utilisateur :** `mona-dev`
+- **Mot de passe :** `2g(9K,9j;js3GH`
+
+Pour se connecter via SSH :
+```bash
+ssh mona-dev@192.168.14.120
+
+
+Exemples d'endpoints :
+- **GET /utilisateurs** : Récupère tous les utilisateurs.
+  ```json
+  [
+    {
+      "id": 1,
+      "login": "admin",
+      "nom": "Dupont",
+      "prenom": "Marie",
+      "email": "admin@example.com",
+      "role": "Admin"
+    }
+  ]

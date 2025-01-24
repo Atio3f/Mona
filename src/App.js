@@ -44,12 +44,6 @@ function App() {
     }
   }, [location]);
 
-  useEffect(() => {
-    if (!user) {
-      navigate("/event");
-    }
-  }, [user]);
-
   return (
     <div className="App">
       {/* Header visible sauf pour certaines pages */}
@@ -79,7 +73,6 @@ function App() {
           <Route path="/admin" element={<AdminView />} />
           <Route path="/evenement/:evenementId" element={<EvenementDetail />} />
           <Route path="/devenirPrestataire" element={<DevenirPrestataire />} />
-          <Route path="/*" element={<Navigate />} />
         </Routes>
       </div>
     </div>

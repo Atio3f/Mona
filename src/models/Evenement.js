@@ -215,6 +215,71 @@ class Evenement {
         }
     }
 
+    static async fetchCategories() {
+        try {
+            const response = await fetch(`${CONFIG.BASE_URL}event_category`, {
+                    method: "GET"
+                });
+            const data = await response.json();
+            if (!response.ok || !data) {
+                throw new Error(data.message || "Erreur lors de la récupération des événements");
+            }
+            console.log(data);
+            return data.map((cat) => cat.type_evenement);
+        } catch (error) {
+            console.error("Erreur lors de la récupération des événements :", error);
+            throw error;
+        }
+    }
+
+    static async fetchByCategory(category, itemsPerPage, page) {
+            try {
+                const response = await fetch(`${CONFIG.BASE_URL}evenement?limit=${itemsPerPage}&offset=${itemsPerPage * (page-1)}`, {
+                    method: "GET"
+                });
+                const data = await response.json();
+                if (!response.ok || !data)
+                    throw new Error(data.message || "Erreur lors de la récupération des événements");
+                console.log(data);
+                return data.map(
+                    (event) =>
+                        new Evenement(
+                            event.id,
+                            event.titre,
+                            event.date_debut,
+                            event.date_fin,
+                            event.heure_debut,
+                            event.heure_fin,
+                            event.exterieur,
+                            event.nb_places,
+                            event.prix,
+                            event.description,
+                            event.objet_requis,
+                            event.statut,
+                            event.type,
+                            event.note,
+                            event.date_ajout,
+                            event.derniere_maj,
+                            event.nb_tickets_vendus,
+                            event.id_monument,
+                            event.id_user,
+                            event.statut_approbation,
+                            event.type_evenement,
+                            event.besoins_logistiques,
+                            event.conditions_annulation,
+                            event.niveau_sonore_prev,
+                            event.besoin_parking,
+                            event.equipements_specifiques,
+                            event.exigences_sanitaires,
+                            event.budget_detaille,
+                        )
+                );
+            } catch (error) {
+                console.error("Erreur lors de la récupération des événements :", error);
+                throw error;
+            }
+        }
+
     /** Envoie une requête à la BDD pour récupérer tous les événements d'un utilisateur à partir de son id
      * @param {*} userId id du prestataire dont l'on cherche les évènements
      * @returns les évènements du prestataire avec l'id correspondant

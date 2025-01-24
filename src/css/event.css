@@ -8,6 +8,12 @@
   align-items: start;
   overflow-y: scroll;
 }
+.category-content {
+  width: 90vw;
+  display: flex;
+  align-items: center;
+  overflow-x: scroll;
+}
 .category {
   margin-bottom: 30px;
   display: flex;

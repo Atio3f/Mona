@@ -13,7 +13,10 @@ class MonumentDisponibilite {
         this.date_fin = date_fin;
     }
 
-    // Méthode pour récupérer toutes les disponibilités
+    /**
+     * Méthode pour récupérer toutes les disponibilités des monuments enregistrés
+     * @returns tous les horaires des monuments
+     */
     static async fetchAll() {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}monument_disponibilites`);
@@ -30,7 +33,12 @@ class MonumentDisponibilite {
         }
     }
 
-    // Méthode pour récupérer les disponibilités liées à un monument
+    
+    /**
+     * Méthode pour récupérer les disponibilités liées à un monument grâce à son id
+     * @param {*} monumentId id du monument dont on cherche les disponibilités
+     * @returns les disponibilités du monument cherché sous forme d'array
+     */
     static async fetchByMonumentId(monumentId) {
         try {
             console.log("Fonction fetchByMonumentId déclenchée avec monumentId =", monumentId);
@@ -67,7 +75,12 @@ class MonumentDisponibilite {
 
 
 
-    // Méthode pour ajouter une nouvelle disponibilité
+    
+    /**
+     * Méthode pour ajouter une nouvelle disponibilité
+     * @param {*} disponibiliteData les données pour créer un nouveau créneau pour un monument
+     * @returns la disponibilité en question
+     */
     static async addDisponibilite(disponibiliteData) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}monument_disponibilites`, {
@@ -91,7 +104,11 @@ class MonumentDisponibilite {
         }
     }
 
-    // Méthode pour supprimer une disponibilité
+    /**
+     * Méthode pour supprimer une disponibilité à partir de son id
+     * @param {*} disponibiliteId id de l'horaire qu'on cherche à supprimer
+     * @returns vrai dans tous les cas
+     */
     static async deleteById(disponibiliteId) {
         try {
             const response = await fetch(`${CONFIG.BASE_URL}monument_disponibilites/${disponibiliteId}`, {

@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.abcd8ec3.css",
-    "main.js": "/static/js/main.d18e3b63.js",
+    "main.css": "/static/css/main.9db0749e.css",
+    "main.js": "/static/js/main.1ae39c19.js",
     "static/media/fond.png": "/static/media/fond.5e98a146fbfeabca89d3.png",
     "static/media/pup_up1.png": "/static/media/pup_up1.3c78e10543d0a33ebc78.png",
     "static/media/monument1.jpg": "/static/media/monument1.84928d9c22c993eee9bf.jpg",
@@ -9,12 +9,13 @@
     "static/media/logo.png": "/static/media/logo.77c421752e6a9986c7f1.png",
     "static/media/TexteMona.png": "/static/media/TexteMona.b9c2579578336c89e319.png",
     "static/media/TexteMonaClair.png": "/static/media/TexteMonaClair.1b8d349f265af7cb672e.png",
+    "static/media/placeholder-image.webp": "/static/media/placeholder-image.aadba29c0fa8fe2da964.webp",
     "index.html": "/index.html",
-    "main.abcd8ec3.css.map": "/static/css/main.abcd8ec3.css.map",
-    "main.d18e3b63.js.map": "/static/js/main.d18e3b63.js.map"
+    "main.9db0749e.css.map": "/static/css/main.9db0749e.css.map",
+    "main.1ae39c19.js.map": "/static/js/main.1ae39c19.js.map"
   },
   "entrypoints": [
-    "static/css/main.abcd8ec3.css",
-    "static/js/main.d18e3b63.js"
+    "static/css/main.9db0749e.css",
+    "static/js/main.1ae39c19.js"
   ]
 }
